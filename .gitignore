@@ -1,0 +1,7 @@
+.venv/
+legacy/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+manuscript/build/

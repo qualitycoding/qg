@@ -1,0 +1,894 @@
+[
+ {
+  "id": "C-001",
+  "claim": "The Turaev-Viro state space of the torus for SU(2)_k (all spins 0..k/2) has dimension (k+1)^2 (TV = RT of Drinfeld centre; TV = |RT|^2).",
+  "kind": "mathematical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "",
+    "doi": "10.1016/0040-9383(92)90015-A",
+    "title": "Turaev & Viro, State sum invariants of 3-manifolds and quantum 6j-symbols, Topology 31 (1992) 865-902",
+    "version": "",
+    "locator": "LOCATOR PENDING (S-002 pins it)",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "",
+    "doi": "10.1016/0040-9383(94)00053-0",
+    "title": "Roberts, Skein theory and Turaev-Viro invariants, Topology 34 (1995) 771-787",
+    "version": "",
+    "locator": "LOCATOR PENDING (S-002)",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "https://arxiv.org/abs/1004.1533",
+    "doi": "",
+    "title": "Balsam & Kirillov, Turaev-Viro invariants as an extended TQFT",
+    "version": "",
+    "locator": "abstract (TV_C vs RT_{Z(C)}); theorem locator PENDING (S-002)",
+    "accessed": "2026-09-21",
+    "tier": 2
+   },
+   {
+    "url": "",
+    "doi": "",
+    "title": "research/spikes/spike_tv_cylinder_projector.out",
+    "version": "",
+    "locator": "k=1..4: Tr P = (k+1)^2",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "corroborated",
+  "evidence_class": "numerically-supported",
+  "contradicted_by": [
+   "Legacy paper claims k+1 (paper p.4 \u00a7III.D and p.4 \u00a7IV.A)"
+  ],
+  "informs": [
+   "M-004",
+   "T-030",
+   "T-031",
+   "\u00a73"
+  ]
+ },
+ {
+  "id": "C-002",
+  "claim": "Levin-Wen / TV lattice Hamiltonians are sums of commuting projectors; torus ground-state degeneracy equals the number of anyons of Z(C).",
+  "kind": "mathematical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "",
+    "doi": "10.1103/PhysRevB.71.045110",
+    "title": "Levin & Wen, String-net condensation, Phys. Rev. B 71, 045110 (2005)",
+    "version": "",
+    "locator": "LOCATOR PENDING (S-002)",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "https://arxiv.org/abs/2012.14424",
+    "doi": "10.1103/PhysRevB.103.195155",
+    "title": "Lin, Levin & Burnell, Generalized string-net models: A thorough exposition, Phys. Rev. B 103, 195155 (2021)",
+    "version": "",
+    "locator": "LOCATOR PENDING (S-002)",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "https://arxiv.org/abs/1002.2816",
+    "doi": "10.1016/j.aop.2010.07.002",
+    "title": "Koenig, Kuperberg & Reichardt, Quantum computation with Turaev-Viro codes, Ann. Phys. 325 (2010) 2707",
+    "version": "",
+    "locator": "abstract; LOCATOR PENDING (S-002)",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "corroborated",
+  "evidence_class": "cited",
+  "contradicted_by": [],
+  "informs": [
+   "M-002",
+   "D-004",
+   "\u00a72"
+  ]
+ },
+ {
+  "id": "C-003",
+  "claim": "A symmetric idempotent matrix has spectrum in {0,1}; hence H=I-P has gap exactly 1 when 0<rank P<N.",
+  "kind": "mathematical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "",
+    "doi": "",
+    "title": "Elementary linear algebra",
+    "version": "",
+    "locator": "proof in math/proofs/M-001.md",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "proved",
+  "contradicted_by": [],
+  "informs": [
+   "M-001",
+   "T-032",
+   "\u00a73"
+  ]
+ },
+ {
+  "id": "C-004",
+  "claim": "Quantum integers for SU(2)_k with q=exp(i pi/(k+2)) are [n]=sin(n pi/(k+2))/sin(pi/(k+2)); q-6j via the q-Racah formula with Delta(abc)=sqrt([a+b-c]![a-b+c]![-a+b+c]!/[a+b+c+1]!) satisfy orthogonality and tetrahedral symmetry.",
+  "kind": "mathematical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "",
+    "doi": "10.1142/9789812798329_0012",
+    "title": "Kirillov & Reshetikhin, Representations of U_q(sl(2)), q-orthogonal polynomials and invariants of links (1989)",
+    "version": "",
+    "locator": "LOCATOR PENDING (S-002)",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "",
+    "doi": "",
+    "title": "Carter, Flath & Saito, The Classical and Quantum 6j-Symbols, Princeton Math. Notes 43 (1995)",
+    "version": "",
+    "locator": "LOCATOR PENDING (S-002)",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "",
+    "doi": "",
+    "title": "research/spikes/spike_counting_and_6j_identities.out",
+    "version": "",
+    "locator": "(b) orthogonality k=3..6 max dev <3e-15",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "numerically-supported",
+  "contradicted_by": [],
+  "informs": [
+   "M-008",
+   "T-001",
+   "T-002",
+   "T-005",
+   "T-006"
+  ]
+ },
+ {
+  "id": "C-005",
+  "claim": "generate_6j_symbols.py uses half powers q^(n/2) with q=exp(i pi/(k+2)), giving [n]=sin(n pi/(2k+4))/sin(pi/(2k+4)) (wrong level; [k+2]!=0).",
+  "kind": "numerical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "https://codeberg.org/ghsc-research/hamil-3-qg-pos-cosmo",
+    "doi": "",
+    "title": "Legacy repo codeberg.org/ghsc-research/hamil-3-qg-pos-cosmo @3d5890d: generate_6j_symbols.py",
+    "version": "3d5890d0be619a4ccccbb0b7a00733a7fdd3cf28",
+    "locator": "line 8 and line 12",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "",
+    "doi": "",
+    "title": "research/spikes/spike_counting_and_6j_identities.out",
+    "version": "",
+    "locator": "(c)",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "T-040",
+   "\u00a75 erratum"
+  ]
+ },
+ {
+  "id": "C-006",
+  "claim": "The legacy operator P_leg (paper Sec. II.B single-6j matrix element, code figure_4_breathing_mode.py) is not idempotent, and H_leg=I-P_leg has negative eigenvalues and no zero modes for every k=3..12.",
+  "kind": "numerical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "https://codeberg.org/ghsc-research/hamil-3-qg-pos-cosmo",
+    "doi": "",
+    "title": "Legacy repo codeberg.org/ghsc-research/hamil-3-qg-pos-cosmo @3d5890d: figure_4_breathing_mode.py",
+    "version": "3d5890d0be619a4ccccbb0b7a00733a7fdd3cf28",
+    "locator": "lines 55-67",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "",
+    "doi": "",
+    "title": "research/spikes/spike_legacy_reproduction.out",
+    "version": "",
+    "locator": "Part A",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "numerically-supported",
+  "contradicted_by": [],
+  "informs": [
+   "M-006",
+   "T-041",
+   "T-042",
+   "\u00a75"
+  ]
+ },
+ {
+  "id": "C-007",
+  "claim": "The published Table I values are not produced by any code in the legacy repo; figure_4_breathing_mode.py gives E[5]=-0.47383703 at k=4 vs published 0.34115610; spectra_data.csv holds exactly 2x Table I.",
+  "kind": "numerical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "https://codeberg.org/ghsc-research/hamil-3-qg-pos-cosmo",
+    "doi": "",
+    "title": "Legacy repo codeberg.org/ghsc-research/hamil-3-qg-pos-cosmo @3d5890d: figure_4_breathing_mode.py; figure_5_final_scaling.py lines 17-20; spectra_data.csv",
+    "version": "3d5890d0be619a4ccccbb0b7a00733a7fdd3cf28",
+    "locator": "as cited",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "",
+    "doi": "",
+    "title": "research/spikes/legacy_figure_4_stdout.out",
+    "version": "",
+    "locator": "full output file",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "M-007",
+   "T-043",
+   "\u00a75"
+  ]
+ },
+ {
+  "id": "C-008",
+  "claim": "Legacy Table III probabilities are reproduced exactly (4 d.p.) by figure_4_breathing_mode.py (average of the 5 lowest eigenvectors of the non-PSD H_leg); the printed sign column agrees only up to the arbitrary global eigenvector sign.",
+  "kind": "numerical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "",
+    "doi": "",
+    "title": "research/spikes/legacy_figure_4_stdout.out",
+    "version": "",
+    "locator": "full output file",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "https://zenodo.org/records/20395773",
+    "doi": "10.5281/zenodo.20395773",
+    "title": "Legacy paper, Zenodo 10.5281/zenodo.20395773 v1 (paper.pdf, sha256 d14e3e68...)",
+    "version": "",
+    "locator": "see claim",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "T-044",
+   "\u00a75"
+  ]
+ },
+ {
+  "id": "C-009",
+  "claim": "The number of admissible SU(2)_k labellings of a connected trivalent graph with F vertices (dual of a torus triangulation with F triangles) equals sum_j S_{0j}^{-F}.",
+  "kind": "mathematical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "",
+    "doi": "10.1016/0550-3213(88)90603-7",
+    "title": "Verlinde, Fusion rules and modular transformations in 2D CFT, Nucl. Phys. B300 (1988) 360-376",
+    "version": "",
+    "locator": "Verlinde formula; eq. number PENDING (S-002)",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "",
+    "doi": "",
+    "title": "research/spikes/spike_counting_and_6j_identities.out",
+    "version": "",
+    "locator": "(a) brute force = formula, 14 cases",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "numerically-supported",
+  "contradicted_by": [],
+  "informs": [
+   "M-003",
+   "T-020",
+   "T-021",
+   "\u00a74"
+  ]
+ },
+ {
+  "id": "C-010",
+  "claim": "Legacy Table II basis dimensions 1152 (2x2) and 39304 (3x2) at k=3 are impossible; the correct values are 5600 and 288000.",
+  "kind": "numerical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "https://zenodo.org/records/20395773",
+    "doi": "10.5281/zenodo.20395773",
+    "title": "Legacy paper, Zenodo 10.5281/zenodo.20395773 v1 (paper.pdf, sha256 d14e3e68...)",
+    "version": "",
+    "locator": "see claim",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "",
+    "doi": "",
+    "title": "research/spikes/spike_counting_and_6j_identities.out",
+    "version": "",
+    "locator": "(a) last line",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "numerically-supported",
+  "contradicted_by": [],
+  "informs": [
+   "M-003",
+   "T-022",
+   "\u00a75"
+  ]
+ },
+ {
+  "id": "C-011",
+  "claim": "The TV amplitude of the staircase Delta-complex triangulation of Sigma x I is a symmetric idempotent with trace (k+1)^2: verified non-trivially (P != I) on the one-vertex torus for k=2,3,4 and on refined 2x1 (k=1,2) and 2x2 (k=1) lattices; the k=1 one-vertex case is trivial (N=(k+1)^2, P=I) and is not evidence.",
+  "kind": "numerical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "",
+    "doi": "",
+    "title": "research/spikes/spike_tv_cylinder_projector.out",
+    "version": "",
+    "locator": "full output file",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "",
+    "doi": "",
+    "title": "research/spikes/spike_staircase_cylinder_lattice.out",
+    "version": "",
+    "locator": "full output file",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "",
+    "doi": "10.1016/0040-9383(92)90015-A",
+    "title": "Turaev & Viro, State sum invariants of 3-manifolds and quantum 6j-symbols, Topology 31 (1992) 865-902",
+    "version": "",
+    "locator": "LOCATOR PENDING (S-002 pins it)",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "",
+    "doi": "",
+    "title": "research/spikes/rounds: R5 adversarial report",
+    "version": "",
+    "locator": "research/rounds/round-2.md \u00a7R5",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "numerically-supported",
+  "contradicted_by": [],
+  "informs": [
+   "M-005",
+   "D-003",
+   "T-030",
+   "T-033",
+   "T-034"
+  ]
+ },
+ {
+  "id": "C-012",
+  "claim": "A 'tent' vertex operator built from Racah-Wigner q-6j with positive dimensions and no Turaev-Viro phase is NOT a projector (eigenvalues -1,0,1) on 3x3 (k=1) and 2x2 (k=2); cause: the missing TV normalisation (w_j^2=(-1)^{2j}[2j+1], per-tetrahedron phase i^{-2 sum j}). Tr(prod P_v)=(k+1)^2 can hold for wrong operators and is never a sufficient check alone.",
+  "kind": "numerical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "",
+    "doi": "",
+    "title": "research/spikes/spike_tent_vertex_projectors.out",
+    "version": "",
+    "locator": "full output file",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "D-004",
+   "R-003"
+  ]
+ },
+ {
+  "id": "C-013",
+  "claim": "Fitting A+B k^-beta to legacy Table I gives beta=0.41+-0.03, A=-0.21+-0.04; the published beta=0.79 comes from a pure power law (A=0).",
+  "kind": "numerical",
+  "load_bearing": false,
+  "sources": [
+   {
+    "url": "",
+    "doi": "",
+    "title": "research/spikes/spike_legacy_reproduction.out",
+    "version": "",
+    "locator": "Part B fits",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "\u00a75"
+  ]
+ },
+ {
+  "id": "C-014",
+  "claim": "The legacy 'physical exponent' gamma=(1+beta)/2 depends on the assumed Lambda(k) convention: 0.77-1.19 for k vs k+2 choices.",
+  "kind": "numerical",
+  "load_bearing": false,
+  "sources": [
+   {
+    "url": "",
+    "doi": "",
+    "title": "research/spikes/spike_legacy_reproduction.out",
+    "version": "",
+    "locator": "Part B",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "\u00a75"
+  ]
+ },
+ {
+  "id": "C-015",
+  "claim": "Legacy 6j_table_k4.json: entries 1-3 are wrong in magnitude/admissibility ({0 0 0;1 1 1}=0.7071 not 0.5; {1 1 1;1 1 1}=0 not 0.5; all-1/2 entry inadmissible); entry 4 has the wrong sign in the Racah-Wigner convention (-0.57735 vs +0.57735) and is not a consistent tetrahedron labelling.",
+  "kind": "numerical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "https://codeberg.org/ghsc-research/hamil-3-qg-pos-cosmo",
+    "doi": "",
+    "title": "Legacy repo codeberg.org/ghsc-research/hamil-3-qg-pos-cosmo @3d5890d: 6j_table_k4.json",
+    "version": "3d5890d0be619a4ccccbb0b7a00733a7fdd3cf28",
+    "locator": "all entries",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "",
+    "doi": "",
+    "title": "research/spikes/spike_legacy_reproduction.out",
+    "version": "",
+    "locator": "Part B JSON checks",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "T-045",
+   "\u00a75"
+  ]
+ },
+ {
+  "id": "C-016",
+  "claim": "TV state sums at level k are semiclassically related to 3D Euclidean gravity with positive cosmological constant (Mizoguchi-Tada); the precise Lambda(k) relation is convention dependent.",
+  "kind": "bibliographic",
+  "load_bearing": false,
+  "sources": [
+   {
+    "url": "",
+    "doi": "10.1103/PhysRevLett.68.1795",
+    "title": "Mizoguchi & Tada, Three-dimensional gravity from the Turaev-Viro invariant, PRL 68 (1992) 1795",
+    "version": "",
+    "locator": "LOCATOR PENDING (S-002)",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "single-source",
+  "evidence_class": "heuristic",
+  "contradicted_by": [],
+  "informs": [
+   "\u00a71"
+  ]
+ },
+ {
+  "id": "C-017",
+  "claim": "Prior art: Hamiltonian-constraint derivations of TV amplitudes and TV/Lambda kinematics exist (Bonzom-Dupuis-Girelli 2014; Dittrich-Geiller 2017; Noui-Perez 2005).",
+  "kind": "novelty",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "https://arxiv.org/abs/1403.7121",
+    "doi": "10.1103/PhysRevD.90.104038",
+    "title": "Bonzom, Dupuis & Girelli, Towards the Turaev-Viro amplitudes from a Hamiltonian constraint, PRD 90 (2014) 104038",
+    "version": "",
+    "locator": "abstract",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "https://arxiv.org/abs/1604.05195",
+    "doi": "10.1088/1367-2630/aa54e2",
+    "title": "Dittrich & Geiller, Quantum gravity kinematics from extended TQFTs, New J. Phys. 19 (2017) 013003",
+    "version": "",
+    "locator": "abstract",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "https://arxiv.org/abs/gr-qc/0402110",
+    "doi": "",
+    "title": "Noui & Perez, Three-dimensional loop quantum gravity: physical scalar product and spin-foam models, CQG 22 (2005) 1739",
+    "version": "",
+    "locator": "abstract",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "corroborated",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "research/NOVELTY.md",
+   "\u00a71"
+  ]
+ },
+ {
+  "id": "C-018",
+  "claim": "No published claim of a non-integer, k-dependent spectral gap of a TV / Levin-Wen commuting-projector Hamiltonian on the torus was found.",
+  "kind": "novelty",
+  "load_bearing": false,
+  "sources": [
+   {
+    "url": "",
+    "doi": "10.1103/PhysRevB.71.045110",
+    "title": "Levin & Wen, String-net condensation, Phys. Rev. B 71, 045110 (2005)",
+    "version": "",
+    "locator": "LOCATOR PENDING (S-002)",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "https://arxiv.org/abs/2012.14424",
+    "doi": "10.1103/PhysRevB.103.195155",
+    "title": "Lin, Levin & Burnell, Generalized string-net models: A thorough exposition, Phys. Rev. B 103, 195155 (2021)",
+    "version": "",
+    "locator": "LOCATOR PENDING (S-002)",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "https://arxiv.org/abs/1002.2816",
+    "doi": "10.1016/j.aop.2010.07.002",
+    "title": "Koenig, Kuperberg & Reichardt, Quantum computation with Turaev-Viro codes, Ann. Phys. 325 (2010) 2707",
+    "version": "",
+    "locator": "abstract; LOCATOR PENDING (S-002)",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "inferred",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "research/NOVELTY.md"
+  ]
+ },
+ {
+  "id": "C-019",
+  "claim": "Zenodo: a new version of a record gets its own DOI; the concept DOI covers all versions; API action POST /api/deposit/depositions/:id/actions/newversion (id of latest version); sandbox at sandbox.zenodo.org with 10.5072 test DOIs.",
+  "kind": "policy",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "https://support.zenodo.org/help/en-gb/1-upload-deposit/97-what-is-doi-versioning",
+    "doi": "",
+    "title": "Zenodo help: What is DOI versioning?",
+    "version": "",
+    "locator": "page text",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "https://developers.zenodo.org/",
+    "doi": "",
+    "title": "Zenodo REST API developer docs",
+    "version": "",
+    "locator": "Deposition actions: New version; Publish; Sandbox",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "corroborated",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "G-002",
+   "S-017"
+  ]
+ },
+ {
+  "id": "C-020",
+  "claim": "arXiv: AI tools may not be authors; use must be reported per field methodology standards; authors take full responsibility; first submission to a category requires endorsement.",
+  "kind": "policy",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "https://info.arxiv.org/help/moderation/index.html",
+    "doi": "",
+    "title": "arXiv moderation policy (generative AI)",
+    "version": "",
+    "locator": "section on AI tools",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "https://info.arxiv.org/help/endorsement.html",
+    "doi": "",
+    "title": "arXiv endorsement policy",
+    "version": "",
+    "locator": "page text",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "corroborated",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "manuscript/CHECKLIST.md",
+   "G-002"
+  ]
+ },
+ {
+  "id": "C-021",
+  "claim": "Legacy calc-for-k-16.py uses a different Hamiltonian (H=3I-sum of three single-edge 'flip' operators) and its reported gap 0.0101 at k=16 contradicts the Table I power law (predicts ~0.114). The repo also contradicts itself: k-16-cal-results.txt reports gap 0.0000000000 for the same script.",
+  "kind": "numerical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "https://codeberg.org/ghsc-research/hamil-3-qg-pos-cosmo",
+    "doi": "",
+    "title": "Legacy repo codeberg.org/ghsc-research/hamil-3-qg-pos-cosmo @3d5890d: calc-for-k-16.py",
+    "version": "3d5890d0be619a4ccccbb0b7a00733a7fdd3cf28",
+    "locator": "lines 78-108; eig-k-16.txt",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "",
+    "doi": "",
+    "title": "research/spikes/spike_legacy_reproduction.out",
+    "version": "",
+    "locator": "Part B extrapolation",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "S-012",
+   "\u00a75"
+  ]
+ },
+ {
+  "id": "C-022",
+  "claim": "Total quantum dimension satisfies D^2=sum_j [2j+1]^2=(k+2)/(2 sin^2(pi/(k+2))).",
+  "kind": "mathematical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "",
+    "doi": "",
+    "title": "Carter, Flath & Saito, The Classical and Quantum 6j-Symbols, Princeton Math. Notes 43 (1995)",
+    "version": "",
+    "locator": "LOCATOR PENDING (S-002)",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "",
+    "doi": "",
+    "title": "research/spikes/round3_inline_checks.out",
+    "version": "",
+    "locator": "D2 k=3,4,7",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "numerically-supported",
+  "contradicted_by": [],
+  "informs": [
+   "T-003"
+  ]
+ },
+ {
+  "id": "C-023",
+  "claim": "Closed form {a b c; 0 c b}_q=(-1)^(a+b+c)/sqrt([2b+1][2c+1]) for admissible (a,b,c).",
+  "kind": "mathematical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "",
+    "doi": "",
+    "title": "Carter, Flath & Saito, The Classical and Quantum 6j-Symbols, Princeton Math. Notes 43 (1995)",
+    "version": "",
+    "locator": "LOCATOR PENDING (S-002)",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "",
+    "doi": "",
+    "title": "round3_inline_checks.out",
+    "version": "",
+    "locator": "closed-form dev <4e-16",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "numerically-supported",
+  "contradicted_by": [],
+  "informs": [
+   "T-004"
+  ]
+ },
+ {
+  "id": "C-024",
+  "claim": "Tooling: TeX Live 2023 with latexmk/pdflatex/bibtex present; chktex installable via apt; biber and revtex absent; pytest 8.3.3 and pip-audit 2.10.1 installable via pip.",
+  "kind": "software",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "",
+    "doi": "",
+    "title": "sandbox probe 2026-09-21",
+    "version": "",
+    "locator": "plan/ENVIRONMENT.md",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "plan/ENVIRONMENT.md",
+   "A-015"
+  ]
+ },
+ {
+  "id": "C-025",
+  "claim": "Local TV vertex projectors with Turaev-Viro normalisation (edge weight w_j^2=(-1)^{2j}[2j+1], boundary weights w_j, tetra factor i^{-2 sum j} x Racah-Wigner q-6j, tent tetrahedra [v,v',u_i,u_{i+1}], prefactor D^-2 sum_t w_t^2) are real symmetric commuting idempotents with Tr(prod_v P_v)=(k+1)^2 on 3x3 (k=1), 2x2 (k=1,2,3); prod P_v equals the staircase projector up to a diagonal +-1 gauge (2x2, k=1).",
+  "kind": "numerical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "",
+    "doi": "",
+    "title": "research/spikes/spike_tent_tv_convention.out",
+    "version": "",
+    "locator": "full output",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "",
+    "doi": "",
+    "title": "research/spikes/spike_r5_tv_lib.py",
+    "version": "",
+    "locator": "full output",
+    "accessed": "2026-09-21",
+    "tier": 1
+   },
+   {
+    "url": "",
+    "doi": "10.1016/0040-9383(92)90015-A",
+    "title": "Turaev & Viro, State sum invariants of 3-manifolds and quantum 6j-symbols, Topology 31 (1992) 865-902",
+    "version": "",
+    "locator": "LOCATOR PENDING (S-002 pins it)",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "numerically-supported",
+  "contradicted_by": [],
+  "informs": [
+   "M-005",
+   "D-004",
+   "T-035",
+   "T-036",
+   "S-008"
+  ]
+ },
+ {
+  "id": "C-026",
+  "claim": "For H_loc=sum_v(1-P_v) the spectrum is integer; observed gaps: 2 for k=1 (3x3 and 2x2), 1 for k=2 (2x2). Level multiplicities recorded in spike output.",
+  "kind": "numerical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "",
+    "doi": "",
+    "title": "research/spikes/spike_tent_tv_convention.out",
+    "version": "",
+    "locator": "H levels",
+    "accessed": "2026-09-21",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "numerically-supported",
+  "contradicted_by": [],
+  "informs": [
+   "M-002",
+   "X-001",
+   "S-010"
+  ]
+ }
+]

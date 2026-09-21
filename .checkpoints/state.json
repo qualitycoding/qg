@@ -1,0 +1,119 @@
+{
+ "run_id": "tvrem-20260921T161309Z",
+ "branch": "gen-20260921T161309Z-tv-spectral-gap-remediation",
+ "profiles": [
+  "software",
+  "math",
+  "computational",
+  "publication"
+ ],
+ "mode_flags": {
+  "math.exploration": true,
+  "software.deploys": false
+ },
+ "phase": "1",
+ "subphase": "1.4",
+ "research_round": 3,
+ "exploration_round": 0,
+ "proof_review_round": 0,
+ "premortem_round": 0,
+ "completed": [
+  "0.1",
+  "0.2",
+  "0.3",
+  "1.1",
+  "1.3.round1",
+  "1.3.round2",
+  "1.3.round3",
+  "1.4"
+ ],
+ "pending": [
+  "2A",
+  "2B",
+  "2C",
+  "2D",
+  "2E",
+  "3",
+  "4",
+  "5"
+ ],
+ "not_applicable": [
+  "plan/OPERATIONS.md",
+  "2B.3 deployment tests",
+  "3.2 operational forks",
+  "2A.5 formal checking",
+  "math/formal/"
+ ],
+ "artifacts": {
+  ".gitignore": "7b6ce18f53971dcd11ff8f2cfd3b18b1e01f53ec6bdf5549526e969e489d37bd",
+  "plan/ASSUMPTIONS.md": "ea62615045fea31793a4205da3be0bc33cf9ef8e69e37ae6f96e9b3d4f493081",
+  "plan/ENVIRONMENT.md": "f3837f3dfe635eb503b0420dfd598431307a7ed00451c0081c97199e2b101570",
+  "plan/PROFILE.md": "e297cdc439a145b918cfc1673fe09586fc128839c3779d0530bee144c272ea39",
+  "requirements.full.lock": "1174dbef96b36cb4576e55b68fbe4cb962b1d5218d2c29fbfb111659c97a19b4",
+  "requirements.lock": "5e3164f21d4d4aaaec9fddff4639267f5275347d2a18ce586e0dc683f3415d19",
+  "research/NOVELTY.md": "5410cac6dcbbae42e86e9cc1a6e501ffb7f3a138ed3423ef65c21f593345b3cb",
+  "research/QUESTIONS.md": "274a6ea712033541a5c3fddbe37c3584bf891618a6c46f40925f2bfb2ff4e115",
+  "research/SOURCES.md": "ea4f6686de130253fcb7041c2fb0962a8abd7036de7f6a63a9bd62eabbb782ff",
+  "research/claims.json": "c1ad60d3c787dcff6ff412052f06b90f3ed3ff5e286ccda10fe26572adc51725",
+  "research/rounds/round-1.md": "379b80ded291cc0ecc106d08a2bc370bfb9691e9a17eaa3aafb07b6ebcc4b84f",
+  "research/rounds/round-2.md": "c9d9fc7ab74bd1442b280c1b6d07d1561ca12268521bf84967c577321ee53f53",
+  "research/rounds/round-3.md": "eb54ee3b436f804033ba83c1b253f0283b158ab0a5f4c0237fb82702e2dcd0bb",
+  "research/spikes/legacy_figure_4_stdout.out": "a34d0e11f2eb9934de0628b72743467e877bbd367d9fa66ed5a9c2dd6212dbda",
+  "research/spikes/round3_inline_checks.out": "6b2a57e1628c08febf620211fee6e52e5a12665b493b206c33793dd47983fbf0",
+  "research/spikes/spike_counting_and_6j_identities.out": "51470f67e134dab9ae554e115460139c21562b4a3f075a6489625732c4681c42",
+  "research/spikes/spike_counting_and_6j_identities.py": "a2c2b9e3477da9cb1d4c639fee5aff87b8d0c5ce2f7c3eff2008685f4e919128",
+  "research/spikes/spike_legacy_reproduction.out": "63d811addc4c3ec30544719ff123c9b755ec6eb41ad77321b6685d4416cadc2a",
+  "research/spikes/spike_legacy_reproduction.py": "a79ebd6c644682d9bc6ab6554e55451bf391a18ff1767e87857db0664c1a4c40",
+  "research/spikes/spike_r5_tv_lib.py": "4e065716599f4b6d452dc1dd71740eb4049dd6007421988f8eccc94d7e3b221a",
+  "research/spikes/spike_staircase_cylinder_lattice.out": "33a86f497a9be8f44579b16cfb8e1bb5c6d5357f67419c423fe295073b3e6d5a",
+  "research/spikes/spike_staircase_cylinder_lattice.py": "1964e02855700bb7d19b1244bb734d56b26b930880e3801d72a897659b351772",
+  "research/spikes/spike_tent_tv_convention.out": "e62d5ddd882ac9d5c24a3b287676cc886faac3b29575042dd2853afecce34230",
+  "research/spikes/spike_tent_tv_convention.py": "04600e5b0f93a3b2876dfc840fa5e9299d7b31b5177758c53a06367d2928bed2",
+  "research/spikes/spike_tent_vertex_projectors.out": "a888e9c1da09eccefd1529ee4f0d1b48915438919b1799e649f279c4eb2cc5ff",
+  "research/spikes/spike_tent_vertex_projectors.py": "3dec3abedee064b6e4387e2d89310a71593ab254a61f4edcb5abdb902be84474",
+  "research/spikes/spike_tv_cylinder_projector.out": "a71ebc28a2d46694eaf9d642081793484cb5187816350cf26cb1bb2d4baa5977",
+  "research/spikes/spike_tv_cylinder_projector.py": "5879c79ee875a7c8f30a67ee392750455af847339d60a1658df7a68082674e92",
+  "tools/checkpoint.py": "51e8ffda19ab7ac1c108abd828e8dfeea7039a6fd9a5dc457b527f0db9d62ff6"
+ },
+ "tier_substitutions": [
+  "Fable (Mythos) orchestrator role performed by the planning model claude-opus-5 (Fable not used for subagents to conserve budget; Opus used for all Fable/Opus roles)"
+ ],
+ "open_items": [],
+ "updated_at": "2026-09-21T17:11:06Z",
+ "environment": {
+  "subagents": true,
+  "tiers": [
+   "fable",
+   "opus",
+   "sonnet",
+   "haiku"
+  ],
+  "github": {
+   "repo": "qualitycoding/qg",
+   "identity": "fine-grained PAT supplied by human (not stored in repo)",
+   "push": "dry-run push succeeded 2026-09-21"
+  },
+  "sandbox": {
+   "exec": true,
+   "install": true,
+   "network": "allowlisted; arXiv/APS full texts and Zenodo search blocked"
+  },
+  "math_tools": {
+   "sympy": "1.14.0",
+   "mpmath": "1.3.0",
+   "proof_assistant": "not required"
+  },
+  "tex": {
+   "latexmk": true,
+   "bibtex": true,
+   "biber": false,
+   "chktex": "apt-installed",
+   "pdffonts": true
+  },
+  "implementer_credentials": {
+   "GITHUB_TOKEN_QG": "contents:write qualitycoding/qg",
+   "ZENODO_SANDBOX_TOKEN": "sandbox.zenodo.org deposit:write,deposit:actions (dry run)",
+   "ZENODO_TOKEN": "zenodo.org deposit:write,deposit:actions (used only after G-002)"
+  }
+ }
+}

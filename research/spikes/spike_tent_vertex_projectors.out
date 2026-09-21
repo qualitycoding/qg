@@ -1,0 +1,2 @@
+P_v0 eigenvalues distinct: [-1. -0.  1.]
+k=1 3x3: N=1024 |P^2-P|=1.0e+00 |P-P^T|=0.0e+00 |[Pv,Pw]|=5.0e-01 Tr(prod P)=4.000000 target=4 spectrum(H)=98 distinct values (6s)

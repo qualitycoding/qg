@@ -1,0 +1,25 @@
+(a) counts
+  k=1 1x1 F=2: brute=4 formula=4.000000
+  k=1 2x1 F=4: brute=8 formula=8.000000
+  k=1 2x2 F=8: brute=32 formula=32.000000
+  k=1 3x1 F=6: brute=16 formula=16.000000
+  k=2 1x1 F=2: brute=10 formula=10.000000
+  k=2 2x1 F=4: brute=36 formula=36.000000
+  k=2 2x2 F=8: brute=528 formula=528.000000
+  k=2 3x1 F=6: brute=136 formula=136.000000
+  k=3 1x1 F=2: brute=20 formula=20.000000
+  k=3 2x1 F=4: brute=120 formula=120.000000
+  k=3 3x1 F=6: brute=800 formula=800.000000
+  k=4 1x1 F=2: brute=35 formula=35.000000
+  k=4 2x1 F=4: brute=329 formula=329.000000
+  k=4 3x1 F=6: brute=3611 formula=3611.000000
+  k=3 2x2 formula: 5600   k=3 3x2 formula: 288000   (paper: 1152, 39304)
+(b) orthogonality  sum_x d_x d_f {a b x; c d f}{a b x; c d g} = delta_fg (admissible)
+  k=3: max deviation 8.88e-16
+  k=4: max deviation 2.66e-15
+  k=5: max deviation 1.22e-15
+  k=6: max deviation 1.89e-15
+(c) half-power convention (generate_6j_symbols.py): [n]_bad = sin(n pi/(2k+4))/sin(pi/(2k+4))
+  k=3: [2] good=1.618034 bad=1.902113; [k+2] good=2.1e-16 bad=3.2361
+  k=4: [2] good=1.732051 bad=1.931852; [k+2] good=2.4e-16 bad=3.8637
+  k=12: [2] good=1.949856 bad=1.987424; [k+2] good=5.5e-16 bad=8.9314
