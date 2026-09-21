@@ -12,7 +12,7 @@
   "software.deploys": false
  },
  "phase": "3",
- "subphase": "3.6-pass3",
+ "subphase": "3.6-pass4",
  "research_round": 3,
  "exploration_round": 0,
  "proof_review_round": 3,
@@ -42,7 +42,8 @@
   "3.5",
   "3.6-pass1",
   "3.6-pass2",
-  "3.6-pass3"
+  "3.6-pass3",
+  "3.6-pass4"
  ],
  "pending": [
   "3",
@@ -69,7 +70,7 @@
   "configs/minimal_k2_12.json": "3fb2f74e098935199757468cdc57125a816501ea51b707e951e12bfe172f4e1a",
   "figures/SPEC.md": "dd4885f97f5f801e5ccf9aa60d2a8f22874fc7fe817f1c520cb30b9f18f6d41d",
   "manuscript/CHECKLIST.md": "6896d94470bc5182f2f49e06b494f8fd6f3682b2bc083b8a8ec7b3502b4a6e85",
-  "manuscript/OUTLINE.md": "ce820ab95ab31e22bc5d66c547070de90b1b6efe2a5821c73f7ff9c8c651a98a",
+  "manuscript/OUTLINE.md": "75b51753fd2c2aef64d4be1be6c2f9af2263d64edb537066bc2f1d6c2ea9d443",
   "manuscript/template/README.md": "b70da56983ccef50e3075783c32fe8a22d8bb5117ddc12dbf8d9028670d4401e",
   "math/EXPLORATION.md": "8b5969a3153dd70139e3c7383fb9c0291a5056476c2da44b7919431baf271218",
   "math/NOTATION.md": "2b4bfe7c568169d79a24a1a51bc691784ff521d9b838a99022a96e1a6ae924f3",
@@ -85,10 +86,10 @@
   "math/reviews/M-00x-r2.md": "e8b1ff27caea9f41edcb6fffefeabd14cf79a9c2259f181c0677955fd5c2c2d2",
   "math/reviews/M-00x-r3.md": "ab683b057f664c4b179096b2b7ecc2b8b249f9e8f57ef56041e0db9a793f24e8",
   "plan/ASSUMPTIONS.md": "4255a013b9e8597f4d76e665cc0798e3bee2575295ada1eaab5c4938136e7b67",
-  "plan/DECISIONS.md": "f3503355b7dd3b32f95c5c6d1a9621a07fd6bacfd4996f305518d9cceefcc768",
+  "plan/DECISIONS.md": "b0a1cfbe6184407ad41fd41ec932f6909e3844bc078b1534a113736245373bee",
   "plan/ENVIRONMENT.md": "c1a11ed56c2adbfc2342b912111d1cba9c0eec706fd67925a1092ee29952e574",
   "plan/GATES.md": "71ab57d0f4b61a5af0d1e74275786e90b6c7f1be779f0aeeb1692719fa07e566",
-  "plan/PLAN.md": "9ab2f0004a439159b39c25d041794449172c9ec034582ac5a71a6e8bf157fa2f",
+  "plan/PLAN.md": "773c3a82c754cdf2152c1f946aeb2ad994b4d66b17a9d996382595696cd81d29",
   "plan/PROFILE.md": "e297cdc439a145b918cfc1673fe09586fc128839c3779d0530bee144c272ea39",
   "plan/TRACEABILITY.md": "cda06f49a09be80020ec3192e7e0e81fa8dc50c9a4356a8fee4f6ad3eafc3c2c",
   "pyproject.toml": "89480f5eb1358830b979078ea8cc00ed554df2709fd01ffcd3cf356e88df8a36",
@@ -130,7 +131,7 @@
   "src/tvtorus/provenance.py": "8a537aded0ba06f9c764bf03db762224decc77d9f13f9d5f5e85f04b9a1d5671",
   "src/tvtorus/qgroup.py": "c89b603cbc1f05cdc3677ae9166a26520e3f90774fd1768b219697f6d3446184",
   "src/tvtorus/spectrum.py": "6b183eb656c8fa2f5c599e3c30c7f4a766180e0d271137b81a452e7857153976",
-  "tests/FROZEN_MANIFEST.sha256": "6534eeed25564afbe7f7b537127231d8f2c2d357de1e0ea2e3ab612c0f14610a",
+  "tests/FROZEN_MANIFEST.sha256": "ab907144de1096a1eb1b12844235d7cbce0ed9e090cdac48189f905e5052a03d",
   "tests/conftest.py": "f4215b87cb26db12049765dec0f13e85c20de37ae1d2ab54940ec33c1d25a9b3",
   "tests/fixtures/legacy_6j_table_k4.json": "a7e12e3c45893e7065c211404f230f6a332769966fa6f1e02da880cc41a85a45",
   "tests/fixtures/legacy_figure_4_stdout.txt": "a34d0e11f2eb9934de0628b72743467e877bbd367d9fa66ed5a9c2dd6212dbda",
@@ -154,7 +155,7 @@
   "Fable (Mythos) orchestrator role performed by the planning model claude-opus-5 (Fable not used for subagents to conserve budget; Opus used for all Fable/Opus roles)"
  ],
  "open_items": [],
- "updated_at": "2026-09-21T18:26:04Z",
+ "updated_at": "2026-09-21T18:32:04Z",
  "environment": {
   "subagents": true,
   "tiers": [

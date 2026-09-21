@@ -179,7 +179,7 @@ Commit attribution: see HANDOFF.md "Commit attribution" (D-014).
 - Depends on: S-007, S-008
 - Inputs: configs/counts.json, legacy.json, minimal_k2_12.json, lattice_staircase.json, lattice_tents.json, lattice_tents_optional.json
 - Actions:
-  1. `export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1`. For each config C in [counts, legacy, minimal_k2_12, lattice_staircase, lattice_tents]: `python tools/timed.py C -- python -m tvtorus run --config configs/C.json --out results/C.json` (if interrupted, rerun the same command with `--resume` appended). `tools/timed.py` appends CPU time to `logs/cpu_hours.tsv` and prints the running total; if the total would exceed 40 CPU-h or a single run 8 CPU-h → G-003.
+  1. `export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1`. Run `for c in counts legacy minimal_k2_12 lattice_staircase lattice_tents; do python tools/timed.py "$c" -- python -m tvtorus run --config "configs/$c.json" --out "results/$c.json" || break; done` (if a run is interrupted, rerun that single command with `--resume` appended, then continue the loop from the next config). `tools/timed.py` appends CPU time to `logs/cpu_hours.tsv` and prints the running total; if the total would exceed 40 CPU-h or a single run 8 CPU-h → G-003.
   2. Optional cases (2×2 k=4, 3×2 k=3) per D-006 → results/lattice_tents_optional.json.
   3. Write `scripts/make_values.py` with only the `--gate-table` mode (prints the G-001 tables as Markdown from results/*.json via `read_result`); S-014 extends the same script with values.tex generation.
   4. `python -m pytest -q -m slow tests/test_projectors.py tests/test_performance.py`.
