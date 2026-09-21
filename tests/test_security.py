@@ -12,7 +12,7 @@ def test_T060_no_network(monkeypatch):
     from tvtorus.projectors import hamiltonian_min
     hamiltonian_min(2)
 
-SECRET_PATTERNS = [r"access_token=[A-Za-z0-9]{16,}", r"github_pat_[A-Za-z0-9_]{20,}", r"ghp_[A-Za-z0-9]{30,}", r"gho_[A-Za-z0-9]{30,}", r"Authorization:\s*(Basic|Bearer)\s+[A-Za-z0-9+/=._-]{20,}", r"ZENODO_TOKEN\s*=\s*['\"]?[A-Za-z0-9]{20,}", r"-----BEGIN [A-Z ]*PRIVATE KEY-----"]
+SECRET_PATTERNS = [r"access_token(=|%3D)[A-Za-z0-9]{16,}", r"Authorization['\"]?\s*[:=]\s*['\"]?(Bearer|Basic)\s+[A-Za-z0-9+/=._-]{20,}", r"github_pat_[A-Za-z0-9_]{20,}", r"ghp_[A-Za-z0-9]{30,}", r"gho_[A-Za-z0-9]{30,}", r"Authorization:\s*(Basic|Bearer)\s+[A-Za-z0-9+/=._-]{20,}", r"ZENODO_TOKEN\s*=\s*['\"]?[A-Za-z0-9]{20,}", r"-----BEGIN [A-Z ]*PRIVATE KEY-----"]
 
 def test_T061_no_secrets_committed():
     """T-061 (R-001, R-004): no shipped file matches a secret pattern (tokens are env-only, A-019). In a git checkout: tracked

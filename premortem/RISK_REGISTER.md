@@ -33,3 +33,23 @@ Severity per Global Rule 4. "Res." = residual severity after the mitigation appl
 | R-027 | Λ(k) relation single-source | Research | Low | med | C-016 | Remark-only wording (OUTLINE §1) | Low |
 | R-028 | Shallow novelty search | Novelty | Medium | med | NOVELTY.md | S-011 step 3 targeted search; D-017 halt rule | Low |
 | R-029 | Push credential visible in argv / `set -x` | Security | Critical | low | HANDOFF idiom | GIT_ASKPASS helper (tools/git_askpass.sh), clone fallback via askpass; D-024 (r1) | Low |
+
+## Round 2 (agent ac753364) — new and re-opened risks
+| ID | Risk | Lens | Sev | Lik | Root cause / trace | Mitigation (where) | Res. |
+|---|---|---|---|---|---|---|---|
+| R-001 (reopened) | Token in dict/JSON header form or prefix-less token undetected | Security | Critical | low-med | T-061 patterns | T-061 header-dict and URL-encoded patterns; tools/scan_env_secrets.py (literal + base64 values of all secret env vars, history, release/, logs/) mandatory before every push (D-024) (r2) | Low |
+| R-013 (reopened) | Overclaim survives in LaTeX forms / frozen M-007 / Abstract | Math/presentation | Critical | med | T-090, STATEMENTS, OUTLINE | T-090 strips LaTeX spacing/math and uses regexes for "for all/every/any k|Λ", "(k+1)-fold", "any finite", "no k-dependent"; M-007 reworded "for each k = 2,…,12"; Abstract row carries the k-range (r2) | Low |
+| R-030 | S-016 secret grep can never be empty | Implementer blocked | High | certain | PLAN S-016 | Replaced by T-061 + scan_env_secrets (r2) | Low |
+| R-031 | legacy.bundle command fails (empty bundle) | Archive | High | certain | PLAN S-015 | `git -C legacy bundle create ../legacy.bundle HEAD` + verify/list-heads (r2) | Low |
+| R-032 | T-085 vs T-086 licence-literal conflict | Frozen test | High | high | tests | T-085 strips `CC-BY-4.0` and `\texttt{}`; OUTLINE prescribes literal licence line (r2) | Low |
+| R-033 | Conclusions contradict X-001 data ("no k-dependent gap") | Math/integrity | Critical | med-high | OUTLINE §5 | §5 rewritten (minimal gap = 1 for computed k; lattice gaps integers, observed values; no scaling); "no k-dependent" banned by T-090 (r2) | Low |
+| R-034 | make_figures depends on git → fails in archive | Reproducibility | High | high | S-013 | git_commit taken from results provenance; no git calls (r2) | Low |
+| R-035 | Provenance wrong outside the checkout | Provenance | Medium | med | D-008 | git run only in the tvtorus repo root; `_commit.txt`/"unknown" fallback; software versions + `env_matches_lock` recorded (r2) | Low |
+| R-036 | Zip/tag built before the DOI commit | Release | Medium | med-high | S-019 | S-019 reordered: reserve DOI → insert → build PDF → test → commit → archive → verify → tag → publish; CITATION.cff has no doi field until then (r2) | Low |
+| R-037 | Concept DOI never fetched / mislabelled | Venue | High | med | OUTLINE, D-015 | S-010 saves conceptdoi; `\valZenodoConceptDOI`; OUTLINE labels concept vs version DOI (r2) | Low |
+| R-038 | T-083 fails for arXiv DOIs / title mismatch | Publication | Medium | med | T-083, S-002 | arXiv (10.48550) routed to DataCite; S-002 copies registered titles verbatim (r2) | Low |
+| R-039 | T-046 sign column LAPACK-dependent | Portability | Medium | med | T-046 | Fixture comparison ignores sign column up to a global flip (r2); validated platform Linux x86_64/OpenBLAS stated in README (S-015) | Low |
+| R-040 | Stale cross-references (D-range, D-026 in S-014, ZENODO_TOKEN timing, 3.12 policy) | Misinterpretation | Medium | med | HANDOFF, PLAN, ENVIRONMENT, D-019 | All aligned (r2) | Low |
+| R-041 | Recompute not counted in CPU budget | Compute | Low | low-med | D-025 | Recompute excludes optional case; wrapped in tools/timed.py (r2) | Low |
+| R-042 | chktex unavailable without sudo | Tooling | Medium | med | ENVIRONMENT | D-019 fork (conda/tlmgr; else defer T-082 to S-016) (r2) | Low |
+| R-043 | manuscript/main.pdf never built before archive | Release | High | high | S-015 | S-015 `make pdf && cp …/build/main.pdf manuscript/main.pdf` (r2) | Low |

@@ -200,9 +200,10 @@ Commit attribution: see HANDOFF.md "Commit attribution" (D-014).
 - Actions:
   1. Query the Zenodo REST API (read-only GET, no token needed) per D-021; download `accompanying_files.tar.gz` and `paper.pdf` of record 20395773 and of the addendum (if found); record sha256 of each.
   2. Compare Zenodo v1 `paper.pdf` hash with legacy/paper.pdf; list the tarball contents and diff against the legacy repo.
-  3. Write `research/addendum_k16.md`: record IDs/DOIs, what the addendum claims, which claims are affected by C-021/M-001/M-002, and whether it needs its own correction.
-  4. Commit `S-010: addendum audit`, push.
-- Outputs: research/addendum_k16.md
+  3. Save the concept DOI of record 20395773 (`conceptdoi` field of `GET https://zenodo.org/api/records/20395773`) to `release/zenodo_concept_doi.txt`.
+  4. Write `research/addendum_k16.md`: record IDs/DOIs, what the addendum claims, which claims are affected by C-021/M-001/M-002, and whether it needs its own correction.
+  5. Commit `S-010: addendum audit`, push.
+- Outputs: research/addendum_k16.md, release/zenodo_concept_doi.txt
 - Evidence produced: none (input to G-001 and manuscript §4 E4)
 - Done when: file written with either found IDs or "not found" + queries used.
 - Checkpoint: record IDs.
@@ -252,7 +253,7 @@ Commit attribution: see HANDOFF.md "Commit attribution" (D-014).
 - Depends on: S-012 (`proceed`)
 - Inputs: figures/SPEC.md, results/*.json
 - Actions:
-  1. Write `scripts/make_figures.py` per figures/SPEC.md (matplotlib, `rcParams["pdf.fonttype"]=42`, `savefig(..., metadata={"CreationDate": None, "ModDate": None})` for deterministic output, cividis, meta.json with sha256 of sources and the commit of the results (`git log -1 --format=%H -- results/`)).
+  1. Write `scripts/make_figures.py` per figures/SPEC.md (matplotlib, `rcParams["pdf.fonttype"]=42`, `savefig(..., metadata={"CreationDate": None, "ModDate": None})` for deterministic output, cividis, meta.json with sha256 of sources and `git_commit` taken from the source results' own provenance (`read_result(path)["provenance"]["git_commit"]`); the script must not call git, so it works in the unpacked archive).
   2. `python scripts/make_figures.py && python -m pytest -q tests/test_figures.py -k "T070 or T071 or T072"`.
   3. Commit `S-013: figures`, push.
 - Outputs: scripts/make_figures.py, figures/F-001.pdf, figures/F-002.pdf, figures/F-00{1,2}.meta.json
@@ -281,7 +282,7 @@ Commit attribution: see HANDOFF.md "Commit attribution" (D-014).
 - Checkpoint: page count, test summary.
 - On failure: > 20 pages → D-018; chktex warnings → fix source; undefined refs → fix.
 - Gate: none
-- Relevant decisions/claims: D-015, D-018, D-023, A-006, A-007, A-016
+- Relevant decisions/claims: D-015, D-018, D-023, D-026, A-006, A-007, A-016
 
 ### S-015 Repository packaging
 - Tier: Sonnet
@@ -289,8 +290,8 @@ Commit attribution: see HANDOFF.md "Commit attribution" (D-014).
 - Depends on: S-014
 - Inputs: all
 - Actions:
-  1. Write README.md (purpose; correction notice; one-command reproduction: `make all`), CITATION.cff (byline, version 0.1.0, DOI placeholder `10.5281/zenodo.<to-be-assigned>` filled only in S-019), CHANGELOG.md, Makefile with targets: `results` (runs every config of S-009/S-011 via tools/timed.py, skipping configs whose result file exists), `figures` (`python scripts/make_figures.py`), `values` (`python scripts/make_values.py`), `pdf` (latexmk command of HANDOFF), `test` (`python -m pytest -q -m "not network"` — includes slow, figures, manuscript), `test-all` (`python -m pytest -q`), `all` = results figures values pdf test.
-  2. Add `.gitattributes` (`src/tvtorus/_commit.txt export-subst`; `manuscript/REFEREE-sim.md export-ignore`; `manuscript/RESPONSE-sim.md export-ignore`) and `src/tvtorus/_commit.txt` containing `$Format:%H$`. Create `legacy.bundle` with `git -C legacy bundle create ../legacy.bundle 3d5890d0be619a4ccccbb0b7a00733a7fdd3cf28` and commit it (archive completeness, R-005). Build `dist/tvtorus-repro-v0.1.0.zip` via `git archive --format=zip -o dist/tvtorus-repro-v0.1.0.zip HEAD` after committing (includes src, tests, configs, results, figures, scripts, manuscript sources + built PDF copied to `manuscript/main.pdf`, LICENSE, LICENSE-text (CC-BY-4.0 notice), requirements locks, legacy.bundle). Record sha256.
+  1. Write README.md (purpose; correction notice; one-command reproduction: `make all`; validated platform: Linux x86_64, Python 3.11, OpenBLAS wheels from requirements.lock), CITATION.cff (byline, version 0.1.0, no `doi` field — it is added in S-019 once the DOI is reserved), CHANGELOG.md, Makefile with targets: `results` (runs every config of S-009/S-011 via tools/timed.py, skipping configs whose result file exists), `figures` (`python scripts/make_figures.py`), `values` (`python scripts/make_values.py`), `pdf` (latexmk command of HANDOFF), `test` (`python -m pytest -q -m "not network"` — includes slow, figures, manuscript), `test-all` (`python -m pytest -q`), `all` = results figures values pdf test.
+  2. Add `.gitattributes` (`src/tvtorus/_commit.txt export-subst`; `manuscript/REFEREE-sim.md export-ignore`; `manuscript/RESPONSE-sim.md export-ignore`) and `src/tvtorus/_commit.txt` containing `$Format:%H$`. Create `legacy.bundle` with `git -C legacy bundle create ../legacy.bundle HEAD` (legacy is checked out at 3d5890d0be619a4ccccbb0b7a00733a7fdd3cf28; verify with `git bundle verify legacy.bundle` and `git bundle list-heads legacy.bundle` showing that commit) and commit it (archive completeness, R-005). Run `make pdf && cp manuscript/build/main.pdf manuscript/main.pdf` and commit `manuscript/main.pdf`. Build `dist/tvtorus-repro-v0.1.0.zip` via `git archive --format=zip -o dist/tvtorus-repro-v0.1.0.zip HEAD` after committing (includes src, tests, configs, results, figures, scripts, manuscript sources + built PDF copied to `manuscript/main.pdf`, LICENSE, LICENSE-text (CC-BY-4.0 notice), requirements locks, legacy.bundle). Record sha256.
   3. Commit `S-015: packaging`, push.
 - Outputs: README.md, CITATION.cff, CHANGELOG.md, Makefile, LICENSE-text, manuscript/main.pdf, dist/ (untracked; hash recorded)
 - Evidence produced: none
@@ -306,10 +307,10 @@ Commit attribution: see HANDOFF.md "Commit attribution" (D-014).
 - Depends on: S-015
 - Inputs: whole repo
 - Actions:
-  1. Fresh clone into /tmp/verify, checkout impl-tv-remediation, run ENVIRONMENT setup, then `make all && make test-all` (full suite incl. slow and network). Then apply D-025: recompute every config into /tmp/recompute and run `python tools/compare_results.py results /tmp/recompute` (write this tool now).
+  1. Fresh clone into /tmp/verify, checkout impl-tv-remediation, run ENVIRONMENT setup, then `make all && make test-all` (full suite incl. slow and network). Then apply D-025: `mkdir -p /tmp/recompute && for c in counts legacy minimal_k2_12 lattice_staircase lattice_tents explore_x001; do python tools/timed.py "recompute-$c" -- python -m tvtorus run --config "configs/$c.json" --out "/tmp/recompute/$c.json" || break; done`, then `python tools/compare_results.py results /tmp/recompute` (write this tool now: for each of those six files compare every numeric payload field with D-007 tolerances, ignore `provenance`; for results/lattice_tents_optional.json only check that it exists and its `computed` flags are booleans; exit 1 on any difference).
   1b. Unzip `dist/tvtorus-repro-v0.1.0.zip` into /tmp/archive (no .git), create a venv from requirements.lock, `pip install -e .`, clone legacy from `legacy.bundle` (ENVIRONMENT alternative), and run `python -m pytest -q -m "not network"` there; it must pass (R-004).
   1c. If `python3.12` or `python3.13` is available, run `python -m pytest -q -m "not slow and not network"` under it with the ranged dependencies from pyproject.toml and record the result in logs/S-016.txt (informational; failures → DEVIATIONS.md, not a blocker).
-  2. `sha256sum -c tests/FROZEN_MANIFEST.sha256`; `git grep -nE "github_pat_|ghp_|Authorization: (Basic|Bearer)"` must be empty.
+  2. `sha256sum -c tests/FROZEN_MANIFEST.sha256`; `python -m pytest -q tests/test_security.py::test_T061_no_secrets_committed`; `python tools/scan_env_secrets.py` (all three secret env vars set) must exit 0.
   3. Check SC-11: for each M-### compare EVIDENCE_LOG class with the manuscript wording (Lemma/Proposition/Observation/Conjecture/Remark).
   4. Opus (fresh context) writes two referee reports and an editor decision on the built PDF into `manuscript/REFEREE-sim.md`; every Major point is fixed or answered in `manuscript/RESPONSE-sim.md` (fixes that change results → return to G-001).
   5. Commit `S-016: final verification`, push.
@@ -319,7 +320,7 @@ Commit attribution: see HANDOFF.md "Commit attribution" (D-014).
 - Checkpoint: test totals by category.
 - On failure: fix and repeat S-016.
 - Gate: none
-- Relevant decisions/claims: D-016, D-022
+- Relevant decisions/claims: D-016, D-022, D-024, D-025
 
 ### S-017 Zenodo sandbox dry run
 - Tier: Sonnet
@@ -358,11 +359,13 @@ Commit attribution: see HANDOFF.md "Commit attribution" (D-014).
 - Depends on: S-018 (`proceed`, `proceed-zenodo-only` or `proceed-github-only`)
 - Inputs: env `ZENODO_TOKEN`, `GITHUB_TOKEN_QG`; release/*
 - Actions:
-  0. If GitHub approved: create the GitHub release first (step 2), so the Zenodo relation points to it (D-020).
-  1. If Zenodo approved: `python scripts/zenodo_publish.py --production --new-version-of 20395773 --draft-only` (D-020): creates the new-version draft with `prereserve_doi`, prints the reserved DOI. Write it into CITATION.cff, README.md, manuscript (macro `\valZenodoDOI`, emitted by `scripts/make_values.py` from `release/zenodo_doi.txt`), rebuild the PDF and the zip (S-015 command), re-run `python -m pytest -q -m "not slow and not figures and not network"` (never regenerate figures here, R-009), commit, then `python scripts/zenodo_publish.py --production --upload-and-publish` (uploads the rebuilt files to the same draft and publishes). Record the DOI and file checksums in release/zenodo_record.txt.
-  2. If GitHub approved: tag `v0.1.0` and create the GitHub release (REST API `POST /repos/qualitycoding/qg/releases`, notes include the AI-use statement) with the zip attached; after the Zenodo DOI exists, upload the rebuilt zip as an additional asset `tvtorus-repro-v0.1.0-doi.zip` and add the DOI to the release notes.
-  2b. If G-002 Q4 approved: edit the v1 (and addendum) Zenodo descriptions per D-020.
-  3. Commit `S-019: release`, push. Write `DONE.md` summarising what was published and what the human still does (Codeberg mirror, arXiv).
+  1. If Zenodo approved: `python scripts/zenodo_publish.py --production --new-version-of 20395773 --draft-only` (D-020): creates the new-version draft with `prereserve_doi`, deletes the inherited files, and writes the reserved DOI to `release/zenodo_doi.txt` (and prints it). If only GitHub is approved, skip to step 4 without a DOI.
+  2. Insert the DOI: CITATION.cff (`doi:` field — CITATION.cff carries no `doi` field before this step), README.md, and the manuscript via `python scripts/make_values.py` (macro `\valZenodoDOI`). Then in this order: `make pdf && cp manuscript/build/main.pdf manuscript/main.pdf`; `python -m pytest -q -m "not slow and not figures and not network"` (never regenerate figures here, R-009); commit `S-019: insert DOI`; push; `git archive --format=zip -o dist/tvtorus-repro-v0.1.0.zip HEAD`; check `unzip -p dist/tvtorus-repro-v0.1.0.zip CITATION.cff | grep -q "$(cat release/zenodo_doi.txt)"`.
+  3. Diff the text sources against the G-002-approved commit (`git diff <approved-commit> -- . ':!release' ':!dist'`): only the DOI insertion may differ; otherwise stop and write BLOCKED.md.
+  4. If GitHub approved: tag `v0.1.0` on the DOI commit (or on the approved commit if Zenodo is not approved) and create the GitHub release (REST API `POST /repos/qualitycoding/qg/releases`; notes include the AI-use statement, CK-19) with the zip attached.
+  5. If Zenodo approved: `python scripts/zenodo_publish.py --production --upload-and-publish` (uploads manuscript/main.pdf and the rebuilt zip to the same draft; `isSupplementedBy` the GitHub release only if step 4 ran) and record the DOI, concept DOI and file checksums in release/zenodo_record.txt.
+  6. If G-002 Q4 approved: edit the v1 (and addendum) Zenodo descriptions per D-020.
+  7. Commit `S-019: release`, push. Write `DONE.md` summarising what was published and what the human still does (Codeberg mirror, arXiv).
 - Outputs: release/zenodo_record.txt, DONE.md
 - Evidence produced: none
 - Done when: public record and release exist and their file checksums match.

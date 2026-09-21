@@ -2,7 +2,7 @@
 
 ## Platform
 - Linux x86_64 (planning sandbox: kernel 6.18, 2 vCPU Intel Xeon @ 2.80 GHz). Any Linux x86_64 with ≥ 2 cores and ≥ 8 GB RAM is acceptable.
-- Python **3.11** (verified 3.11.15). Do not use 3.12+ without logging a deviation.
+- Python **3.11** (verified 3.11.15) is the reproduction environment (exact pins in requirements.lock). The package's runtime dependencies are ranged (pyproject.toml, R-006) and may be tried on 3.12+ (S-016 step 1c, informational); results for publication are produced on 3.11 only.
 - BLAS/LAPACK: **scipy-openblas 0.3.31** as bundled in the numpy/scipy wheels below (verified via `numpy.show_config()`).
 - Threads: every run sets `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS` explicitly (default `1`; reproducibility test T-051 also uses `2`).
 

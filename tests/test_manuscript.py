@@ -46,7 +46,7 @@ def test_T083_dois_resolve():
         d = m.group(1)
         t = re.search(r"title\s*=\s*[{\"](.+?)[}\"],?\s*\n", e, flags=re.I | re.S)
         assert t, d
-        url = ("https://api.datacite.org/dois/" if d.startswith("10.5281/") else "https://api.crossref.org/works/") + d
+        url = ("https://api.datacite.org/dois/" if d.startswith(("10.5281/", "10.48550/")) else "https://api.crossref.org/works/") + d
         data = _json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "tvtorus-doi-check (mailto:none)"}), timeout=60).read())
         reg = data["data"]["attributes"]["titles"][0]["title"] if "data" in data else data["message"]["title"][0]
         assert norm(t.group(1))[:25] in norm(reg), (d, reg)
@@ -72,6 +72,8 @@ def test_T085_no_hand_typed_numbers_in_results():
     b = re.sub(r"(?<!\\)%.*", "", b)
     b = re.sub(r"\\(ref|label|cite|eqref|includegraphics|input|url|href|hypersetup|documentclass|usepackage|geometry)(\[[^\]]*\])?\{[^}]*\}", "", b)
     b = re.sub(r"10\.\d{4,9}/\S+", "", b)
+    b = re.sub(r"CC[- ]BY[- ]4\.0", "", b)
+    b = re.sub(r"\\texttt\{[^}]*\}", "", b)          # code identifiers, versions, commit hashes shown verbatim
     for num in re.findall(r"(?<![A-Za-z\\])\d+(?:\.\d+)?", b):
         assert re.fullmatch(r"(?:1?[0-9]|20)", num), f"hand-typed number {num!r} in main.tex"
 
@@ -121,5 +123,10 @@ def test_T090_no_withdrawn_claims_asserted():
     """T-090 (integrity): withdrawn legacy phrases occur only inside erratum quotation environments (\\begin{legacyquote}...\\end{legacyquote})."""
     tex = must_read(MS / "main.tex")
     outside = re.sub(r"\\begin\{legacyquote\}.*?\\end\{legacyquote\}", "", tex, flags=re.S)
-    for phrase in ["0.895", "IR-regulated", "curvature-induced gap", "breathing mode", "topological condensate", "k+1)-fold", "(k+1)-fold", "for all k", "for every k", "any finite"]:
-        assert phrase not in outside, phrase
+    outside = re.sub(r"(?<!\\)%.*", "", outside)
+    flat = re.sub(r"\\[,;:! ]|[$~{}]", " ", outside)          # strip LaTeX math/spacing so "for all $k$" is caught (R-013)
+    flat = re.sub(r"\s+", " ", flat)
+    for phrase in ["0.895", "IR-regulated", "curvature-induced gap", "breathing mode", "topological condensate", "no k-dependent"]:
+        assert phrase.lower() not in flat.lower(), phrase
+    for pat in [r"for (all|every|any) (finite )?(k|\\Lambda|Λ)\b", r"\(k ?\+ ?1\) ?-fold", r"any finite"]:
+        assert not re.search(pat, flat, flags=re.I), pat

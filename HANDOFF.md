@@ -6,15 +6,15 @@ Correct the Zenodo record 10.5281/zenodo.20395773 ("Spectral gap of the Hamilton
 Active profiles: software, math, computational, publication (`math.exploration = true`, `software.deploys = false`) — plan/PROFILE.md.
 
 ## Reading order
-1. This file. 2. plan/PROFILE.md. 3. plan/PLAN.md (steps S-001…S-019). 4. plan/DECISIONS.md (D-001…D-023). 5. plan/GATES.md. 6. math/NOTATION.md, math/STATEMENTS.md, math/EXPLORATION.md. 7. plan/ENVIRONMENT.md. 8. plan/ASSUMPTIONS.md. 9. figures/SPEC.md, manuscript/OUTLINE.md, manuscript/CHECKLIST.md. 10. research/ (claims.json, SOURCES.md, spikes/ — reference code for D-003/D-004). 11. plan/TRACEABILITY.md. 12. premortem/RISK_REGISTER.md.
+1. This file. 2. plan/PROFILE.md. 3. plan/PLAN.md (steps S-001…S-019). 4. plan/DECISIONS.md (D-001…D-026). 5. plan/GATES.md. 6. math/NOTATION.md, math/STATEMENTS.md, math/EXPLORATION.md. 7. plan/ENVIRONMENT.md. 8. plan/ASSUMPTIONS.md. 9. figures/SPEC.md, manuscript/OUTLINE.md, manuscript/CHECKLIST.md. 10. research/ (claims.json, SOURCES.md, spikes/ — reference code for D-003/D-004). 11. plan/TRACEABILITY.md. 12. premortem/RISK_REGISTER.md.
 
 ## Environment setup
-Run the literal commands in plan/ENVIRONMENT.md ("Setup commands" and "Legacy inputs"). Required env vars (never write them to files): `GITHUB_TOKEN_QG`, `ZENODO_SANDBOX_TOKEN` (S-017), `ZENODO_TOKEN` (S-019 only). Push without putting the token on any command line (D-024; git ≥ 2.31; `printf` is a shell builtin so the token never appears in a process argv):
+Run the literal commands in plan/ENVIRONMENT.md ("Setup commands" and "Legacy inputs"). Required env vars (never write them to files): `GITHUB_TOKEN_QG`, `ZENODO_SANDBOX_TOKEN` (S-017), `ZENODO_TOKEN` (read-only GETs in S-010 and S-017; write actions only in S-019 after G-002). Push without putting the token on any command line (D-024; git ≥ 2.31; `printf` is a shell builtin so the token never appears in a process argv):
 ```bash
 export GIT_AUTH_HEADER="Authorization: Basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN_QG" | base64 -w0)"
 git --config-env=http.https://github.com/.extraheader=GIT_AUTH_HEADER -c credential.helper= push -u origin impl-tv-remediation
 ```
-Fallback if that is rejected: `GIT_ASKPASS=$PWD/tools/git_askpass.sh git -c credential.helper= push -u origin impl-tv-remediation`. Never use `set -x`; run T-061 before every push.
+Fallback if that is rejected: `GIT_ASKPASS=$PWD/tools/git_askpass.sh git -c credential.helper= push -u origin impl-tv-remediation`. Never use `set -x`; run T-061 and `python tools/scan_env_secrets.py` before every push (D-024).
 
 ## Frozen suite
 - Verify the freeze: `sha256sum -c tests/FROZEN_MANIFEST.sha256` (must be all `OK`; run it at the start of every step).

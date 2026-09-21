@@ -1,5 +1,5 @@
 Red-phase verification (planning, 2026-09-21, stubs only). Command: OMP_NUM_THREADS=1 python -m pytest -q -m 'not slow and not network'
-129 failed, 1 passed, 12 deselected in 3.78s
+129 failed, 1 passed, 12 deselected in 4.23s
 Full run including slow and network (failure type truncated):
 PASSED tests/test_security.py::test_T061_no_secrets_committed
 PASSED tests/test_security.py::test_T062_dependency_audit

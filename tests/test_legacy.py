@@ -73,7 +73,12 @@ def test_T046_legacy_code_runs_and_matches(tmp_path):
     out = subprocess.run([sys.executable, "figure_4_breathing_mode.py"], cwd=LEGACY, env=env, capture_output=True, text=True, timeout=600)
     subprocess.run(["git", "-C", str(LEGACY), "checkout", "--", "."], check=True)
     assert out.returncode == 0
-    assert out.stdout.strip() == (FIX / "legacy_figure_4_stdout.txt").read_text().strip()
+    # fixture comparison: identical except the Table III sign column, which may be globally flipped (eigenvector sign is LAPACK-dependent, R-039)
+    strip_sign = lambda s: [re.sub(r"\|\s*[+-]\s*$", "| ?", l.rstrip()) for l in s.strip().splitlines()]
+    assert strip_sign(out.stdout) == strip_sign((FIX / "legacy_figure_4_stdout.txt").read_text())
+    live = [l.rstrip()[-1] for l in out.stdout.splitlines() if re.match(r"\(\S+, \S+, \S+\)\s+\|", l) and not l.startswith("(2.0, 2.0, 0.0)")]
+    fix = [l.rstrip()[-1] for l in (FIX / "legacy_figure_4_stdout.txt").read_text().splitlines() if re.match(r"\(\S+, \S+, \S+\)\s+\|", l) and not l.startswith("(2.0, 2.0, 0.0)")]
+    assert live == fix or live == ["+" if c == "-" else "-" for c in fix]
     # and tvtorus.legacy reproduces the printed Table III rows exactly (4 d.p. and sign)
     t = legacy_table_iii(4)
     for line in out.stdout.splitlines():
