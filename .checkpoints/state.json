@@ -11,8 +11,8 @@
   "math.exploration": true,
   "software.deploys": false
  },
- "phase": "5",
- "subphase": "5-final",
+ "phase": "S",
+ "subphase": "S-001",
  "research_round": 3,
  "exploration_round": 0,
  "proof_review_round": 3,
@@ -56,9 +56,29 @@
   "3.6-final",
   "5.1",
   "5.2",
-  "5.3"
+  "5.3",
+  "S-001"
  ],
- "pending": [],
+ "pending": [
+  "S-002",
+  "S-003",
+  "S-004",
+  "S-005",
+  "S-006",
+  "S-007",
+  "S-008",
+  "S-009",
+  "S-010",
+  "S-011",
+  "S-012",
+  "S-013",
+  "S-014",
+  "S-015",
+  "S-016",
+  "S-017",
+  "S-018",
+  "S-019"
+ ],
  "not_applicable": [
   "plan/OPERATIONS.md",
   "2B.3 deployment tests",
@@ -69,6 +89,7 @@
  "artifacts": {
   ".gitattributes": "bd98af756e1c13863660dd8c9508e94d381a34fae9f7fce8ad2e9e973db15913",
   ".gitignore": "499dd0c7e508a9234692c87a61419fc6b42b06f952e81a2e47a5aae6d5a68413",
+  "DEVIATIONS.md": "8051b78c81161a03b19f0b2991e2ce28abb0bb739f097fb3d8a4dd430f2520e9",
   "HANDOFF.md": "d2fbdc2b741e747546ffa7d671f0acc79e0794bdfb9608a3d787e4fbd102ffa8",
   "LICENSE": "95a0987757cca1ae72074426142f94d2b5d5a4791340c2552ab565fcf608f535",
   "configs/counts.json": "66c596ab039cfebb6f34debca87d6fd5110f92c11e6a435328af263471cf605f",
@@ -82,6 +103,7 @@
   "manuscript/CHECKLIST.md": "aa1ea6356c0a951b2af9f100740ba536ec79f7a30523eb53dce1dc1498d1cb70",
   "manuscript/OUTLINE.md": "860ddc455ca0227a6dd15f81adb5ae729ec158d3a6e1b245717e794cdc4bc810",
   "manuscript/template/README.md": "b70da56983ccef50e3075783c32fe8a22d8bb5117ddc12dbf8d9028670d4401e",
+  "math/EVIDENCE_LOG.md": "58e56f8833ce7dd71c360670e8e6fd97b25aee7c7895bf1fb1740977e15daeba",
   "math/EXPLORATION.md": "e19d9d4b36ffaa67dc6212bf2c3aa91b9037712f7c0225dbe586e01a7d7fbf00",
   "math/NOTATION.md": "2b4bfe7c568169d79a24a1a51bc691784ff521d9b838a99022a96e1a6ae924f3",
   "math/STATEMENTS.md": "e6e1fb8d68376ee66ce1c9afc2bd8b99351a41d2678f7f8e08e36fcda13bcb75",
@@ -178,9 +200,10 @@
  ],
  "open_items": [
   "cold-read: 5 passes run; pass 5 left one minor item, resolved by amendment (HANDOFF D-range, S-014 D-023 reference)",
-  "handoff: implementer starts at S-001 on branch impl-tv-remediation"
+  "handoff: implementer starts at S-001 on branch impl-tv-remediation",
+  "token-owner-is-approver: unknown (api.github.com unreachable from implementer sandbox; in-session gate responses only, DEVIATIONS.md S-001-D1)"
  ],
- "updated_at": "2026-09-21T19:27:03Z",
+ "updated_at": "2026-09-21T19:49:16Z",
  "environment": {
   "subagents": true,
   "tiers": [
