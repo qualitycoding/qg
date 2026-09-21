@@ -12,7 +12,7 @@
   "software.deploys": false
  },
  "phase": "S",
- "subphase": "S-001",
+ "subphase": "S-003",
  "research_round": 3,
  "exploration_round": 0,
  "proof_review_round": 3,
@@ -57,11 +57,11 @@
   "5.1",
   "5.2",
   "5.3",
-  "S-001"
+  "S-001",
+  "S-003"
  ],
  "pending": [
   "S-002",
-  "S-003",
   "S-004",
   "S-005",
   "S-006",
@@ -171,7 +171,7 @@
   "src/tvtorus/legacy.py": "c27c82f97c95996bbb5021f5d2a691c877b3d8609685319669147d7b1171795c",
   "src/tvtorus/projectors.py": "87de8f34a2457a072c7a9a2a01b48e718347f3ffc2c70729ac8b1aee0309dd81",
   "src/tvtorus/provenance.py": "8a537aded0ba06f9c764bf03db762224decc77d9f13f9d5f5e85f04b9a1d5671",
-  "src/tvtorus/qgroup.py": "a3539911e33bcae1a42ef1cac12ad945173150cf922395617175d34c36aa4984",
+  "src/tvtorus/qgroup.py": "25658f8c3a423c3f9d23a8448b88d10ed08c41ca81bcc0f882ec60b3d6ffa446",
   "src/tvtorus/spectrum.py": "6b183eb656c8fa2f5c599e3c30c7f4a766180e0d271137b81a452e7857153976",
   "tests/FROZEN_MANIFEST.sha256": "b291ad0e46c595c54977f62a8eeabffc7ef00e7991783b7a78f47162e9463e4d",
   "tests/conftest.py": "f4215b87cb26db12049765dec0f13e85c20de37ae1d2ab54940ec33c1d25a9b3",
@@ -203,7 +203,7 @@
   "handoff: implementer starts at S-001 on branch impl-tv-remediation",
   "token-owner-is-approver: unknown (api.github.com unreachable from implementer sandbox; in-session gate responses only, DEVIATIONS.md S-001-D1)"
  ],
- "updated_at": "2026-09-21T19:49:16Z",
+ "updated_at": "2026-09-21T19:52:29Z",
  "environment": {
   "subagents": true,
   "tiers": [
