@@ -1,0 +1,26 @@
+# Mathematical statements (M-###)
+
+Notation: math/NOTATION.md. Evidence classes per Rule 7. "Current" = at plan freeze.
+
+| ID | Statement (with hypotheses) | Current | Target | Depends on | Manuscript wording |
+|---|---|---|---|---|---|
+| M-001 | Let P ∈ ℝ^{N×N} with P = Pᵀ and P² = P, rank r with 0 < r < N. Then spec(P) ⊂ {0,1}; H = I − P is positive semidefinite with eigenvalue 0 of multiplicity r and eigenvalue 1 of multiplicity N − r; in particular gap(H) = 1 exactly. | proved | proved | — | Lemma 1 |
+| M-002 | Let P_1,…,P_V be pairwise commuting real symmetric idempotents on ℝ^N and H = Σ_v (I − P_v). Then spec(H) ⊂ {0,1,…,V}, ker H = im(∏_v P_v), and if H has at least two distinct eigenvalues then gap(H) is a positive integer (in {1,…,V} when ker H ≠ 0). | proved | proved | M-001 | Lemma 2 |
+| M-003 | (Counting.) Let Γ be a finite connected graph, all of whose F vertices are trivalent (loops and multi-edges allowed), and call an edge-labelling by L_k admissible if the three labels at every vertex form an admissible triple. Then #admissible labellings = Σ_{j∈L_k} S_{0j}^{−F}. For T_min (F=2) this equals C(k+3,3) = (k+1)(k+2)(k+3)/6; for T_{2×2} at k=3 it is 5600; for T_{3×2} at k=3 it is 288000. | proved | proved | C-009 (Verlinde formula for SU(2)_k, cited Ver88) | Proposition 1 |
+| M-004 | dim 𝓗_TV(T²) = (k+1)² for SU(2)_k with label set L_k (all spins). | numerically-supported (k=2..4, C-001/C-011) | cited (TV92/Rob95/BK10 locators pinned in S-002) | C-001 | Cited fact with reference; numerical confirmation reported as Observation |
+| M-005 | For T ∈ {T_min (k=2..12), T_{2×1} (k=1,2), T_{2×2} (k=1..4)}: P_T (staircase) and ∏_v P_v (TV-normalised tents) are real symmetric idempotents of rank (k+1)², agreeing up to a diagonal ±1 gauge, within τ_num. | numerically-supported (subset, C-011, C-025) | numerically-supported (full set, S-006/S-008) | M-004, D-003, D-004 | Observation 1 (numerical, with error bounds) |
+| M-006 | For k = 3,…,12, P_leg is not idempotent (‖P_leg² − P_leg‖_max ≥ 1) and H_leg has at least one negative eigenvalue and no eigenvalue in [−1e-8, 1e-8]. | numerically-supported (C-006) | numerically-supported | — | Erratum statement E1 (numerical) |
+| M-007 | For k = 2,…,12: spec(H_min) = {0 (mult (k+1)²), 1 (mult C(k+3,3) − (k+1)²)} within τ_num; hence the minimal-torus gap is exactly 1 for all k, independent of k. | numerically-supported (k=2..4) | numerically-supported (k=2..12), with M-001 giving exactness once P is a projector | M-001, M-003, M-005 | Main Result (numerical + Lemma 1) |
+| M-008 | The q-6j symbols defined in NOTATION satisfy: tetrahedral symmetry; orthogonality Σ_x d_x d_f {a b x; c d f}{a b x; c d g} = δ_fg for admissible data; {a b c; 0 c b} = (−1)^{a+b+c}/√(d_b d_c); D² = (k+2)/(2 sin²(π/(k+2))). | numerically-supported (C-004, C-022, C-023) | cited (KR89/CFS95 locators, S-002) + numerically-supported | C-004 | Cited facts (Methods) |
+| M-009 | (Legacy scaling identity.) If Δ_phys(k) := Δ_num(k)/k and Λ(k) := k⁻², then for positive data with k_i not all equal, both fits unweighted (or equally weighted), with intercept, one log base per fit, the least-squares slope γ of log Δ_phys vs log Λ equals (1 + β)/2, where −β is the least-squares slope of log Δ_num vs log k over the same points. Hence γ carries no information beyond β and the chosen definitions. | proved | proved | — | Erratum statement E3 |
+
+Conjectures (exploration, see math/EXPLORATION.md): X-001.
+
+## Dependency graph (acyclic; checked)
+```
+M-002 → M-001
+M-005 → M-004
+M-007 → M-001, M-003, M-005
+M-003, M-004, M-006, M-008, M-009: no M-dependencies
+```
+Topological order: M-001, M-003, M-004, M-006, M-008, M-009, M-002, M-005, M-007. No cycles.
