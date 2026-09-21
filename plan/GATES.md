@@ -1,0 +1,31 @@
+# Human gates (G-###)
+
+At a gate the implementer halts, writes `GATE-<id>.md` at the repo root (committed and pushed), and waits. The human replies in the GitHub issue titled `GATE-<id>` (the implementer opens it with `gh issue create` or the REST API) or directly in the implementer's session. Only the listed responses are valid; anything else is treated as `stop`.
+
+## G-001 — Headline results (after S-011, before figures/manuscript)
+- **Trigger:** S-012.
+- **Evidence bundle (`GATE-G-001.md`):**
+  1. Table from `results/minimal_k2_12.json`: k, N, ker_dim, levels, max idem/sym error (via `python scripts/make_values.py --gate-table`).
+  2. Tables from `results/lattice_staircase.json`, `results/lattice_tents.json` (and optional-case status per D-006).
+  3. `results/legacy.json` summary: min eigenvalue per k, E5(k=4) vs Table I, fits.
+  4. `results/counts.json`.
+  5. `results/explore_x001.json` gaps per case and the X-001 verdict per math/EXPLORATION.md switching rule.
+  6. `research/addendum_k16.md` (record found or not, IDs, what it claims).
+  7. `math/EVIDENCE_LOG.md` (current class of every M-###) and the S-002 locator outcome.
+  8. `DEVIATIONS.md` (if any) and the full `pytest -m "not network"` summary line.
+- **Questions:** (Q1) Do you accept the corrected headline (spectrum {0,1}, dim ker = (k+1)², v1 claim withdrawn)? (Q2) State X-001 in the note as Conjecture, as data-only table, or omit? (Q3) Is the k=16 addendum record identified correctly (ID) and in scope?
+- **Allowed responses:** `proceed` (Q2 default: data-only table unless X-001 held in every case, then Conjecture) · `proceed-with-rescope: <text>` · `stop`.
+- **Branch taken:** `proceed` → S-013. `proceed-with-rescope` → log text in DEVIATIONS.md as a human decision, apply it (only narrowing of claims is permitted without re-planning), then S-013. `stop` → write `STOPPED.md`, push, halt.
+
+## G-002 — External / irreversible actions (after S-017)
+- **Trigger:** S-018.
+- **Evidence bundle (`GATE-G-002.md`):** built PDF (`manuscript/build/main.pdf`) and its sha256; full test-suite log incl. `slow` and `network`; `sha256sum -c tests/FROZEN_MANIFEST.sha256` output; secret scan; reproducibility-package zip path + sha256 + file list; Zenodo **sandbox** record URL and the exact metadata JSON to be sent to production; proposed GitHub release notes; Codeberg mirror instructions for the human; AI-use statement text; withdrawal wording (Abstract + §4 first paragraph).
+- **Questions:** (Q1) Approve publishing a new Zenodo version of 10.5281/zenodo.20395773 with this PDF, package and metadata? (Q2) Approve GitHub release `v0.1.0` of `qualitycoding/qg`? (Q3) Will you mirror to Codeberg and/or submit to arXiv yourself (the implementer never does)?
+- **Allowed responses:** `proceed` (all of Q1–Q2) · `proceed-zenodo-only` · `proceed-github-only` · `revise: <text>` · `stop`.
+- **Branch taken:** `proceed` → S-019 (both actions). `proceed-zenodo-only` / `proceed-github-only` → S-019 with only that action. `revise: <text>` → apply edits (manuscript/text only; if results would change, return to G-001), re-run S-016..S-018. `stop` → `STOPPED.md`, halt.
+
+## G-003 — Budget overrun (conditional)
+- **Trigger:** any step whose measured CPU time would push the cumulative total above 40 CPU-h (tracked in `.checkpoints/state.json` → `open_items`), or a single run above 8 CPU-h.
+- **Evidence:** per-step CPU-h table, the step and config that would overrun, cheaper alternatives (drop optional case per D-006).
+- **Allowed responses:** `proceed-with-budget: <hours>` · `drop-optional` · `stop`.
+- **Branch taken:** increase budget and continue · skip optional computations (record in DEVIATIONS.md) · halt.

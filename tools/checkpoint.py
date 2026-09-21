@@ -1,7 +1,14 @@
 """Write .checkpoints/state.json. Usage: python tools/checkpoint.py <phase> <subphase> '<json-patch>'
-The patch (JSON object) is merged into the existing state; 'artifacts' is recomputed over all tracked plan files."""
+The patch (JSON object) is merged into the existing state; 'artifacts' is recomputed over all tracked files.
+Resume check: python tools/checkpoint.py --verify  -> prints MISMATCH/MISSING lines for recorded artifacts, exit 1 if any."""
 import json, sys, hashlib, subprocess, datetime, os
 p=".checkpoints/state.json"
+if len(sys.argv) > 1 and sys.argv[1] == "--verify":
+    st = json.load(open(p)); bad = 0
+    for f, h in st["artifacts"].items():
+        if not os.path.isfile(f): print("MISSING", f); bad += 1
+        elif hashlib.sha256(open(f, "rb").read()).hexdigest() != h: print("MISMATCH", f); bad += 1
+    print("pending:", st.get("pending")); sys.exit(1 if bad else 0)
 st=json.load(open(p)) if os.path.exists(p) else {"run_id":"","branch":"","profiles":[],"mode_flags":{},"phase":"","subphase":"",
  "research_round":0,"exploration_round":0,"proof_review_round":0,"premortem_round":0,"completed":[],"pending":[],"not_applicable":[],
  "artifacts":{},"tier_substitutions":[],"open_items":[],"updated_at":""}

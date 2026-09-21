@@ -7,9 +7,10 @@
 - Threads: every run sets `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS` explicitly (default `1`; reproducibility test T-051 also uses `2`).
 
 ## Python packages
-Direct pins: `requirements.lock` (sha256 `5e3164f21d4d4aaaec9fddff4639267f5275347d2a18ce586e0dc683f3415d19`):
-numpy 2.4.4, scipy 1.17.1, mpmath 1.3.0, sympy 1.14.0, matplotlib 3.10.9, pandas 3.0.2, pytest 8.3.3, pip-audit 2.10.1.
-Full transitive freeze: `requirements.full.lock` (44 lines). The provenance "environment lockfile hash" (D-008) is the SHA-256 of `requirements.full.lock`.
+Direct pins: `requirements.lock` (sha256 `1c3345d4b8701d1b5b4fba788ba65a00f94cd7bbe6f9d1184ddc6841d143175f`):
+numpy 2.4.4, scipy 1.17.1, mpmath 1.3.0, sympy 1.14.0, matplotlib 3.10.9, pandas 3.0.2, pytest 9.0.3, pip-audit 2.10.1.
+(pytest was moved from 8.3.3 to 9.0.3 during planning because `pip-audit` reported PYSEC-2026-1845; D-011.)
+Full transitive freeze: `requirements.full.lock` (44 lines, sha256 `c80431ba6dfd8a17d950f7c2b5e806508bfdc28f6ba410adf8488bcb16e0dfbb`). The provenance "environment lockfile hash" (D-008) is the SHA-256 of `requirements.full.lock`.
 
 ## TeX
 - TeX Live 2023 (Debian): `pdflatex`, `latexmk`, `bibtex`, `pdffonts` (poppler-utils) present.
@@ -30,7 +31,7 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 sha256sum -c tests/FROZEN_MANIFEST.sha256
 python -m pytest -q -m "not slow"     # red phase: every test fails with NotImplementedError / AssertionError
 ```
-Verification record (planning sandbox): fresh venv from `requirements.lock` installed and imported all packages; `pip-audit --version` = 2.10.1; `pip install -e .` and the red-phase run are recorded in `.checkpoints/state.json` (phase 2B.5).
+Verification record (planning sandbox, 2026-09-21): fresh venv from `requirements.lock` installed and imported all packages; `pip-audit -r requirements.lock` → "No known vulnerabilities found"; `pip install -e .` succeeded; red-phase run recorded in tests/red_phase_report.txt; `apt-get install -y chktex` succeeded.
 
 ## Legacy inputs
 ```bash

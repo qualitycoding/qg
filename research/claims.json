@@ -373,7 +373,7 @@
  },
  {
   "id": "C-011",
-  "claim": "The TV amplitude of the staircase Delta-complex triangulation of Sigma x I is a symmetric idempotent with trace (k+1)^2: verified non-trivially (P != I) on the one-vertex torus for k=2,3,4 and on refined 2x1 (k=1,2) and 2x2 (k=1) lattices; the k=1 one-vertex case is trivial (N=(k+1)^2, P=I) and is not evidence.",
+  "claim": "The TV amplitude of the staircase Delta-complex triangulation of Sigma x I is a symmetric idempotent with trace (k+1)^2: verified non-trivially (P != I) on the one-vertex torus for k=2,3,4 and on refined 2x1 (k=1,2) and 2x2 (k=1) lattices; the k=1 one-vertex case is trivial (N=(k+1)^2, P=I) and is not evidence. Extended by spike S-07 (vectorised): one-vertex torus k=2..12, max|P^2-P| <= 1.7e-15, Tr P = (k+1)^2 exactly to 1e-10; k=12 in 141 s single-thread.",
   "kind": "numerical",
   "load_bearing": true,
   "sources": [
@@ -412,6 +412,15 @@
     "locator": "research/rounds/round-2.md \u00a7R5",
     "accessed": "2026-09-21",
     "tier": 1
+   },
+   {
+    "url": "",
+    "doi": "",
+    "title": "research/spikes/spike_minimal_vectorised.out",
+    "version": "",
+    "locator": "k=2..12",
+    "accessed": "2026-09-21",
+    "tier": 1
    }
   ],
   "confidence": "verified",
@@ -422,7 +431,10 @@
    "D-003",
    "T-030",
    "T-033",
-   "T-034"
+   "T-034",
+   "M-007",
+   "T-031",
+   "T-063"
   ]
  },
  {
@@ -799,7 +811,7 @@
  },
  {
   "id": "C-024",
-  "claim": "Tooling: TeX Live 2023 with latexmk/pdflatex/bibtex present; chktex installable via apt; biber and revtex absent; pytest 8.3.3 and pip-audit 2.10.1 installable via pip.",
+  "claim": "Tooling: TeX Live 2023 with latexmk/pdflatex/bibtex present; chktex installable via apt; biber and revtex absent; pytest 8.3.3 and pip-audit 2.10.1 installable via pip. pip-audit flagged pytest 8.3.3 (PYSEC-2026-1845); pin moved to pytest 9.0.3 (clean audit).",
   "kind": "software",
   "load_bearing": true,
   "sources": [

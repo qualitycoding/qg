@@ -1,0 +1,22 @@
+{
+ "_source": "Values as printed in legacy paper.pdf (Zenodo 10.5281/zenodo.20395773 v1; sha256 d14e3e687fb0adc77c990f27e4847bd4c1dfa07a174cdbf5e78ecded35a5e743), Table I p.4-5, Table II p.5, Table III p.6, abstract p.1. Transcribed by the planner and independently confirmed by OCR (R5 reviewer, research/rounds/round-2.md). These are INPUTS under test, not results of this project.",
+ "table_I_delta_num": {"3": 0.40729490, "4": 0.34115610, "5": 0.29170078, "6": 0.25326069, "7": 0.22310540, "8": 0.19910277, "9": 0.17960522, "10": 0.16344206, "11": 0.15000510, "12": 0.13842055},
+ "table_I_basis_dim": {"3": 20, "4": 35, "5": 56, "6": 84, "7": 120, "8": 165, "9": 220, "10": 286, "11": 364, "12": 455},
+ "table_II": [
+   {"triangulation": "minimal", "V": 1, "E": 3, "N": 20, "delta_num": 0.4073},
+   {"triangulation": "2x2", "V": 4, "E": 12, "N": 1152, "delta_num": 0.3960},
+   {"triangulation": "3x2", "V": 6, "E": 18, "N": 39304, "delta_num": 0.3923}
+ ],
+ "table_III_k4": [
+   {"state": [0.0, 0.0, 0.0], "p_vac": 0.0041, "p_exc": 0.0017, "sign": "+"},
+   {"state": [0.5, 0.5, 1.0], "p_vac": 0.0455, "p_exc": 0.0171, "sign": "-"},
+   {"state": [1.0, 1.0, 1.0], "p_vac": 0.1014, "p_exc": 0.0071, "sign": "+"},
+   {"state": [1.5, 1.5, 1.0], "p_vac": 0.0735, "p_exc": 0.1814, "sign": "-"},
+   {"state": [2.0, 2.0, 0.0], "p_vac": 0.0000, "p_exc": 0.0000, "sign": "-"},
+   {"state": [1.0, 0.5, 1.5], "p_vac": 0.0226, "p_exc": 0.0056, "sign": "+"}
+ ],
+ "claimed_torus_degeneracy": "k+1",
+ "claimed_gamma": 0.895,
+ "claimed_gamma_err": 0.010,
+ "claimed_beta": 0.79
+}

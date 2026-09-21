@@ -1,0 +1,1 @@
+{"task": "lattice", "construction": "cylinder", "cases": [[1, 2, 1], [2, 2, 1], [1, 2, 2]], "max_dense_dim": 20000}

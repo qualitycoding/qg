@@ -1,0 +1,144 @@
+Red-phase verification (planning, 2026-09-21, stubs only). Command: OMP_NUM_THREADS=1 python -m pytest -q -m 'not slow and not network'
+128 failed, 1 passed, 12 deselected in 3.93s
+Full run including slow and network (failure type truncated to its first characters):
+PASSED tests/test_security.py::test_T061_no_secrets_committed
+PASSED tests/test_security.py::test_T062_dependency_audit
+FAILED tests/test_exploration.py::test_T095_exploration_result_valid - Assert
+FAILED tests/test_figures.py::test_T070_regenerate_one_command - AssertionErr
+FAILED tests/test_figures.py::test_T071_fonts_embedded - AssertionError
+FAILED tests/test_figures.py::test_T072_data_provenance - AssertionError
+FAILED tests/test_figures.py::test_T073_referenced_in_manuscript - AssertionE
+FAILED tests/test_lattice.py::test_T020_basis_vs_bruteforce_vs_formula[1-1-1]
+FAILED tests/test_lattice.py::test_T020_basis_vs_bruteforce_vs_formula[2-1-1]
+FAILED tests/test_lattice.py::test_T020_basis_vs_bruteforce_vs_formula[3-1-1]
+FAILED tests/test_lattice.py::test_T020_basis_vs_bruteforce_vs_formula[1-2-1]
+FAILED tests/test_lattice.py::test_T020_basis_vs_bruteforce_vs_formula[2-2-1]
+FAILED tests/test_lattice.py::test_T020_basis_vs_bruteforce_vs_formula[3-2-1]
+FAILED tests/test_lattice.py::test_T020_basis_vs_bruteforce_vs_formula[1-2-2]
+FAILED tests/test_lattice.py::test_T020_basis_vs_bruteforce_vs_formula[1-3-1]
+FAILED tests/test_lattice.py::test_T020_basis_vs_bruteforce_vs_formula[2-3-1]
+FAILED tests/test_lattice.py::test_T021_minimal_count[1] - NotImplementedErro
+FAILED tests/test_lattice.py::test_T021_minimal_count[2] - NotImplementedErro
+FAILED tests/test_lattice.py::test_T021_minimal_count[3] - NotImplementedErro
+FAILED tests/test_lattice.py::test_T021_minimal_count[4] - NotImplementedErro
+FAILED tests/test_lattice.py::test_T021_minimal_count[5] - NotImplementedErro
+FAILED tests/test_lattice.py::test_T021_minimal_count[6] - NotImplementedErro
+FAILED tests/test_lattice.py::test_T021_minimal_count[7] - NotImplementedErro
+FAILED tests/test_lattice.py::test_T021_minimal_count[8] - NotImplementedErro
+FAILED tests/test_lattice.py::test_T021_minimal_count[9] - NotImplementedErro
+FAILED tests/test_lattice.py::test_T021_minimal_count[10] - NotImplementedErr
+FAILED tests/test_lattice.py::test_T021_minimal_count[11] - NotImplementedErr
+FAILED tests/test_lattice.py::test_T021_minimal_count[12] - NotImplementedErr
+FAILED tests/test_lattice.py::test_T022_refined_counts_exact - NotImplemented
+FAILED tests/test_lattice.py::test_T023_structure[1-1] - NotImplementedError
+FAILED tests/test_lattice.py::test_T023_structure[2-1] - NotImplementedError
+FAILED tests/test_lattice.py::test_T023_structure[2-2] - NotImplementedError
+FAILED tests/test_lattice.py::test_T023_structure[3-2] - NotImplementedError
+FAILED tests/test_lattice.py::test_T023_structure[3-3] - NotImplementedError
+FAILED tests/test_lattice.py::test_T024_invalid_args - NotImplementedError
+FAILED tests/test_legacy.py::test_T040_halfpower_bug - NotImplementedError
+FAILED tests/test_legacy.py::test_T041_legacy_not_idempotent[3] - NotImplemen
+FAILED tests/test_legacy.py::test_T041_legacy_not_idempotent[4] - NotImplemen
+FAILED tests/test_legacy.py::test_T041_legacy_not_idempotent[5] - NotImplemen
+FAILED tests/test_legacy.py::test_T041_legacy_not_idempotent[6] - NotImplemen
+FAILED tests/test_legacy.py::test_T041_legacy_not_idempotent[7] - NotImplemen
+FAILED tests/test_legacy.py::test_T041_legacy_not_idempotent[8] - NotImplemen
+FAILED tests/test_legacy.py::test_T041_legacy_not_idempotent[9] - NotImplemen
+FAILED tests/test_legacy.py::test_T041_legacy_not_idempotent[10] - NotImpleme
+FAILED tests/test_legacy.py::test_T041_legacy_not_idempotent[11] - NotImpleme
+FAILED tests/test_legacy.py::test_T041_legacy_not_idempotent[12] - NotImpleme
+FAILED tests/test_legacy.py::test_T042_legacy_negative_spectrum[3] - NotImple
+FAILED tests/test_legacy.py::test_T042_legacy_negative_spectrum[4] - NotImple
+FAILED tests/test_legacy.py::test_T042_legacy_negative_spectrum[5] - NotImple
+FAILED tests/test_legacy.py::test_T042_legacy_negative_spectrum[6] - NotImple
+FAILED tests/test_legacy.py::test_T042_legacy_negative_spectrum[7] - NotImple
+FAILED tests/test_legacy.py::test_T042_legacy_negative_spectrum[8] - NotImple
+FAILED tests/test_legacy.py::test_T042_legacy_negative_spectrum[9] - NotImple
+FAILED tests/test_legacy.py::test_T042_legacy_negative_spectrum[10] - NotImpl
+FAILED tests/test_legacy.py::test_T042_legacy_negative_spectrum[11] - NotImpl
+FAILED tests/test_legacy.py::test_T042_legacy_negative_spectrum[12] - NotImpl
+FAILED tests/test_legacy.py::test_T043_legacy_k4_matches_published_code_not_table_I
+FAILED tests/test_legacy.py::test_T044_table_III_probabilities - NotImplement
+FAILED tests/test_legacy.py::test_T045_legacy_json_table_wrong - NotImplement
+FAILED tests/test_legacy.py::test_T046_legacy_code_runs_and_matches - NotImpl
+FAILED tests/test_legacy.py::test_T047_scaling_identity - NotImplementedError
+FAILED tests/test_manuscript.py::test_T080_builds - AssertionError
+FAILED tests/test_manuscript.py::test_T081_log_clean - AssertionError
+FAILED tests/test_manuscript.py::test_T082_chktex - AssertionError
+FAILED tests/test_manuscript.py::test_T083_dois_resolve - AssertionError
+FAILED tests/test_manuscript.py::test_T084_figure_refs_resolve - AssertionErr
+FAILED tests/test_manuscript.py::test_T085_no_hand_typed_numbers_in_results
+FAILED tests/test_manuscript.py::test_T086_checklist - AssertionError
+FAILED tests/test_manuscript.py::test_T087_notation_lint - AssertionError
+FAILED tests/test_manuscript.py::test_T088_values_generated - AssertionError
+FAILED tests/test_manuscript.py::test_T090_no_withdrawn_claims_asserted - Ass
+FAILED tests/test_performance.py::test_T063_minimal_k12_time - NotImplemented
+FAILED tests/test_performance.py::test_T064_tents_2x2_k3_time - NotImplemente
+FAILED tests/test_projectors.py::test_T030_minimal_projector[2] - NotImplemen
+FAILED tests/test_projectors.py::test_T030_minimal_projector[3] - NotImplemen
+FAILED tests/test_projectors.py::test_T030_minimal_projector[4] - NotImplemen
+FAILED tests/test_projectors.py::test_T030_minimal_projector[5] - NotImplemen
+FAILED tests/test_projectors.py::test_T030_minimal_projector[6] - NotImplemen
+FAILED tests/test_projectors.py::test_T031_minimal_projector_slow[7] - NotImp
+FAILED tests/test_projectors.py::test_T031_minimal_projector_slow[8] - NotImp
+FAILED tests/test_projectors.py::test_T031_minimal_projector_slow[9] - NotImp
+FAILED tests/test_projectors.py::test_T031_minimal_projector_slow[10] - NotIm
+FAILED tests/test_projectors.py::test_T031_minimal_projector_slow[11] - NotIm
+FAILED tests/test_projectors.py::test_T031_minimal_projector_slow[12] - NotIm
+FAILED tests/test_projectors.py::test_T032_minimal_hamiltonian_levels[2] - No
+FAILED tests/test_projectors.py::test_T032_minimal_hamiltonian_levels[3] - No
+FAILED tests/test_projectors.py::test_T032_minimal_hamiltonian_levels[4] - No
+FAILED tests/test_projectors.py::test_T032_minimal_hamiltonian_levels[5] - No
+FAILED tests/test_projectors.py::test_T032_minimal_hamiltonian_levels[6] - No
+FAILED tests/test_projectors.py::test_T033_staircase_lattice[1-2-1] - NotImpl
+FAILED tests/test_projectors.py::test_T033_staircase_lattice[2-2-1] - NotImpl
+FAILED tests/test_projectors.py::test_T033_staircase_lattice[1-2-2] - NotImpl
+FAILED tests/test_projectors.py::test_T035_tents_commuting_idempotents[1-3-3]
+FAILED tests/test_projectors.py::test_T035_tents_commuting_idempotents[2-2-2]
+FAILED tests/test_projectors.py::test_T035_tents_commuting_idempotents[1-2-2]
+FAILED tests/test_projectors.py::test_T036_tents_product_and_Hloc[1-3-3] - No
+FAILED tests/test_projectors.py::test_T036_tents_product_and_Hloc[2-2-2] - No
+FAILED tests/test_projectors.py::test_T036_tents_product_and_Hloc[1-2-2] - No
+FAILED tests/test_projectors.py::test_T037_tents_2x2_k3 - NotImplementedError
+FAILED tests/test_projectors.py::test_T038_negative_control_no_tv_phase - Not
+FAILED tests/test_projectors.py::test_T039_spectrum_utils - NotImplementedErr
+FAILED tests/test_provenance_ops.py::test_T050_provenance_contract - NotImple
+FAILED tests/test_provenance_ops.py::test_T052_read_rejects_bad - NotImplemen
+FAILED tests/test_provenance_ops.py::test_T051_reproducibility - AssertionErr
+FAILED tests/test_provenance_ops.py::test_T053_config_errors - assert
+FAILED tests/test_provenance_ops.py::test_T054_resume_after_interruption - as
+FAILED tests/test_provenance_ops.py::test_T055_resource_guard - NotImplemente
+FAILED tests/test_qgroup.py::test_T001_qint[1] - NotImplementedError
+FAILED tests/test_qgroup.py::test_T001_qint[2] - NotImplementedError
+FAILED tests/test_qgroup.py::test_T001_qint[3] - NotImplementedError
+FAILED tests/test_qgroup.py::test_T001_qint[4] - NotImplementedError
+FAILED tests/test_qgroup.py::test_T001_qint[7] - NotImplementedError
+FAILED tests/test_qgroup.py::test_T001_qint[12] - NotImplementedError
+FAILED tests/test_qgroup.py::test_T002_tetrahedral_symmetry[3] - NotImplement
+FAILED tests/test_qgroup.py::test_T002_tetrahedral_symmetry[5] - NotImplement
+FAILED tests/test_qgroup.py::test_T002_tetrahedral_symmetry[8] - NotImplement
+FAILED tests/test_qgroup.py::test_T003_total_dim[1] - NotImplementedError
+FAILED tests/test_qgroup.py::test_T003_total_dim[2] - NotImplementedError
+FAILED tests/test_qgroup.py::test_T003_total_dim[3] - NotImplementedError
+FAILED tests/test_qgroup.py::test_T003_total_dim[4] - NotImplementedError
+FAILED tests/test_qgroup.py::test_T003_total_dim[7] - NotImplementedError
+FAILED tests/test_qgroup.py::test_T003_total_dim[10] - NotImplementedError
+FAILED tests/test_qgroup.py::test_T003_total_dim[12] - NotImplementedError
+FAILED tests/test_qgroup.py::test_T004_closed_form[3] - NotImplementedError
+FAILED tests/test_qgroup.py::test_T004_closed_form[5] - NotImplementedError
+FAILED tests/test_qgroup.py::test_T004_closed_form[8] - NotImplementedError
+FAILED tests/test_qgroup.py::test_T005_orthogonality[3] - NotImplementedError
+FAILED tests/test_qgroup.py::test_T005_orthogonality[4] - NotImplementedError
+FAILED tests/test_qgroup.py::test_T005_orthogonality[6] - NotImplementedError
+FAILED tests/test_qgroup.py::test_T006_mp_crosscheck[3] - NotImplementedError
+FAILED tests/test_qgroup.py::test_T006_mp_crosscheck[6] - NotImplementedError
+FAILED tests/test_qgroup.py::test_T006_mp_crosscheck[12] - NotImplementedErro
+FAILED tests/test_qgroup.py::test_T007_validation - NotImplementedError
+FAILED tests/test_qgroup.py::test_T008_S_matrix_and_verlinde[1] - NotImplemen
+FAILED tests/test_qgroup.py::test_T008_S_matrix_and_verlinde[2] - NotImplemen
+FAILED tests/test_qgroup.py::test_T008_S_matrix_and_verlinde[3] - NotImplemen
+FAILED tests/test_qgroup.py::test_T008_S_matrix_and_verlinde[5] - NotImplemen
+FAILED tests/test_qgroup.py::test_T008_S_matrix_and_verlinde[7] - NotImplemen
+FAILED tests/test_qgroup.py::test_T009_tv_weights[2] - NotImplementedError
+FAILED tests/test_qgroup.py::test_T009_tv_weights[3] - NotImplementedError
+FAILED tests/test_security.py::test_T060_no_network - NotImplementedError

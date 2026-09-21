@@ -1,0 +1,11 @@
+k=2 N=10 |P-P^T|=0.0e+00 |P^2-P|=1.6e-15 TrP=9.0000000000 target=9 time=0.0s
+k=3 N=20 |P-P^T|=1.7e-16 |P^2-P|=1.1e-15 TrP=16.0000000000 target=16 time=0.0s
+k=4 N=35 |P-P^T|=1.1e-16 |P^2-P|=1.2e-15 TrP=25.0000000000 target=25 time=0.2s
+k=5 N=56 |P-P^T|=1.1e-16 |P^2-P|=8.9e-16 TrP=36.0000000000 target=36 time=0.6s
+k=6 N=84 |P-P^T|=1.1e-16 |P^2-P|=8.9e-16 TrP=49.0000000000 target=49 time=1.5s
+k=7 N=120 |P-P^T|=1.1e-16 |P^2-P|=6.7e-16 TrP=64.0000000000 target=64 time=3.6s
+k=8 N=165 |P-P^T|=1.1e-16 |P^2-P|=5.6e-16 TrP=81.0000000000 target=81 time=8.6s
+k=9 N=220 |P-P^T|=1.1e-16 |P^2-P|=1.7e-15 TrP=100.0000000000 target=100 time=19.6s
+k=10 N=286 |P-P^T|=1.1e-16 |P^2-P|=1.7e-15 TrP=121.0000000000 target=121 time=39.5s
+k=11 N=364 |P-P^T|=1.1e-16 |P^2-P|=1.1e-15 TrP=144.0000000000 target=144 time=75.5s
+k=12 N=455 |P-P^T|=1.1e-16 |P^2-P|=7.8e-16 TrP=169.0000000000 target=169 time=140.8s
