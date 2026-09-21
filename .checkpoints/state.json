@@ -12,7 +12,7 @@
   "software.deploys": false
  },
  "phase": "S",
- "subphase": "S-006",
+ "subphase": "S-007",
  "research_round": 3,
  "exploration_round": 0,
  "proof_review_round": 3,
@@ -61,11 +61,11 @@
   "S-003",
   "S-004",
   "S-005",
-  "S-006"
+  "S-006",
+  "S-007"
  ],
  "pending": [
   "S-002",
-  "S-007",
   "S-008",
   "S-009",
   "S-010",
@@ -166,12 +166,12 @@
   "src/tvtorus/__init__.py": "905279c680d3d3622036127d06ae4e1ababa9e86a0b3fcab7bf1e20f24f3bc54",
   "src/tvtorus/__main__.py": "f35124e530c67e144b61bdfca212301084982fc1408a2315f382617faa6e920f",
   "src/tvtorus/_commit.txt": "2070743a71dbdccd323f1848e8f9f1fd893081c4e779f9f5a3cebcee6b2e467d",
-  "src/tvtorus/cli.py": "150c1f6f5bad6d134c1bc89efe7b437cea8da1f40e693df50434c5ad7a584b77",
+  "src/tvtorus/cli.py": "d9fe794df777552a93a9c1ce27dc03634385b276d789fbee0a215b7286eadd40",
   "src/tvtorus/errors.py": "bd264ab32b366028cbfa20f0a0fd9e838fdc75339e501be6be3015f4eccd35c2",
   "src/tvtorus/lattice.py": "c5d8f2c72a8e7b1529c6c9a77b0181cb09b588494cfc473b26dab1f5fa30ec15",
   "src/tvtorus/legacy.py": "36eaa47f3a8ca80cacb9a3b9c6e07c78e0bbefede2ae828b3ed4eb6a7d8995a6",
   "src/tvtorus/projectors.py": "f4ea40c15e0132f7cb574feb4cdced534abc8ee1db00f7814e11c6bb2d4b2e29",
-  "src/tvtorus/provenance.py": "8a537aded0ba06f9c764bf03db762224decc77d9f13f9d5f5e85f04b9a1d5671",
+  "src/tvtorus/provenance.py": "de4c83126e0580d402eec5b8a7e9154c1254787d1c798dfa881645a9418aed29",
   "src/tvtorus/qgroup.py": "25658f8c3a423c3f9d23a8448b88d10ed08c41ca81bcc0f882ec60b3d6ffa446",
   "src/tvtorus/spectrum.py": "ee3e63080653f0edbe0c817abca31adcc29effce3680c758c74ba53ade4a3a43",
   "tests/FROZEN_MANIFEST.sha256": "b291ad0e46c595c54977f62a8eeabffc7ef00e7991783b7a78f47162e9463e4d",
@@ -205,7 +205,7 @@
   "handoff: implementer starts at S-001 on branch impl-tv-remediation",
   "token-owner-is-approver: unknown (api.github.com unreachable from implementer sandbox; in-session gate responses only, DEVIATIONS.md S-001-D1)"
  ],
- "updated_at": "2026-09-21T20:02:30Z",
+ "updated_at": "2026-09-21T20:08:39Z",
  "environment": {
   "subagents": true,
   "tiers": [
