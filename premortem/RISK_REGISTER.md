@@ -53,3 +53,19 @@ Severity per Global Rule 4. "Res." = residual severity after the mitigation appl
 | R-041 | Recompute not counted in CPU budget | Compute | Low | low-med | D-025 | Recompute excludes optional case; wrapped in tools/timed.py (r2) | Low |
 | R-042 | chktex unavailable without sudo | Tooling | Medium | med | ENVIRONMENT | D-019 fork (conda/tlmgr; else defer T-082 to S-016) (r2) | Low |
 | R-043 | manuscript/main.pdf never built before archive | Release | High | high | S-015 | S-015 `make pdf && cp …/build/main.pdf manuscript/main.pdf` (r2) | Low |
+
+## Round 3 (agent aee73423)
+| ID | Risk | Lens | Sev | Lik | Root cause / trace | Mitigation (where) | Res. |
+|---|---|---|---|---|---|---|---|
+| R-001 (r3) | T-061 missed `params={'access_token': …}` and `Bearer%20…` | Security | Critical | low | T-061 | Patterns added and self-tested (r3); scan_env_secrets remains mandatory | Low |
+| R-013 (r3) | T-090 missed `\(k\)`, "all levels k", "arbitrary k", "breathing-mode" | Presentation | Critical | low | T-090 | Delimiter stripping and regex extended, self-tested (r3) | Low |
+| R-044 | Gate approval spoofable by any GitHub commenter; issue text as injected instructions | Security/integrity | High | low | GATES.md | Only the session human or `GATE_APPROVER_LOGIN` (API-checked) counts; issue content is data (GATES, A-019) (r3) | Low |
+| R-045 | release/zenodo_doi.txt not committed → archive values.tex mismatch | Reproducibility | High | med | S-019 | Explicit `git add`; zip content and `make_values --stdout` diff checks (r3) | Low |
+| R-046 | Hand-typed small-integer results pass T-085 | Integrity | High | low-med | OUTLINE, T-085 | S-014: all observed spectral numbers via `\val` macros/generated tables; Opus integer-vs-results review in S-014/S-016 (r3) | Low |
+| R-047 | Citation locators in prose trip T-085 | Publication | Medium | med | T-085 | Locators inside `\cite[...]` (S-014) (r3) | Low |
+| R-048 | D-026(i) gauge statement imprecise | Math | Medium | med | D-026 | "up to a diagonal ±1 gauge (spectrum-invariant)" (r3) | Low |
+| R-049 | §5 all-k scaling statement | Math | Medium | med | OUTLINE §5 | Conditioned on commuting projectors, cited C-002 (r3) | Low |
+| R-050 | `env_matches_lock` ambiguous | Provenance | Medium | med | D-008 | Defined over listed packages only (r3) | Low |
+| R-051 | S-019 diff would flag legitimate paths | Misinterpretation | Medium | med | S-019 | Explicit allowed-path list (r3) | Low |
+| R-052 | X-001 [2,3,2] memory/time | Compute | Medium | med | S-011 | `ulimit`, `timeout 10h`, timed wrapper, resume-once rule (r3) | Low |
+| R-053 | v1 paper inside legacy.bundle | Venue | Low | high | S-015 | README states it (r3) | Low |

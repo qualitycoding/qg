@@ -124,9 +124,9 @@ def test_T090_no_withdrawn_claims_asserted():
     tex = must_read(MS / "main.tex")
     outside = re.sub(r"\\begin\{legacyquote\}.*?\\end\{legacyquote\}", "", tex, flags=re.S)
     outside = re.sub(r"(?<!\\)%.*", "", outside)
-    flat = re.sub(r"\\[,;:! ]|[$~{}]", " ", outside)          # strip LaTeX math/spacing so "for all $k$" is caught (R-013)
+    flat = re.sub(r"\\[,;:! ()\[\]]|[$~{}]", " ", outside)   # strip LaTeX math delimiters/spacing so "for all $k$", "\\(k\\)" are caught (R-013)
     flat = re.sub(r"\s+", " ", flat)
-    for phrase in ["0.895", "IR-regulated", "curvature-induced gap", "breathing mode", "topological condensate", "no k-dependent"]:
+    for phrase in ["0.895", "IR-regulated", "curvature-induced gap", "breathing mode", "breathing-mode", "topological condensate", "no k-dependent"]:
         assert phrase.lower() not in flat.lower(), phrase
-    for pat in [r"for (all|every|any) (finite )?(k|\\Lambda|Λ)\b", r"\(k ?\+ ?1\) ?-fold", r"any finite"]:
+    for pat in [r"for (all|every|any|arbitrary) (levels? |values of )?(finite )?(k|\\Lambda|Λ)\b", r"\(k ?\+ ?1\) ?-fold", r"any finite"]:
         assert not re.search(pat, flat, flags=re.I), pat

@@ -1,0 +1,5 @@
+# Pre-mortem round 3 — fresh Opus analyst (agent aee73423), 2026-09-21
+Verified r2 mitigations: 12 effective, 3 partial (T-061 dict/URL-encoded forms, T-090 LaTeX variants, R-033 residual wording). Frozen manifest OK; no mutually contradictory or unsatisfiable frozen tests found.
+New High: R-044 (gate approval spoofable via public issue comments), R-045 (release/zenodo_doi.txt not committed → archive T-088 failure), R-046 (outline invites hand-typed small-integer results that T-085 cannot catch). Critical: 0.
+Mediums: citation locators vs T-085; gauge wording in D-026(i); §5 all-k claim; env_matches_lock ambiguity; S-019 diff path list; GitHub-only DOI placeholder; X-001 [2,3,2] memory. Lows: legacy.bundle contains v1 paper; archive venv path; T-081/T-086 depend on T-080.
+All addressed in commit "checkpoint: 4-r3" (T-061 and T-090 patterns extended and self-tested; GATES approver check; S-019 commit/zip checks; S-014/S-016 macro rule and numeric review; D-008/D-015/D-026 wording; S-011 memory/timeout wrapper; README note).
