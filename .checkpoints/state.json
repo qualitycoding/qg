@@ -12,7 +12,7 @@
   "software.deploys": false
  },
  "phase": "S",
- "subphase": "S-007",
+ "subphase": "S-008",
  "research_round": 3,
  "exploration_round": 0,
  "proof_review_round": 3,
@@ -62,11 +62,11 @@
   "S-004",
   "S-005",
   "S-006",
-  "S-007"
+  "S-007",
+  "S-008"
  ],
  "pending": [
   "S-002",
-  "S-008",
   "S-009",
   "S-010",
   "S-011",
@@ -89,9 +89,10 @@
  "artifacts": {
   ".gitattributes": "bd98af756e1c13863660dd8c9508e94d381a34fae9f7fce8ad2e9e973db15913",
   ".gitignore": "499dd0c7e508a9234692c87a61419fc6b42b06f952e81a2e47a5aae6d5a68413",
-  "DEVIATIONS.md": "b71d0ed8f942ca163391cd1105ad311892fe281af0aa87f41b90129d6dba1410",
+  "DEVIATIONS.md": "1f6546e3d67c838ba642b80c6a671e42463ea96c0fc4fb8236ab0a8036a99223",
   "HANDOFF.md": "d2fbdc2b741e747546ffa7d671f0acc79e0794bdfb9608a3d787e4fbd102ffa8",
   "LICENSE": "95a0987757cca1ae72074426142f94d2b5d5a4791340c2552ab565fcf608f535",
+  "TEST_CHALLENGE.md": "3f672030d931037a8ab978089c2d9b7e1d4dc4472a6eb78e72c2bcf1128f4d5f",
   "configs/counts.json": "66c596ab039cfebb6f34debca87d6fd5110f92c11e6a435328af263471cf605f",
   "configs/explore_x001.json": "d2b76852cf55e25e150cf1296b9cd1391fcb310b1cc698f2974f22b13744b23b",
   "configs/lattice_staircase.json": "73071357952536dedaafe769888fd6312adfca95348db13cf7e1a7ad9c6094ff",
@@ -170,7 +171,7 @@
   "src/tvtorus/errors.py": "bd264ab32b366028cbfa20f0a0fd9e838fdc75339e501be6be3015f4eccd35c2",
   "src/tvtorus/lattice.py": "c5d8f2c72a8e7b1529c6c9a77b0181cb09b588494cfc473b26dab1f5fa30ec15",
   "src/tvtorus/legacy.py": "36eaa47f3a8ca80cacb9a3b9c6e07c78e0bbefede2ae828b3ed4eb6a7d8995a6",
-  "src/tvtorus/projectors.py": "f4ea40c15e0132f7cb574feb4cdced534abc8ee1db00f7814e11c6bb2d4b2e29",
+  "src/tvtorus/projectors.py": "cfe824cb8594de6656174f9a237585e6ae9ccd522fe5db9c14cbde780ae12554",
   "src/tvtorus/provenance.py": "de4c83126e0580d402eec5b8a7e9154c1254787d1c798dfa881645a9418aed29",
   "src/tvtorus/qgroup.py": "25658f8c3a423c3f9d23a8448b88d10ed08c41ca81bcc0f882ec60b3d6ffa446",
   "src/tvtorus/spectrum.py": "ee3e63080653f0edbe0c817abca31adcc29effce3680c758c74ba53ade4a3a43",
@@ -203,9 +204,10 @@
  "open_items": [
   "cold-read: 5 passes run; pass 5 left one minor item, resolved by amendment (HANDOFF D-range, S-014 D-023 reference)",
   "handoff: implementer starts at S-001 on branch impl-tv-remediation",
-  "token-owner-is-approver: unknown (api.github.com unreachable from implementer sandbox; in-session gate responses only, DEVIATIONS.md S-001-D1)"
+  "token-owner-is-approver: unknown (api.github.com unreachable from implementer sandbox; in-session gate responses only, DEVIATIONS.md S-001-D1)",
+  "T-036 (1,2,2) gauge sub-check fails due to a bug in the frozen test single-seed gauge search (not the implementation); full evidence in TEST_CHALLENGE.md, DEVIATIONS.md S-008-D1; carried to G-001 per D-016"
  ],
- "updated_at": "2026-09-21T20:08:39Z",
+ "updated_at": "2026-09-21T23:32:41Z",
  "environment": {
   "subagents": true,
   "tiers": [

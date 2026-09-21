@@ -5,6 +5,7 @@ import itertools
 from functools import lru_cache
 
 import numpy as np
+import scipy.sparse as sps
 
 from tvtorus.errors import ResourceLimitError
 from tvtorus.lattice import admissible_basis, minimal_torus
@@ -136,10 +137,87 @@ def cylinder_projector(T, k: int, basis=None, max_dense_dim: int = 20000):
     return _cylinder_general(T, k, basis, G)
 
 
+def _vertex_star(T, v: int):
+    """Triangles touching vertex v, and for each their (e1, e2, el): the two edges at v and the
+    opposite (link) edge, using the triangle's own edge ids (handles multi-edges, D-004)."""
+    loc = []
+    inc = set()
+    for (p, q, r, e_pq, e_qr, e_pr) in T.triangles:
+        if v not in (p, q, r):
+            continue
+        pairs = [((p, q), e_pq), ((q, r), e_qr), ((p, r), e_pr)]
+        ev = [eid for (u1, u2), eid in pairs if v in (u1, u2)]
+        el = [eid for (u1, u2), eid in pairs if v not in (u1, u2)]
+        if not el:
+            continue  # degenerate triangle with all three vertices == v (never occurs on genuine lattices)
+        loc.append((ev[0], ev[1], el[0]))
+        inc.update(ev)
+    return loc, sorted(inc)
+
+
 def vertex_projectors(T, k: int, basis=None, tv_normalisation: bool = True) -> list:
     """List (indexed by vertex id) of scipy.sparse.csr_matrix P_v (tent amplitudes, D-004).
     tv_normalisation=False omits the i^{-2 sum j} tetra phase and uses positive weights (negative control; NOT a projector)."""
-    raise NotImplementedError("S-008")
+    if basis is None:
+        basis = admissible_basis(T, k)
+    idx = {b: i for i, b in enumerate(basis)}
+    N = len(basis)
+    G = SU2k(k)
+    labels = range(k + 1)
+    dim_vals = [G.dim(n) for n in range(k + 1)]
+    D2 = G.total_dim_sq()
+
+    Ps = []
+    for v in range(T.n_vertices):
+        loc, inc = _vertex_star(T, v)
+
+        rows, cols, vals = [], [], []
+        for i, x in enumerate(basis):
+            for new_vals in itertools.product(labels, repeat=len(inc)):
+                y = list(x)
+                for e, s in zip(inc, new_vals):
+                    y[e] = s
+                y = tuple(y)
+                j = idx.get(y)
+                if j is None:
+                    continue
+
+                tot = 0j
+                for t in labels:
+                    term = complex(((-1) ** t) * dim_vals[t] if tv_normalisation else dim_vals[t])
+                    ok = True
+                    for (e1, e2, el) in loc:
+                        sixj_val = G.sixj(t, y[e1], x[e1], x[el], x[e2], y[e2])
+                        if sixj_val == 0:
+                            ok = False
+                            break
+                        if tv_normalisation:
+                            term *= G.tet_phase(t, y[e1], x[e1], x[el], x[e2], y[e2]) * sixj_val
+                        else:
+                            term *= sixj_val
+                    if ok:
+                        tot += term
+
+                w = 1.0 + 0j
+                for e in inc:
+                    if tv_normalisation:
+                        w *= G.edge_weight(x[e]) * G.edge_weight(y[e])
+                    else:
+                        w *= (dim_vals[x[e]] * dim_vals[y[e]]) ** 0.5
+
+                val = tot * w / D2
+                if abs(val.imag) > 1e-12:
+                    raise AssertionError(
+                        f"vertex_projectors: imaginary part {val.imag} too large at v={v}, i={i}, j={j}"
+                    )
+                valr = val.real
+                if valr != 0.0:
+                    rows.append(i)
+                    cols.append(j)
+                    vals.append(valr)
+
+        Ps.append(sps.csr_matrix((vals, (rows, cols)), shape=(N, N)))
+    return Ps
 
 
 def hamiltonian_min(k: int):
@@ -150,4 +228,12 @@ def hamiltonian_min(k: int):
 
 def hamiltonian_local(T, k: int, basis=None):
     """scipy.sparse.csr_matrix H_loc = sum_v (I - P_v)."""
-    raise NotImplementedError("S-008")
+    if basis is None:
+        basis = admissible_basis(T, k)
+    Ps = vertex_projectors(T, k, basis=basis)
+    N = len(basis)
+    I = sps.identity(N, format="csr")
+    H = sps.csr_matrix((N, N))
+    for P in Ps:
+        H = H + (I - P)
+    return H.tocsr()
