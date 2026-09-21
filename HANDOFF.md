@@ -9,7 +9,7 @@ Active profiles: software, math, computational, publication (`math.exploration =
 1. This file. 2. plan/PROFILE.md. 3. plan/PLAN.md (steps S-001…S-019). 4. plan/DECISIONS.md (D-001…D-026). 5. plan/GATES.md. 6. math/NOTATION.md, math/STATEMENTS.md, math/EXPLORATION.md. 7. plan/ENVIRONMENT.md. 8. plan/ASSUMPTIONS.md. 9. figures/SPEC.md, manuscript/OUTLINE.md, manuscript/CHECKLIST.md. 10. research/ (claims.json, SOURCES.md, spikes/ — reference code for D-003/D-004). 11. plan/TRACEABILITY.md. 12. premortem/RISK_REGISTER.md.
 
 ## Environment setup
-Run the literal commands in plan/ENVIRONMENT.md ("Setup commands" and "Legacy inputs"). Required env vars (never write them to files): `GITHUB_TOKEN_QG`, `ZENODO_SANDBOX_TOKEN` (S-017), `ZENODO_TOKEN` (read-only GETs in S-010 and S-017; write actions only in S-019 after G-002). Push without putting the token on any command line (D-024; git ≥ 2.31; `printf` is a shell builtin so the token never appears in a process argv):
+Run the literal commands in plan/ENVIRONMENT.md ("Setup commands" and "Legacy inputs"). Secrets are exported only inside the commands that need them (e.g. `ZENODO_TOKEN=… python scripts/zenodo_publish.py …`), never for the whole session (R-061). Required env vars (never write them to files): `GATE_APPROVER_LOGIN` (the human's GitHub login; not secret), `GITHUB_TOKEN_QG`, `ZENODO_SANDBOX_TOKEN` (S-017), `ZENODO_TOKEN` (read-only GETs in S-010 and S-017; write actions only in S-019 after G-002). Push without putting the token on any command line (D-024; git ≥ 2.31; `printf` is a shell builtin so the token never appears in a process argv):
 ```bash
 export GIT_AUTH_HEADER="Authorization: Basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN_QG" | base64 -w0)"
 git --config-env=http.https://github.com/.extraheader=GIT_AUTH_HEADER -c credential.helper= push -u origin impl-tv-remediation
@@ -26,7 +26,7 @@ Fallback if that is rejected: `GIT_ASKPASS=$PWD/tools/git_askpass.sh git -c cred
 S-001 setup → S-002 citation locators → S-003 qgroup → S-004 lattice → S-005 spectrum+legacy → S-006 cylinder projector → S-007 provenance+CLI → S-008 tent projectors → S-009 production runs → S-010 k=16 addendum audit → S-011 exploration X-001 → **S-012 gate G-001** → S-013 figures → S-014 manuscript → S-015 packaging → S-016 final verification + referee simulation → S-017 Zenodo sandbox dry run → **S-018 gate G-002** → S-019 external actions.
 
 ## Commit attribution
-End every commit message with this line (verbatim):
+End every commit message with this line (verbatim), followed by any attribution lines your execution environment mandates (if those name a different model, keep both; decide this once at S-001 and log it in DEVIATIONS.md):
 ```
 Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
 ```

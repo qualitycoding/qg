@@ -7,7 +7,9 @@ class Triangulation:
     name: str
     n_vertices: int
     edges: tuple            # tuple of (edge_id, tail_vertex, head_vertex); edge_id == index
-    triangles: tuple        # tuple of (p, q, r, e_pq, e_qr, e_pr) with local order p<q<r (Delta-complex)
+    triangles: tuple        # tuple of (p, q, r, e_pq, e_qr, e_pr): vertex ids in the triangle's local slot order 0,1,2
+                            # (Delta-complex; ids may coincide, e.g. all 0 on T_min and on torus_lattice(1,1)); e_pq joins slots 0-1,
+                            # e_qr slots 1-2, e_pr slots 0-2 (edge ids distinguish coincident loop edges)
     @property
     def n_edges(self) -> int: return len(self.edges)
     @property

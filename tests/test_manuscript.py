@@ -44,7 +44,7 @@ def test_T083_dois_resolve():
         m = re.search(r"doi\s*=\s*[{\"]([^}\"]+)[}\"]", e, flags=re.I)
         if not m: continue
         d = m.group(1)
-        t = re.search(r"title\s*=\s*[{\"](.+?)[}\"],?\s*\n", e, flags=re.I | re.S)
+        t = re.search(r"(?<![a-z])title\s*=\s*[{\"](.+?)[}\"],?\s*\n", e, flags=re.I | re.S)
         assert t, d
         url = ("https://api.datacite.org/dois/" if d.startswith(("10.5281/", "10.48550/")) else "https://api.crossref.org/works/") + d
         data = _json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "tvtorus-doi-check (mailto:none)"}), timeout=60).read())
@@ -70,7 +70,7 @@ def test_T085_no_hand_typed_numbers_in_results():
     assert re.findall(r"%BEGIN-RESULTS(.*?)%END-RESULTS", tex, flags=re.S)
     b = re.sub(r"\\begin\{legacyquote\}.*?\\end\{legacyquote\}", "", tex, flags=re.S)
     b = re.sub(r"(?<!\\)%.*", "", b)
-    b = re.sub(r"\\(ref|label|cite|eqref|includegraphics|input|url|href|hypersetup|documentclass|usepackage|geometry)(\[[^\]]*\])?\{[^}]*\}", "", b)
+    b = re.sub(r"\\(ref|label|cite|citep|citet|eqref|includegraphics|input|url|href|hypersetup|documentclass|usepackage|geometry)(\[[^\]]*\])?\{[^}]*\}", "", b)
     b = re.sub(r"10\.\d{4,9}/\S+", "", b)
     b = re.sub(r"CC[- ]BY[- ]4\.0", "", b)
     b = re.sub(r"\\texttt\{[^}]*\}", "", b)          # code identifiers, versions, commit hashes shown verbatim

@@ -69,3 +69,18 @@ Severity per Global Rule 4. "Res." = residual severity after the mitigation appl
 | R-051 | S-019 diff would flag legitimate paths | Misinterpretation | Medium | med | S-019 | Explicit allowed-path list (r3) | Low |
 | R-052 | X-001 [2,3,2] memory/time | Compute | Medium | med | S-011 | `ulimit`, `timeout 10h`, timed wrapper, resume-once rule (r3) | Low |
 | R-053 | v1 paper inside legacy.bundle | Venue | Low | high | S-015 | README states it (r3) | Low |
+
+## Round 4 (agent ab8b56cc; cold-read a17b181c)
+| ID | Risk | Lens | Sev | Lik | Root cause / trace | Mitigation (where) | Res. |
+|---|---|---|---|---|---|---|---|
+| R-054 | Implementer's own comments satisfy the approver check (token owned by approver) | Security/integrity | High | med | GATES, A-019 | S-001 step 5c compares token owner with approver; if equal only in-session responses count; implementer never comments on GATE issues; comment must post-date gate commit and equal an allowed response (r4) | Low |
+| R-055 | Two-step Zenodo release unrehearsed; public GitHub release before Zenodo success | Publication ops | High | low-med | S-017, S-019 | S-017 rehearses the exact S-019 sequence on sandbox incl. DOI-equality and description edit; draft id persisted; GitHub release created as draft and published only after Zenodo DOI equality check; Done-when includes DOI equality (r4) | Low |
+| R-056 | Frozen SPEC caption wording tripped T-090 | Frozen spec | Medium | high | SPEC F-001 | Caption reworded "for each k = 3, …, 12"; D-023 approved-wording rule (r4) | Low |
+| R-057 | `_commit.txt` added under src after S-009 triggers D-025 rerun | Budget | Medium | med | S-015 | Created during planning; exempted in D-025 (r4) | Low |
+| R-058 | Archive T-061 scans non-.venv environments | Reproducibility | Medium | med | T-061 | README/Makefile `venv` target mandates `.venv` (r4) | Low |
+| R-059 | Post-referee edits leave stale zip/PDF | Release | Medium | med | S-016 | Re-run S-015 step 2 and S-016 1b/2 after edits (r4) | Low |
+| R-060 | Timeout/OOM loses completed steps | Operations | Medium | med | D-009 | Partial file rewritten after every step (r4) | Low |
+| R-061 | Secrets exported for whole session | Security | Medium | med | HANDOFF | Per-command export rule (HANDOFF, A-019) (r4) | Low |
+| R-062 | Version label wrong if the addendum is a version of the same concept | Venue | Low | low | S-010 | Full version list recorded (r4) | Low |
+| R-063 | Missing concept-DOI fallback; T-083 booktitle match; `\citep` in T-085 | Publication | Low | low | D-015, T-083, T-085 | Fallback text; `(?<![a-z])title`; citep/citet stripped (r4) | Low |
+| R-064 | Cold-read: approver env var undocumented; degenerate triangle ids; attribution; missing dirs; full-lock drift | Misinterpretation | Medium | med | HANDOFF, lattice.py, D-014 | HANDOFF env list and S-012/S-018 inputs; docstring clarified; attribution rule; release/ and research/reviews/ .gitkeep; S-001 step 5b full-lock check (r4) | Low |
