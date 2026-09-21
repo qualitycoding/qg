@@ -12,10 +12,10 @@
   "software.deploys": false
  },
  "phase": "2A",
- "subphase": "2A.4-r1",
+ "subphase": "2A.4-r3",
  "research_round": 3,
  "exploration_round": 0,
- "proof_review_round": 1,
+ "proof_review_round": 3,
  "premortem_round": 0,
  "completed": [
   "0.1",
@@ -29,7 +29,8 @@
   "2A.1",
   "2A.2",
   "2A.3",
-  "2A.0"
+  "2A.0",
+  "2A.4"
  ],
  "pending": [
   "2A",
@@ -52,15 +53,17 @@
   ".gitignore": "7b6ce18f53971dcd11ff8f2cfd3b18b1e01f53ec6bdf5549526e969e489d37bd",
   "math/EXPLORATION.md": "7cce97d018bd25d3f5a7339a5fbc60a4bd8a084184f6d5993963ea00531a1c4e",
   "math/NOTATION.md": "d4c46f6e2c3850398e5d528c9f35e4cabe1c37392f2e33786ce2b3e91051e8fa",
-  "math/STATEMENTS.md": "e905229016201626d71243c33242af97f1fb024aea3cb2aa7734473391b8b9f2",
-  "math/proofs/M-001.md": "511cc4c28fa939696e05f2ab370fe5ac252e22b7cc94a17f6c36a164e8b019a4",
-  "math/proofs/M-002.md": "6e9a26539d46aadfaedfb2896163985d729d908ce0f0d8e8c95351544397f8d2",
+  "math/STATEMENTS.md": "b09d8d51d670d1226317264d3e39327a2dc006760dbe2512c071cd364730da30",
+  "math/proofs/M-001.md": "c232eb4c2d0782900e6cddb2f6aa006bde11043f381e277c8e2ab1e7dc4553e0",
+  "math/proofs/M-002.md": "53121893df3117150d2eb7a15b8cfb4ed4a4a4e5daa8729966b6f23b3140faea",
   "math/proofs/M-003.md": "a03a0ae89141d35d71dc90b0b07f161d8fa07d856ca5f0307d2b57cc3ae3e294",
-  "math/proofs/M-009.md": "35e821b6f3c316e2155d574060ed71a762c1c85e5e2049e6f588251393aa7265",
+  "math/proofs/M-009.md": "91bd29b381ead5f595297f0e4f94b21fdbb4f9d5f5bb449f18a8859c8092111d",
   "math/reviews/M-001-r1.md": "5408fe80a1ba0b1b56b032becbf7dc3299ec6948236a1703d781393aec8bea9c",
   "math/reviews/M-002-r1.md": "8dc478ade4fbc000ef52d54e8cb4df10ae40b63156c97f3bd79d1579f3cf53f8",
   "math/reviews/M-003-r1.md": "e8dcfe50498e55a67dd92060ea2d773a0cf184fce55948c007851fdeb4c9b3e7",
   "math/reviews/M-009-r1.md": "99697b07f9dcd25145c0428b935f8d15fa3065768ae954dbce5388c9f319d851",
+  "math/reviews/M-00x-r2.md": "e8b1ff27caea9f41edcb6fffefeabd14cf79a9c2259f181c0677955fd5c2c2d2",
+  "math/reviews/M-00x-r3.md": "ab683b057f664c4b179096b2b7ecc2b8b249f9e8f57ef56041e0db9a793f24e8",
   "plan/ASSUMPTIONS.md": "ea62615045fea31793a4205da3be0bc33cf9ef8e69e37ae6f96e9b3d4f493081",
   "plan/ENVIRONMENT.md": "f3837f3dfe635eb503b0420dfd598431307a7ed00451c0081c97199e2b101570",
   "plan/PROFILE.md": "e297cdc439a145b918cfc1673fe09586fc128839c3779d0530bee144c272ea39",
@@ -94,7 +97,7 @@
   "Fable (Mythos) orchestrator role performed by the planning model claude-opus-5 (Fable not used for subagents to conserve budget; Opus used for all Fable/Opus roles)"
  ],
  "open_items": [],
- "updated_at": "2026-09-21T17:25:25Z",
+ "updated_at": "2026-09-21T17:28:01Z",
  "environment": {
   "subagents": true,
   "tiers": [
