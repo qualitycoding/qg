@@ -280,7 +280,7 @@ Commit attribution: see HANDOFF.md "Commit attribution" (D-014).
 - Checkpoint: page count, test summary.
 - On failure: > 20 pages → D-018; chktex warnings → fix source; undefined refs → fix.
 - Gate: none
-- Relevant decisions/claims: D-015, D-018, A-006, A-007, A-016
+- Relevant decisions/claims: D-015, D-018, D-023, A-006, A-007, A-016
 
 ### S-015 Repository packaging
 - Tier: Sonnet

@@ -12,7 +12,7 @@
   "software.deploys": false
  },
  "phase": "3",
- "subphase": "3.6-pass4",
+ "subphase": "3.6-pass5",
  "research_round": 3,
  "exploration_round": 0,
  "proof_review_round": 3,
@@ -43,10 +43,11 @@
   "3.6-pass1",
   "3.6-pass2",
   "3.6-pass3",
-  "3.6-pass4"
+  "3.6-pass4",
+  "3.6-pass5",
+  "3.6"
  ],
  "pending": [
-  "3",
   "4",
   "5"
  ],
@@ -59,7 +60,7 @@
  ],
  "artifacts": {
   ".gitignore": "499dd0c7e508a9234692c87a61419fc6b42b06f952e81a2e47a5aae6d5a68413",
-  "HANDOFF.md": "d065a6b5f0b89713d8b3856513e462309f11afcf0f80382c1067277c599b84bb",
+  "HANDOFF.md": "99606cff995adb9466fdd35fedec0d7b4fc9ecd1e3d46978e925db1c9dbdaca3",
   "LICENSE": "95a0987757cca1ae72074426142f94d2b5d5a4791340c2552ab565fcf608f535",
   "configs/counts.json": "66c596ab039cfebb6f34debca87d6fd5110f92c11e6a435328af263471cf605f",
   "configs/explore_x001.json": "d2b76852cf55e25e150cf1296b9cd1391fcb310b1cc698f2974f22b13744b23b",
@@ -89,7 +90,7 @@
   "plan/DECISIONS.md": "b0a1cfbe6184407ad41fd41ec932f6909e3844bc078b1534a113736245373bee",
   "plan/ENVIRONMENT.md": "c1a11ed56c2adbfc2342b912111d1cba9c0eec706fd67925a1092ee29952e574",
   "plan/GATES.md": "71ab57d0f4b61a5af0d1e74275786e90b6c7f1be779f0aeeb1692719fa07e566",
-  "plan/PLAN.md": "773c3a82c754cdf2152c1f946aeb2ad994b4d66b17a9d996382595696cd81d29",
+  "plan/PLAN.md": "e87363b6305aa579aa6f77202397b730d9312020100ee70c65b84749f2029a39",
   "plan/PROFILE.md": "e297cdc439a145b918cfc1673fe09586fc128839c3779d0530bee144c272ea39",
   "plan/TRACEABILITY.md": "cda06f49a09be80020ec3192e7e0e81fa8dc50c9a4356a8fee4f6ad3eafc3c2c",
   "pyproject.toml": "89480f5eb1358830b979078ea8cc00ed554df2709fd01ffcd3cf356e88df8a36",
@@ -154,8 +155,10 @@
  "tier_substitutions": [
   "Fable (Mythos) orchestrator role performed by the planning model claude-opus-5 (Fable not used for subagents to conserve budget; Opus used for all Fable/Opus roles)"
  ],
- "open_items": [],
- "updated_at": "2026-09-21T18:32:04Z",
+ "open_items": [
+  "cold-read: 5 passes run; pass 5 left one minor item, resolved by amendment (HANDOFF D-range, S-014 D-023 reference)"
+ ],
+ "updated_at": "2026-09-21T18:36:56Z",
  "environment": {
   "subagents": true,
   "tiers": [

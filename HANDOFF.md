@@ -6,7 +6,7 @@ Correct the Zenodo record 10.5281/zenodo.20395773 ("Spectral gap of the Hamilton
 Active profiles: software, math, computational, publication (`math.exploration = true`, `software.deploys = false`) — plan/PROFILE.md.
 
 ## Reading order
-1. This file. 2. plan/PROFILE.md. 3. plan/PLAN.md (steps S-001…S-019). 4. plan/DECISIONS.md (D-001…D-022). 5. plan/GATES.md. 6. math/NOTATION.md, math/STATEMENTS.md, math/EXPLORATION.md. 7. plan/ENVIRONMENT.md. 8. plan/ASSUMPTIONS.md. 9. figures/SPEC.md, manuscript/OUTLINE.md, manuscript/CHECKLIST.md. 10. research/ (claims.json, SOURCES.md, spikes/ — reference code for D-003/D-004). 11. plan/TRACEABILITY.md. 12. premortem/RISK_REGISTER.md.
+1. This file. 2. plan/PROFILE.md. 3. plan/PLAN.md (steps S-001…S-019). 4. plan/DECISIONS.md (D-001…D-023). 5. plan/GATES.md. 6. math/NOTATION.md, math/STATEMENTS.md, math/EXPLORATION.md. 7. plan/ENVIRONMENT.md. 8. plan/ASSUMPTIONS.md. 9. figures/SPEC.md, manuscript/OUTLINE.md, manuscript/CHECKLIST.md. 10. research/ (claims.json, SOURCES.md, spikes/ — reference code for D-003/D-004). 11. plan/TRACEABILITY.md. 12. premortem/RISK_REGISTER.md.
 
 ## Environment setup
 Run the literal commands in plan/ENVIRONMENT.md ("Setup commands" and "Legacy inputs"). Required env vars (never write them to files): `GITHUB_TOKEN_QG`, `ZENODO_SANDBOX_TOKEN` (S-017), `ZENODO_TOKEN` (S-019 only). Push with a credential built at call time, e.g.
