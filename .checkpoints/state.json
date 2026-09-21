@@ -12,7 +12,7 @@
   "software.deploys": false
  },
  "phase": "4",
- "subphase": "4-r1",
+ "subphase": "4-r1b",
  "research_round": 3,
  "exploration_round": 0,
  "proof_review_round": 3,
@@ -46,7 +46,8 @@
   "3.6-pass4",
   "3.6-pass5",
   "3.6",
-  "4-r1"
+  "4-r1",
+  "4-r1b"
  ],
  "pending": [
   "4",
@@ -61,7 +62,7 @@
  ],
  "artifacts": {
   ".gitignore": "499dd0c7e508a9234692c87a61419fc6b42b06f952e81a2e47a5aae6d5a68413",
-  "HANDOFF.md": "0a50e9e5b79e2ec6fa6c7a7c41d644075e5593198c9feb64a82fb9cf3a0e647e",
+  "HANDOFF.md": "bbccca471710462825d76755b14281a2d7799bed12656a32c01435e5a2ae754d",
   "LICENSE": "95a0987757cca1ae72074426142f94d2b5d5a4791340c2552ab565fcf608f535",
   "configs/counts.json": "66c596ab039cfebb6f34debca87d6fd5110f92c11e6a435328af263471cf605f",
   "configs/explore_x001.json": "d2b76852cf55e25e150cf1296b9cd1391fcb310b1cc698f2974f22b13744b23b",
@@ -88,8 +89,8 @@
   "math/reviews/M-00x-r2.md": "e8b1ff27caea9f41edcb6fffefeabd14cf79a9c2259f181c0677955fd5c2c2d2",
   "math/reviews/M-00x-r3.md": "ab683b057f664c4b179096b2b7ecc2b8b249f9e8f57ef56041e0db9a793f24e8",
   "plan/ASSUMPTIONS.md": "05617e733fe70f267ea06f76e168b86030cb31aaa3e054c0b5861aa05a1d1c39",
-  "plan/DECISIONS.md": "b12b7e381310cc2d9bc34c754aa2e69a9242ff696d86935cabbb9cc3fd9ee95b",
-  "plan/ENVIRONMENT.md": "e97df6979c2c3dd8e9273132cca0852fdd8aa26dd08a31cf00978dd98777abb1",
+  "plan/DECISIONS.md": "0dd5a249fe708823a3bc32fac1100fd2e120dea64a9420e1ce0bed55dd539e39",
+  "plan/ENVIRONMENT.md": "ea2e6d1b6f7724f8aa819c9bc1fb251e76f18438986e934c3687993a86d10f64",
   "plan/GATES.md": "b712c428575489e5b2ecd2f52dbe77d46fb94792d24f98d13b471cb94073cef7",
   "plan/PLAN.md": "e3301634d330164b0f3cece11e80bd9a5b898b4492545fcb2142442378258972",
   "plan/PROFILE.md": "e297cdc439a145b918cfc1673fe09586fc128839c3779d0530bee144c272ea39",
@@ -163,7 +164,7 @@
  "open_items": [
   "cold-read: 5 passes run; pass 5 left one minor item, resolved by amendment (HANDOFF D-range, S-014 D-023 reference)"
  ],
- "updated_at": "2026-09-21T18:50:40Z",
+ "updated_at": "2026-09-21T18:51:10Z",
  "environment": {
   "subagents": true,
   "tiers": [

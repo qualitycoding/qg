@@ -19,8 +19,9 @@ Full transitive freeze: `requirements.full.lock` (44 lines, sha256 `c80431ba6dfd
 
 ## Setup commands (literal; verified)
 ```bash
-GIT_ASKPASS=/dev/null git clone https://github.com/qualitycoding/qg.git qg 2>/dev/null || { printf '#!/bin/sh\ncase "$1" in *sername*) echo x-access-token;; *) printf "%%s\\n" "$GITHUB_TOKEN_QG";; esac\n' > /tmp/askpass.sh; chmod +x /tmp/askpass.sh; GIT_ASKPASS=/tmp/askpass.sh git -c credential.helper= clone https://github.com/qualitycoding/qg.git qg; }
-cd qg   # works whether the repo is public or private; token never on the command line (D-024)
+export GIT_AUTH_HEADER="Authorization: Basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN_QG" | base64 -w0)"
+git --config-env=http.https://github.com/.extraheader=GIT_AUTH_HEADER -c credential.helper= clone https://github.com/qualitycoding/qg.git qg
+cd qg   # works whether the repo is public or private; token never in a process argv (D-024)
 git checkout gen-20260921T161309Z-tv-spectral-gap-remediation
 git checkout -b impl-tv-remediation
 python3.11 -m venv .venv && source .venv/bin/activate
