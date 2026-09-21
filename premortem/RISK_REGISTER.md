@@ -84,3 +84,18 @@ Severity per Global Rule 4. "Res." = residual severity after the mitigation appl
 | R-062 | Version label wrong if the addendum is a version of the same concept | Venue | Low | low | S-010 | Full version list recorded (r4) | Low |
 | R-063 | Missing concept-DOI fallback; T-083 booktitle match; `\citep` in T-085 | Publication | Low | low | D-015, T-083, T-085 | Fallback text; `(?<![a-z])title`; citep/citet stripped (r4) | Low |
 | R-064 | Cold-read: approver env var undocumented; degenerate triangle ids; attribution; missing dirs; full-lock drift | Misinterpretation | Medium | med | HANDOFF, lattice.py, D-014 | HANDOFF env list and S-012/S-018 inputs; docstring clarified; attribution rule; release/ and research/reviews/ .gitkeep; S-001 step 5b full-lock check (r4) | Low |
+
+## Round 5 (agent abbcd1f4; cold-read af691fe8) — 0 Critical, 0 High
+| ID | Risk | Lens | Sev | Lik | Root cause / trace | Mitigation (where) | Res. |
+|---|---|---|---|---|---|---|---|
+| R-065 | Public default branch shows stubs after release | Presentation | Medium | high | A-013, S-019 | G-002 Q7 + S-019 step 5b sets default branch; manuscript links /tree/v0.1.0 (r5) | Low |
+| R-066 | S-001 5c put the token in curl argv | Security | Medium | certain | PLAN S-001 | `curl -H @-` from stdin; missing-login halt (r5) | Low |
+| R-067 | Human replies on issue silently ignored | Operations | Medium | high | GATES | Issue body states the valid channel; bot-token recommendation (r5) | Low |
+| R-068 | S-016 fresh-clone steps contradicted setup block | Misinterpretation | Medium | med | S-016 | Literal clone/checkout/venv commands (r5) | Low |
+| R-069 | Public tag before Zenodo success; T-085 multi-arg cites; F-001 caption boundary; `_commit.txt` missing from wheels; session-wide GIT_AUTH_HEADER | Misc | Low | low-med | S-019, S-014, SPEC, pyproject, HANDOFF | Tag created on draft publish; single-arg cites; caption states min |E|; package-data; unset after push (r5) | Low |
+| R-070 | Cold-read: archive built before packaging commit; LICENSE-text unspecified; sandbox create mode; gate SHA not recorded; 5c KeyError | Misinterpretation | Medium | med | S-015, S-017, S-012/S-018, S-001 | All amended (r5) | Low |
+
+## Residual accepted risks (need no further action; listed for the human)
+- R-007 (Medium): dependency audit will drift red over time; audit date recorded at G-002.
+- R-014 (Medium): identification of im P_T with the TV state space rests on cited gluing axioms; the mapping-class-group action is not computed (claim narrowed, D-026).
+- R-025 (Medium): organisation byline without a named person (human decision A-006; G-002 Q6 offers a change).

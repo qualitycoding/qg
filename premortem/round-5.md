@@ -1,0 +1,3 @@
+# Pre-mortem round 5 (final) — fresh Opus analyst (agent abbcd1f4), 2026-09-21 (+ cold-read re-run, agent af691fe8)
+All round-4 mitigations verified as landed (R-061 partial → strengthened). **New Critical: 0. New High: 0.** Frozen manifest OK; frozen tests mutually consistent and satisfiable (spot-checked counts 5600/288000/455/42065, T_min vs torus_lattice(1,1), gap definition, M-009 sign, T-095 cases).
+Mediums R-065..R-068 and Lows; cold-read: S-015 commit-before-archive order, LICENSE-text content, sandbox create mode, gate issue/commit SHA recording, S-001 5c error handling. All amended in commit "checkpoint: 4-r5". Loop terminated: a round found 0 Critical and 0 High (Phase 4.5).

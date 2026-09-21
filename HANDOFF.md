@@ -13,6 +13,7 @@ Run the literal commands in plan/ENVIRONMENT.md ("Setup commands" and "Legacy in
 ```bash
 export GIT_AUTH_HEADER="Authorization: Basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN_QG" | base64 -w0)"
 git --config-env=http.https://github.com/.extraheader=GIT_AUTH_HEADER -c credential.helper= push -u origin impl-tv-remediation
+unset GIT_AUTH_HEADER   # keep the header only for the duration of the git call (R-061)
 ```
 Fallback if that is rejected: `GIT_ASKPASS=$PWD/tools/git_askpass.sh git -c credential.helper= push -u origin impl-tv-remediation`. Never use `set -x`; run T-061 and `python tools/scan_env_secrets.py` before every push (D-024).
 

@@ -12,11 +12,11 @@
   "software.deploys": false
  },
  "phase": "4",
- "subphase": "4-r4",
+ "subphase": "4-r5",
  "research_round": 3,
  "exploration_round": 0,
  "proof_review_round": 3,
- "premortem_round": 4,
+ "premortem_round": 5,
  "completed": [
   "0.1",
   "0.2",
@@ -50,10 +50,11 @@
   "4-r1b",
   "4-r2",
   "4-r3",
-  "4-r4"
+  "4-r4",
+  "4-r5",
+  "4"
  ],
  "pending": [
-  "4",
   "5"
  ],
  "not_applicable": [
@@ -66,7 +67,7 @@
  "artifacts": {
   ".gitattributes": "bd98af756e1c13863660dd8c9508e94d381a34fae9f7fce8ad2e9e973db15913",
   ".gitignore": "499dd0c7e508a9234692c87a61419fc6b42b06f952e81a2e47a5aae6d5a68413",
-  "HANDOFF.md": "f9e73cdf68a8237bace1be7793b1820b6a7376cb3d39a6df25c1c6f76fb6ce55",
+  "HANDOFF.md": "d2fbdc2b741e747546ffa7d671f0acc79e0794bdfb9608a3d787e4fbd102ffa8",
   "LICENSE": "95a0987757cca1ae72074426142f94d2b5d5a4791340c2552ab565fcf608f535",
   "configs/counts.json": "66c596ab039cfebb6f34debca87d6fd5110f92c11e6a435328af263471cf605f",
   "configs/explore_x001.json": "d2b76852cf55e25e150cf1296b9cd1391fcb310b1cc698f2974f22b13744b23b",
@@ -75,7 +76,7 @@
   "configs/lattice_tents_optional.json": "8e7e8ad335d15195ef8ba0d9dce7e005d1c77c8b66221c69eb74e2d06a067882",
   "configs/legacy.json": "6a7d455da863781e2568816f9e1344afda6f3dd89848d4c3ab08b269600cdf48",
   "configs/minimal_k2_12.json": "3fb2f74e098935199757468cdc57125a816501ea51b707e951e12bfe172f4e1a",
-  "figures/SPEC.md": "dcb0132d8c7eb92398fa1b69d9d2fa0f4c7ae7c409c495a9922461149e626c41",
+  "figures/SPEC.md": "86640731d7bafa4c6b2c56ddc74046150c52666fbfdf04f1e7db384736b064db",
   "manuscript/CHECKLIST.md": "aa1ea6356c0a951b2af9f100740ba536ec79f7a30523eb53dce1dc1498d1cb70",
   "manuscript/OUTLINE.md": "860ddc455ca0227a6dd15f81adb5ae729ec158d3a6e1b245717e794cdc4bc810",
   "manuscript/template/README.md": "b70da56983ccef50e3075783c32fe8a22d8bb5117ddc12dbf8d9028670d4401e",
@@ -95,16 +96,17 @@
   "plan/ASSUMPTIONS.md": "34a457e3e1b8649d36c1ae576a600b1ec258ae8d82339b2fd741a55ee79777a7",
   "plan/DECISIONS.md": "bb8969dc66cc1aa15c0209e9475cf5200529cfe515d09127e24fed8bb5c66006",
   "plan/ENVIRONMENT.md": "b151a14a6f92baa8c5745fd89a36fb31108fc8c21457c959aed97151e6e3a3ac",
-  "plan/GATES.md": "c0b8e6226ac76d4ab3f7334e80b3469f4bdbe291ead4fbc62f39c7489f3deb41",
-  "plan/PLAN.md": "1a3be58a2898b56b0b6c95059adbc3309119782b0a9eddd5f22c815607b88bc6",
+  "plan/GATES.md": "e15c135b9fb3ae45b1c477e3096ec623c732fc606c060f18305565432e5dfbf1",
+  "plan/PLAN.md": "73c84ad103a299094f93f596b8dc96bee5694015b9508f6348e6e6bf21b2b22e",
   "plan/PROFILE.md": "e297cdc439a145b918cfc1673fe09586fc128839c3779d0530bee144c272ea39",
   "plan/TRACEABILITY.md": "cda06f49a09be80020ec3192e7e0e81fa8dc50c9a4356a8fee4f6ad3eafc3c2c",
-  "premortem/RISK_REGISTER.md": "1c7e8c2b6ae58665c1cd99a5098cc7e59f0e016df90f70cf9a25fd7f4049785a",
+  "premortem/RISK_REGISTER.md": "90b11a919c6dc96bf6041203494b4e59fb87e11b5942195cedfa1bbf64b74262",
   "premortem/round-1.md": "a80ba2f40f619cf14bcad9507192a9a30680eadd883c56209c9cc591ccb97b37",
   "premortem/round-2.md": "65210419282f3c95de3a48ccca31a0ed54ac0ba8652916c6944b3aa126fdf6fa",
   "premortem/round-3.md": "234f8c2114d90b65480e6ff7bb75ae98b0b132a8d2e26d6302a0da5113978cbc",
   "premortem/round-4.md": "a2d424461cdd4b3475f66cf48f0ba1839037c3910e541afd112ee4a30fb30d4a",
-  "pyproject.toml": "b694e4cbd9ed5e32307b12bc73d0f67ef4bb1f0f867e0969d62408da8dace7bd",
+  "premortem/round-5.md": "408c055c6f7c7a724352892cffb10be5e856d15634e968cef9141cfc349171cf",
+  "pyproject.toml": "936411c03a9fc93f81e50bbb0fa92f365095bdd2c4f7965a2a26f96920edf3b0",
   "release/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "requirements.full.lock": "c80431ba6dfd8a17d950f7c2b5e806508bfdc28f6ba410adf8488bcb16e0dfbb",
   "requirements.lock": "1c3345d4b8701d1b5b4fba788ba65a00f94cd7bbe6f9d1184ddc6841d143175f",
@@ -147,12 +149,12 @@
   "src/tvtorus/provenance.py": "8a537aded0ba06f9c764bf03db762224decc77d9f13f9d5f5e85f04b9a1d5671",
   "src/tvtorus/qgroup.py": "a3539911e33bcae1a42ef1cac12ad945173150cf922395617175d34c36aa4984",
   "src/tvtorus/spectrum.py": "6b183eb656c8fa2f5c599e3c30c7f4a766180e0d271137b81a452e7857153976",
-  "tests/FROZEN_MANIFEST.sha256": "302f9a82cbc5846357ced0c748093e6fade97faff56633a63fd72bae4deec4f1",
+  "tests/FROZEN_MANIFEST.sha256": "b291ad0e46c595c54977f62a8eeabffc7ef00e7991783b7a78f47162e9463e4d",
   "tests/conftest.py": "f4215b87cb26db12049765dec0f13e85c20de37ae1d2ab54940ec33c1d25a9b3",
   "tests/fixtures/legacy_6j_table_k4.json": "a7e12e3c45893e7065c211404f230f6a332769966fa6f1e02da880cc41a85a45",
   "tests/fixtures/legacy_figure_4_stdout.txt": "a34d0e11f2eb9934de0628b72743467e877bbd367d9fa66ed5a9c2dd6212dbda",
   "tests/fixtures/legacy_published.json": "6c5dca6ec535e1222f655b7082d2680ea7682133a102c3d42dae217228b89720",
-  "tests/red_phase_report.txt": "4523e748ad33f73500016f91e8dbf588f2ccaf1ed5991471122000be1ad3e551",
+  "tests/red_phase_report.txt": "621937aafa2931251cdce271a4f0858aa38643e110e51ee0d94ca77f07f77ab7",
   "tests/test_exploration.py": "ebee261431174d4e79ef6319668fc266c8d6f5740fddb3215a14ba95032cc894",
   "tests/test_figures.py": "fb2eb970df2e813250d7f9cb9d4497c06ac22ebf7bf400c0bd912890ddee4a21",
   "tests/test_lattice.py": "f06c2ae206b31e5649f194dec2defdb5a3c95915831e47b7e733ab4b6b90ec8c",
@@ -175,7 +177,7 @@
  "open_items": [
   "cold-read: 5 passes run; pass 5 left one minor item, resolved by amendment (HANDOFF D-range, S-014 D-023 reference)"
  ],
- "updated_at": "2026-09-21T19:17:29Z",
+ "updated_at": "2026-09-21T19:23:04Z",
  "environment": {
   "subagents": true,
   "tiers": [
