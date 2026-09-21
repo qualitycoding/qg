@@ -1,19 +1,152 @@
 """TV projectors (D-003 staircase cylinder; D-004 TV-normalised tents) and Hamiltonians."""
 from __future__ import annotations
 
+import itertools
+from functools import lru_cache
+
+import numpy as np
+
+from tvtorus.errors import ResourceLimitError
+from tvtorus.lattice import admissible_basis, minimal_torus
+from tvtorus.qgroup import SU2k
+
+_MINIMAL_TRIANGLES = ((0, 0, 0, 0, 1, 2), (0, 0, 0, 1, 0, 2))
+
+
+def _is_minimal(T) -> bool:
+    return T.n_vertices == 1 and T.triangles == _MINIMAL_TRIANGLES
+
+
+def _cylinder_minimal(k: int, basis, G: SU2k) -> np.ndarray:
+    """Vectorised staircase projector for T_min (D-003), following research/spikes/spike_minimal_vectorised.py:
+    per interior assignment (t, d_a, d_b, d_c) the amplitude factorises into an x-only vector, a y-only vector
+    and an (x_e01, y_e12)-indexed matrix per triangle; accumulate outer products with numpy."""
+    N = len(basis)
+    labels = list(range(k + 1))
+    dim_vals = np.array([G.dim(n) for n in labels])
+    D2 = G.total_dim_sq()
+
+    X = np.array(basis, dtype=int)  # columns are edges a=0, b=1, c=2
+    bw = np.sqrt(dim_vals[X[:, 0]] * dim_vals[X[:, 1]] * dim_vals[X[:, 2]])
+
+    tris_idx = [(0, 1, 2), (1, 0, 2)]  # (e01, e12, e02) for triangles U, L
+
+    P = np.zeros((N, N))
+    for t in labels:
+        for dd in itertools.product(labels, repeat=3):
+            weight = dim_vals[t] * dim_vals[dd[0]] * dim_vals[dd[1]] * dim_vals[dd[2]]
+            if weight == 0:
+                continue
+            U = np.ones(N)
+            Vv = np.ones(N)
+            M = np.ones((N, N))
+            nonzero = True
+            for (e01, e12, e02) in tris_idx:
+                D01, D12, D02 = dd[e01], dd[e12], dd[e02]
+                u_vec = np.array([G.sixj(int(x01), int(x12), int(x02), t, D02, D12) for x01, x12, x02 in X[:, [e01, e12, e02]]])
+                U = U * u_vec
+                v_vec = np.array([G.sixj(t, int(y01), D01, int(y12), D02, int(y02)) for y01, y12, y02 in X[:, [e01, e12, e02]]])
+                Vv = Vv * v_vec
+                if not (U.any() and Vv.any()):
+                    nonzero = False
+                    break
+                V2 = np.array([[G.sixj(x01, t, D01, y12, D02, D12) for y12 in labels] for x01 in labels])
+                M = M * V2[X[:, e01][:, None], X[:, e12][None, :]]
+            if nonzero and U.any() and Vv.any():
+                P += weight * (U[:, None] * M * Vv[None, :])
+    P *= np.outer(bw, bw) / D2
+    return P
+
+
+def _cylinder_general(T, k: int, basis, G: SU2k) -> np.ndarray:
+    """General staircase projector (D-003), following research/spikes/spike_staircase_cylinder_lattice.py:
+    a direct double loop over basis pairs (i<=j), summing over interior vertex labels t and edge labels delta,
+    with the three tetrahedra per triangle memoised. Used for small triangulations (T_min falls to the
+    vectorised path above; production-scale lattices use the sparse tent construction, D-006)."""
+    N = len(basis)
+    V = T.n_vertices
+    E = T.n_edges
+    labels = range(k + 1)
+    dim_vals = [G.dim(n) for n in range(k + 1)]
+    D2 = G.total_dim_sq()
+    D2V = D2 ** V
+
+    X = [tuple(int(v) for v in row) for row in basis]
+    bw = [float(np.sqrt(np.prod([dim_vals[e] for e in x]))) for x in X]
+
+    tris = T.triangles
+
+    @lru_cache(maxsize=None)
+    def prism(x01, x12, x02, y01, y12, y02, t0, t1, t2, d01, d12, d02):
+        a = G.sixj(x01, x12, x02, t2, d02, d12)
+        if a == 0:
+            return 0.0
+        b = G.sixj(x01, t1, d01, y12, d02, d12)
+        if b == 0:
+            return 0.0
+        c = G.sixj(t0, y01, d01, y12, d02, y02)
+        return a * b * c
+
+    interior_t = list(itertools.product(labels, repeat=V))
+    interior_d = list(itertools.product(labels, repeat=E))
+
+    P = np.zeros((N, N))
+    for i in range(N):
+        x = X[i]
+        for j in range(i, N):
+            y = X[j]
+            tot = 0.0
+            for t_assign in interior_t:
+                for d_assign in interior_d:
+                    amp = 1.0
+                    for (p, q, r, e_pq, e_qr, e_pr) in tris:
+                        val = prism(
+                            x[e_pq], x[e_qr], x[e_pr],
+                            y[e_pq], y[e_qr], y[e_pr],
+                            t_assign[p], t_assign[q], t_assign[r],
+                            d_assign[e_pq], d_assign[e_qr], d_assign[e_pr],
+                        )
+                        if val == 0.0:
+                            amp = 0.0
+                            break
+                        amp *= val
+                    if amp != 0.0:
+                        weight = 1.0
+                        for tv in t_assign:
+                            weight *= dim_vals[tv]
+                        for de in d_assign:
+                            weight *= dim_vals[de]
+                        tot += amp * weight
+            val = tot * bw[i] * bw[j] / D2V
+            P[i, j] = P[j, i] = val
+    return P
+
+
 def cylinder_projector(T, k: int, basis=None, max_dense_dim: int = 20000):
     """Dense real symmetric numpy array P_T = TV amplitude of the staircase triangulation of T x [0,1]
     in the basis admissible_basis(T,k) (or `basis`). Raises ResourceLimitError if len(basis) > max_dense_dim."""
-    raise NotImplementedError("S-006")
+    if basis is None:
+        basis = admissible_basis(T, k)
+    N = len(basis)
+    if N > max_dense_dim:
+        raise ResourceLimitError(f"basis size {N} exceeds max_dense_dim={max_dense_dim}")
+    G = SU2k(k)
+    if _is_minimal(T):
+        return _cylinder_minimal(k, basis, G)
+    return _cylinder_general(T, k, basis, G)
+
 
 def vertex_projectors(T, k: int, basis=None, tv_normalisation: bool = True) -> list:
     """List (indexed by vertex id) of scipy.sparse.csr_matrix P_v (tent amplitudes, D-004).
     tv_normalisation=False omits the i^{-2 sum j} tetra phase and uses positive weights (negative control; NOT a projector)."""
     raise NotImplementedError("S-008")
 
+
 def hamiltonian_min(k: int):
     """Dense H_min = I - cylinder_projector(minimal_torus(), k)."""
-    raise NotImplementedError("S-006")
+    P = np.asarray(cylinder_projector(minimal_torus(), k))
+    return np.eye(P.shape[0]) - P
+
 
 def hamiltonian_local(T, k: int, basis=None):
     """scipy.sparse.csr_matrix H_loc = sum_v (I - P_v)."""
