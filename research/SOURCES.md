@@ -39,7 +39,7 @@ Repository https://codeberg.org/ghsc-research/hamil-3-qg-pos-cosmo at commit `3d
 | generate_6j_symbols.py | fdc35ace3d8d3acfe68a6c3040a4cf4b841b6e117c33950763bf583550fc3fdb |
 | 6j_table_k4.json | a7e12e3c45893e7065c211404f230f6a332769966fa6f1e02da880cc41a85a45 |
 
-Note: the Zenodo `accompanying_files.tar.gz` could not be downloaded during planning (proxy 403). S-012 downloads it and records its hash.
+Note: the Zenodo `accompanying_files.tar.gz` could not be downloaded during planning (proxy 403). S-010 downloads it and records its hash.
 
 ## Spikes (Tier 1 empirical, this branch)
 `research/spikes/*.py` with outputs `*.out`: S-01 cylinder projector (one-vertex), S-02 naive tent (negative), S-03 staircase lattice, S-04 counting & 6j identities, S-05 legacy reproduction, S-06 TV-normalised tent (from R5 reviewer, re-run by planner), round-3 inline checks.

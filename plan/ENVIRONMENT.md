@@ -19,7 +19,7 @@ Full transitive freeze: `requirements.full.lock` (44 lines, sha256 `c80431ba6dfd
 
 ## Setup commands (literal; verified)
 ```bash
-git clone https://github.com/qualitycoding/qg.git && cd qg
+git -c "http.https://github.com/.extraheader=Authorization: Basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN_QG" | base64 -w0)" clone https://github.com/qualitycoding/qg.git && cd qg   # works whether the repo is public or private
 git checkout gen-20260921T161309Z-tv-spectral-gap-remediation
 git checkout -b impl-tv-remediation
 python3.11 -m venv .venv && source .venv/bin/activate
@@ -29,7 +29,7 @@ python -m pip install -e .            # installs src/tvtorus (pyproject.toml on 
 sudo apt-get install -y chktex        # if not present
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 sha256sum -c tests/FROZEN_MANIFEST.sha256
-python -m pytest -q -m "not slow"     # red phase: every test fails with NotImplementedError / AssertionError
+python -m pytest -q -m "not slow and not network"   # red phase: 128 failed, 1 passed (T-061) — tests/red_phase_report.txt
 ```
 Verification record (planning sandbox, 2026-09-21): fresh venv from `requirements.lock` installed and imported all packages; `pip-audit -r requirements.lock` → "No known vulnerabilities found"; `pip install -e .` succeeded; red-phase run recorded in tests/red_phase_report.txt; `apt-get install -y chktex` succeeded.
 

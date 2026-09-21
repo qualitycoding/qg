@@ -18,4 +18,4 @@ Multiplicities of H_loc levels depend on k and lattice, but they are combinatori
 By M-001/M-002 all gaps are integers; no power-law scaling can exist. Rejected.
 
 ## Exit
-X-001 is **converted into an implementer exploration step (S-010) followed by gate G-001**, with the Rule 8 result-pivot rule above. It can only ever be stated as a Conjecture/Observation (Rule 7), never as a theorem.
+X-001 is **converted into an implementer exploration step (S-011) followed by gate G-001**, with the Rule 8 result-pivot rule above. It can only ever be stated as a Conjecture/Observation (Rule 7), never as a theorem.

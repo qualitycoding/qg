@@ -5,7 +5,7 @@ At a gate the implementer halts, writes `GATE-<id>.md` at the repo root (committ
 ## G-001 — Headline results (after S-011, before figures/manuscript)
 - **Trigger:** S-012.
 - **Evidence bundle (`GATE-G-001.md`):**
-  1. Table from `results/minimal_k2_12.json`: k, N, ker_dim, levels, max idem/sym error (via `python scripts/make_values.py --gate-table`).
+  1. Tables printed by `python scripts/make_values.py --gate-table` (script created in S-009): minimal k, N, ker_dim, levels, max idem/sym error; lattice cases; legacy summary; counts.
   2. Tables from `results/lattice_staircase.json`, `results/lattice_tents.json` (and optional-case status per D-006).
   3. `results/legacy.json` summary: min eigenvalue per k, E5(k=4) vs Table I, fits.
   4. `results/counts.json`.
@@ -19,7 +19,7 @@ At a gate the implementer halts, writes `GATE-<id>.md` at the repo root (committ
 
 ## G-002 — External / irreversible actions (after S-017)
 - **Trigger:** S-018.
-- **Evidence bundle (`GATE-G-002.md`):** built PDF (`manuscript/build/main.pdf`) and its sha256; full test-suite log incl. `slow` and `network`; `sha256sum -c tests/FROZEN_MANIFEST.sha256` output; secret scan; reproducibility-package zip path + sha256 + file list; Zenodo **sandbox** record URL and the exact metadata JSON to be sent to production; proposed GitHub release notes; Codeberg mirror instructions for the human; AI-use statement text; withdrawal wording (Abstract + §4 first paragraph).
+- **Evidence bundle (`GATE-G-002.md`):** built PDF (`manuscript/build/main.pdf`) and its sha256; full test-suite log incl. `slow` and `network`; `sha256sum -c tests/FROZEN_MANIFEST.sha256` output; secret scan; reproducibility-package zip path + sha256 + file list; Zenodo **sandbox** record URL and the exact metadata JSON to be sent to production; a statement that the reserved DOI will be inserted into CITATION.cff/README/PDF after approval (the only permitted change, S-019); proposed GitHub release notes; Codeberg mirror instructions for the human; AI-use statement text; withdrawal wording (Abstract + §4 first paragraph).
 - **Questions:** (Q1) Approve publishing a new Zenodo version of 10.5281/zenodo.20395773 with this PDF, package and metadata? (Q2) Approve GitHub release `v0.1.0` of `qualitycoding/qg`? (Q3) Will you mirror to Codeberg and/or submit to arXiv yourself (the implementer never does)?
 - **Allowed responses:** `proceed` (all of Q1–Q2) · `proceed-zenodo-only` · `proceed-github-only` · `revise: <text>` · `stop`.
 - **Branch taken:** `proceed` → S-019 (both actions). `proceed-zenodo-only` / `proceed-github-only` → S-019 with only that action. `revise: <text>` → apply edits (manuscript/text only; if results would change, return to G-001), re-run S-016..S-018. `stop` → `STOPPED.md`, halt.

@@ -21,7 +21,8 @@
 | Test | Requirement / claim / statement |
 |---|---|
 | T-001 | SC-2; C-004, C-005 |
-| T-002, T-005 | SC-2; M-008 |
+| T-002 | SC-2; M-008 |
+| T-005 | SC-2; M-008 |
 | T-003 | SC-2; C-022 |
 | T-004 | SC-2; C-023 |
 | T-006 | SC-2; A-009 (precision cross-check) |
@@ -56,9 +57,19 @@
 | T-061 | SC-7; A-019 |
 | T-062 | SC-7; D-011 |
 | T-063, T-064 | SC-8; A-009 |
-| T-070..T-072 | SC-9; figures/SPEC.md |
+| T-070 | SC-9; figures/SPEC.md (one-command regeneration) |
+| T-071 | SC-9; fonts embedded |
+| T-072 | SC-9; provenance of plotted data |
 | T-073 | SC-9, SC-10 |
-| T-080..T-088 | SC-10; manuscript/CHECKLIST.md |
+| T-080 | SC-10; CK-15 build |
+| T-081 | SC-10; clean log |
+| T-082 | SC-10; chktex |
+| T-083 | SC-10; CK-16 DOIs |
+| T-084 | SC-10; figure refs |
+| T-085 | SC-10; Rule 9 generated numbers |
+| T-086 | SC-10; CK-01..CK-14 |
+| T-087 | SC-10; notation lint |
+| T-088 | SC-10; Rule 9 generated values |
 | T-090 | SC-10; Rule 9 integrity |
 | T-095 | SC-13; X-001 |
 

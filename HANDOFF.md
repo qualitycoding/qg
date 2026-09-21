@@ -21,6 +21,12 @@ Run the literal commands in plan/ENVIRONMENT.md ("Setup commands" and "Legacy in
 ## Steps at a glance
 S-001 setup → S-002 citation locators → S-003 qgroup → S-004 lattice → S-005 spectrum+legacy → S-006 cylinder projector → S-007 provenance+CLI → S-008 tent projectors → S-009 production runs → S-010 k=16 addendum audit → S-011 exploration X-001 → **S-012 gate G-001** → S-013 figures → S-014 manuscript → S-015 packaging → S-016 final verification + referee simulation → S-017 Zenodo sandbox dry run → **S-018 gate G-002** → S-019 external actions.
 
+## Commit attribution
+End every commit message with this line (verbatim):
+```
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+```
+
 ## Human gates
 G-001 (headline results, S-012), G-002 (any Zenodo/GitHub release action, S-018), G-003 (compute budget overrun, conditional). Definitions, bundles and allowed responses: plan/GATES.md. **Never take an external or irreversible action (Zenodo publish, GitHub release, Codeberg push, arXiv submission) without a recorded G-002 `proceed…` response.**
 
