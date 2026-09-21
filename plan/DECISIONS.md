@@ -12,9 +12,11 @@ The deliverable is a correction note + verified reference implementation (A-001)
 - Return types: dense → `numpy.ndarray` float64; sparse → `scipy.sparse.csr_matrix` float64.
 
 ## D-003 Staircase cylinder projector (validated: S-01, S-03, S-07; C-011)
-For triangulation T with Δ-complex triangles (p<q<r; edges e_pq, e_qr, e_pr), bottom labels x, top labels y, interior labels: one vertical label t_v per vertex v, one diagonal label δ_e per edge e (diagonal from tail(e) to head(e)′). Each triangle contributes the three tetrahedra
+Notation: v = vertex of the bottom copy T×{0}, v′ = its copy in the top copy T×{1} (NOTATION). For triangulation T with Δ-complex triangles (p,q,r) listed in local order (edges e_pq, e_qr, e_pr), bottom labels x, top labels y, interior labels: one vertical label t_v per vertex v (edge v–v′), one diagonal label δ_e per edge e (the edge from the bottom copy of tail(e) to the top copy of head(e), i.e. tail(e)–head(e)′).
+**General edge-label rule** for any tetrahedron of the staircase: an edge between two unprimed vertices u,w carries x_e (e = the triangle's edge u–w); between two primed vertices u′,w′ carries y_e; between v and v′ carries t_v; between an unprimed u and a primed w′ (u ≠ w) carries δ_e (e = the triangle's edge u–w).
+With local vertex numbers 0=p, 1=q, 2=r, each triangle contributes the tetrahedra [0,1,2,2′], [0,1,1′,2′], [0,0′,1′,2′], i.e.
 [0,1,2,2′]: {x01 x12 x02; t_r δ02 δ12}, [0,1,1′,2′]: {x01 t_q δ01; y12 δ02 δ12}, [0,0′,1′,2′]: {t_p y01 δ01; y12 δ02 y02}
-(6j argument order {e01 e12 e02; e23 e03 e13} for tetrahedron [0,1,2,3]).
+(6j argument order {e01 e12 e02; e23 e03 e13} for the tetrahedron's vertices listed in the order shown, [a0,a1,a2,a3]; e.g. for [0,1,1′,2′]: e01 = x_{pq}, e12 = t_q, e02 = δ_{pq}, e23 = y_{qr}, e03 = δ_{pr}, e13 = δ_{qr}).
 P_T[x,y] = D^{−2V} · √(∏_e d_{x_e} d_{y_e}) · Σ_{t,δ} (∏_v d_{t_v}) (∏_e d_{δ_e}) ∏_{tets} {6j}.
 Positive dimensions and plain Racah–Wigner 6j are used here (signs cancel globally; verified). Implementation: loop over interior assignments (t, δ) with early pruning of inadmissible interior faces; vectorise over (x, y) with numpy fancy indexing (template: research/spikes/spike_minimal_vectorised.py for T_min; research/spikes/spike_staircase_cylinder_lattice.py for lattices). Symmetrise nothing: assert |P−Pᵀ| < τ_num instead.
 
@@ -40,7 +42,7 @@ Never report a spectral number for these cases without the full invariant checks
 
 ## D-009 CLI and payload formats
 Config JSON keys: `task` ∈ {minimal, lattice, legacy, counts, explore}; `k` (list of int ≥ 1) for minimal/legacy; `cases` (list of [k, Lx, Ly]) for lattice/counts/explore; `construction` ∈ {cylinder, tents} for lattice/explore; `max_dense_dim` (int ≥ 0); optional `sparse_only`, `enumerate_max`, `tau_deg`. Missing/invalid → exit 2, stderr `config error: <reason>`.
-One "step" = one k or one case. `--max-steps N` stops after N steps: writes `<out>.partial.json` (same provenance format; payload.records so far) and exits 4. `--resume` loads the partial file, skips completed steps, finishes, writes `<out>`, deletes the partial file. Resource limit → exit 3, stderr contains `max_dense_dim`.
+One "step" = one k or one case. If a ResourceLimitError (or MemoryError) occurs at step N > 1, the completed steps 1..N−1 are written to `<out>.partial.json` before exiting with code 3 (so `--resume` or `--mark-not-computed` can continue). `--max-steps N` stops after N steps: writes `<out>.partial.json` (same provenance format; payload.records so far) and exits 4. `--resume` loads the partial file, skips completed steps, finishes, writes `<out>`, deletes the partial file. Resource limit → exit 3, stderr contains `max_dense_dim`.
 Payloads (`payload.records`, one per step, in config order):
 - minimal: {k, N, eigenvalues (sorted list, all N), trace_P, idem_err, sym_err, rank, ker_dim, levels [[value, mult]…], gap}
 - lattice: {case, construction, N, levels, ker_dim, gap, idem_err, sym_err, comm_err (tents; null for cylinder), trace, computed (bool), note}
@@ -49,7 +51,7 @@ Payloads (`payload.records`, one per step, in config order):
 - explore: {case, N, valid, idem_err, comm_err, ker_dim, levels, gap}
 
 ## D-010 Citation locators (S-002)
-If a Tier-1 full text is obtainable, record the exact theorem/equation/page in research/SOURCES.md and claims.json. If the locator for M-004 cannot be pinned from a Tier-1 source: keep M-004 at `numerically-supported` in math/EVIDENCE_LOG.md and word the manuscript "consistent with the Turaev–Viro state-space dimension (k+1)² (see [TV92, Rob95, BK10])" plus the numerical Observation — never as a cited theorem. Same rule for M-008 (fall back to numerically-supported wording).
+Only freely accessible sources are used (arXiv, publisher open access, author pages); the implementer does not contact the human mid-step. If a Tier-1 full text is obtainable, record the exact theorem/equation/page in research/SOURCES.md and claims.json. If the locator for M-004 cannot be pinned from a Tier-1 source: keep M-004 at `numerically-supported` in math/EVIDENCE_LOG.md and word the manuscript "consistent with the Turaev–Viro state-space dimension (k+1)² (see [TV92, Rob95, BK10])" plus the numerical Observation — never as a cited theorem. Same rule for M-008 (fall back to numerically-supported wording).
 
 ## D-011 Security scan
 Command: `pip-audit -r requirements.lock --progress-spinner off` (T-062). If it reports a vulnerability: upgrade the affected pin to the lowest fixed version, re-run the full suite; if a numerical package upgrade changes any result by more than its tolerance, halt with BLOCKED.md. (Planning already moved pytest 8.3.3 → 9.0.3 for PYSEC-2026-1845.)

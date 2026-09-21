@@ -26,6 +26,6 @@ def legacy_scaling_fits(ks, deltas) -> dict:
     """Re-analysis of legacy Table I: returns
     {'beta', 'beta_se'}  from OLS of ln(delta) on ln(k) (beta = -slope),
     {'gamma','gamma_se'} from OLS of ln(delta/k) on ln(k^-2) (legacy definition),
-    {'gamma_kplus2'}     same with k -> k+2 in both definitions,
+    {'gamma_kplus2'}     OLS of ln(delta/(k+2)) on ln((k+2)^-2) over the same points, unweighted,
     {'three_param': {'A','B','b','A_se','B_se','b_se'}} from scipy.optimize.curve_fit of A + B k^-b (p0=[0,1,0.8], maxfev=20000)."""
     raise NotImplementedError("S-005")

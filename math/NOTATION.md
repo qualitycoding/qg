@@ -11,7 +11,7 @@
 | d_j | Quantum dimension d_j = [2j+1] > 0. |
 | w_j | TV edge weight, w_j² = (−1)^{2j} d_j; w_j = √((−1)^{2j} d_j) ∈ ℝ₊ ∪ iℝ₊ (principal branch). |
 | D | Total quantum dimension, D² = Σ_{j∈L_k} d_j² = (k+2)/(2 sin²(π/(k+2))). |
-| S_{ab} | Modular S-matrix of SU(2)_k: S_{ab} = √(2/(k+2)) sin((2a+1)(2b+1)π/(k+2)); real, symmetric, orthogonal. |
+| S_{ab} | Modular S-matrix of SU(2)_k for **spins** a, b ∈ L_k: S_{ab} = √(2/(k+2)) sin((2a+1)(2b+1)π/(k+2)); in code (twice-spin labels n_a = 2a) this is √(2/(k+2)) sin((n_a+1)(n_b+1)π/(k+2)). Real, symmetric, orthogonal. |
 | Δ(a,b,c) | √([a+b−c]! [a−b+c]! [−a+b+c]! / [a+b+c+1]!). |
 | {j1 j2 j3; j4 j5 j6} | Racah–Wigner q-6j symbol (q-Racah formula; triads (j1,j2,j3),(j1,j5,j6),(j4,j2,j6),(j4,j5,j3)); tetrahedrally symmetric; zero unless all four triads admissible. |
 | Tet [0,1,2,3] | Tetrahedron with ordered vertices; its 6j is {e01 e12 e02; e23 e03 e13}. TV tetrahedron factor: i^{−2Σe}·{…}. |
@@ -19,6 +19,8 @@
 | T_{Lx×Ly} | Torus lattice with vertices (x,y) mod (Lx,Ly); edges h:(x,y)→(x+1,y), v:(x,y)→(x,y+1), d:(x,y)→(x+1,y+1); triangles [(x,y),(x+1,y),(x+1,y+1)] and [(x,y),(x,y+1),(x+1,y+1)]. F = 2LxLy, E = 3LxLy, V = LxLy. |
 | 𝓗_T | Span of admissible labellings of triangulation T (all triangles admissible); orthonormal basis |ℓ⟩; N_T = dim 𝓗_T. |
 | P_T | TV cylinder projector: amplitude of the staircase triangulation of T×[0,1] (D-003). |
+| 𝓗_TV(T²) | TV state space of the torus, realised on any triangulation T as im P_T ⊂ 𝓗_T; its dimension is independent of T. |
+| v, v′ | In T×[0,1]: v is a vertex of the bottom copy T×{0}, v′ the corresponding vertex of the top copy T×{1}. |
 | P_v | Local TV vertex projector at vertex v (tent amplitude, D-004). |
 | H_min | I − P_{T_min} on 𝓗_{T_min}. |
 | H_loc | Σ_v (I − P_v) on 𝓗_T. |

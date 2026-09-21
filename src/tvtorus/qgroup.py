@@ -27,7 +27,7 @@ class SU2k:
         """D^2 = sum_n dim(n)^2."""
         raise NotImplementedError("S-003")
     def S(self, a: int, b: int):
-        """Modular S-matrix entry S_{ab} = sqrt(2/(k+2)) sin((a+1)(b+1) pi/(k+2)) (labels a=2j_a)."""
+        """Modular S-matrix entry for twice-spin labels a=2j_a, b=2j_b: sqrt(2/(k+2)) sin((a+1)(b+1) pi/(k+2)) (= NOTATION S with spins)."""
         raise NotImplementedError("S-003")
     def admissible(self, a: int, b: int, c: int) -> bool:
         """|a-b| <= c <= a+b, a+b+c even, a+b+c <= 2k (twice-spin form of NOTATION admissibility)."""

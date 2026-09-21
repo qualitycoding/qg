@@ -14,6 +14,8 @@ st=json.load(open(p)) if os.path.exists(p) else {"run_id":"","branch":"","profil
  "artifacts":{},"tier_substitutions":[],"open_items":[],"updated_at":""}
 st["phase"],st["subphase"]=sys.argv[1],sys.argv[2]
 patch=json.loads(sys.argv[3]) if len(sys.argv)>3 else {}
+if "completed" in patch and "pending" not in patch:
+    st["pending"]=[x for x in st.get("pending",[]) if x not in patch["completed"]]
 for k,v in patch.items():
     if k in ("completed","open_items","tier_substitutions","not_applicable") and isinstance(v,list):
         st[k]=st.get(k,[])+[x for x in v if x not in st.get(k,[])]

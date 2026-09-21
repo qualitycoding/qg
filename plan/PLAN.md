@@ -44,7 +44,7 @@ Commit attribution: see HANDOFF.md "Commit attribution" (D-014).
 - Outputs: .venv (untracked), legacy/ (ignored), DEVIATIONS.md, math/EVIDENCE_LOG.md
 - Evidence produced: none
 - Done when: steps 3–5 match; `python -c "import tvtorus"` succeeds.
-- Checkpoint: state.json `completed += ["S-001"]`, `pending` = S-002..S-019, record Python/numpy versions.
+- Checkpoint: `python tools/checkpoint.py S S-001 '{"completed":["S-001"],"pending":["S-002","S-003","S-004","S-005","S-006","S-007","S-008","S-009","S-010","S-011","S-012","S-013","S-014","S-015","S-016","S-017","S-018","S-019"]}'` (later steps pass only `completed`; the tool removes completed items from `pending` automatically); record Python/numpy versions in the commit message.
 - On failure: install failure → D-019; manifest mismatch → halt, write BLOCKED.md (frozen artifacts altered); legacy hash mismatch → BLOCKED.md.
 - Gate: none
 - Relevant decisions/claims: D-014, D-019, A-018, C-024
@@ -55,7 +55,7 @@ Commit attribution: see HANDOFF.md "Commit attribution" (D-014).
 - Depends on: S-001
 - Inputs: research/SOURCES.md, research/claims.json (C-001, C-002, C-004, C-009, C-016), math/STATEMENTS.md (M-004, M-008)
 - Actions:
-  1. For TV92, Rob95, BK10 (published version if any), LW05, LLB21, KKR10, KR89, CFS95, Ver88, MT92 obtain the full text (arXiv PDF, publisher PDF via the human's library access if available). Never use sites that host pirated copies.
+  1. For TV92, Rob95, BK10 (published version if any), LW05, LLB21, KKR10, KR89, CFS95, Ver88, MT92 obtain the full text from freely accessible sources only (arXiv, publisher open access, author pages); do not contact the human; never use sites that host pirated copies.
   2. For each, record in research/SOURCES.md the exact locator (theorem/proposition/equation number and page) that states: TV state space dimension / TV = RT(Z(C)) or |RT|² (C-001); commuting projectors and GSD (C-002); q-Racah formula, orthogonality, closed form (C-004/M-008); Verlinde formula (C-009); semiclassical Λ relation (C-016). Quote the hypotheses verbatim.
   3. Opus sub-check: confirm the hypotheses hold for SU(2)_k with all spins L_k, q = e^{iπ/(k+2)}.
   4. Update research/claims.json `locator` fields; update math/EVIDENCE_LOG.md: M-004 → `cited` only if step 2+3 succeeded for at least one Tier-1 source; M-008 likewise. Otherwise apply D-010.
@@ -288,7 +288,7 @@ Commit attribution: see HANDOFF.md "Commit attribution" (D-014).
 - Depends on: S-014
 - Inputs: all
 - Actions:
-  1. Write README.md (purpose; correction notice; one-command reproduction: `make all`), CITATION.cff (byline, version 0.1.0, DOI placeholder `10.5281/zenodo.<to-be-assigned>` filled only in S-019), CHANGELOG.md, Makefile with targets `results`, `figures`, `values`, `pdf`, `test`, `all` (all = results figures values pdf test).
+  1. Write README.md (purpose; correction notice; one-command reproduction: `make all`), CITATION.cff (byline, version 0.1.0, DOI placeholder `10.5281/zenodo.<to-be-assigned>` filled only in S-019), CHANGELOG.md, Makefile with targets: `results` (runs every config of S-009/S-011 via tools/timed.py, skipping configs whose result file exists), `figures` (`python scripts/make_figures.py`), `values` (`python scripts/make_values.py`), `pdf` (latexmk command of HANDOFF), `test` (`python -m pytest -q -m "not network"` — includes slow, figures, manuscript), `test-all` (`python -m pytest -q`), `all` = results figures values pdf test.
   2. Build `dist/tvtorus-repro-v0.1.0.zip` via `git archive --format=zip -o dist/tvtorus-repro-v0.1.0.zip HEAD` after committing (includes src, tests, configs, results, figures, scripts, manuscript sources + built PDF copied to `manuscript/main.pdf`, LICENSE, LICENSE-text (CC-BY-4.0 notice), requirements locks). Record sha256.
   3. Commit `S-015: packaging`, push.
 - Outputs: README.md, CITATION.cff, CHANGELOG.md, Makefile, LICENSE-text, manuscript/main.pdf, dist/ (untracked; hash recorded)
@@ -305,7 +305,7 @@ Commit attribution: see HANDOFF.md "Commit attribution" (D-014).
 - Depends on: S-015
 - Inputs: whole repo
 - Actions:
-  1. Fresh clone into /tmp/verify, checkout impl-tv-remediation, run ENVIRONMENT setup, `make all` (full suite incl. slow and network).
+  1. Fresh clone into /tmp/verify, checkout impl-tv-remediation, run ENVIRONMENT setup, then `make all && make test-all` (full suite incl. slow and network).
   2. `sha256sum -c tests/FROZEN_MANIFEST.sha256`; `git grep -nE "github_pat_|ghp_|Authorization: (Basic|Bearer)"` must be empty.
   3. Check SC-11: for each M-### compare EVIDENCE_LOG class with the manuscript wording (Lemma/Proposition/Observation/Conjecture/Remark).
   4. Opus (fresh context) writes two referee reports and an editor decision on the built PDF into `manuscript/REFEREE-sim.md`; every Major point is fixed or answered in `manuscript/RESPONSE-sim.md` (fixes that change results → return to G-001).
