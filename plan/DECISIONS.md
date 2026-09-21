@@ -63,7 +63,7 @@ T-061 (secret scan) and T-062 (dependency audit) are environment guards independ
 math/STATEMENTS.md is frozen (targets). Evidence-class changes during implementation are recorded in `math/EVIDENCE_LOG.md` (created in S-001, updated from S-002 on; not frozen): `M-###: <old> → <new>, evidence: <path/commit>`. Upgrades require the evidence named in Rule 7; downgrades also go to DEVIATIONS.md with the wording change.
 
 ## D-014 Git policy
-Work on branch `impl-tv-remediation` (from the plan branch head). Commit after every step with message `S-###: <title>` + the attribution line in HANDOFF.md ("Commit attribution"); push after every step (`git push -u origin impl-tv-remediation`). Never force-push. Never commit tokens; the credential is provided via `GIT_ASKPASS` or an extraheader built from `$GITHUB_TOKEN_QG` at call time.
+Work on branch `impl-tv-remediation` (from the plan branch head). Commit after every step with message `S-###: <title>` + the attribution line in HANDOFF.md ("Commit attribution") — fixed text, used verbatim regardless of which model executes the step (if the executing environment mandates its own attribution lines, add them in addition); push after every step (`git push -u origin impl-tv-remediation`). Never force-push. Never commit tokens; the credential is provided via `GIT_ASKPASS` or an extraheader built from `$GITHUB_TOKEN_QG` at call time.
 
 ## D-015 Figures and values
 Only `scripts/make_figures.py` writes `figures/F-*.pdf|meta.json`; only `scripts/make_values.py` writes `manuscript/generated/*.tex` (values.tex + table_*.tex). Both read `results/*.json` via `read_result`. Macro names: `\valTolSpec, \valTolProj, \valMaxIdemErrMin, \valMaxSymErrMin, \valLegacyEfiveKfour, \valLegacyTableIKfour, \valGammaLegacy, \valGammaLegacySE, \valBetaLegacy, \valGammaKplusTwo, \valLegacyThreeParamA, \valLegacyThreeParamASE, \valLegacyThreeParamB, \valNtwoByTwoKthree, \valNthreeByTwoKthree, \valLegacyMinEigMax` (plus any further `\val[A-Za-z]+` needed; letters only). `\valZenodoDOI` is emitted from `release/zenodo_doi.txt` if that file exists, else as the text `10.5281/zenodo.20395773 (new version DOI assigned on publication)`.
@@ -91,6 +91,9 @@ Before G-002: dry run on sandbox.zenodo.org with `ZENODO_SANDBOX_TOKEN` (create 
 
 ## D-021 k=16 addendum (A-003)
 S-010 locates the addendum via `GET https://zenodo.org/api/records?q=creators.name:"G.H.S.C. Research"&all_versions=true` (and `q="k=16"`), records IDs/DOIs/file hashes in `research/addendum_k16.md`, compares its claims with C-021, and adds an erratum paragraph E4 to the manuscript. If not found: record "not found" and let G-001 decide.
+
+## D-023 Quoting withdrawn legacy claims (T-090)
+Withdrawn v1 values and phrases (the list in T-090: "0.895", "IR-regulated", "curvature-induced gap", "breathing mode", "topological condensate", "(k+1)-fold") may appear in main.tex **only** inside the `legacyquote` environment. `preamble.tex` defines it as an inline-capable environment: `\newenvironment{legacyquote}{\itshape}{}` (no paragraph break), so it can be used mid-sentence, e.g. in the Abstract: "We withdraw the claim of v1 that the gap scales as \begin{legacyquote}$\Delta_{\rm phys}\propto\Lambda^{0.895}$\end{legacyquote}". Never assert these phrases in the authors' own voice.
 
 ## D-022 Default rule (unanticipated situations)
 Choose the most reversible option that does not expand scope, log it in `DEVIATIONS.md` with rationale, and continue — **unless** it touches frozen tests, security, data integrity, a public interface, research integrity, or (upward) a statement's evidence class, in which case halt and write `BLOCKED.md`.

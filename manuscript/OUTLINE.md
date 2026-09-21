@@ -6,7 +6,7 @@ Numbers in results blocks (`%BEGIN-RESULTS` … `%END-RESULTS`) come only from `
 
 | § | Paragraph-level claim | Evidence | Wording constraint |
 |---|---|---|---|
-| Abstract | We withdraw the Λ^0.895 gap claim of v1; the correct minimal-torus spectrum is {0,1} with ground-space dimension (k+1)²; legacy numbers were produced by a non-projector operator / not by the code. | M-007, M-006, C-007, M-004 | "withdraw" explicit (CK-06); no novelty claim |
+| Abstract | We withdraw the Λ^0.895 gap claim of v1; the correct minimal-torus spectrum is {0,1} with ground-space dimension (k+1)²; legacy numbers were produced by a non-projector operator / not by the code. | M-007, M-006, C-007, M-004 | "withdraw" explicit (CK-06); the withdrawn exponent appears only inside `legacyquote` (D-023); no novelty claim |
 | 1 Introduction | TV state sums relate to Euclidean 3D gravity with Λ>0 (context only). | C-016 (heuristic) | Remark-level; no Λ(k) formula stated as fact |
 | 1 | This note corrects v1 and does not claim novelty; the results follow from known TQFT facts. | NOVELTY.md, C-017, D-001 | CK-12 |
 | 2 Setup | Labels, quantum integers, 6j, D², admissibility. | M-008, C-004, C-022, C-023 | cite KR89/CFS95 with pinned locators (S-002) |
