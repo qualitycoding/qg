@@ -1,5 +1,13 @@
 # Deviations
 
+## S-002-D1: Citation locator pass performed solo, time-boxed, mostly UNOBTAINABLE
+
+- **When:** S-002 (pin citation locators for M-004/M-008), run interleaved with S-009 rather than immediately after S-001.
+- **What happened:** Tier substitution (same pattern as the S-006 Opus-review note in `.checkpoints/state.json`): the plan calls for retrieval (Sonnet) + a separate Opus hypothesis-verification pass (step 3); both were performed within this single implementer session. Of the 10 sources, one full locator was pinned with high confidence (TV92, via Oleg Viro's author page: Theorem 1.3.A and §2.3 on triangulation-independence — the Tier-1 basis for C-011/one-vertex triangulations), one partial Tier-2 locator was pinned (BK10, arXiv preprint: Theorem 7.3 plus the modular-category TV/RT relation), and two abstracts were confirmed with the target theorem section identified but not extracted (LW05, KKR10 — the fetch tool truncates before the relevant section of a long PDF). The remaining five (Rob95, LLB21, KR89, CFS95, MT92) were UNOBTAINABLE or not attempted within the time box: paywalled with no arXiv/author-page copy, or (LLB21, MT92) simply not attempted since neither is load-bearing beyond a claim that already has a partial locator or is explicitly non-load-bearing (C-016).
+- **Decision (D-010 default; D-022 for the time-boxing):** D-010's fallback is exactly the situation anticipated ("If the locator... cannot be pinned from a Tier-1 source: keep at `numerically-supported`... never as a cited theorem"), applied to M-004 and M-008 in `math/EVIDENCE_LOG.md`. Time-boxing the search itself (not exhaustively retrying every possible mirror/library-proxy route for five 1980s-90s paywalled sources) is the most reversible, non-scope-expanding option under D-022: it does not touch frozen tests, security, data integrity, the public interface, or evidence classes *downward* (M-004/M-008 stay at their already-recorded target class, `numerically-supported`, not a change requiring the upward-evidence-change halt trigger).
+- **Impact:** No frozen test depends on S-002's outcome. `math/proofs/M-003.md` (already `proved`) is unaffected — it does not depend on S-002 pinning Ver88's locator. The manuscript (S-014) will use the D-010 fallback wording for M-004/M-008 rather than citing them as Theorems.
+- **No halt:** none of D-022's halt triggers apply; this is a downward-compatible (no evidence-class regression) outcome the plan already designed for.
+
 ## S-001-D1: `api.github.com` REST calls intercepted by the implementer's sandbox network layer
 
 - **When:** S-001 step 5c (token identity check).

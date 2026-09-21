@@ -54,14 +54,25 @@ def check_projector(P) -> dict:
     return {"sym_err": sym_err, "idem_err": idem_err, "trace": trace, "rank": rank}
 
 
+def _issparse(X) -> bool:
+    return _sp is not None and _sp.issparse(X)
+
+
 def commutator_err(Ps) -> float:
-    """max over pairs of max|P_v P_w - P_w P_v|."""
-    mats = [_densify(P) for P in Ps]
+    """max over pairs of max|P_v P_w - P_w P_v|. If every P is scipy-sparse, the whole computation
+    (product, difference, max-abs) stays sparse (no densification), so this is tractable for the very
+    large N in D-006's optional cases; falls back to dense otherwise (unchanged behaviour)."""
+    n = len(Ps)
+    all_sparse = all(_issparse(P) for P in Ps)
     best = 0.0
-    n = len(mats)
     for i in range(n):
         for j in range(i + 1, n):
-            c = float(np.abs(mats[i] @ mats[j] - mats[j] @ mats[i]).max())
+            if all_sparse:
+                diff = Ps[i] @ Ps[j] - Ps[j] @ Ps[i]
+                c = float(abs(diff).max()) if diff.nnz else 0.0
+            else:
+                A, B = _densify(Ps[i]), _densify(Ps[j])
+                c = float(np.abs(A @ B - B @ A).max())
             if c > best:
                 best = c
     return best

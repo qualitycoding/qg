@@ -1,0 +1,289 @@
+{
+ "provenance": {
+  "git_commit": "88bb74df72e4000b63e19a35281de2c4f77d4d0f",
+  "env_lock_sha256": "c80431ba6dfd8a17d950f7c2b5e806508bfdc28f6ba410adf8488bcb16e0dfbb",
+  "env_matches_lock": false,
+  "seeds": [],
+  "params": {
+   "task": "counts",
+   "cases": [
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     2,
+     1,
+     1
+    ],
+    [
+     3,
+     1,
+     1
+    ],
+    [
+     4,
+     1,
+     1
+    ],
+    [
+     5,
+     1,
+     1
+    ],
+    [
+     6,
+     1,
+     1
+    ],
+    [
+     7,
+     1,
+     1
+    ],
+    [
+     8,
+     1,
+     1
+    ],
+    [
+     9,
+     1,
+     1
+    ],
+    [
+     10,
+     1,
+     1
+    ],
+    [
+     11,
+     1,
+     1
+    ],
+    [
+     12,
+     1,
+     1
+    ],
+    [
+     1,
+     2,
+     2
+    ],
+    [
+     2,
+     2,
+     2
+    ],
+    [
+     3,
+     2,
+     2
+    ],
+    [
+     4,
+     2,
+     2
+    ],
+    [
+     3,
+     3,
+     2
+    ]
+   ],
+   "enumerate_max": 400000
+  },
+  "utc_timestamp": "2026-09-21T23:33:55Z",
+  "hardware": {
+   "machine": "x86_64",
+   "processor": "x86_64",
+   "cpu_count": 2,
+   "omp_num_threads": "1",
+   "openblas_num_threads": "1"
+  },
+  "tvtorus_version": "0.1.0",
+  "software": {
+   "python": "3.11.15",
+   "numpy": "2.4.4",
+   "scipy": "1.17.1",
+   "mpmath": "1.3.0",
+   "blas": "scipy-openblas"
+  }
+ },
+ "payload": {
+  "records": [
+   {
+    "case": {
+     "k": 1,
+     "Lx": 1,
+     "Ly": 1
+    },
+    "F": 2,
+    "formula": 4,
+    "enumerated": 4
+   },
+   {
+    "case": {
+     "k": 2,
+     "Lx": 1,
+     "Ly": 1
+    },
+    "F": 2,
+    "formula": 10,
+    "enumerated": 10
+   },
+   {
+    "case": {
+     "k": 3,
+     "Lx": 1,
+     "Ly": 1
+    },
+    "F": 2,
+    "formula": 20,
+    "enumerated": 20
+   },
+   {
+    "case": {
+     "k": 4,
+     "Lx": 1,
+     "Ly": 1
+    },
+    "F": 2,
+    "formula": 35,
+    "enumerated": 35
+   },
+   {
+    "case": {
+     "k": 5,
+     "Lx": 1,
+     "Ly": 1
+    },
+    "F": 2,
+    "formula": 56,
+    "enumerated": 56
+   },
+   {
+    "case": {
+     "k": 6,
+     "Lx": 1,
+     "Ly": 1
+    },
+    "F": 2,
+    "formula": 84,
+    "enumerated": 84
+   },
+   {
+    "case": {
+     "k": 7,
+     "Lx": 1,
+     "Ly": 1
+    },
+    "F": 2,
+    "formula": 120,
+    "enumerated": 120
+   },
+   {
+    "case": {
+     "k": 8,
+     "Lx": 1,
+     "Ly": 1
+    },
+    "F": 2,
+    "formula": 165,
+    "enumerated": 165
+   },
+   {
+    "case": {
+     "k": 9,
+     "Lx": 1,
+     "Ly": 1
+    },
+    "F": 2,
+    "formula": 220,
+    "enumerated": 220
+   },
+   {
+    "case": {
+     "k": 10,
+     "Lx": 1,
+     "Ly": 1
+    },
+    "F": 2,
+    "formula": 286,
+    "enumerated": 286
+   },
+   {
+    "case": {
+     "k": 11,
+     "Lx": 1,
+     "Ly": 1
+    },
+    "F": 2,
+    "formula": 364,
+    "enumerated": 364
+   },
+   {
+    "case": {
+     "k": 12,
+     "Lx": 1,
+     "Ly": 1
+    },
+    "F": 2,
+    "formula": 455,
+    "enumerated": 455
+   },
+   {
+    "case": {
+     "k": 1,
+     "Lx": 2,
+     "Ly": 2
+    },
+    "F": 8,
+    "formula": 32,
+    "enumerated": 32
+   },
+   {
+    "case": {
+     "k": 2,
+     "Lx": 2,
+     "Ly": 2
+    },
+    "F": 8,
+    "formula": 528,
+    "enumerated": 528
+   },
+   {
+    "case": {
+     "k": 3,
+     "Lx": 2,
+     "Ly": 2
+    },
+    "F": 8,
+    "formula": 5600,
+    "enumerated": 5600
+   },
+   {
+    "case": {
+     "k": 4,
+     "Lx": 2,
+     "Ly": 2
+    },
+    "F": 8,
+    "formula": 42065,
+    "enumerated": 42065
+   },
+   {
+    "case": {
+     "k": 3,
+     "Lx": 3,
+     "Ly": 2
+    },
+    "F": 12,
+    "formula": 288000,
+    "enumerated": 288000
+   }
+  ]
+ }
+}

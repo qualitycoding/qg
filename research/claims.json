@@ -6,12 +6,12 @@
   "load_bearing": true,
   "sources": [
    {
-    "url": "",
+    "url": "https://www.math.stonybrook.edu/~oleg/math/papers/1992-TuraViro.pdf",
     "doi": "10.1016/0040-9383(92)90015-A",
     "title": "Turaev & Viro, State sum invariants of 3-manifolds and quantum 6j-symbols, Topology 31 (1992) 865-902",
     "version": "",
-    "locator": "LOCATOR PENDING (S-002 pins it)",
-    "accessed": "2026-09-21",
+    "locator": "Theorem 1.3.A (p.869, triangulation-independence); Sec 2.3 (p.871, Q(F) triangulation-independent) -- no explicit (k+1)^2 dim formula found (S-002)",
+    "accessed": "2026-09-21 (S-002)",
     "tier": 1
    },
    {
@@ -28,8 +28,8 @@
     "doi": "",
     "title": "Balsam & Kirillov, Turaev-Viro invariants as an extended TQFT",
     "version": "",
-    "locator": "abstract (TV_C vs RT_{Z(C)}); theorem locator PENDING (S-002)",
-    "accessed": "2026-09-21",
+    "locator": "Introduction (general conjecture, unproven at time of writing); Thm 7.3 (gluing axiom); modular-category case: Z_TV,C = Z_RT,C * Z_RT,Cbar stated as known (S-002)",
+    "accessed": "2026-09-21 (S-002)",
     "tier": 2
    },
    {
@@ -61,12 +61,12 @@
   "load_bearing": true,
   "sources": [
    {
-    "url": "",
+    "url": "https://arxiv.org/abs/cond-mat/0404617",
     "doi": "10.1103/PhysRevB.71.045110",
     "title": "Levin & Wen, String-net condensation, Phys. Rev. B 71, 045110 (2005)",
     "version": "",
-    "locator": "LOCATOR PENDING (S-002)",
-    "accessed": "2026-09-21",
+    "locator": "abstract confirmed (commuting-projector Hamiltonian, honeycomb realization); exact GSD-vs-genus equation UNOBTAINABLE this session (S-002)",
+    "accessed": "2026-09-21 (S-002)",
     "tier": 1
    },
    {
@@ -83,8 +83,8 @@
     "doi": "10.1016/j.aop.2010.07.002",
     "title": "Koenig, Kuperberg & Reichardt, Quantum computation with Turaev-Viro codes, Ann. Phys. 325 (2010) 2707",
     "version": "",
-    "locator": "abstract; LOCATOR PENDING (S-002)",
-    "accessed": "2026-09-21",
+    "locator": "abstract confirmed; Sec 7 + App C are on-topic for the ground-space dimension formula but exact eq. number UNOBTAINABLE this session (fetch truncation) (S-002)",
+    "accessed": "2026-09-21 (S-002)",
     "tier": 1
    }
   ],

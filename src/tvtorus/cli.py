@@ -22,6 +22,12 @@ from tvtorus.spectrum import check_projector, commutator_err, gap, levels
 VALID_TASKS = ("minimal", "lattice", "legacy", "counts", "explore")
 
 
+def _sparse_max_abs(X) -> float:
+    """max|X_ij| for a scipy-sparse X without densifying (implicit zeros are handled correctly by
+    scipy's own .max(), verified: an all-zero or all-negative-explicit-entries matrix returns 0.0)."""
+    return float(abs(X).max()) if X.nnz else 0.0
+
+
 def _fail(msg: str):
     raise ConfigError(msg)
 
@@ -119,8 +125,10 @@ def _record_lattice(k, Lx, Ly, construction, max_dense_dim, sparse_only, tau_deg
         if construction != "tents":
             _fail("sparse_only is only supported for construction='tents'")
         Ps = vertex_projectors(T, k, basis=basis)
-        idem_err = max(float(np.abs((P @ P - P).toarray()).max()) for P in Ps)
-        sym_err = max(float(np.abs((P - P.T).toarray()).max()) for P in Ps)
+        # Kept fully sparse (D-006: "checks ... exactly on the sparse matrices") -- .toarray() on an
+        # N~1e5 matrix would need tens of GB and blow the ulimit -v cap the optional runs are given.
+        idem_err = max(_sparse_max_abs(P @ P - P) for P in Ps)
+        sym_err = max(_sparse_max_abs(P - P.T) for P in Ps)
         comm_err = commutator_err(Ps)
         Q = Ps[0]
         for P in Ps[1:]:
