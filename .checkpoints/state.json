@@ -11,8 +11,8 @@
   "math.exploration": true,
   "software.deploys": false
  },
- "phase": "4",
- "subphase": "4-r5",
+ "phase": "5",
+ "subphase": "5-final",
  "research_round": 3,
  "exploration_round": 0,
  "proof_review_round": 3,
@@ -52,11 +52,13 @@
   "4-r3",
   "4-r4",
   "4-r5",
-  "4"
+  "4",
+  "3.6-final",
+  "5.1",
+  "5.2",
+  "5.3"
  ],
- "pending": [
-  "5"
- ],
+ "pending": [],
  "not_applicable": [
   "plan/OPERATIONS.md",
   "2B.3 deployment tests",
@@ -96,8 +98,8 @@
   "plan/ASSUMPTIONS.md": "34a457e3e1b8649d36c1ae576a600b1ec258ae8d82339b2fd741a55ee79777a7",
   "plan/DECISIONS.md": "bb8969dc66cc1aa15c0209e9475cf5200529cfe515d09127e24fed8bb5c66006",
   "plan/ENVIRONMENT.md": "b151a14a6f92baa8c5745fd89a36fb31108fc8c21457c959aed97151e6e3a3ac",
-  "plan/GATES.md": "e15c135b9fb3ae45b1c477e3096ec623c732fc606c060f18305565432e5dfbf1",
-  "plan/PLAN.md": "73c84ad103a299094f93f596b8dc96bee5694015b9508f6348e6e6bf21b2b22e",
+  "plan/GATES.md": "b7e457da875f0714f0df1cc606a16e0e22ea64593f56aa47878b5a02b757a901",
+  "plan/PLAN.md": "5490900459e997457ced8581e8eb6da44878853e7da701df96d6120f3133fcc2",
   "plan/PROFILE.md": "e297cdc439a145b918cfc1673fe09586fc128839c3779d0530bee144c272ea39",
   "plan/TRACEABILITY.md": "cda06f49a09be80020ec3192e7e0e81fa8dc50c9a4356a8fee4f6ad3eafc3c2c",
   "premortem/RISK_REGISTER.md": "90b11a919c6dc96bf6041203494b4e59fb87e11b5942195cedfa1bbf64b74262",
@@ -175,9 +177,10 @@
   "Fable (Mythos) orchestrator role performed by the planning model claude-opus-5 (Fable not used for subagents to conserve budget; Opus used for all Fable/Opus roles)"
  ],
  "open_items": [
-  "cold-read: 5 passes run; pass 5 left one minor item, resolved by amendment (HANDOFF D-range, S-014 D-023 reference)"
+  "cold-read: 5 passes run; pass 5 left one minor item, resolved by amendment (HANDOFF D-range, S-014 D-023 reference)",
+  "handoff: implementer starts at S-001 on branch impl-tv-remediation"
  ],
- "updated_at": "2026-09-21T19:23:04Z",
+ "updated_at": "2026-09-21T19:27:03Z",
  "environment": {
   "subagents": true,
   "tiers": [
