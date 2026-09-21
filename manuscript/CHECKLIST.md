@@ -22,3 +22,4 @@ Automated items are checked by T-086 (and T-080..T-090); manual items are checke
 | CK-16 | All DOIs resolve | citation accuracy | T-083 (network) |
 | CK-17 | Zenodo metadata: title, creators, description, version "v2", license, related identifiers (isNewVersionOf 10.5281/zenodo.20395773; isSupplementedBy GitHub release) | ZEN-V, ZEN-API | manual, G-002 |
 | CK-18 | arXiv endorsement available for gr-qc (if arXiv route chosen) | ARX-END | manual, G-002 |
+| CK-19 | AI-use statement also present in the Zenodo description and the GitHub release notes (not only in the PDF/README) | A-007, R-025 | manual, G-002 (bundle shows both texts) |

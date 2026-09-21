@@ -4,11 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tvtorus"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Verified Turaev-Viro SU(2)_k projectors and spectra on triangulated tori (correction of Zenodo 10.5281/zenodo.20395773)"
-requires-python = ">=3.11,<3.12"
+requires-python = ">=3.11"
 license = {text = "MIT"}
-dependencies = ["numpy==2.4.4", "scipy==1.17.1", "mpmath==1.3.0", "sympy==1.14.0", "matplotlib==3.10.9", "pandas==3.0.2"]
+dependencies = ["numpy>=2.4,<3", "scipy>=1.17,<2", "mpmath>=1.3,<2", "sympy>=1.14,<2", "matplotlib>=3.10,<4", "pandas>=3.0,<4"]
+# Exact reproduction pins live in requirements.lock / requirements.full.lock (R-006).
 
 [tool.setuptools.packages.find]
 where = ["src"]

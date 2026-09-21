@@ -2,7 +2,8 @@
 
 class SU2k(k, precision="float64"):
   precision: "float64" (returns Python floats / complex) or "mp50" (returns mpmath mpf/mpc at 50 digits).
-  Raises TypeError if k is not an int (bool rejected), ValueError if k < 1 or precision unknown.
+  Raises TypeError if k is not an int (bool rejected), ValueError if k < 1, precision unknown, or k > 40 with
+  precision="float64" (float64 validated only up to k=40, spike S-08; use "mp50" beyond).
   Label arguments: TypeError if not int, ValueError if outside 0..k.
 """
 from __future__ import annotations

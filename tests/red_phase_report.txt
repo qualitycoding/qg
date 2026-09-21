@@ -1,6 +1,6 @@
 Red-phase verification (planning, 2026-09-21, stubs only). Command: OMP_NUM_THREADS=1 python -m pytest -q -m 'not slow and not network'
-128 failed, 1 passed, 12 deselected in 3.93s
-Full run including slow and network (failure type truncated to its first characters):
+129 failed, 1 passed, 12 deselected in 3.78s
+Full run including slow and network (failure type truncated):
 PASSED tests/test_security.py::test_T061_no_secrets_committed
 PASSED tests/test_security.py::test_T062_dependency_audit
 FAILED tests/test_exploration.py::test_T095_exploration_result_valid - Assert
@@ -133,6 +133,7 @@ FAILED tests/test_qgroup.py::test_T005_orthogonality[6] - NotImplementedError
 FAILED tests/test_qgroup.py::test_T006_mp_crosscheck[3] - NotImplementedError
 FAILED tests/test_qgroup.py::test_T006_mp_crosscheck[6] - NotImplementedError
 FAILED tests/test_qgroup.py::test_T006_mp_crosscheck[12] - NotImplementedErro
+FAILED tests/test_qgroup.py::test_T010_float_range_guard - NotImplementedErro
 FAILED tests/test_qgroup.py::test_T007_validation - NotImplementedError
 FAILED tests/test_qgroup.py::test_T008_S_matrix_and_verlinde[1] - NotImplemen
 FAILED tests/test_qgroup.py::test_T008_S_matrix_and_verlinde[2] - NotImplemen

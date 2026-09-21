@@ -9,14 +9,14 @@ Active profiles: software, math, computational, publication (`math.exploration =
 1. This file. 2. plan/PROFILE.md. 3. plan/PLAN.md (steps S-001…S-019). 4. plan/DECISIONS.md (D-001…D-023). 5. plan/GATES.md. 6. math/NOTATION.md, math/STATEMENTS.md, math/EXPLORATION.md. 7. plan/ENVIRONMENT.md. 8. plan/ASSUMPTIONS.md. 9. figures/SPEC.md, manuscript/OUTLINE.md, manuscript/CHECKLIST.md. 10. research/ (claims.json, SOURCES.md, spikes/ — reference code for D-003/D-004). 11. plan/TRACEABILITY.md. 12. premortem/RISK_REGISTER.md.
 
 ## Environment setup
-Run the literal commands in plan/ENVIRONMENT.md ("Setup commands" and "Legacy inputs"). Required env vars (never write them to files): `GITHUB_TOKEN_QG`, `ZENODO_SANDBOX_TOKEN` (S-017), `ZENODO_TOKEN` (S-019 only). Push with a credential built at call time, e.g.
-`git -c credential.helper= -c "http.https://github.com/.extraheader=Authorization: Basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN_QG" | base64 -w0)" push -u origin impl-tv-remediation`.
+Run the literal commands in plan/ENVIRONMENT.md ("Setup commands" and "Legacy inputs"). Required env vars (never write them to files): `GITHUB_TOKEN_QG`, `ZENODO_SANDBOX_TOKEN` (S-017), `ZENODO_TOKEN` (S-019 only). Push without putting the token on the command line (D-024):
+`GIT_ASKPASS=$PWD/tools/git_askpass.sh git -c credential.helper= push -u origin impl-tv-remediation` (never use `set -x`; run T-061 before every push).
 
 ## Frozen suite
 - Verify the freeze: `sha256sum -c tests/FROZEN_MANIFEST.sha256` (must be all `OK`; run it at the start of every step).
 - Run: `export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1; python -m pytest -q -m "not slow and not network"` (fast), `-m slow` (long), `-m network` (internet).
 - Markers: `slow`, `network`, `figures`, `manuscript` (pyproject.toml).
-- Red phase at handoff: 128 failed, 1 passed (T-061) for the fast selection — tests/red_phase_report.txt.
+- Red phase at handoff: 129 failed, 1 passed (T-061) for the fast selection — tests/red_phase_report.txt.
 
 ## Steps at a glance
 S-001 setup → S-002 citation locators → S-003 qgroup → S-004 lattice → S-005 spectrum+legacy → S-006 cylinder projector → S-007 provenance+CLI → S-008 tent projectors → S-009 production runs → S-010 k=16 addendum audit → S-011 exploration X-001 → **S-012 gate G-001** → S-013 figures → S-014 manuscript → S-015 packaging → S-016 final verification + referee simulation → S-017 Zenodo sandbox dry run → **S-018 gate G-002** → S-019 external actions.

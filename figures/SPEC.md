@@ -12,8 +12,8 @@ Common to all figures:
 ## F-001 — Spectra: corrected H_min vs legacy H_leg
 - Supports: M-007 (main result: spectrum {0,1}, gap exactly 1) and M-006 (legacy operator not PSD, no zero modes); erratum statement E1.
 - Data: `results/minimal_k2_12.json` and `results/legacy.json` (both produced in S-009).
-- Plot: x = k (2..12), y = eigenvalue E. For each k draw every eigenvalue of H_min as a filled circle (series "corrected, $H_{\min}=I-P_{T_{\min}}$") and every eigenvalue of H_leg for k = 3..12 as open triangles slightly offset in x (+0.15) (series "legacy operator"). Horizontal dashed lines at E = 0 and E = 1. y-range: legacy min − 0.5 to legacy max + 0.5 (symmetric log not used).
-- Caption requirements: say that corrected eigenvalues lie exactly at 0 and 1 (to within the tolerance value macro \valTolSpec), that the legacy operator has negative eigenvalues and no zero modes for every k, name the data files, and say "numerical result".
+- Plot (two panels side by side, each 3.05 in wide): (a) x = k (2..12), y (log scale) = max over eigenvalues of |E − round(E)| for H_min, filled circles; horizontal dashed line at τ_num = 1e-10. (b) x = k (3..12), y = eigenvalue: for H_leg the minimum eigenvalue (open triangles) and the smallest |E| (open squares); for H_min the minimum eigenvalue (filled circles, = 0); horizontal dashed line at 0.
+- Caption requirements: quote the measured maximum deviation \valMaxDevSpec (not a tolerance), state that the legacy operator has negative eigenvalues and no eigenvalue within \valLegacyMinAbsE of zero for every k = 3..12, name the data files, and say "numerical result".
 
 ## F-002 — Ground-space dimension vs k
 - Supports: M-004/M-005 (dim = (k+1)²), erratum statement E2 (legacy claim k+1).

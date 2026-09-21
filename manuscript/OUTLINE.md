@@ -1,6 +1,6 @@
 # Manuscript outline (every claim → evidence ID)
 
-Working title: **"Correction to 'Spectral gap of the Hamiltonian constraint in 2+1D quantum gravity with positive cosmological constant': the Turaev–Viro torus Hamiltonian has an exactly integer spectrum"**
+Working title (D-026): **"Correction to 'Spectral gap of the Hamiltonian constraint in 2+1D quantum gravity with positive cosmological constant': Turaev–Viro projector Hamiltonians on the torus have integer spectra"**
 Byline: G. H. S. C. Research (A-006). Class: `article`, 11pt, a4paper (A-014). Files: `manuscript/main.tex`, `manuscript/preamble.tex`, `manuscript/refs.bib`, `manuscript/generated/values.tex`.
 Numbers in results blocks (`%BEGIN-RESULTS` … `%END-RESULTS`) come only from `\val…` macros (T-085, T-088).
 
@@ -14,15 +14,15 @@ Numbers in results blocks (`%BEGIN-RESULTS` … `%END-RESULTS`) come only from `
 | 2 | TV cylinder projector (staircase) and TV-normalised vertex projectors; Hamiltonians H_min, H_loc. | D-003, D-004, C-011, C-025 | define precisely; cite TV92, KKR10, LW05 |
 | 3 Results | Lemma 1 (projector ⇒ gap exactly 1), Lemma 2 (commuting projectors ⇒ integer spectrum). | M-001, M-002 (proved) | Lemma |
 | 3 | Observation 1: P_{T_min} (k=2..12) and lattice projectors are symmetric idempotents of rank (k+1)² within \valTolProj. | M-005, T-030/031/033/035/036/037, results/*.json | "Observation", numerical with error bound |
-| 3 | Main result: spec H_min = {0 ×(k+1)², 1 ×(C(k+3,3)−(k+1)²)} for k=2..12; gap exactly 1, independent of k. Fig. F-001. | M-007, M-001, F-001 | numerical + Lemma 1; no "scaling" language |
+| 3 | Main result: for k = 2,…,12, spec H_min lies within \valMaxDevSpec of {0 ×(k+1)², 1 ×(C(k+3,3)−(k+1)²)}; by Lemma 1 the gap is exactly 1 whenever P is an exact projector. Fig. F-001. | M-007, M-001, F-001 | D-026 wording; computed k only; no "scaling" language |
 | 3 | dim ker = (k+1)² agrees with TV theory (TV = RT of the Drinfeld centre); the v1 value k+1 is the Chern–Simons count. Fig. F-002. | M-004 (cited), F-002 | cite TV92/Rob95/BK10 with locators |
 | 3 | Refined lattices: H_loc spectrum integer; observed gaps (table of \val macros). | M-002, C-026, X-001 outcome (G-001) | X-001 only as Conjecture/Observation per G-001 decision |
 | 4 Erratum | E1: the v1 operator (single 6j matrix element) is not a projector; H_leg has negative eigenvalues and no zero modes (k=3..12). | M-006, T-041/042, F-001 | numerical |
 | 4 | E2: v1 Table I values are not produced by the released code (k=4: code gives \valLegacyEfiveKfour vs published); spectra_data.csv holds 2× Table I; Table III reproduced only as eigenvectors of H_leg. | C-007, C-008, T-043/044/046 | quote v1 text only inside `legacyquote` (T-090) |
 | 4 | E3: γ = (1+β)/2 is an identity given the definitions (Lemma 3); the 3-parameter fit gives b = \valLegacyThreeParamB, A = \valLegacyThreeParamA ≠ 0. | M-009, C-013, C-014, T-047 | Lemma 3 (proved) |
 | 4 | E4: v1 Table II dimensions 1152 and 39304 impossible (correct 5600, 288000); 6j generator uses wrong quantum integers; 6j_table_k4.json entries wrong; k=16 addendum script uses a different operator and contradicts itself. | C-010, C-005, C-015, C-021, S-010 (research/addendum_k16.md) | numerical facts; legacy and corrected numbers via `\val…` macros generated from results/legacy.json (`payload.published`) and results/counts.json, inside `%BEGIN-RESULTS`/`%END-RESULTS` |
-| 5 Conclusions | No k-dependent or Λ-scaling gap exists for these Hamiltonians; nonzero eigenvalues of a constraint operator are not physical energies. | M-001, M-002, A-016 | no "mass"/"breathing mode" language (T-090) |
-| Back matter | Code and data availability (Zenodo concept DOI, GitHub, Codeberg mirror); Use of AI tools; Competing interests (none); Licences (text CC-BY-4.0, code MIT). | A-002, A-004, A-007, A-012 | CK-02..CK-04, CK-09, CK-10 |
+| 5 Conclusions | For the computed cases no k-dependent or Λ-scaling gap exists for these projector Hamiltonians; only the kernel of a constraint operator is physical and nonzero eigenvalues depend on normalisation. | M-001, M-002, A-016, D-026 | no "mass"/"breathing mode" language (T-090) |
+| Back matter | Code and data availability (Zenodo concept DOI, GitHub, Codeberg mirror, legacy.bundle in the archive); Use of AI tools (incl. that referee reports during development were AI-simulated and are not peer review); Competing interests (none); Licences (text CC-BY-4.0, code "MIT License"). | A-002, A-004, A-007, A-012 | CK-02..CK-04, CK-09, CK-10, CK-19 |
 
 ## Supplementary-move priority (if > 20 pages, CK-14)
 1. Move E4 details (6j JSON entries, k=16 addendum) to `manuscript/supplement.tex`.

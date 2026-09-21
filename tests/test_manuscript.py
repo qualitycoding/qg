@@ -32,18 +32,26 @@ def test_T082_chktex():
 
 @pytest.mark.network
 def test_T083_dois_resolve():
-    """T-083: every doi field in refs.bib resolves (HTTP HEAD/GET to https://doi.org/<doi> returns < 400 after redirects)."""
-    import urllib.request
+    """T-083 (R-023): every doi in refs.bib is registered and points to the cited work: the DOI agency API
+    (https://api.crossref.org/works/<doi>, or https://api.datacite.org/dois/<doi> for 10.5281 Zenodo DOIs) returns 200 and
+    the first 25 alphanumeric characters of the bib title occur in the registered title (case-insensitive)."""
+    import urllib.request, json as _json
     bib = must_read(MS / "refs.bib")
-    dois = re.findall(r"doi\s*=\s*[{\"]([^}\"]+)[}\"]", bib, flags=re.I)
-    assert dois
-    for d in dois:
-        req = urllib.request.Request("https://doi.org/" + d, method="HEAD", headers={"User-Agent": "tvtorus-doi-check"})
-        try:
-            code = urllib.request.urlopen(req, timeout=30).status
-        except urllib.error.HTTPError as e:
-            code = e.code if e.code not in (403, 405) else 200  # publisher blocks HEAD/robots: DOI registered (doi.org answered)
-        assert code < 400, d
+    entries = re.findall(r"@\w+\{[^@]*", bib)
+    checked = 0
+    norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
+    for e in entries:
+        m = re.search(r"doi\s*=\s*[{\"]([^}\"]+)[}\"]", e, flags=re.I)
+        if not m: continue
+        d = m.group(1)
+        t = re.search(r"title\s*=\s*[{\"](.+?)[}\"],?\s*\n", e, flags=re.I | re.S)
+        assert t, d
+        url = ("https://api.datacite.org/dois/" if d.startswith("10.5281/") else "https://api.crossref.org/works/") + d
+        data = _json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "tvtorus-doi-check (mailto:none)"}), timeout=60).read())
+        reg = data["data"]["attributes"]["titles"][0]["title"] if "data" in data else data["message"]["title"][0]
+        assert norm(t.group(1))[:25] in norm(reg), (d, reg)
+        checked += 1
+    assert checked > 0
 
 def test_T084_figure_refs_resolve():
     """T-084: every \\includegraphics target is figures/F-xxx.pdf that exists."""
@@ -55,15 +63,17 @@ def test_T084_figure_refs_resolve():
         assert (ROOT / "figures" / (m.group(0) + ".pdf")).exists()
 
 def test_T085_no_hand_typed_numbers_in_results():
-    """T-085: between %BEGIN-RESULTS and %END-RESULTS, numerals appear only via \\val... macros from generated/values.tex (allowlist: integers 0-12 used as k labels/section refs)."""
+    """T-085 (Rule 9, R-019): %BEGIN-RESULTS blocks exist; in the WHOLE of main.tex (outside legacyquote, comments, \\url/\\href
+    targets, DOIs and ref/label/cite/input/includegraphics arguments) numerals appear only via \\val... macros:
+    allowed literals are integers 0-20 (k labels, lattice sizes, section numbers). Decimals and larger integers must be macros."""
     tex = must_read(MS / "main.tex")
-    blocks = re.findall(r"%BEGIN-RESULTS(.*?)%END-RESULTS", tex, flags=re.S)
-    assert blocks
-    for b in blocks:
-        b = re.sub(r"\\(ref|label|cite|eqref|includegraphics)(\[[^\]]*\])?\{[^}]*\}", "", b)
-        b = re.sub(r"%.*", "", b)
-        for num in re.findall(r"(?<![A-Za-z\\])\d+(?:\.\d+)?", b):
-            assert re.fullmatch(r"(?:[0-9]|1[0-2])", num), f"hand-typed number {num!r} in results block"
+    assert re.findall(r"%BEGIN-RESULTS(.*?)%END-RESULTS", tex, flags=re.S)
+    b = re.sub(r"\\begin\{legacyquote\}.*?\\end\{legacyquote\}", "", tex, flags=re.S)
+    b = re.sub(r"(?<!\\)%.*", "", b)
+    b = re.sub(r"\\(ref|label|cite|eqref|includegraphics|input|url|href|hypersetup|documentclass|usepackage|geometry)(\[[^\]]*\])?\{[^}]*\}", "", b)
+    b = re.sub(r"10\.\d{4,9}/\S+", "", b)
+    for num in re.findall(r"(?<![A-Za-z\\])\d+(?:\.\d+)?", b):
+        assert re.fullmatch(r"(?:1?[0-9]|20)", num), f"hand-typed number {num!r} in main.tex"
 
 def test_T086_checklist():
     """T-086: automated CHECKLIST items CK-01..CK-14 (see manuscript/CHECKLIST.md)."""
@@ -81,7 +91,7 @@ def test_T086_checklist():
     assert "\\section{erratum" in low or "\\section{correction" in low                 # CK-07
     assert "g. h. s. c. research" in low                                               # CK-08 byline (A-006)
     assert "cc-by-4.0" in low or "cc by 4.0" in low                                    # CK-09 text licence
-    assert "mit" in low                                                                # CK-10 code licence mentioned
+    assert "mit license" in low                                                        # CK-10 code licence named
     assert "codeberg.org/ghsc-research/hamil-3-qg-pos-cosmo" in tex                   # CK-11 legacy code identified
     assert "no novelty" in low or "not claim novelty" in low or "does not claim novelty" in low  # CK-12
     must_read(BUILD / "main.pdf", binary=True)
@@ -111,5 +121,5 @@ def test_T090_no_withdrawn_claims_asserted():
     """T-090 (integrity): withdrawn legacy phrases occur only inside erratum quotation environments (\\begin{legacyquote}...\\end{legacyquote})."""
     tex = must_read(MS / "main.tex")
     outside = re.sub(r"\\begin\{legacyquote\}.*?\\end\{legacyquote\}", "", tex, flags=re.S)
-    for phrase in ["0.895", "IR-regulated", "curvature-induced gap", "breathing mode", "topological condensate", "k+1)-fold", "(k+1)-fold"]:
+    for phrase in ["0.895", "IR-regulated", "curvature-induced gap", "breathing mode", "topological condensate", "k+1)-fold", "(k+1)-fold", "for all k", "for every k", "any finite"]:
         assert phrase not in outside, phrase

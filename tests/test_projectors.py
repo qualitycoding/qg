@@ -78,7 +78,9 @@ def test_T036_tents_product_and_Hloc(k, Lx, Ly):
                 if S[i] == 0: continue
                 for j in range(n):
                     if S[j] == 0 and abs(Pst[i, j]) > 1e-9:
-                        S[j] = S[i] * np.sign(Q[i, j] / Pst[i, j]); changed = True
+                        sg = np.sign(Q[i, j] / Pst[i, j])
+                        assert sg != 0, f"gauge undefined at ({i},{j}): Q is zero where the staircase projector is not"
+                        S[j] = S[i] * sg; changed = True
         S[S == 0] = 1
         assert np.abs(np.diag(S) @ Pst @ np.diag(S) - Q).max() < TAU_NUM
 

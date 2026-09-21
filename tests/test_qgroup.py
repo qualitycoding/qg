@@ -71,6 +71,21 @@ def test_T006_mp_crosscheck(k):
         assert abs(v - float(M.sixj(*j))) < 1e-12
         n += 1
 
+def test_T010_float_range_guard():
+    """T-010 (R-008): float64 validated for k<=40 (spike S-08: max|float-mp50| 4e-15 at k=40); k>40 requires mp50."""
+    rng = np.random.default_rng(40)
+    G = SU2k(40); M = SU2k(40, precision="mp50"); n = 0
+    while n < 100:
+        j = tuple(int(x) for x in rng.integers(0, 41, size=6))
+        v = G.sixj(*j)
+        if v == 0:
+            continue
+        assert abs(v - float(M.sixj(*j))) < 1e-12
+        n += 1
+    with pytest.raises(ValueError):
+        SU2k(41)
+    SU2k(41, precision="mp50")
+
 def test_T007_validation():
     """T-007 (software: invalid input): TypeError/ValueError per D-002."""
     with pytest.raises(ValueError): SU2k(0)

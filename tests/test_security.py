@@ -12,12 +12,19 @@ def test_T060_no_network(monkeypatch):
     from tvtorus.projectors import hamiltonian_min
     hamiltonian_min(2)
 
-SECRET_PATTERNS = [r"github_pat_[A-Za-z0-9_]{20,}", r"ghp_[A-Za-z0-9]{30,}", r"gho_[A-Za-z0-9]{30,}", r"Authorization:\s*(Basic|Bearer)\s+[A-Za-z0-9+/=._-]{20,}", r"ZENODO_TOKEN\s*=\s*['\"]?[A-Za-z0-9]{20,}", r"-----BEGIN [A-Z ]*PRIVATE KEY-----"]
+SECRET_PATTERNS = [r"access_token=[A-Za-z0-9]{16,}", r"github_pat_[A-Za-z0-9_]{20,}", r"ghp_[A-Za-z0-9]{30,}", r"gho_[A-Za-z0-9]{30,}", r"Authorization:\s*(Basic|Bearer)\s+[A-Za-z0-9+/=._-]{20,}", r"ZENODO_TOKEN\s*=\s*['\"]?[A-Za-z0-9]{20,}", r"-----BEGIN [A-Z ]*PRIVATE KEY-----"]
 
 def test_T061_no_secrets_committed():
-    """T-061: no tracked file matches a secret pattern (tokens are env-only, A-019)."""
-    files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split()
-    assert files, "not a git checkout"
+    """T-061 (R-001, R-004): no shipped file matches a secret pattern (tokens are env-only, A-019). In a git checkout: tracked
+    files AND the full history (git log -p --all); in an unpacked archive (no .git): every file under ROOT."""
+    if (ROOT / ".git").exists():
+        files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+        hist = subprocess.run(["git", "log", "-p", "--all"], cwd=ROOT, capture_output=True, text=True, errors="ignore").stdout
+        for pat in SECRET_PATTERNS:
+            assert not re.search(pat, hist), f"secret pattern {pat!r} in git history"
+    else:
+        files = [str(p.relative_to(ROOT)) for p in ROOT.rglob("*") if p.is_file() and ".venv" not in p.parts]
+    assert files
     hits = []
     for f in files:
         p = ROOT / f

@@ -19,7 +19,8 @@ Full transitive freeze: `requirements.full.lock` (44 lines, sha256 `c80431ba6dfd
 
 ## Setup commands (literal; verified)
 ```bash
-git -c "http.https://github.com/.extraheader=Authorization: Basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN_QG" | base64 -w0)" clone https://github.com/qualitycoding/qg.git && cd qg   # works whether the repo is public or private
+GIT_ASKPASS=/dev/null git clone https://github.com/qualitycoding/qg.git qg 2>/dev/null || { printf '#!/bin/sh\ncase "$1" in *sername*) echo x-access-token;; *) printf "%%s\\n" "$GITHUB_TOKEN_QG";; esac\n' > /tmp/askpass.sh; chmod +x /tmp/askpass.sh; GIT_ASKPASS=/tmp/askpass.sh git -c credential.helper= clone https://github.com/qualitycoding/qg.git qg; }
+cd qg   # works whether the repo is public or private; token never on the command line (D-024)
 git checkout gen-20260921T161309Z-tv-spectral-gap-remediation
 git checkout -b impl-tv-remediation
 python3.11 -m venv .venv && source .venv/bin/activate
@@ -29,7 +30,7 @@ python -m pip install -e .            # installs src/tvtorus (pyproject.toml on 
 sudo apt-get install -y chktex        # if not present
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 sha256sum -c tests/FROZEN_MANIFEST.sha256
-python -m pytest -q -m "not slow and not network"   # red phase: 128 failed, 1 passed (T-061) — tests/red_phase_report.txt
+python -m pytest -q -m "not slow and not network"   # red phase: 129 failed, 1 passed (T-061) — tests/red_phase_report.txt
 ```
 Verification record (planning sandbox, 2026-09-21): fresh venv from `requirements.lock` installed and imported all packages; `pip-audit -r requirements.lock` → "No known vulnerabilities found"; `pip install -e .` succeeded; red-phase run recorded in tests/red_phase_report.txt; `apt-get install -y chktex` succeeded.
 
@@ -38,4 +39,4 @@ Verification record (planning sandbox, 2026-09-21): fresh venv from `requirement
 git clone https://codeberg.org/ghsc-research/hamil-3-qg-pos-cosmo.git legacy
 git -C legacy checkout 3d5890d0be619a4ccccbb0b7a00733a7fdd3cf28
 ```
-`legacy/` is git-ignored in this repo and never modified.
+`legacy/` is git-ignored in this repo and never modified. Offline alternative (unpacked archive, after S-015): `git clone legacy.bundle legacy && git -C legacy checkout 3d5890d0be619a4ccccbb0b7a00733a7fdd3cf28`.

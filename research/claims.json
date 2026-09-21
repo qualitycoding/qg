@@ -509,7 +509,7 @@
  },
  {
   "id": "C-015",
-  "claim": "Legacy 6j_table_k4.json: entries 1-3 are wrong in magnitude/admissibility ({0 0 0;1 1 1}=0.7071 not 0.5; {1 1 1;1 1 1}=0 not 0.5; all-1/2 entry inadmissible); entry 4 has the wrong sign in the Racah-Wigner convention (-0.57735 vs +0.57735) and is not a consistent tetrahedron labelling.",
+  "claim": "Legacy 6j_table_k4.json: entries 1-3 are wrong in magnitude/admissibility ({0 0 0;1 1 1}=0.7071 not 0.5; {1 1 1;1 1 1}=0 not 0.5; all-1/2 entry inadmissible); entry 4 has the wrong sign in the Racah-Wigner convention (legacy JSON value +0.57735; correct value -0.57735) and is not a consistent tetrahedron labelling.",
   "kind": "numerical",
   "load_bearing": true,
   "sources": [
