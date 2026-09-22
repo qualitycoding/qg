@@ -1,0 +1,39 @@
+% Preamble (A-014): standard LaTeX `article` class, 11pt, a4paper, unmodified (no vendored template,
+% manuscript/template/README.md). Packages restricted to those confirmed available in TeX Live 2023
+% (research/claims.json C-024): amsmath, amssymb, amsthm, graphicx, hyperref, booktabs, geometry.
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  pdfauthor={G. H. S. C. Research},
+  pdftitle={Correction to `Spectral gap of the Hamiltonian constraint in 2+1D quantum gravity with positive cosmological constant': Turaev--Viro projector Hamiltonians on the torus have integer spectra},
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black,
+}
+
+% Notation macros (math/NOTATION.md), each defined exactly once (T-087; never redefined later).
+\newcommand{\qint}[1]{[#1]}
+\newcommand{\Dtot}{D}
+\newcommand{\Hmin}{H_{\min}}
+\newcommand{\Hloc}{H_{\mathrm{loc}}}
+
+% Theorem-like environments, one per evidence class (Rule 7): proved statements are Lemma/Proposition;
+% numerically-supported statements are Observation; X-001 is a Conjecture (G-001 Q2 ruling).
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{observation}{Observation}
+\newtheorem{conjecture}{Conjecture}
+
+% D-023 (plan/DECISIONS.md): withdrawn v1 phrases ("0.895", "IR-regulated", "curvature-induced gap",
+% "breathing mode", "topological condensate", "(k+1)-fold") may appear in main.tex ONLY inside this
+% environment, and never asserted in the authors' own voice -- enforced by T-090 on the rest of main.tex.
+% Inline-capable (no paragraph break) so it can be used mid-sentence, per plan/DECISIONS.md's own example:
+% "We withdraw the claim of v1 that the gap scales as \begin{legacyquote}$\Delta_{\rm phys}\propto\Lambda^{0.895}$\end{legacyquote}".
+\newenvironment{legacyquote}{\itshape\/}{}

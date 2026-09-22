@@ -81,9 +81,11 @@ def make_f001() -> None:
 
     fig, (axL, axR) = plt.subplots(1, 2, figsize=(PAGE_W_IN, PAGE_H_IN))
 
-    # Panel (a): max_i |E_i - round(E_i)| for H_min's spectrum (grouped "levels"), vs k.
+    # Panel (a): max_i |E_i - round(E_i)| for H_min's spectrum, vs k. Uses the raw per-eigenvalue
+    # deviation (not the clustered "levels" means, which average out sign and understate the true
+    # worst case -- REVIEW-wording.md Issue 1 / same fix as make_values.py's valMaxDevSpec).
     ks_a = [r["k"] for r in min_recs]
-    dev_a = [max(abs(v - round(v)) for v, _ in r["levels"]) for r in min_recs]
+    dev_a = [max(min(abs(e), abs(e - 1)) for e in r["eigenvalues"]) for r in min_recs]
     axL.semilogy(ks_a, dev_a, marker="o", linestyle="-", color=COLOR_1, markerfacecolor=COLOR_1,
                  markeredgecolor=COLOR_1, label=r"$\max_i|E_i-\mathrm{round}(E_i)|$")
     axL.axhline(1e-10, linestyle="--", color="0.4", linewidth=1, label=r"$\tau_{\mathrm{num}}=10^{-10}$")
