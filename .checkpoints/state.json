@@ -89,8 +89,8 @@
  "artifacts": {
   ".gitattributes": "bd98af756e1c13863660dd8c9508e94d381a34fae9f7fce8ad2e9e973db15913",
   ".gitignore": "0206daa86a6aea765d8b5a057807f269fd5b8c58e147920199b7364d8da33b31",
-  "DEVIATIONS.md": "44d833d643e8a730faca8a8a9cd60a7705226269a3ba860c6474e19f53b5a031",
-  "GATE-G-001.md": "b6cff77887a5938b78726089e5bc7ab003eba9a390ab43e1d4456f715c3b815e",
+  "DEVIATIONS.md": "bda027ae06392b976ddce5e581099ca8a9348a86eecd40781d6a48350c614651",
+  "GATE-G-001.md": "c9c58e19a7d218df12f121499f598e14dd2cabe2bdf4db7aef0c0f87b7dda124",
   "HANDOFF.md": "d2fbdc2b741e747546ffa7d671f0acc79e0794bdfb9608a3d787e4fbd102ffa8",
   "LICENSE": "95a0987757cca1ae72074426142f94d2b5d5a4791340c2552ab565fcf608f535",
   "TEST_CHALLENGE.md": "3f672030d931037a8ab978089c2d9b7e1d4dc4472a6eb78e72c2bcf1128f4d5f",
@@ -219,9 +219,10 @@
   "token-owner-is-approver: unknown (api.github.com unreachable from implementer sandbox; in-session gate responses only, DEVIATIONS.md S-001-D1)",
   "T-036 (1,2,2) gauge sub-check fails due to a bug in the frozen test single-seed gauge search (not the implementation); full evidence in TEST_CHALLENGE.md, DEVIATIONS.md S-008-D1; carried to G-001 per D-016",
   "GITHUB_TOKEN_QG missing from session environment since an earlier environment reset; commits are proceeding locally and will be pushed as a batch once the human re-supplies the PAT or confirms an alternate credential -- ambient GH_TOKEN/GITHUB_TOKEN found in env NOT used (out-of-scope credential, auto-mode classifier flagged probing it)",
-  "G-001 HALT: awaiting human proceed/proceed-with-rescope/stop response, in-session channel only (GATE-G-001.md, commit 59cb5cdb6b31800a68c56bc329881a2d485f9cea + follow-up)"
+  "G-001 HALT: awaiting human proceed/proceed-with-rescope/stop response, in-session channel only (GATE-G-001.md, commit 59cb5cdb6b31800a68c56bc329881a2d485f9cea + follow-up)",
+  "GITHUB_TOKEN_QG re-supplied by human and confirmed working for git push; api.github.com re-verified blocked at sandbox egress layer independent of token"
  ],
- "updated_at": "2026-09-22T01:14:43Z",
+ "updated_at": "2026-09-22T07:17:28Z",
  "environment": {
   "subagents": true,
   "tiers": [
