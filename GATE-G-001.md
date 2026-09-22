@@ -244,4 +244,4 @@ tests/FROZEN_MANIFEST.sha256`: all entries `OK` (no frozen file has been modifie
 
 *(Awaiting human response: `proceed` / `proceed-with-rescope: <text>` / `stop`, given in this session.)*
 
-Gate commit SHA: *(to be appended after this file is committed)*
+Gate commit SHA: `59cb5cdb6b31800a68c56bc329881a2d485f9cea`
