@@ -12,7 +12,7 @@
   "software.deploys": false
  },
  "phase": "S",
- "subphase": "S-012",
+ "subphase": "S-013",
  "research_round": 3,
  "exploration_round": 0,
  "proof_review_round": 3,
@@ -68,10 +68,10 @@
   "S-009",
   "S-010",
   "S-011",
-  "S-012"
+  "S-012",
+  "S-013"
  ],
  "pending": [
-  "S-013",
   "S-014",
   "S-015",
   "S-016",
@@ -101,6 +101,10 @@
   "configs/lattice_tents_optional.json": "8e7e8ad335d15195ef8ba0d9dce7e005d1c77c8b66221c69eb74e2d06a067882",
   "configs/legacy.json": "6a7d455da863781e2568816f9e1344afda6f3dd89848d4c3ab08b269600cdf48",
   "configs/minimal_k2_12.json": "3fb2f74e098935199757468cdc57125a816501ea51b707e951e12bfe172f4e1a",
+  "figures/F-001.meta.json": "9985b7b5ee4939e7c95c0575ad7251d702f92aae5ba62e0210236f7c7b765d0b",
+  "figures/F-001.pdf": "4e5127fc7d21f60f75066fe41758a40795ed040f953369a97a588aaec4c4d3f3",
+  "figures/F-002.meta.json": "1e378b3e4ceffbdf35ac102f3f85f69fc3e16511fff894ac352e99c6d36b0291",
+  "figures/F-002.pdf": "5141a675f1a5f48bca8136d3528d3ed6eee6e2839547868ce07233e1b40c31f9",
   "figures/SPEC.md": "86640731d7bafa4c6b2c56ddc74046150c52666fbfdf04f1e7db384736b064db",
   "logs/cpu_hours.tsv": "3eb1dbe17db7579dd5c543c87f976c6b1fd132ed4d2b3eb35277be73d02a9504",
   "manuscript/CHECKLIST.md": "aa1ea6356c0a951b2af9f100740ba536ec79f7a30523eb53dce1dc1498d1cb70",
@@ -175,6 +179,7 @@
   "results/legacy.json": "7c3447a7fba102c1de9120e34ab8d5d49dfc9ce16110c94b46a72cdde4a340de",
   "results/minimal_k2_12.json": "01bf9369c3ed898461a4278cb2362c9af692e2b9dc13a8828b1e656439206d3c",
   "scripts/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scripts/make_figures.py": "b6a74849ab9a82869a77892f12c841422a3e3ce61d5227baa024464e75380257",
   "scripts/make_values.py": "c0d324bce78718456616fd76cfb3fd29b0c9a9632edb59ec83e719ad8daa32b4",
   "src/tvtorus/__init__.py": "905279c680d3d3622036127d06ae4e1ababa9e86a0b3fcab7bf1e20f24f3bc54",
   "src/tvtorus/__main__.py": "f35124e530c67e144b61bdfca212301084982fc1408a2315f382617faa6e920f",
@@ -223,7 +228,7 @@
   "GITHUB_TOKEN_QG re-supplied by human and confirmed working for git push; api.github.com re-verified blocked at sandbox egress layer independent of token",
   "G-001 resolved: human response proceed-with-rescope 2026-09-22 (Q1 accept, Q2 conjecture, Q3 accept, T-036 frozen test rewrite authorized and applied). Proceeding to S-013."
  ],
- "updated_at": "2026-09-22T10:58:18Z",
+ "updated_at": "2026-09-22T11:01:07Z",
  "environment": {
   "subagents": true,
   "tiers": [
