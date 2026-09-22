@@ -316,7 +316,16 @@ def main(argv=None) -> int:
 
     if args.mark_not_computed:
         for s in remaining:
-            note_record = dict(_step_key(task, s))
+            key = _step_key(task, s)
+            # Match the schema _record_lattice/_record_counts/_record_explore already use for a
+            # *computed* record of this task: those nest the case under "case" (only "minimal"/
+            # "legacy" use a flat top-level "k"). The not-computed marker must use the same shape,
+            # or downstream readers (e.g. scripts/make_values.py) see two incompatible record shapes
+            # in the same payload["records"] list.
+            if task in ("minimal", "legacy"):
+                note_record = dict(key)
+            else:
+                note_record = {"case": key}
             note_record.update({"computed": False, "note": "not computed (budget)"})
             completed_records.append(note_record)
         payload = {"records": completed_records}
