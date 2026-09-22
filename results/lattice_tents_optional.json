@@ -1,0 +1,60 @@
+{
+ "provenance": {
+  "git_commit": "cea401a8ba09c6c84db591671825692add020b52",
+  "env_lock_sha256": "c80431ba6dfd8a17d950f7c2b5e806508bfdc28f6ba410adf8488bcb16e0dfbb",
+  "env_matches_lock": false,
+  "seeds": [],
+  "params": {
+   "task": "lattice",
+   "construction": "tents",
+   "cases": [
+    [
+     4,
+     2,
+     2
+    ],
+    [
+     3,
+     3,
+     2
+    ]
+   ],
+   "max_dense_dim": 0,
+   "sparse_only": true
+  },
+  "utc_timestamp": "2026-09-22T00:13:57Z",
+  "hardware": {
+   "machine": "x86_64",
+   "processor": "x86_64",
+   "cpu_count": 2,
+   "omp_num_threads": "1",
+   "openblas_num_threads": "1"
+  },
+  "tvtorus_version": "0.1.0",
+  "software": {
+   "python": "3.11.15",
+   "numpy": "2.4.4",
+   "scipy": "1.17.1",
+   "mpmath": "1.3.0",
+   "blas": "scipy-openblas"
+  }
+ },
+ "payload": {
+  "records": [
+   {
+    "k": 4,
+    "Lx": 2,
+    "Ly": 2,
+    "computed": false,
+    "note": "not computed (budget)"
+   },
+   {
+    "k": 3,
+    "Lx": 3,
+    "Ly": 2,
+    "computed": false,
+    "note": "not computed (budget)"
+   }
+  ]
+ }
+}
