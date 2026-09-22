@@ -67,10 +67,10 @@
   "S-002",
   "S-009",
   "S-010",
-  "S-011"
+  "S-011",
+  "S-012"
  ],
  "pending": [
-  "S-012",
   "S-013",
   "S-014",
   "S-015",
@@ -89,11 +89,11 @@
  "artifacts": {
   ".gitattributes": "bd98af756e1c13863660dd8c9508e94d381a34fae9f7fce8ad2e9e973db15913",
   ".gitignore": "0206daa86a6aea765d8b5a057807f269fd5b8c58e147920199b7364d8da33b31",
-  "DEVIATIONS.md": "bda027ae06392b976ddce5e581099ca8a9348a86eecd40781d6a48350c614651",
-  "GATE-G-001.md": "c9c58e19a7d218df12f121499f598e14dd2cabe2bdf4db7aef0c0f87b7dda124",
+  "DEVIATIONS.md": "6830ae974f76ea2506c8ce1bc2c338d586ed57ed64d49459fc2f0cc66e0255bc",
+  "GATE-G-001.md": "e132dd0438ad7b17d1dfc8c50918208c094fd01d0c73cb4cd856ef6830954b16",
   "HANDOFF.md": "d2fbdc2b741e747546ffa7d671f0acc79e0794bdfb9608a3d787e4fbd102ffa8",
   "LICENSE": "95a0987757cca1ae72074426142f94d2b5d5a4791340c2552ab565fcf608f535",
-  "TEST_CHALLENGE.md": "3f672030d931037a8ab978089c2d9b7e1d4dc4472a6eb78e72c2bcf1128f4d5f",
+  "TEST_CHALLENGE.md": "dbd01968bcc394e3ea9f5397724331773334cbc53ed55a1ebb10ddcd60aacc7e",
   "configs/counts.json": "66c596ab039cfebb6f34debca87d6fd5110f92c11e6a435328af263471cf605f",
   "configs/explore_x001.json": "d2b76852cf55e25e150cf1296b9cd1391fcb310b1cc698f2974f22b13744b23b",
   "configs/lattice_staircase.json": "73071357952536dedaafe769888fd6312adfca95348db13cf7e1a7ad9c6094ff",
@@ -106,7 +106,7 @@
   "manuscript/CHECKLIST.md": "aa1ea6356c0a951b2af9f100740ba536ec79f7a30523eb53dce1dc1498d1cb70",
   "manuscript/OUTLINE.md": "860ddc455ca0227a6dd15f81adb5ae729ec158d3a6e1b245717e794cdc4bc810",
   "manuscript/template/README.md": "b70da56983ccef50e3075783c32fe8a22d8bb5117ddc12dbf8d9028670d4401e",
-  "math/EVIDENCE_LOG.md": "7675488197d989681367aaf97378d8380dbf29bde5983b70e7ead695ab095bb0",
+  "math/EVIDENCE_LOG.md": "1bf6d5aab3fdb4b24ef26e802a4b171daa49565357dab139a547df824a550894",
   "math/EXPLORATION.md": "32175019a91e9fef7c32c208a77bbb9325d9f171c704ed961d64f4a25fc94a84",
   "math/NOTATION.md": "2b4bfe7c568169d79a24a1a51bc691784ff521d9b838a99022a96e1a6ae924f3",
   "math/STATEMENTS.md": "e6e1fb8d68376ee66ce1c9afc2bd8b99351a41d2678f7f8e08e36fcda13bcb75",
@@ -187,7 +187,7 @@
   "src/tvtorus/provenance.py": "de4c83126e0580d402eec5b8a7e9154c1254787d1c798dfa881645a9418aed29",
   "src/tvtorus/qgroup.py": "25658f8c3a423c3f9d23a8448b88d10ed08c41ca81bcc0f882ec60b3d6ffa446",
   "src/tvtorus/spectrum.py": "2ec6c155795a4f92de8cb99760f63fda069cd3a071c693031b0270e7d384072d",
-  "tests/FROZEN_MANIFEST.sha256": "b291ad0e46c595c54977f62a8eeabffc7ef00e7991783b7a78f47162e9463e4d",
+  "tests/FROZEN_MANIFEST.sha256": "eb20f01c29eb618ae2e196b4f5f50f0fe0e9c3e05fcdb362095c03adaf57d3aa",
   "tests/conftest.py": "f4215b87cb26db12049765dec0f13e85c20de37ae1d2ab54940ec33c1d25a9b3",
   "tests/fixtures/legacy_6j_table_k4.json": "a7e12e3c45893e7065c211404f230f6a332769966fa6f1e02da880cc41a85a45",
   "tests/fixtures/legacy_figure_4_stdout.txt": "a34d0e11f2eb9934de0628b72743467e877bbd367d9fa66ed5a9c2dd6212dbda",
@@ -199,7 +199,7 @@
   "tests/test_legacy.py": "878d92af6fd8fb1d90e789fe4e0fc6672efd6e13455c5812a57431b5a18ad37f",
   "tests/test_manuscript.py": "61a1418d314ce28779b2dc359397844b20698cae63ce6fc119244f317d146cee",
   "tests/test_performance.py": "bd0758d55456cfd56e36eafbd9fe609c9c3e94e784a8cae1361ecaac9332a61a",
-  "tests/test_projectors.py": "f291dc54dd1fe09830d09b56267c9579e276a5ef6c49c52dea71ec75bccfc1a6",
+  "tests/test_projectors.py": "e7bc5eb51e76e8153ff623f320856ddc69c354d001a286c2040efd2dedd4ec18",
   "tests/test_provenance_ops.py": "74be266443736f5bad9d4913ab7ca843c4a464b0df5e60e41992c95fb5059223",
   "tests/test_qgroup.py": "07461a71787b91af2275d987f6656e0b388a082b38de1ae3360b4d0305a4798f",
   "tests/test_security.py": "cda93bd8599bfd57a31296440d04edc3d298c2b4958706232bc379805d960e5f",
@@ -220,9 +220,10 @@
   "T-036 (1,2,2) gauge sub-check fails due to a bug in the frozen test single-seed gauge search (not the implementation); full evidence in TEST_CHALLENGE.md, DEVIATIONS.md S-008-D1; carried to G-001 per D-016",
   "GITHUB_TOKEN_QG missing from session environment since an earlier environment reset; commits are proceeding locally and will be pushed as a batch once the human re-supplies the PAT or confirms an alternate credential -- ambient GH_TOKEN/GITHUB_TOKEN found in env NOT used (out-of-scope credential, auto-mode classifier flagged probing it)",
   "G-001 HALT: awaiting human proceed/proceed-with-rescope/stop response, in-session channel only (GATE-G-001.md, commit 59cb5cdb6b31800a68c56bc329881a2d485f9cea + follow-up)",
-  "GITHUB_TOKEN_QG re-supplied by human and confirmed working for git push; api.github.com re-verified blocked at sandbox egress layer independent of token"
+  "GITHUB_TOKEN_QG re-supplied by human and confirmed working for git push; api.github.com re-verified blocked at sandbox egress layer independent of token",
+  "G-001 resolved: human response proceed-with-rescope 2026-09-22 (Q1 accept, Q2 conjecture, Q3 accept, T-036 frozen test rewrite authorized and applied). Proceeding to S-013."
  ],
- "updated_at": "2026-09-22T07:17:28Z",
+ "updated_at": "2026-09-22T10:58:18Z",
  "environment": {
   "subagents": true,
   "tiers": [
