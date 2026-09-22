@@ -5,32 +5,31 @@ Trigger: S-012. Status: **HALT — awaiting human response.**
 ## Valid response channel (R-067)
 
 Per `plan/GATES.md` and `DEVIATIONS.md` S-001-D1: `api.github.com` is unreachable from this implementer's
-sandbox (intercepted by the sandbox's own egress layer, independent of token validity), so **opening the
-`GATE-G-001` GitHub issue was attempted and is expected to fail the same way it did at S-001**; see the
-"GitHub issue attempt" note below. **The only response channel this session can currently observe is a
-reply given directly to the implementer in this session** (`plan/GATES.md` channel (a)). A GitHub issue
-comment on a `GATE-G-001` issue, even if one exists, cannot be read by this implementer and will not be
-treated as a response. Allowed responses (verbatim): `proceed` · `proceed-with-rescope: <text>` · `stop`.
-Anything else is treated as `stop`.
+sandbox (intercepted by the sandbox's own egress layer, independent of token validity). This was
+**re-verified directly** after the human re-supplied `GITHUB_TOKEN_QG` (see the credentials note below):
+`GET https://api.github.com/user` with a fresh, valid Bearer token still returns HTTP 403 / "No linked
+GitHub account. Connect your GitHub account and retry." — confirming this is a sandbox-level egress block,
+not a credential problem. **Opening the `GATE-G-001` GitHub issue is therefore not attempted** (it would
+fail the identical way). **The only response channel this session can currently observe is a reply given
+directly to the implementer in this session** (`plan/GATES.md` channel (a)). A GitHub issue comment on a
+`GATE-G-001` issue, even if one exists, cannot be read by this implementer and will not be treated as a
+response. Allowed responses (verbatim): `proceed` · `proceed-with-rescope: <text>` · `stop`. Anything else
+is treated as `stop`.
 
-**GitHub issue attempt:** not created this run — `GITHUB_TOKEN_QG` is currently absent from this session's
-environment (lost in an earlier environment reset; see the credentials note below), so even the write half
-of issue creation cannot be attempted right now, on top of the pre-existing `api.github.com` read-path
-block from S-001-D1. This file is committed to the repo; pushing it to `origin` is likewise blocked until
-the human re-supplies the token (see below). None of this affects gate validity: the in-session channel is
-sufficient on its own per `plan/GATES.md`.
-
-**Credentials note (not a gate question, flagged for awareness):** this session's dedicated
-`GITHUB_TOKEN_QG` (fine-grained PAT, contents+issues read/write on `qualitycoding/qg`) is no longer present
-in the environment — it was available and used successfully for earlier pushes this session (commits up to
-and including `4c8003b`/`cea401a`), then disappeared, most likely during an earlier environment/session
-reset that also wiped installed Python packages (recovered via reinstall) around the same time. An
-ambient `GH_TOKEN`/`GITHUB_TOKEN` is present in the environment, but this implementer has **not** used it:
-its scope/ownership for `qualitycoding/qg` is unverified, and this session's own auto-mode safety
-classifier flagged even a read-only probe of it against this repo as out-of-scope credential exploration.
-All commits below are made locally on `impl-tv-remediation` and are **not yet pushed to `origin`**. This
-does not block the G-001 decision (the human can review this file and the repo state directly, or ask for
-the token to be re-supplied so the branch can be pushed) but is disclosed here for transparency.
+**Credentials note:** this session's dedicated `GITHUB_TOKEN_QG` (fine-grained PAT, contents+issues
+read/write on `qualitycoding/qg`) disappeared from the environment partway through this run (most likely
+during an earlier environment/session reset that also wiped installed Python packages, recovered via
+reinstall, around the same time), blocking pushes for several commits. The human re-supplied it directly
+in this session afterward; git operations (clone/push, per D-024's header-injection method: `--config-env`
++ immediate `unset`, output grepped for `Authorization`, `tools/scan_env_secrets.py` and
+`test_T061_no_secrets_committed` run clean before and after) now work again, and all commits through this
+gate are pushed to `origin/impl-tv-remediation`. Only `api.github.com` (not git's own smart-HTTP protocol)
+is blocked, as re-verified above. An ambient `GH_TOKEN`/`GITHUB_TOKEN` was also present in the environment
+during the gap; this implementer did not use it (unverified scope/ownership for this repo; this session's
+own auto-mode safety classifier flagged even a read-only probe of it as out-of-scope credential
+exploration) and does not need it now that the correct token is back. This gap is disclosed here for
+transparency; it is fully resolved as of this commit (branch pushed, working tree clean) and does not
+affect the G-001 decision itself.
 
 ## Q1 — Headline correction
 
