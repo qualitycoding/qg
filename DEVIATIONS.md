@@ -36,7 +36,17 @@
 - **Re-verified at S-012 with a fresh, valid token:** after `GITHUB_TOKEN_QG` was lost mid-session (env reset) and re-supplied by the human, `GET https://api.github.com/user` with the newly-supplied token still returns HTTP 403 / "No linked GitHub account." — confirming this is a sandbox egress-layer block, not a stale/invalid token, and settling the earlier open question. Git smart-HTTP (clone/push) continues to work fine with the same token; only `api.github.com` itself is blocked. `GATE-G-001.md` records this re-verification directly.
 - **No halt:** none of D-022's halt triggers (frozen tests, security, data integrity, public interface of the deliverable, research integrity, evidence-class change) apply.
 
-## S-008-D1: `T-036` gauge-search sub-check fails for `(k=1, Lx=2, Ly=2)` — test algorithm bug, not implementation
+## S-008-D1: `T-036` gauge-search sub-check fails for `(k=1, Lx=2, Ly=2)` — test algorithm bug, not implementation [RESOLVED at G-001]
+
+**Resolution (2026-09-22, under explicit G-001 human ruling):** the human's `proceed-with-rescope`
+response to Gate G-001 explicitly ruled on this item ("Test challenge - ok, rewrite the test, analyse why
+the test was originally written incorrectly and record the steps you should have taken so that the test
+would have been correct from the outset."). `tests/test_projectors.py` has been amended to a
+per-connected-component gauge search (was single-seed); `tests/FROZEN_MANIFEST.sha256` regenerated for
+that one file under the same explicit authorization. `pytest -q tests/test_projectors.py` now passes in
+full, including `test_T036_tents_product_and_Hloc[1-2-2]`. Full root-cause analysis and the "how this
+should have been written correctly from the outset" writeup requested at the gate are in
+`TEST_CHALLENGE.md` (now marked RESOLVED). Original investigation record below is preserved unchanged.
 
 - **When:** S-008, `tvtorus.projectors.vertex_projectors`/`hamiltonian_local` (D-004 tents), verifying against `cylinder_projector` (D-003 staircase).
 - **What happened:** `tests/test_projectors.py::test_T036_tents_product_and_Hloc[1-2-2]`'s diagonal-±1-gauge search (`S[0]=1`, single-seed propagation via `abs(Pst[i,j])>1e-9`, then `S[S==0]=1`) asserts `max|diag(S) Pst diag(S) − Q| < TAU_NUM` and fails (`0.24999999999999944`). Per D-016 ("compare against the spike code on the same case"), the *independent* reference spikes (`research/spikes/spike_r5_tv_lib.py` + the `spike_tent_tv_convention.py` formula for `Q`; `spike_staircase_cylinder_lattice.py::run` for `Pst`) were run standalone (no `tvtorus` import) and reproduce the identical residual to full float precision, ruling out a translation bug. Root cause: for this case the 32-state basis splits into 4 disconnected components (size 8 each) under the "both `Pst[i,j]` and `Q[i,j]` non-negligible" relation; the test's single seed only reaches the component containing index 0 and blanket-defaults the other 24 states' signs to `+1`, which is not the sign those components actually need relative to each other. A per-component BFS gauge search (proposed, not applied, in `TEST_CHALLENGE.md`) achieves `max diff = 4.58e-16` on both `tvtorus` and the independent spike matrices — i.e. D-026's gauge-equivalence claim is true and verified to machine precision; only the frozen test's specific search heuristic is incomplete.

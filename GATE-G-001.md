@@ -241,6 +241,36 @@ tests/FROZEN_MANIFEST.sha256`: all entries `OK` (no frozen file has been modifie
 
 ## Response
 
-*(Awaiting human response: `proceed` / `proceed-with-rescope: <text>` / `stop`, given in this session.)*
+**Response: `proceed-with-rescope`, given directly in this implementer's session (channel (a) per
+`plan/GATES.md`), 2026-09-22.** Verbatim:
 
-Gate commit SHA: `59cb5cdb6b31800a68c56bc329881a2d485f9cea`
+> For gate-g-001, proceed-with-rescope
+> Q1 - accept the change
+> Q2 - conjecture
+> Q3 - accept
+> Test challenge - ok, rewrite the test, analyse why the test was originally written incorrectly and
+> record the steps you should have taken so that the test would have been correct from the outset.
+
+**Decisions recorded:**
+- **Q1 — accepted.** The corrected headline (minimal-torus spectrum exactly {0,1}, ground-space dimension
+  (k+1)², v1's Λ^0.895 claim withdrawn) stands as the manuscript's headline result.
+- **Q2 — X-001 stated as a Conjecture** (not data-only table, not omitted): "On the six lattice/level cases
+  we computed, the vertex-Hamiltonian gap takes the value 2 for k=1 and 1 for k in {2,3}" is stated as a
+  Conjecture in the manuscript, per `plan/GATES.md`'s condition for that wording (explicit "conjecture"
+  answer + the S-011 literature check found no prior statement, `research/NOVELTY.md`), with the citation
+  caveat ("not found in a search of the literature performed at S-011") carried alongside it, per Rule 7 —
+  never as a Theorem.
+- **Q3 — accepted.** "No separate k=16 Zenodo addendum record exists" (`research/addendum_k16.md`) is
+  accepted as correct and in scope.
+- **Test-challenge ruling — rewrite authorized.** The `T-036[1,2,2]` frozen-test gauge-search bug
+  (`TEST_CHALLENGE.md`, `DEVIATIONS.md` S-008-D1) is fixed: `tests/test_projectors.py` amended to a
+  per-connected-component gauge search, `tests/FROZEN_MANIFEST.sha256` regenerated for that one file. Full
+  root-cause analysis and "how this should have been written correctly from the outset" writeup (as
+  requested) are in `TEST_CHALLENGE.md`'s Resolution section. `pytest -q tests/test_projectors.py` passes
+  in full post-fix.
+
+**Branch taken (`plan/GATES.md`):** `proceed-with-rescope` → decision logged in `DEVIATIONS.md` as a human
+decision (S-008-D1 resolution note), applied, → **S-013** (figures).
+
+Gate commit SHA: `59cb5cdb6b31800a68c56bc329881a2d485f9cea` (bundle); response and test-rewrite recorded in
+follow-up commits on `impl-tv-remediation`.
