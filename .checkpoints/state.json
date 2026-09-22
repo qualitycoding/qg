@@ -12,7 +12,7 @@
   "software.deploys": false
  },
  "phase": "S",
- "subphase": "S-014",
+ "subphase": "S-015",
  "research_round": 3,
  "exploration_round": 0,
  "proof_review_round": 3,
@@ -70,10 +70,10 @@
   "S-011",
   "S-012",
   "S-013",
-  "S-014"
+  "S-014",
+  "S-015"
  ],
  "pending": [
-  "S-015",
   "S-016",
   "S-017",
   "S-018",
@@ -89,10 +89,15 @@
  "artifacts": {
   ".gitattributes": "bd98af756e1c13863660dd8c9508e94d381a34fae9f7fce8ad2e9e973db15913",
   ".gitignore": "0206daa86a6aea765d8b5a057807f269fd5b8c58e147920199b7364d8da33b31",
+  "CHANGELOG.md": "c1102d4db4d04ab0e6aa9a0d2449738ec7b62da5f94961aa68a0d8f0079fd8da",
+  "CITATION.cff": "d2e69cac60488b0b7a421b1b24f537eec59a9e72172e3229d1c33f5c02f8b0a2",
   "DEVIATIONS.md": "06dbc1c2a4bec164def5bea3d72eabf95564c6e29e0e322adfe7e08ad5eb003e",
   "GATE-G-001.md": "e132dd0438ad7b17d1dfc8c50918208c094fd01d0c73cb4cd856ef6830954b16",
   "HANDOFF.md": "d2fbdc2b741e747546ffa7d671f0acc79e0794bdfb9608a3d787e4fbd102ffa8",
   "LICENSE": "95a0987757cca1ae72074426142f94d2b5d5a4791340c2552ab565fcf608f535",
+  "LICENSE-text": "c84a226560b3b724aaefdf787e431fe919bb0c01d8e10db1e20dbd5a3bdaf614",
+  "Makefile": "76c3e561cf6f8dbe7f932e225316627f119dc7bf8971f1fe96d3d29736640cd6",
+  "README.md": "1ea2d0721a2f39b8259b91f1c10e6a332404b6a560d770c704e3822f9a7daaad",
   "TEST_CHALLENGE.md": "dbd01968bcc394e3ea9f5397724331773334cbc53ed55a1ebb10ddcd60aacc7e",
   "configs/counts.json": "66c596ab039cfebb6f34debca87d6fd5110f92c11e6a435328af263471cf605f",
   "configs/explore_x001.json": "d2b76852cf55e25e150cf1296b9cd1391fcb310b1cc698f2974f22b13744b23b",
@@ -106,6 +111,7 @@
   "figures/F-002.meta.json": "1e378b3e4ceffbdf35ac102f3f85f69fc3e16511fff894ac352e99c6d36b0291",
   "figures/F-002.pdf": "5141a675f1a5f48bca8136d3528d3ed6eee6e2839547868ce07233e1b40c31f9",
   "figures/SPEC.md": "86640731d7bafa4c6b2c56ddc74046150c52666fbfdf04f1e7db384736b064db",
+  "legacy.bundle": "b48dab3d3d58e68bd8546eed6da17bf8b0c16b0eef3a3b6361c78112e8318b8a",
   "logs/cpu_hours.tsv": "3eb1dbe17db7579dd5c543c87f976c6b1fd132ed4d2b3eb35277be73d02a9504",
   "manuscript/CHECKLIST.md": "aa1ea6356c0a951b2af9f100740ba536ec79f7a30523eb53dce1dc1498d1cb70",
   "manuscript/OUTLINE.md": "860ddc455ca0227a6dd15f81adb5ae729ec158d3a6e1b245717e794cdc4bc810",
@@ -116,6 +122,7 @@
   "manuscript/generated/table_legacy.tex": "a3b0022f220703e61414b08bf996796fb962853b8c4f1391049075059f12881c",
   "manuscript/generated/table_minimal.tex": "858506f8cb0414cdf241d97ae714c36e0497d3bce27cc87dd33164cfab04235a",
   "manuscript/generated/values.tex": "389ee5c7c50321f6373ce15ca459aa5eaa5aa4447aaff63d994aca4e92bdf4c7",
+  "manuscript/main.pdf": "854d55e20920cf015c69a6cd815867ecc0d6062d98f4758ca5a6ab4896b19ce6",
   "manuscript/main.tex": "27566842b3ac4f10b989ee8b76dba18e625fcbbdbbf98f71eb2551e2dba28f6c",
   "manuscript/preamble.tex": "363b49924ece77e2aa939fc2d6f36aaff2e032f07534c884da3bc8e35d002c34",
   "manuscript/refs.bib": "5ece9cef7c584ed888a76c8973ad8bd08e4adfcbd34223d0d6a467c9641205b8",
@@ -238,7 +245,7 @@
   "GITHUB_TOKEN_QG re-supplied by human and confirmed working for git push; api.github.com re-verified blocked at sandbox egress layer independent of token",
   "G-001 resolved: human response proceed-with-rescope 2026-09-22 (Q1 accept, Q2 conjecture, Q3 accept, T-036 frozen test rewrite authorized and applied). Proceeding to S-013."
  ],
- "updated_at": "2026-09-22T11:49:00Z",
+ "updated_at": "2026-09-22T19:50:13Z",
  "environment": {
   "subagents": true,
   "tiers": [
@@ -274,5 +281,6 @@
    "ZENODO_SANDBOX_TOKEN": "sandbox.zenodo.org deposit:write, deposit:actions (S-017)",
    "ZENODO_TOKEN": "zenodo.org deposit:write, deposit:actions (S-019 only, after G-002)"
   }
- }
+ },
+ "dist_zip_sha256": "e4b1a0d8f90bac9af85dff3046beb2af6e65aa618d877a7eeef143f86841c079"
 }
