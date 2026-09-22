@@ -12,7 +12,7 @@
   "software.deploys": false
  },
  "phase": "S",
- "subphase": "S-011",
+ "subphase": "S-012",
  "research_round": 3,
  "exploration_round": 0,
  "proof_review_round": 3,
@@ -90,6 +90,7 @@
   ".gitattributes": "bd98af756e1c13863660dd8c9508e94d381a34fae9f7fce8ad2e9e973db15913",
   ".gitignore": "0206daa86a6aea765d8b5a057807f269fd5b8c58e147920199b7364d8da33b31",
   "DEVIATIONS.md": "44d833d643e8a730faca8a8a9cd60a7705226269a3ba860c6474e19f53b5a031",
+  "GATE-G-001.md": "b6cff77887a5938b78726089e5bc7ab003eba9a390ab43e1d4456f715c3b815e",
   "HANDOFF.md": "d2fbdc2b741e747546ffa7d671f0acc79e0794bdfb9608a3d787e4fbd102ffa8",
   "LICENSE": "95a0987757cca1ae72074426142f94d2b5d5a4791340c2552ab565fcf608f535",
   "TEST_CHALLENGE.md": "3f672030d931037a8ab978089c2d9b7e1d4dc4472a6eb78e72c2bcf1128f4d5f",
@@ -105,7 +106,7 @@
   "manuscript/CHECKLIST.md": "aa1ea6356c0a951b2af9f100740ba536ec79f7a30523eb53dce1dc1498d1cb70",
   "manuscript/OUTLINE.md": "860ddc455ca0227a6dd15f81adb5ae729ec158d3a6e1b245717e794cdc4bc810",
   "manuscript/template/README.md": "b70da56983ccef50e3075783c32fe8a22d8bb5117ddc12dbf8d9028670d4401e",
-  "math/EVIDENCE_LOG.md": "cd8ac03d0f45c552f02923c30f1b729baa2cf9b631e99a5097374f3ff19b9b1f",
+  "math/EVIDENCE_LOG.md": "7675488197d989681367aaf97378d8380dbf29bde5983b70e7ead695ab095bb0",
   "math/EXPLORATION.md": "32175019a91e9fef7c32c208a77bbb9325d9f171c704ed961d64f4a25fc94a84",
   "math/NOTATION.md": "2b4bfe7c568169d79a24a1a51bc691784ff521d9b838a99022a96e1a6ae924f3",
   "math/STATEMENTS.md": "e6e1fb8d68376ee66ce1c9afc2bd8b99351a41d2678f7f8e08e36fcda13bcb75",
@@ -174,7 +175,7 @@
   "results/legacy.json": "7c3447a7fba102c1de9120e34ab8d5d49dfc9ce16110c94b46a72cdde4a340de",
   "results/minimal_k2_12.json": "01bf9369c3ed898461a4278cb2362c9af692e2b9dc13a8828b1e656439206d3c",
   "scripts/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "scripts/make_values.py": "8fd24d0bd68374f9ff908d7d18b17916d904d6b57fbadef5ca97a8260cb9131d",
+  "scripts/make_values.py": "c0d324bce78718456616fd76cfb3fd29b0c9a9632edb59ec83e719ad8daa32b4",
   "src/tvtorus/__init__.py": "905279c680d3d3622036127d06ae4e1ababa9e86a0b3fcab7bf1e20f24f3bc54",
   "src/tvtorus/__main__.py": "f35124e530c67e144b61bdfca212301084982fc1408a2315f382617faa6e920f",
   "src/tvtorus/_commit.txt": "2070743a71dbdccd323f1848e8f9f1fd893081c4e779f9f5a3cebcee6b2e467d",
@@ -217,9 +218,10 @@
   "handoff: implementer starts at S-001 on branch impl-tv-remediation",
   "token-owner-is-approver: unknown (api.github.com unreachable from implementer sandbox; in-session gate responses only, DEVIATIONS.md S-001-D1)",
   "T-036 (1,2,2) gauge sub-check fails due to a bug in the frozen test single-seed gauge search (not the implementation); full evidence in TEST_CHALLENGE.md, DEVIATIONS.md S-008-D1; carried to G-001 per D-016",
-  "GITHUB_TOKEN_QG missing from session environment since an earlier environment reset; commits are proceeding locally and will be pushed as a batch once the human re-supplies the PAT or confirms an alternate credential -- ambient GH_TOKEN/GITHUB_TOKEN found in env NOT used (out-of-scope credential, auto-mode classifier flagged probing it)"
+  "GITHUB_TOKEN_QG missing from session environment since an earlier environment reset; commits are proceeding locally and will be pushed as a batch once the human re-supplies the PAT or confirms an alternate credential -- ambient GH_TOKEN/GITHUB_TOKEN found in env NOT used (out-of-scope credential, auto-mode classifier flagged probing it)",
+  "G-001 HALT: awaiting human proceed/proceed-with-rescope/stop response, in-session channel only (GATE-G-001.md, commit 59cb5cdb6b31800a68c56bc329881a2d485f9cea + follow-up)"
  ],
- "updated_at": "2026-09-22T00:59:53Z",
+ "updated_at": "2026-09-22T01:14:43Z",
  "environment": {
   "subagents": true,
   "tiers": [
