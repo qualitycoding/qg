@@ -246,7 +246,10 @@ def _record_explore(k, Lx, Ly, construction, max_dense_dim, tau_deg):
     lv = levels(H, tol=tau_deg)
     g = gap(H, tau_deg=tau_deg)
     return {
-        "case": {"k": k, "Lx": Lx, "Ly": Ly}, "N": N, "valid": bool(valid),
+        # T-095 (frozen) asserts [r["case"] for r in records] == CASES, where CASES is a list of
+        # [k, Lx, Ly] lists (configs/explore_x001.json's own "cases" shape) -- unlike the lattice/
+        # counts tasks' "case" dict, the explore task's frozen test fixes this as a plain list.
+        "case": [k, Lx, Ly], "N": N, "valid": bool(valid),
         "idem_err": float(c["idem_err"]), "comm_err": comm_err, "ker_dim": int(c["rank"]),
         "levels": [[float(v), int(m)] for v, m in lv], "gap": g,
     }
@@ -320,10 +323,13 @@ def main(argv=None) -> int:
             # Match the schema _record_lattice/_record_counts/_record_explore already use for a
             # *computed* record of this task: those nest the case under "case" (only "minimal"/
             # "legacy" use a flat top-level "k"). The not-computed marker must use the same shape,
-            # or downstream readers (e.g. scripts/make_values.py) see two incompatible record shapes
-            # in the same payload["records"] list.
+            # or downstream readers (e.g. scripts/make_values.py, tests/test_exploration.py T-095)
+            # see two incompatible record shapes in the same payload["records"] list. "explore"'s
+            # frozen test fixes "case" as a plain [k, Lx, Ly] list; "lattice"/"counts" use a dict.
             if task in ("minimal", "legacy"):
                 note_record = dict(key)
+            elif task == "explore":
+                note_record = {"case": [key["k"], key["Lx"], key["Ly"]]}
             else:
                 note_record = {"case": key}
             note_record.update({"computed": False, "note": "not computed (budget)"})
@@ -371,4 +377,6 @@ def _record_step_value(task, record):
     if task in ("minimal", "legacy"):
         return record["k"]
     case = record.get("case", record)
-    return (case["k"], case["Lx"], case["Ly"])
+    if isinstance(case, dict):
+        return (case["k"], case["Lx"], case["Ly"])
+    return tuple(case)
