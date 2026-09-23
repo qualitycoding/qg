@@ -1,0 +1,24 @@
+{
+  "_comment": "CK-17 metadata for the Zenodo v2 deposition. scripts/zenodo_publish.py --upload-and-publish reads only the \"metadata\" object below (everything else in this file is documentation and is ignored by the script). Generated in S-017; the two fields under _open_items must be confirmed/filled before this is used for real at S-019 -- see BLOCKED.md.",
+  "_open_items": {
+    "metadata.license": "Placeholder value below (\"TBD-CONFIRM-FROM-V1-RECORD\") is NOT a real Zenodo license id and must be replaced with v1's actual license before use. zenodo.org has been unreachable from this sandbox all session (DEVIATIONS.md S-001-D1/S-017-D1), so v1's license field was never confirmed by API or page fetch; GATE-G-001.md records only that v1's existence/date were confirmed via a one-time fetchable HTML page, not its license. Confirm at zenodo.org/records/20395773 (License section) before S-019, or during the G-002 bundle assembly.",
+    "related_identifiers.isSupplementedBy": "Placeholder identifier below is the GitHub repo URL, not a release URL, because the v0.1.0 release does not exist yet (created in S-019 step 4, after this deposition's DOI is reserved and inserted -- D-020's ordering: reserve DOI -> insert & commit -> GitHub release -> upload+publish on Zenodo). S-019 step 5 must overwrite this field with the actual release URL (e.g. https://github.com/qualitycoding/qg/releases/tag/v0.1.0) before calling --upload-and-publish, and must omit this relation entirely if G-002 did not approve the GitHub release (D-020)."
+  },
+  "metadata": {
+    "title": "Correction to “Spectral gap of the Hamiltonian constraint in 2+1D quantum gravity with positive cosmological constant”: Turaev–Viro projector Hamiltonians on the torus have integer spectra",
+    "upload_type": "publication",
+    "publication_type": "article",
+    "creators": [
+      {"name": "G. H. S. C. Research"}
+    ],
+    "version": "v2",
+    "language": "eng",
+    "license": "TBD-CONFIRM-FROM-V1-RECORD",
+    "related_identifiers": [
+      {"relation": "isNewVersionOf", "identifier": "10.5281/zenodo.20395773", "scheme": "doi"},
+      {"relation": "isSupplementedBy", "identifier": "https://github.com/qualitycoding/qg", "scheme": "url"}
+    ],
+    "description": "<p>We withdraw the headline claim of the record cited above (Zenodo 10.5281/zenodo.20395773 v1), which reported a spectral gap that grows in proportion to a fractional power of the cosmological constant. We show instead that the operator the v1 code actually computes is not a projector, has no zero modes, and has negative eigenvalues for each k = 3,...,12; and that a canonical, correctly normalised Turaev–Viro projector Hamiltonian H_min = I - P_{T_min} on the minimal one-vertex torus triangulation has kernel dimension (k+1)^2 (not v1's k+1), matching the Turaev–Viro state-space dimension of the torus, at each computed k = 2,...,12. Only this kernel is physical for a constraint operator; for the stated commuting-projector normalisation, P_{T_min} is, to within numerical error, an exact idempotent, so H_min's nonzero spectrum is exactly {1} -- an integer, not the fractional power law claimed in v1, though this normalisation-dependent value is itself not an observable. We give proofs of the underlying linear-algebra and counting facts, a legacy-faithful reference implementation of the withdrawn calculation, and a verified implementation of the correct one, reproducing every numerical claim made here. This note does not claim novelty: the results are direct consequences of the Turaev–Viro/Levin–Wen commuting-projector construction.</p><p><strong>Use of AI Tools:</strong> An AI coding assistant was used throughout the preparation of this correction: to write and test the reference implementation, to draft the mathematical proofs, each of which was then independently re-derived and checked (by the same class of AI coding assistant, in a fresh context, against the numerical results and against a from-scratch derivation) rather than accepted from a single derivation, to run the numerical experiments cited, and to draft this manuscript text. Referee-style reviews performed during development were AI-simulated and do not constitute peer review. No AI tool is listed as an author; the named authors take full responsibility for the content of this note, and the results reported are fully reproducible from the released code and are the basis for every claim made.</p>",
+    "notes": "Companion software and full reproduction package: https://github.com/qualitycoding/qg (release v0.1.0). Frozen test suite, all production configurations and results with provenance, figure/value generation scripts, written mathematical proofs, and manuscript sources are included there."
+  }
+}
