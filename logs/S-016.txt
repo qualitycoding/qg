@@ -210,3 +210,21 @@ Manifest and security (S-016 action 2) re-checked after the commit: `sha256sum -
 tests/FROZEN_MANIFEST.sha256`: all entries OK (main.tex/values.tex/main.pdf are not in the frozen
 manifest, only tests/test_manuscript.py and two planning docs, both untouched this session);
 `pytest -q tests/test_security.py::test_T061_no_secrets_committed`: 1 passed.
+
+Remote push verification (post-manual-upload, 2026-09-23):
+`git push` to `qualitycoding/qg` remained blocked by the sandbox's git-proxy authorization
+("qualitycoding/qg is not in this session's authorized repository set") for both the original and a
+freshly-issued GITHUB_TOKEN_QG; per D-022, the human chose manual web upload of the two commits
+(73a7dd6, 8b6d89a) as the most reversible non-scope-expanding path. After a session environment reset
+(GITHUB_TOKEN_QG lost, ambient ~proxy-injected GIT_CONFIG_* vars interfering with fetch credential
+resolution), verification was completed once a fresh token was supplied and GIT_CONFIG_COUNT/KEY/VALUE
+and GH_TOKEN/GITHUB_TOKEN were explicitly unset before `git fetch origin impl-tv-remediation`
+(GITHUB_TOKEN_QG only, via tools/git_askpass.sh, per D-024 -- the ambient/proxy GITHUB_TOKEN was never
+used). Result: `git rev-parse HEAD^{tree}` == `git rev-parse origin/impl-tv-remediation^{tree}` ==
+543fcc724543cb1bf527e0847f8d5a7b852b8f72 -- byte-for-byte identical content; `git diff HEAD
+origin/impl-tv-remediation --stat` empty. The remote's commit hashes differ (GitHub's web-upload UI
+created its own "Add files via upload" commits, tip 56f332e) rather than replaying 73a7dd6/8b6d89a, but
+the resulting tree is confirmed identical, so no content was lost or altered by the manual-upload path.
+Local branch ref reset to origin/impl-tv-remediation (56f332e) to track the actual remote history;
+working tree confirmed unchanged by the reset (tree hash identical before/after). S-016 verification is
+now fully complete, including remote-sync confirmation.
