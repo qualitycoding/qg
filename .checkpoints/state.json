@@ -12,7 +12,7 @@
   "software.deploys": false
  },
  "phase": "S",
- "subphase": "S-015",
+ "subphase": "S-016",
  "research_round": 3,
  "exploration_round": 0,
  "proof_review_round": 3,
@@ -71,10 +71,10 @@
   "S-012",
   "S-013",
   "S-014",
-  "S-015"
+  "S-015",
+  "S-016"
  ],
  "pending": [
-  "S-016",
   "S-017",
   "S-018",
   "S-019"
@@ -91,7 +91,7 @@
   ".gitignore": "0206daa86a6aea765d8b5a057807f269fd5b8c58e147920199b7364d8da33b31",
   "CHANGELOG.md": "c1102d4db4d04ab0e6aa9a0d2449738ec7b62da5f94961aa68a0d8f0079fd8da",
   "CITATION.cff": "d2e69cac60488b0b7a421b1b24f537eec59a9e72172e3229d1c33f5c02f8b0a2",
-  "DEVIATIONS.md": "06dbc1c2a4bec164def5bea3d72eabf95564c6e29e0e322adfe7e08ad5eb003e",
+  "DEVIATIONS.md": "013882487e6f8a158cf7d30798852b173c9b99b126fa567a3d3a0d42ca7b5352",
   "GATE-G-001.md": "e132dd0438ad7b17d1dfc8c50918208c094fd01d0c73cb4cd856ef6830954b16",
   "HANDOFF.md": "d2fbdc2b741e747546ffa7d671f0acc79e0794bdfb9608a3d787e4fbd102ffa8",
   "LICENSE": "95a0987757cca1ae72074426142f94d2b5d5a4791340c2552ab565fcf608f535",
@@ -112,18 +112,21 @@
   "figures/F-002.pdf": "5141a675f1a5f48bca8136d3528d3ed6eee6e2839547868ce07233e1b40c31f9",
   "figures/SPEC.md": "86640731d7bafa4c6b2c56ddc74046150c52666fbfdf04f1e7db384736b064db",
   "legacy.bundle": "b48dab3d3d58e68bd8546eed6da17bf8b0c16b0eef3a3b6361c78112e8318b8a",
+  "logs/S-016.txt": "b48879a8508e8cb295f604ab06452e02a45b96908284e8483a3bfa9e03443120",
   "logs/cpu_hours.tsv": "3eb1dbe17db7579dd5c543c87f976c6b1fd132ed4d2b3eb35277be73d02a9504",
   "manuscript/CHECKLIST.md": "aa1ea6356c0a951b2af9f100740ba536ec79f7a30523eb53dce1dc1498d1cb70",
   "manuscript/OUTLINE.md": "860ddc455ca0227a6dd15f81adb5ae729ec158d3a6e1b245717e794cdc4bc810",
-  "manuscript/REVIEW-wording.md": "6a026478c7da0cc017ac94343addd542dbe9f2a845b2a771c8856023f9cb63bf",
+  "manuscript/REFEREE-sim.md": "c5df292c25841257eaf841e305658a11cdc18d070ddf014116f82681b93a70e4",
+  "manuscript/RESPONSE-sim.md": "01c8f576ad8e24bc4719f71d5f97d6392c0ebe490487c5e7c4d1d68051090af4",
+  "manuscript/REVIEW-wording.md": "a3bf8d128932d2ccfae81e2a28c90a991562f2d24302ad42e5c86f2ba0cf326a",
   "manuscript/generated/table_counts.tex": "ba2771293eb4f6bfee0dce5e68de4374fe44efdfee015b2f92f4edc75a36c7a0",
   "manuscript/generated/table_explore.tex": "8dd722e4d074c8dc767ccf91350b31cf5bd1da779b8fa5ad401c0671e45177f7",
   "manuscript/generated/table_lattice.tex": "fe7471cfde2c260c27a63646d9d248b255bd473cd0ac86bcf506b8aeff9cac04",
   "manuscript/generated/table_legacy.tex": "a3b0022f220703e61414b08bf996796fb962853b8c4f1391049075059f12881c",
   "manuscript/generated/table_minimal.tex": "858506f8cb0414cdf241d97ae714c36e0497d3bce27cc87dd33164cfab04235a",
-  "manuscript/generated/values.tex": "389ee5c7c50321f6373ce15ca459aa5eaa5aa4447aaff63d994aca4e92bdf4c7",
-  "manuscript/main.pdf": "854d55e20920cf015c69a6cd815867ecc0d6062d98f4758ca5a6ab4896b19ce6",
-  "manuscript/main.tex": "27566842b3ac4f10b989ee8b76dba18e625fcbbdbbf98f71eb2551e2dba28f6c",
+  "manuscript/generated/values.tex": "0f166658ac8423786439c4507c4f091f774e08996f653bc47401a221ea886888",
+  "manuscript/main.pdf": "84f2830c0940483a713d6b76d24f3fb1b641196ab410b1d41ef12772e1ca4210",
+  "manuscript/main.tex": "0ea022f1957fafdaa0c444070b888d01954508487b43a02a4ce5a718bb190a78",
   "manuscript/preamble.tex": "363b49924ece77e2aa939fc2d6f36aaff2e032f07534c884da3bc8e35d002c34",
   "manuscript/refs.bib": "5ece9cef7c584ed888a76c8973ad8bd08e4adfcbd34223d0d6a467c9641205b8",
   "manuscript/template/README.md": "b70da56983ccef50e3075783c32fe8a22d8bb5117ddc12dbf8d9028670d4401e",
@@ -156,13 +159,13 @@
   "premortem/round-5.md": "408c055c6f7c7a724352892cffb10be5e856d15634e968cef9141cfc349171cf",
   "pyproject.toml": "936411c03a9fc93f81e50bbb0fa92f365095bdd2c4f7965a2a26f96920edf3b0",
   "release/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "release/zenodo_concept_doi.txt": "5555d28c8851a94bb3ea0c37fe9f36e8ffa15014e0b1e713bd4267f8e0f28a7d",
+  "release/zenodo_concept_doi.txt": "55e54715036b425bc30fc4ff4edc1be54929f2952f47f2b5eda9bd48d7d3e49e",
   "requirements.full.lock": "c80431ba6dfd8a17d950f7c2b5e806508bfdc28f6ba410adf8488bcb16e0dfbb",
   "requirements.lock": "1c3345d4b8701d1b5b4fba788ba65a00f94cd7bbe6f9d1184ddc6841d143175f",
   "research/NOVELTY.md": "a8c62d8ad9b07f42d144ffeb36fa3f49b9ae2b1491ec8efd4828fede51e79b0d",
   "research/QUESTIONS.md": "274a6ea712033541a5c3fddbe37c3584bf891618a6c46f40925f2bfb2ff4e115",
   "research/SOURCES.md": "eb3549949d893bc4d1ee47697e051929daee4e47412d47a5d7a396539b983b2a",
-  "research/addendum_k16.md": "8e23de0c98f57efd38c775fd8231c4d6dfe89528cb510529478412ceae595e83",
+  "research/addendum_k16.md": "a0829e40b2ba56470dd0e2a64d4d8f45528fcc11e48fdf853c9eededf81dc5a4",
   "research/claims.json": "72b36487c4cef24c6079eebbb09efd68cd24bd249790aa700230d711e07fcca1",
   "research/reviews/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "research/reviews/S-006-review.md": "033130b6f65ec4f79e89690ecaf8e1114eab2cd69eff77a0c3a995063dd9a78c",
@@ -197,7 +200,7 @@
   "results/minimal_k2_12.json": "01bf9369c3ed898461a4278cb2362c9af692e2b9dc13a8828b1e656439206d3c",
   "scripts/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "scripts/make_figures.py": "d65663e3bd930ac52bdbc7faac0e956f8545f5ee1217b2f207e4f88030cd1a57",
-  "scripts/make_values.py": "8dbe2a3272d6bb520e80dc6275bb454e9dd7c41e81eb62a1b6bd2678b6be7820",
+  "scripts/make_values.py": "181230271cbe934b2b0bbee4ea2ae01eebc7b045dfdffce429ae79be299495fc",
   "src/tvtorus/__init__.py": "905279c680d3d3622036127d06ae4e1ababa9e86a0b3fcab7bf1e20f24f3bc54",
   "src/tvtorus/__main__.py": "f35124e530c67e144b61bdfca212301084982fc1408a2315f382617faa6e920f",
   "src/tvtorus/_commit.txt": "2070743a71dbdccd323f1848e8f9f1fd893081c4e779f9f5a3cebcee6b2e467d",
@@ -226,6 +229,7 @@
   "tests/test_qgroup.py": "07461a71787b91af2275d987f6656e0b388a082b38de1ae3360b4d0305a4798f",
   "tests/test_security.py": "cda93bd8599bfd57a31296440d04edc3d298c2b4958706232bc379805d960e5f",
   "tools/checkpoint.py": "d4bbc75a53a00e55d11739c4c250ca813a3b36153917b6fe1b482125a22bd678",
+  "tools/compare_results.py": "f53b7edc10d922b970879bec960f78da510378a25c02d6e7b59f0b894aef17aa",
   "tools/freeze.sh": "bc722fc0f8f99fd307ccf6a8052232f3619aee625dc1b45706fb080ddbf6bec8",
   "tools/git_askpass.sh": "ccce9b68e94f5dd2bd7b0f33d598ad8b1567c674aee4822ca46a36286fb41854",
   "tools/scan_env_secrets.py": "8f1a7899537ee8b2f4fc9b06834b8230b4c32c19cad7768cd220945485ce5bb6",
@@ -245,7 +249,7 @@
   "GITHUB_TOKEN_QG re-supplied by human and confirmed working for git push; api.github.com re-verified blocked at sandbox egress layer independent of token",
   "G-001 resolved: human response proceed-with-rescope 2026-09-22 (Q1 accept, Q2 conjecture, Q3 accept, T-036 frozen test rewrite authorized and applied). Proceeding to S-013."
  ],
- "updated_at": "2026-09-22T19:50:13Z",
+ "updated_at": "2026-09-23T20:12:04Z",
  "environment": {
   "subagents": true,
   "tiers": [
@@ -282,5 +286,5 @@
    "ZENODO_TOKEN": "zenodo.org deposit:write, deposit:actions (S-019 only, after G-002)"
   }
  },
- "dist_zip_sha256": "e4b1a0d8f90bac9af85dff3046beb2af6e65aa618d877a7eeef143f86841c079"
+ "dist_zip_sha256": "e92cf8496ae5ca67248363cceeb5744f5f5e3c4311e02eadfb230fedf081da16"
 }
