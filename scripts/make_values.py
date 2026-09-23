@@ -214,19 +214,35 @@ def _g(x: float, sig: int = 4) -> str:
     return f"{x:.{sig}g}"
 
 
-def _sci(x: float, sig: int = 2) -> str:
-    """LaTeX scientific notation, e.g. _sci(1.4082e-15) -> '1.4\\times 10^{-15}'. x=0 -> '0'."""
+def _sci(x: float, sig: int = 2, round_up: bool = False, force_mantissa: bool = False) -> str:
+    """LaTeX scientific notation, e.g. _sci(1.4082e-15) -> '1.4\\times 10^{-15}'. x=0 -> '0'.
+
+    round_up (REFEREE-sim.md R2.12): for a value used as an upper bound ("within X" / "at most X"),
+    round the mantissa UP rather than to nearest, so the printed bound is never smaller than the true
+    value (round-to-nearest could otherwise round e.g. 1.665 down to 1.6, making a printed "within
+    1.6e-15" claim false when the true value is 1.665e-15). When round_up is set, also never collapse
+    to a bare power of ten (REFEREE-sim.md R2.13/N5): always show the mantissa explicitly, so a bound
+    that happens to round near a power of ten is not misread as an exact order-of-magnitude value.
+
+    force_mantissa: same "always show the mantissa" display behaviour as round_up, without changing
+    the rounding direction (for a value like a minimum observed |E| where rounding up would misleadingly
+    overstate how far from zero it is; only the bare-power notation, not the rounding, is the issue)."""
     if x == 0:
         return "0"
     sign = "-" if x < 0 else ""
     ax = abs(x)
     exp = math.floor(math.log10(ax))
     mantissa = ax / (10.0**exp)
-    mantissa = round(mantissa, sig - 1)
+    if round_up:
+        factor = 10 ** (sig - 1)
+        # tiny epsilon guards against float noise pushing an exact value up unnecessarily
+        mantissa = math.ceil(mantissa * factor - 1e-9) / factor
+    else:
+        mantissa = round(mantissa, sig - 1)
     if mantissa >= 10:
         mantissa /= 10.0
         exp += 1
-    if mantissa == 1.0:
+    if mantissa == 1.0 and not round_up and not force_mantissa:
         return f"{sign}10^{{{exp}}}"
     return f"{sign}{mantissa:.{sig - 1}f}\\times 10^{{{exp}}}"
 
@@ -319,10 +335,29 @@ def compute_macros() -> list[tuple[str, str]]:
     gap_k1 = gaps_k1[0]
     gap_k23 = gaps_k23[0]
 
+    # REFEREE-sim.md R1.5: first-excited-level multiplicities (second entry of "levels") for the
+    # anyon-counting heuristic remark, one macro per (k,Lx,Ly) case, R-046-safe (not hand-typed).
+    def _mult(case):
+        r = next(r for r in explore_recs if tuple(r["case"]) == case)
+        return round(r["levels"][1][1])
+
+    mult_1_22 = _mult((1, 2, 2))
+    mult_1_33 = _mult((1, 3, 3))
+    mult_1_32 = _mult((1, 3, 2))
+    mult_2_22 = _mult((2, 2, 2))
+    mult_3_22 = _mult((3, 2, 2))
+    mult_2_32 = _mult((2, 3, 2))
+
     leg_min_eigs = [r["min_eig"] for r in leg_recs]
     legacy_min_eig_max = max(leg_min_eigs)  # least-negative min eigenvalue over k=3..12: still < 0 (M-006)
     leg_min_abs = [min(abs(e) for e in r["eigenvalues_sym"]) for r in leg_recs]
     legacy_min_abs_e = min(leg_min_abs)  # smallest |E| over k=3..12: > 0, so no zero modes (M-006)
+    # REFEREE-sim.md R2.3: P_leg's own asymmetry and idempotence defect, both for the code's mirrored
+    # matrix (idem_err_sym, i.e. eigenvalues_sym/asym_raw's post-mirror idempotence check the erratum
+    # already cites via M-006) and for the un-mirrored raw formula (idem_err_raw), over k=3..12.
+    leg_asym_raw = [r["asym_raw"] for r in leg_recs]
+    leg_idem_raw = [r["idem_err_raw"] for r in leg_recs]
+    leg_idem_sym = [r["idem_err_sym"] for r in leg_recs]
 
     r4 = next(r for r in leg_recs if r["k"] == 4)
     n_2x2_k3 = next(r["formula"] for r in count_recs if r["case"] == {"k": 3, "Lx": 2, "Ly": 2})
@@ -340,11 +375,17 @@ def compute_macros() -> list[tuple[str, str]]:
     macros = [
         ("valTolSpec", _sci(TAU_NUM, 1)),
         ("valTolProj", _sci(TAU_NUM, 1)),
-        ("valMaxIdemErrMin", _sci(max_idem_err_min)),
-        ("valMaxSymErrMin", _sci(max_sym_err_min)),
-        ("valMaxIdemErrAll", _sci(max_idem_err_all)),
-        ("valMaxSymErrAll", _sci(max_sym_err_all)),
-        ("valMaxDevSpec", _sci(max_dev_spec)),
+        ("valMaxIdemErrMin", _sci(max_idem_err_min, round_up=True)),
+        ("valMaxSymErrMin", _sci(max_sym_err_min, round_up=True)),
+        ("valMaxIdemErrAll", _sci(max_idem_err_all, round_up=True)),
+        ("valMaxSymErrAll", _sci(max_sym_err_all, round_up=True)),
+        ("valMaxDevSpec", _sci(max_dev_spec, round_up=True)),
+        ("valLegacyAsymRawMin", _g(min(leg_asym_raw), 2)),
+        ("valLegacyAsymRawMax", _g(max(leg_asym_raw), 3)),
+        ("valLegacyIdemRawMin", _g(min(leg_idem_raw), 2)),
+        ("valLegacyIdemRawMax", _g(max(leg_idem_raw), 4)),
+        ("valLegacyIdemSymMin", _g(min(leg_idem_sym), 2)),
+        ("valLegacyIdemSymMax", _g(max(leg_idem_sym), 4)),
         ("valLegacyEfiveKfour", _g(r4["E5"])),
         ("valLegacyTableIKfour", _g(table_I_k4) if table_I_k4 is not None else "(not found)"),
         ("valGammaLegacy", _g(fits.get("gamma"))),
@@ -357,7 +398,7 @@ def compute_macros() -> list[tuple[str, str]]:
         ("valNtwoByTwoKthree", str(n_2x2_k3)),
         ("valNthreeByTwoKthree", str(n_3x2_k3)),
         ("valLegacyMinEigMax", _g(legacy_min_eig_max)),
-        ("valLegacyMinAbsE", _sci(legacy_min_abs_e)),
+        ("valLegacyMinAbsE", _sci(legacy_min_abs_e, force_mantissa=True)),
         ("valBetaPublished", _g(published.get("claimed_beta"))),
         ("valGammaPublished", _g(published.get("claimed_gamma"))),
         ("valGammaPublishedSE", _g(published.get("claimed_gamma_err"))),
@@ -366,6 +407,12 @@ def compute_macros() -> list[tuple[str, str]]:
         ("valTolNearZero", _sci(TAU_DEG, 1)),
         ("valGapKone", str(gap_k1)),
         ("valGapKtwoThree", str(gap_k23)),
+        ("valMultKtwoTtwotwo", str(mult_2_22)),
+        ("valMultKtwoTthreetwo", str(mult_2_32)),
+        ("valMultKthreeTtwotwo", str(mult_3_22)),
+        ("valMultKoneTtwotwo", str(mult_1_22)),
+        ("valMultKoneTthreetwo", str(mult_1_32)),
+        ("valMultKoneTthreethree", str(mult_1_33)),
         ("valZenodoDOI", _read_release_text("zenodo_doi.txt", "(version DOI not assigned: Zenodo v2 not yet published)")),
         ("valZenodoConceptDOI", _read_release_text("zenodo_concept_doi.txt", "(concept DOI unavailable)")),
     ]
