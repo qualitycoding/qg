@@ -80,6 +80,22 @@ Notes for E4:
   correction/withdrawal notice (D-020's v1-and-addendum edit step applies only if a distinct addendum
   record is found — none was).
 
+## S-016 action 4 (REFEREE-sim.md R2.4): legacy single-vertex-formulation code comments
+
+Verified directly against `legacy.bundle` (source-quoted here so the manuscript's E2 paragraph does
+not need to hand-type the numbers/text inline, per R-046 discipline):
+
+- `figure_4_breathing_mode.py` line 66: `# UPDATED: Single-vertex formulation for the minimal torus`
+- `figure_5_final_scaling.py` line 15: `# UPDATED: Using the single-vertex formulation values from the revised Table I`
+
+Both files were added in a single commit (`e407c4a`, 2026-05-26) and never modified afterward (`git
+log --follow` on each file shows exactly one commit); this is the full six-commit history of the
+pinned `legacy.bundle`. These comments indicate an earlier, unreleased "single-vertex formulation" of
+the calculation whose own code is not present in the repository at any commit -- consistent with, but
+not full confirmation of, why `spectra_data.csv` holds exactly twice the published Table I values
+(E2): the published numbers may derive from that earlier, unreleased formulation rather than from
+`figure_4_breathing_mode.py`/`figure_5_final_scaling.py` as released.
+
 ## Open items for G-001 / S-019
 
 1. Confirm with the human (G-001 Q3) that "no separate k=16 addendum record" is accepted, given the
