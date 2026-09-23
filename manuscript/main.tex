@@ -15,18 +15,21 @@ spectra}
 We withdraw the headline claim of the record cited above (Zenodo \texttt{10.5281/zenodo.20395773}
 v1), which reported a spectral gap that grows in proportion to a fractional power of the
 cosmological constant. We show instead that the operator the v1 code actually computes is not a
-projector, has no zero modes, and has negative eigenvalues for each $k = 3,\dots,12$; and that the
-correct Turaev--Viro projector Hamiltonian $\Hmin = I - P_{T_{\min}}$ on the minimal one-vertex
-torus triangulation is, since $P_{T_{\min}}$ is an exact projector, an operator whose spectrum is
-exactly $\{0,1\}$, with ground-space dimension ${(k+1)}^2$ and gap exactly $1$ -- not an approximation,
-and not a $k$-dependent quantity -- at each computed $k = 2,\dots,12$. We give proofs of the underlying linear-algebra and
+projector, has no zero modes, and has negative eigenvalues for each $k = 3,\dots,12$; and that a
+canonical, correctly normalised Turaev--Viro projector Hamiltonian $\Hmin = I - P_{T_{\min}}$ on the
+minimal one-vertex torus triangulation has kernel dimension ${(k+1)}^2$ (not v1's $k+1$), matching the
+Turaev--Viro state-space dimension of the torus, at each computed $k = 2,\dots,12$. Only this kernel
+is physical for a constraint operator; for the stated commuting-projector normalisation, $P_{T_{\min}}$
+is, to within numerical error, an exact idempotent, so $\Hmin$'s nonzero spectrum is exactly $\{1\}$
+-- an integer, not the fractional power law claimed in v1, though this normalisation-dependent value
+is itself not an observable. We give proofs of the underlying linear-algebra and
 counting facts, a legacy-faithful reference implementation of the withdrawn calculation, and a
 verified implementation of the correct one, reproducing every numerical claim made here. This note
 does not claim novelty: the results are direct consequences of the Turaev--Viro/Levin--Wen
 commuting-projector construction.
 \end{abstract}
 
-\section{Introduction}
+\section{Introduction}\label{sec:intro}
 
 Turaev--Viro (TV) state sums at level $k$ (equivalently, the $\mathrm{SU}{(2)}_k$ Levin--Wen string-net
 construction~\cite{LW05,LLB21}) have long been discussed as toy models of 3-dimensional Euclidean
@@ -44,14 +47,20 @@ gap exhibiting ``breathing mode'' behaviour and a ``topological condensate'' int
 space, of claimed dimension $(k+1)$-fold.
 \end{legacyquote}
 We show in \S\ref{sec:erratum} that this operator is not the Turaev--Viro cylinder projector, is not
-even a projector, and that none of the quoted claims survive: the correctly constructed operator has
-an exactly integer spectrum, with no $k$-dependent gap, at every $k$ we computed ($k=2,\dots,12$ for
-$\Hmin$; the six lattice cases of \S\ref{sec:erratum}'s companion results for $\Hloc$). We do not claim
+even a projector, and that none of the quoted claims survive: the canonical commuting-projector
+Hamiltonian instead has an exactly integer spectrum, with no continuously $k$-dependent gap, at every
+case we computed ($k=2,\dots,12$ for $\Hmin$; the six $(k,L_x,L_y)$ cases of Table~\ref{tab:explore}
+in \S 3 for $\Hloc$). This is a statement about the constraint operator's chosen normalisation, not a
+claim that ``the gap'' is itself a physical energy scale -- see the caveats of
+\S\ref{sec:setup-caveats}. We do not claim
 novelty for this correction; the underlying fact that commuting-projector Hamiltonians have integer
 spectra is a cited consequence of the literature (Lemma~\ref{lem:commuting},~\cite{LW05,KKR10}), and
 the observed ground-space dimension ${(k+1)}^2$ is consistent with the Turaev--Viro state-space
 dimension of the torus (see~\cite{TV92,Rob95,BK10}); a targeted search found no prior instance of the
-specific error corrected here (see Data availability).
+specific error corrected here (see Data availability). The Turaev--Viro/gravity correspondence itself
+is a semiclassical, large-$k$ statement; every computation reported here is at $k \le 12$ on
+triangulations with at most $9$ vertices, so these results bear only on the withdrawn v1 inference,
+not on the existence or absence of a gap in any semiclassical or gravitational regime.
 
 \section{Setup}
 
@@ -91,12 +100,19 @@ backtracking enumeration, for every case computed. Source: \texttt{results/count
 \label{tab:counts}
 \end{table}
 
-\paragraph{Projectors and Hamiltonians.} $P_T$ is the Turaev--Viro amplitude of the staircase
-triangulation of $T \times [0,1]$, realising the TV state space $\mathcal{H}_{\mathrm{TV}}(T^2)$ as
-$\operatorname{im} P_T \subset \mathcal{H}_T$~\cite[Thm.~1.3.A, \S 2.3]{TV92}. $P_v$ is the local TV-normalised vertex
-(``tent'') projector at a lattice vertex $v$, built with edge weights $w_j^2 = {(-1)}^{2j}d_j$ and the
-Turaev--Viro tetrahedron phase; a construction with the same $6j$ data but positive weights and no TV
-phase is \emph{not} a projector (verified numerically, not used here). We define
+\paragraph{Projectors and Hamiltonians.} $P_T$ is computed as the Turaev--Viro amplitude of the
+staircase triangulation of $T \times [0,1]$ (three tetrahedra per triangular prism, interior-edge and
+-vertex weights, normalisation $D^{-2V}$), taken to realise the TV state space
+$\mathcal{H}_{\mathrm{TV}}(T^2)$ as $\operatorname{im} P_T \subset \mathcal{H}_T$~\cite[Thm.~1.3.A, \S 2.3]{TV92};
+this identification is supported by idempotence, the correct rank ${(k+1)}^2$, and the gauge check of
+\S\ref{sec:setup-caveats}(i), not derived from first principles here (see R1.1 of the referee
+simulation, \texttt{manuscript/REFEREE-sim.md}, for what a fuller derivation would need). $P_v$ is the
+local TV-normalised vertex (``tent'') projector at a lattice vertex $v$, built with edge weights
+$w_j^2 = {(-1)}^{2j}d_j$ (the sign is the Frobenius--Schur indicator of spin $j$) and the Turaev--Viro
+tetrahedron phase $i^{-2\sum_e j_e}$, which together make every matrix element real; a construction
+with the same $6j$ data but positive weights and no TV phase is \emph{not} a projector (verified
+numerically, not used as $P_v$ here, though see \S\ref{sec:setup-caveats}(i) for where a
+positive-weight gauge is used and checked for $P_T$). We define
 \[
 \Hmin = I - P_{T_{\min}} \quad\text{on } \mathcal{H}_{T_{\min}}, \qquad
 \Hloc = \sum_v (I - P_v) \quad\text{on } \mathcal{H}_T,
@@ -140,7 +156,7 @@ $P_v$ is checked numerically before this lemma is invoked (Table~\ref{tab:lattic
 \end{proof}
 
 \begin{observation}\label{obs:idempotent}
-For $\Hmin$ at each computed $k = 2,\dots,12$, and for $\Hloc$ (or $I-P_T$) on every refined lattice we
+For $\Hmin$ at each computed $k = 2,\dots,12$, and for $\Hloc$ (or $I-P_T$) on every lattice we
 computed, the corresponding operator $P$ is a symmetric idempotent of rank ${(k+1)}^2$ to within
 $\max(\mathrm{idem\_err}, \mathrm{sym\_err}) \le \valMaxIdemErrAll$, well inside the tolerance
 $\valTolProj$ (Tables~\ref{tab:minimal},~\ref{tab:lattice}). On $T_{2\times2}$, $k=1$, the staircase
@@ -159,10 +175,15 @@ each computed $k$. Source: \texttt{results/minimal\_k2\_12.json}.}
 \paragraph{Main result.} For each computed $k = 2,\dots,12$, $\operatorname{spec}(\Hmin)$ lies within
 the measured deviation $\valMaxDevSpec$ of the set $\{0,1\}$, with multiplicities ${(k+1)}^2$ and
 $\binom{k+3}{3} - {(k+1)}^2$ respectively (Table~\ref{tab:minimal}, Figure~\ref{fig:F-001}a). $P_{T_{\min}}$
-is the Turaev--Viro cylinder amplitude, an idempotent by the TV gluing
+is taken to be the Turaev--Viro cylinder amplitude, an idempotent by the TV gluing
 axioms~\cite[Thm.~1.3.A, \S 2.3]{TV92} (confirmed numerically to $\valMaxIdemErrAll$,
-Observation~\ref{obs:idempotent}); given that, Lemma~\ref{lem:idempotent-gap} makes the gap exactly
-$1$ at each of these $k$, not merely close to $1$. We emphasise the caveats of
+Observation~\ref{obs:idempotent}, per the evidence and caveats of \S\ref{sec:setup-caveats}(i)); given
+that, Lemma~\ref{lem:idempotent-gap} makes the gap of this canonical normalisation exactly
+$1$ at each of these $k$, not merely close to $1$ -- a property of the chosen commuting-projector
+normalisation (\S\ref{sec:setup-caveats}(ii)), not an independent physical energy scale. ($k=1$ is
+excluded because there $N_{T_{\min}} = 4 = {(k+1)}^2$, so $P_{T_{\min}} = I$, $\Hmin \equiv 0$, and
+Lemma~\ref{lem:idempotent-gap}'s hypothesis $\operatorname{rank}P<N$ fails: there is no gap to
+report.) We emphasise the caveats of
 \S\ref{sec:setup-caveats}: this is a statement about the kernel-counting operator $\Hmin$, not about a
 physical energy scale, and it identifies $\operatorname{im}P_{T_{\min}}$ with the TV state space via
 the cited gluing axioms, without computing the mapping-class-group action.
@@ -179,9 +200,10 @@ circles, zero to machine precision). Source: \texttt{results/minimal\_k2\_12.jso
 
 \paragraph{Ground-space dimension.} $\dim\ker\Hmin = {(k+1)}^2$ at each computed $k$ is consistent with
 the Turaev--Viro state-space dimension of the torus expected from $\mathrm{TV} = |\mathrm{RT}|^2$ for
-the modular $\mathrm{SU}{(2)}_k$ category~\cite{TV92,Rob95,BK10} (Figure~\ref{fig:F-002}). The v1 value $k+1$ is
-instead the Reshetikhin--Turaev (Chern--Simons) ground-state count for a single chiral half of the
-theory~\cite{BK10}, not the doubled Turaev--Viro count.
+the modular $\mathrm{SU}{(2)}_k$ category~\cite{TV92,Rob95,BK10} (Figure~\ref{fig:F-002}). The v1 value $k+1$
+coincides instead with the Reshetikhin--Turaev (Chern--Simons) ground-state count for a single chiral
+half of the theory~\cite{Ver88}, not the doubled Turaev--Viro count; we do not claim this is why v1
+reported $k+1$, only that the two numbers agree.
 
 \begin{figure}[h]
 \centering
@@ -194,26 +216,39 @@ v1 claim $k+1$ (dashed line), with computed $\Hmin$ and $\Hloc$ values. Source:
 \label{fig:F-002}
 \end{figure}
 
-\paragraph{Refined lattices.} On every refined lattice triangulation we computed, the tents rows of
+\paragraph{Lattice cases.} On every lattice triangulation we computed, the tents rows of
 Table~\ref{tab:lattice} confirm pairwise commutation of the $P_v$ to the precision quoted there, so
 Lemma~\ref{lem:commuting} applies and $\Hloc$ has an integer spectrum. The observed gaps on the six
 cases surveyed for a possible $k$-dependent quantity (Table~\ref{tab:explore}) are $\valGapKone$ for
 $k=1$ and $\valGapKtwoThree$ for $k \in \{2,3\}$, on every case computed, with no contradicting case found:
 
-\begin{conjecture}[restricted to the six computed cases]\label{conj:x001}
+\begin{observation}[the six computed cases]\label{conj:x001}
 For $(k,L_x,L_y) \in \{(1,2,2),(1,3,2),(1,3,3)\}$, $\operatorname{gap}(\Hloc) = \valGapKone$; for
 $(k,L_x,L_y) \in \{(2,2,2),(3,2,2),(2,3,2)\}$, $\operatorname{gap}(\Hloc) = \valGapKtwoThree$ (the six
-cases of Table~\ref{tab:explore}; other $(k,L_x,L_y)$ on $T_{2\times2}$, $T_{3\times2}$, $T_{3\times3}$
-were not computed).
-\end{conjecture}
+cases of Table~\ref{tab:explore}; $(4,2,2)$ and $(3,3,2)$ were attempted and ran out of memory before
+completion; other $(k,L_x,L_y)$ on $T_{2\times2}$, $T_{3\times2}$, $T_{3\times3}$ were not attempted).
+\end{observation}
 \noindent This is reported only as a numerically-supported observation on the stated cases, never as
-a general theorem; a search of the available literature at the time of this survey found no prior
-published statement of it (Data availability).
+a general theorem. A back-of-envelope anyon-counting argument (a single violated tent carries a pure
+flux $(a,a)$ in $Z(\mathrm{SU}{(2)}_k) \cong \mathrm{SU}{(2)}_k \boxtimes \overline{\mathrm{SU}{(2)}_k}$;
+this flux is admissible on the torus only if $\sum_b N_{ab}^b \ne 0$, which vanishes for every $a\ne0$
+at $k=1$ -- giving gap $2$ -- and holds for $a=1$ at $k\ge2$ -- giving gap $1$) plausibly extends
+beyond the six computed cases, and independently predicts the first-excited-level multiplicities;
+we checked these predictions against \texttt{results/explore\_x001.json} and \texttt{results/lattice\_tents.json}
+and all six match ($\valMultKtwoTtwotwo$, $\valMultKtwoTthreetwo$, $\valMultKthreeTtwotwo$ states at
+$k=2,2,3$ on $T_{2\times2},T_{3\times2},T_{2\times2}$, and $\valMultKoneTtwotwo,\valMultKoneTthreetwo,\valMultKoneTthreethree$
+at $k=1$ on $T_{2\times2},T_{3\times2},T_{3\times3}$; see also Vidal et al., ``Partition function of the
+Levin--Wen model'' (\texttt{Phys. Rev. B 105, L041110 (2022)}; \texttt{arXiv:2108.13425}), which gives the
+general Levin--Wen spectrum with degeneracies on arbitrary surfaces). This is reported as a heuristic
+explanation, not a proof: we have not verified that a single tent violation in this specific
+construction carries a pure flux of type $(a,a)$, nor confirmed against the cited reference that the
+$\Hloc$ construction used here is the Levin--Wen plaquette Hamiltonian for which it applies. We are not
+aware of a prior published statement of the pattern itself for this specific construction.
 
 \begin{table}[h]
 \centering
 \input{generated/table_lattice}
-\caption{Refined lattices: the staircase rows are $I-P_T$ (single cylinder projector, cross-check of
+\caption{Lattice cases: the staircase rows are $I-P_T$ (single cylinder projector, cross-check of
 $P_{T_{\min}}$'s construction on larger lattices, Lemma~\ref{lem:idempotent-gap}); the tents rows are
 $\Hloc = \sum_v(I-P_v)$ (Lemma~\ref{lem:commuting}). These are different operators, so their gaps are
 not directly comparable at the same $(k,L_x,L_y)$. Source: \texttt{results/lattice\_staircase.json},
@@ -230,23 +265,59 @@ not directly comparable at the same $(k,L_x,L_y)$. Source: \texttt{results/latti
 \end{table}
 
 \subsection{Scope and caveats}\label{sec:setup-caveats}
-(i) $P_{T}$ is the Turaev--Viro cylinder amplitude by construction, in a positive-weight gauge shown
-to agree with the TV-normalised tents up to a spectrum-preserving diagonal $\pm1$ change of basis on
-the one case checked ($T_{2\times2}$, $k=1$); its identification with the TV state space rests on the
-cited TV gluing axioms, and the mapping-class-group action on this state space is not computed here.
+(i) $P_T$ is computed in a positive-weight gauge, taken to be the Turaev--Viro cylinder amplitude; the
+only direct check that this positive-weight gauge agrees with the phase-including TV normalisation is
+that it matches the TV-normalised tents up to a spectrum-preserving diagonal $\pm1$ change of basis on
+the one case checked ($T_{2\times2}$, $k=1$, the least discriminating level since $\mathrm{SU}{(2)}_1$
+is abelian). Beyond this, its identification with the TV state space rests on idempotence and the
+correct rank ${(k+1)}^2$ (a weak fingerprint on its own) together with the cited TV gluing axioms, not
+on an independent check at $k \ge 2$; the mapping-class-group action on this state space is not
+computed here. Idempotence alone already forces $\operatorname{spec}(P_T) \subset \{0,1\}$
+(idempotent matrices are diagonalisable, Lemma~\ref{lem:idempotent-gap}'s proof), so the exactness of
+$\operatorname{spec}(\Hmin) \subset \{0,1\}$ does not depend on the numerically measured symmetry of
+$P_T$; symmetry (needed for $P_T = P_T^\top$, hence for $H_{\min} \succeq 0$ and orthogonal
+eigenspaces) is checked, not assumed, but for the staircase-lattice rows of Table~\ref{tab:lattice} it
+is enforced by only computing the upper triangle and mirroring it, so \texttt{sym\_err}$\,=0$ there is
+not an independent confirmation.
 (ii) Only the kernel of a constraint operator such as $\Hmin$ or $\Hloc$ is physical; their nonzero
-eigenvalues depend on the (arbitrary) normalisation chosen and are not energies.\ (iii) The label set
+eigenvalues depend on the (arbitrary) normalisation chosen and are not energies -- ``the gap equals
+$1$'' below is a property of this normalisation, not an invariant of the physical constraint, and other
+normalisations with the same kernel (e.g.\ difference operators~\cite{BDG14}) need not have integer
+nonzero spectra.
+(iii) The label set
 $L_k$ used throughout includes half-integer spins ($\mathrm{SU}{(2)}_k$, not $\mathrm{SO}{(3)}_k$).
+(iv) $T_{2\times2}$ and $T_{3\times2}$ have multi-edges and are not simplicial triangulations of
+$T_{\min}$ related to it by Pachner moves; TV and Levin--Wen are well-defined on such
+pseudo-triangulations, and the code handles them, but we do not call them ``refined'' in the sense of a
+simplicial refinement. The largest lattice computed has $9$ vertices.
 
 \section{Erratum}\label{sec:erratum}
 
 \paragraph{E1: the legacy operator is not a projector.} The v1 code (\texttt{figure\_4\_breathing\_mode.py}
-in the legacy repository) builds a single Racah--Wigner $6j$ matrix element as its operator
-$P_{\mathrm{leg}}$; $H_{\mathrm{leg}} = I - P_{\mathrm{leg}}$ has a negative eigenvalue for each
+in the legacy repository) computes
+\[
+P_{\mathrm{leg}}[(abc),(a'b'c')] = \sqrt{d_a d_b d_c d_{a'} d_{b'} d_{c'}} \cdot D^{-1} \cdot
+\{a\,b\,c;\,a'\,b'\,c'\}
+\]
+on the $\binom{k+3}{3}$-dimensional span of admissible triples -- the same Hilbert space as $\Hmin$,
+which is what makes the comparison in Figure~\ref{fig:F-001}(b) meaningful -- and evaluates only the
+upper triangle $(abc) \le (a'b'c')$, mirroring it to build $H_{\mathrm{leg}} = I-P_{\mathrm{leg}}$. The
+matrix this formula itself defines is far from symmetric ($\max|P_{\mathrm{leg}}-P_{\mathrm{leg}}^\top|$
+ranges from $\valLegacyAsymRawMin$ to $\valLegacyAsymRawMax$ over $k=3,\dots,12$), so the negative
+eigenvalues and ``no zero modes'' finding below refer to the code's mirrored matrix specifically. That
+mirrored matrix is also far from idempotent ($\|P_{\mathrm{leg}}^2-P_{\mathrm{leg}}\|_{\max}$ ranges
+from $\valLegacyIdemSymMin$ to $\valLegacyIdemSymMax$; the un-mirrored raw formula gives
+$\valLegacyIdemRawMin$ to $\valLegacyIdemRawMax$): $H_{\mathrm{leg}} = I - P_{\mathrm{leg}}$ has a negative eigenvalue for each
 $k=3,\dots,12$ and no eigenvalue in $[-\valTolNearZero,\valTolNearZero]$, so it has no zero modes at all
-(Table~\ref{tab:legacy}). Even the least negative minimum eigenvalue over these $k$ is
+(Table~\ref{tab:legacy}); this ``no zero modes'' finding is in fact robust to any near-zero threshold
+below about $\valLegacyMinAbsE$, not only to the $\valTolNearZero$ used here. Even the least negative minimum eigenvalue over these $k$ is
 $\valLegacyMinEigMax$, and the smallest $|E|$ reached at any $k$ is $\valLegacyMinAbsE$: this
-operator does not have the properties Lemma~\ref{lem:idempotent-gap} would need.
+operator does not have the properties Lemma~\ref{lem:idempotent-gap} would need. A plausible
+explanation: the normalisation used is $D^{-1}$ rather than a sum over an interior label with weight
+$d_s/D^2$, and a single $6j$ symbol is used where the prism amplitude of the projectors used in this
+note needs a product of three; $\min\operatorname{eig}(H_{\mathrm{leg}})$ growing roughly as $k^2$
+(from $\valLegacyMinEigMax$ near $k=3$ to far more negative at $k=12$, Table~\ref{tab:legacy}) is
+consistent with this normalisation mismatch.
 
 \begin{table}[h]
 \centering
@@ -256,12 +327,20 @@ near-zero eigenvalues (within $\valTolNearZero$ of $0$), by $k$. Source: \texttt
 \label{tab:legacy}
 \end{table}
 
-\paragraph{E2: the published Table I values are not produced by any code in the legacy repository.}
-Running the released code at $k=4$ gives $E_5 = \valLegacyEfiveKfour$, not the published value
-\valLegacyTableIKfour; the repository's own \texttt{spectra\_data.csv} holds exactly twice the
-published Table I values; and the printed Table III probabilities are reproduced only as an average
-of the five lowest eigenvectors of the non-positive-semidefinite $H_{\mathrm{leg}}$, with a sign
-column that matches published values only up to the arbitrary global sign of each eigenvector.
+\paragraph{E2: the published Table I values are not reproduced by the released code, at any commit.}
+Running the released code at every $k=3,\dots,12$ (the repository has six commits, none of which
+touch \texttt{figure\_4\_breathing\_mode.py} or \texttt{figure\_5\_final\_scaling.py} after they were
+added; we checked the full \texttt{legacy.bundle} history) gives, e.g., $E_5 = \valLegacyEfiveKfour$ at
+$k=4$, not the published value \valLegacyTableIKfour. The repository's own \texttt{spectra\_data.csv}
+holds exactly twice the published Table I values -- a factor-2 rescaling of a data file that \emph{is}
+in the repository, though the released code does not produce it; both released scripts carry a code
+comment (source-quoted in \texttt{research/addendum\_k16.md}) indicating an earlier,
+unreleased single-vertex formulation that we cannot examine. Separately, the printed Table III probabilities
+\emph{are} reproduced by the released code, which computes exactly the mean of the squared components
+of the five lowest eigenvectors; the problem is interpretive, not a
+reproduction failure: $H_{\mathrm{leg}}$ (E1) has no degenerate ground space, so averaging $|\psi|^2$
+over its five lowest eigenvectors does not define a ground-state property, and the resulting sign
+column matches published values only up to the arbitrary global sign of each eigenvector.
 
 \paragraph{E3: the published ``physical exponent'' carries no independent information.}
 \begin{lemma}[legacy scaling identity]\label{lem:scaling}
@@ -280,39 +359,65 @@ Full algebra: \texttt{math/proofs/M-009.md}.
 \valGammaPublishedSE$ satisfy this identity exactly (to the reported precision): $\gamma$ is the
 algebraic image of $\beta$ under the chosen definitions $\Delta_{\mathrm{phys}} = \Delta_{\mathrm{num}}/k$,
 $\Lambda = k^{-2}$, not an independent physical result. (Our own re-fit of the same legacy Table I data
-gives $\beta = \valBetaLegacy$, $\gamma = \valGammaLegacy \pm \valGammaLegacySE$, consistent with the
-published pair; the identity holds for a re-fit by construction of Lemma~\ref{lem:scaling}, so it is
-the published pair, obtained independently by the original authors, that is the non-trivial check.) A
+gives $\beta = \valBetaLegacy$, $\gamma = \valGammaLegacy \pm \valGammaLegacySE$, satisfying the same
+identity by construction of Lemma~\ref{lem:scaling}, so it is the published pair -- which the
+manuscript can only observe satisfies the identity to the precision reported, not confirm was obtained
+independently -- that is the non-trivial check.) The quoted standard errors are ordinary-least-squares
+residual-scatter diagnostics on a deterministic computation, not measurement uncertainties, so neither
+$\pm\valGammaPublishedSE$ nor the following $A\ne0$ finding should be read as a statistical
+significance claim. A
 different, non-power-law fit $A + Bk^{-b}$ to the same legacy Table I data gives $b =
-\valLegacyThreeParamB$ with $A = \valLegacyThreeParamA \pm \valLegacyThreeParamASE \ne 0$: a
-qualitatively different (non-power-law) shape also fits the legacy numbers, showing the published
-power-law form was not the only one consistent with them.
+\valLegacyThreeParamB$ with $A = \valLegacyThreeParamA \pm \valLegacyThreeParamASE \ne 0$ (note $A<0$,
+an unphysical negative asymptotic value): a
+qualitatively different (non-power-law) shape also fits the legacy numbers over this narrow $k$ range,
+illustrating non-identifiability rather than a competing physical model. Separately: under the routine
+convention change $k \to k+2$ (natural for $q=e^{i\pi/(k+2)}$, i.e.\ $\Lambda \propto {(k+2)}^{-2}$), the
+same Table I data give $\gamma \approx \valGammaKplusTwo$ -- the ``physical exponent'' moves by more than
+ten of its own quoted error bars under this convention change alone, underscoring that it carries no
+convention-independent physical content.
 
 \paragraph{E4: further legacy errors.} v1's Table II reports basis dimensions $\valLegacyTableIINtwoByTwo$ ($2\times2$)
-and $\valLegacyTableIINthreeByTwo$ ($3\times2$) at $k=3$; both are impossible admissible-labelling counts (the correct
+and $\valLegacyTableIINthreeByTwo$ ($3\times2$) at $k=3$, inconsistent with the admissible-labelling
+count for the triangulations and label set v1 itself states ($V=4,E=12$ and $V=6,E=18$, matching
+$T_{2\times2}$ and $T_{3\times2}$; the correct
 values are $\valNtwoByTwoKthree$ and $\valNthreeByTwoKthree$, Proposition~\ref{prop:counting},
-Table~\ref{tab:counts}). The repository's \texttt{generate\_6j\_symbols.py} uses half powers of $q$,
-giving quantum integers at the wrong level (its $\qint{k+2}$ does not vanish, unlike the correct
-convention used throughout this note). The repository's \texttt{6j\_table\_k4.json} contains entries
-inconsistent with tetrahedral symmetry and, in one case, an inadmissible label triple. Finally, the
-repository's separate $k=16$ addendum script uses a different operator (three single-edge ``flip''
-terms rather than the vertex projectors used here) and is internally inconsistent: its own two output
-files report contradictory gap values for the same computation (details:
+Table~\ref{tab:counts}). The repository's \texttt{generate\_6j\_symbols.py} computes quantum integers
+as $\mathrm{q\_int}(n) = \sin(n\pi/(2k+4))/\sin(\pi/(2k+4))$ (half powers of $q=e^{i\pi/(k+2)}$), i.e.\
+at level $2k+2$ rather than $k$: its $\mathrm{q\_int}(k+2) = 1/\sin(\pi/(2k+4)) \ne 0$, unlike the
+correct convention's $\qint{k+2}=0$ used throughout this note. The repository's \texttt{6j\_table\_k4.json}
+contains entries inconsistent with tetrahedral symmetry and, in one case, an inadmissible label triple
+(we have not exhaustively quantified how many of the file's entries violate symmetry or by how much).
+Finally, the
+repository's separate $k=16$ addendum script (added in a later commit, \texttt{2026-06-01}, i.e.\ after
+v1's publication on \texttt{2026-05-26/27}, so not part of v1's published claims) uses a different operator
+(three single-edge ``flip''
+terms rather than the vertex projectors used here) and is internally inconsistent: its two output files
+read the same computed spectrum at different indices -- one stops at the ``expected'' index $k+1=17$ and
+reports gap $0$ (since eigenvalues at the following indices, up to \texttt{index 33}, are also
+near-zero), the other continues to the true
+zero-count index \texttt{34} and reports a nonzero gap -- and both find \texttt{34}$\,=2(k{+}1)$ near-zero
+eigenvalues where the script's own comment expects $17$ (details:
 \texttt{research/addendum\_k16.md} in the reproducibility archive).
 
 \section{Conclusions}
 
-For each computed $k = 2,\dots,12$, the minimal-torus gap equals $1$ (Lemma~\ref{lem:idempotent-gap}
-plus Observation~\ref{obs:idempotent}), the same integer value at every one of these $k$, not a
-$k$-dependent or $\Lambda$-dependent quantity. On the refined lattices we computed, with pairwise
+For each computed $k = 2,\dots,12$, the minimal-torus gap of the canonical commuting-projector
+normalisation equals $1$ (Lemma~\ref{lem:idempotent-gap}
+plus Observation~\ref{obs:idempotent}), the same integer value at every one of these $k$, with no
+continuously varying $k$-dependence. On the lattices we computed, with pairwise
 commutation of the $P_v$ verified numerically (Table~\ref{tab:lattice}), $\Hloc$'s spectrum is
-likewise exactly integer (Lemma~\ref{lem:commuting}), with observed gaps of, e.g., $2$ at $k=1$ and
-$1$ at $k=2,3$ (Table~\ref{tab:explore}; Conjecture~\ref{conj:x001} restricts this pattern to the
-cases computed). No power-law or $\Lambda$-scaling gap can exist for a Hamiltonian built as a sum of
-commuting projectors, whenever the $P_v$ genuinely commute: this is a structural consequence of
+likewise exactly integer (Lemma~\ref{lem:commuting}), with observed gaps of, e.g., $\valGapKone$ at
+$k=1$ and $\valGapKtwoThree$ at $k=2,3$ on the lattices of Table~\ref{tab:explore}
+(Observation~\ref{conj:x001}
+restricts this pattern to the cases computed). For a Hamiltonian built as a sum of genuinely
+commuting projectors, no non-integer, continuously varying $k$-dependence of the gap can arise: this
+is a structural consequence of
 Lemma~\ref{lem:commuting}, and the commuting-projector property itself is the cited TV/Levin--Wen
-construction~\cite{LW05,KKR10}, checked numerically on every case reported here. As throughout, only
-the kernel of $\Hmin$ or $\Hloc$ is physical, and a nonzero eigenvalue is not an energy.
+construction~\cite{LW05,KKR10}, checked numerically on every case reported here. This bears only on
+the withdrawn v1 inference; without a specific $\Lambda(k)$ map (\S\ref{sec:intro}) it says nothing
+about the existence of a semiclassical $\Lambda$-scaling gap. As throughout, only
+the kernel of $\Hmin$ or $\Hloc$ is physical, and a nonzero eigenvalue is not an energy: the integer
+value $1$ above is a property of this normalisation, not an invariant of the underlying constraint.
 
 %END-RESULTS
 
@@ -320,17 +425,24 @@ the kernel of $\Hmin$ or $\Hloc$ is physical, and a nonzero eigenvalue is not an
 The corrected record is Zenodo \texttt{10.5281/zenodo.20395773}. Concept DOI\@: \valZenodoConceptDOI.
 This version's DOI\@: \valZenodoDOI. Source code, the frozen test suite, the mathematical proofs, and
 every result and figure file cited above are in the accompanying GitHub repository,
-\url{https://github.com/qualitycoding/qg/tree/v0.1.0} (mirrored to
-Codeberg at \texttt{codeberg.org/ghsc-research/hamil-3-qg-pos-cosmo}), including a
-\texttt{legacy.bundle} snapshot of the original repository at the pinned commit used throughout this
-note. All figures and tables in this document are generated programmatically from
+\url{https://github.com/qualitycoding/qg/tree/v0.1.0}, including a
+\texttt{legacy.bundle} snapshot of the original (v1) repository -- at the time of v1's publication
+hosted on Codeberg at \texttt{codeberg.org/ghsc-research/hamil-3-qg-pos-cosmo} -- pinned at commit
+\texttt{3d5890d0be619a4ccccbb0b7a00733a7fdd3cf28} and used throughout this
+note. The reproduction environment is \texttt{Python 3.11} with pinned dependencies in
+\texttt{requirements.lock} (numpy, scipy, sympy, mpmath, matplotlib, pandas; exact versions recorded
+in the archive's provenance metadata for every result file). All figures and tables in this document are generated programmatically from
 \texttt{results/*.json} by \texttt{scripts/make\_figures.py} and \texttt{scripts/make\_values.py}; no
 figure uses generative-AI imagery.
 
 \section*{Use of AI Tools}
 An AI coding assistant was used throughout the preparation of this correction: to write and test the
-reference implementation, to draft and check the mathematical proofs given above (each independently
-re-derived and checked against the numerical results), to run the numerical experiments cited, and to
+reference implementation, to draft the mathematical proofs given above, each of which was then
+independently re-derived and checked (by the same class of AI coding assistant, in a fresh context,
+against the numerical results and against a from-scratch derivation; see the archived
+\texttt{math/proofs/*.md} and \texttt{manuscript/REVIEW-wording.md}/\texttt{REFEREE-sim.md} for the
+review trail) rather than accepted from a single derivation, to run the numerical experiments cited,
+and to
 draft this manuscript text. Referee-style reviews performed during development were AI-simulated and
 do not constitute peer review. No AI tool is listed as an author; the named authors take full
 responsibility for the content of this note, and the results reported are fully reproducible from

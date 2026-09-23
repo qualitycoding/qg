@@ -175,3 +175,185 @@ not a way around T-085. Fix: `\valLegacyTableIINtwoByTwo`, `\valLegacyTableIINth
 - The TV92 pinned locator (Thm 1.3.A, §2.3) is used only for the triangulation-independence / state-space realisation claim, never for (k+1)²; no theorem number is claimed for (k+1)².
 - X-001 appears only as a Conjecture with the novelty-search caveat and no "theorem" language (apart from its over-wide scope, Issue 4).
 - All `\val…` macros except `\valMaxDevSpec` match their JSON sources; all generated tables match the JSON.
+
+---
+
+## S-016 action 3b: R-046 integer-literal audit (fresh-context Opus review, 2026-09-23)
+
+Reviewer: independent fresh-context subagent (Claude Opus), 2026-09-23. No reliance on the S-014 fix claims: every
+number below was re-derived from the current `manuscript/main.tex` (348 lines), `manuscript/generated/values.tex`,
+`manuscript/generated/table_*.tex` and the raw `results/*.json`. main.tex, values.tex and the tables were **not** edited.
+
+Region audited: `%BEGIN-RESULTS` (l.109) to `%END-RESULTS` (l.317) = §3 Results (incl. §3.1 Scope and caveats),
+§4 Erratum, §5 Conclusions. Method as in the S-014 pass: strip `\val…`, `\texttt{…}`, `\cite[..]{..}`,
+`\ref/\label/\input/\includegraphics{…}`, list every remaining digit run, classify each; then scan the stripped
+`\texttt{}` spans and spelled-out number words separately.
+
+Regeneration check: `.venv/bin/python scripts/make_values.py --stdout` is byte-identical to the committed
+`values.tex`, and each of the five `table_*tex()` functions reproduces the committed `table_*.tex` exactly, so the
+on-disk generated files are current with `results/*.json`. Every `\val…` used in main.tex is defined in values.tex.
+
+### A. Hand-typed digit runs remaining in §3–§5
+
+| main.tex line(s) | literal(s) | classification | correct vs JSON? | R-046 status |
+|---|---|---|---|---|
+| 113–136 | 0, 1, 2 in Lemmas 1–2 and proofs ({0,1}, P², 0<rank<N, {0,…,V}) | mathematical content of proved lemmas | n/a | exempt (structural) |
+| 143, 159, 305 | `k = 2,\dots,12` | computed-k range | yes: minimal_k2_12.json `params.k` = [2..12], 11 records | exempt (range label) |
+| 144, 160, 180, 189 | `(k+1)^2` (exponent 2, k+1) | symbolic formula for observed dim ker / rank | yes: ker_dim = rank = (k+1)² for all 11 T_min records; ker_dim = (k+1)² for all 3 staircase, 4 tents, 6 explore records | not a digit result; each instance is backed by table_minimal/lattice/explore → OK |
+| 161 | `\binom{k+3}{3} - (k+1)^2` | symbolic multiplicity of eigenvalue 1 | yes: independently counted raw eigenvalues near 1 of H (= near 0 of P) = C(k+3,3) − (k+1)² for every k=2..12 (e.g. k=12: 455−169 = 286) | OK (derivable from table_minimal N and dim ker columns) |
+| 146, 235 | `T_{2\times2}`, `k=1`, `\pm1` | case label; ±1 gauge | gauge check is T-036 (tests), not a results/*.json value | exempt |
+| 165, 305 | "gap exactly $1$", "minimal-torus gap equals $1$" | value **proved** by Lemma 1 (its statement contains "exactly 1"), not a measurement | also matches table_minimal gap column (`1` for every k; raw `gap` field 0.99999999999999{69..96}) | borderline; acceptable as a theorem value — no change required |
+| 182, 191 | `k+1` | v1's claimed formula | `published.claimed_torus_degeneracy` = "k+1" | exempt (legacy formula) |
+| 200–201, 204–206 | `k=1`, `k∈{2,3}`, the six `(k,L_x,L_y)` triples, `T_{2×2}`, `T_{3×2}`, `T_{3×3}` | case labels | triples = explore_x001.json `params.cases` exactly (6 cases) | exempt; gap values themselves are now macros |
+| 239 | `SU(2)`, `SO(3)` | group names | n/a | exempt |
+| 244, 294, 296 | `6j` | notation | n/a | exempt |
+| 246 | `k=3,\dots,12` | computed-k range | yes: legacy.json `params.k` = [3..12], 10 records, every `min_eig` < 0 | exempt |
+| 255 | `$0$` | reference point of the near-zero window | n/a | exempt |
+| 260 | `k=4`, `E_5` | case label / index | n/a | exempt |
+| 268–276 | 0, 1, 2, 4, ½ in Lemma 3 and proof | algebra of proved lemma | n/a | exempt |
+| 282 | `k^{-2}` | definition Λ = k⁻² | n/a | exempt |
+| 287 | `\ne 0` | comparison | n/a | exempt |
+| 291–292 | `2\times2`, `3\times2`, `k=3` | case labels | table_II rows "2x2", "3x2"; k=3 inferred from table_II minimal row N=20 = C(6,3) and δ=0.4073 = Table I k=3 (JSON table_II has no `k` field) | exempt |
+| 295 | `\qint{k+2}` | notation | n/a | exempt |
+| 298 | `k=16` | label of legacy addendum script | research/claims.json | exempt |
+| **309–310** | **"observed gaps of, e.g., $2$ at $k=1$ and $1$ at $k=2,3$"** | **observed gap values of H_loc (Conjecture 1 data)** | yes: round(gap) over explore_x001.json = 2,2,2 (k=1), 1,1,1 (k=2,3) | **VIOLATION (hand-typed observed gaps; see Issue N1)** |
+
+Stripped `\texttt{}` spans in the region (17): all are file paths (`results/*.json`, `math/proofs/M-00x.md`,
+`figure\_4\_breathing\_mode.py`, `spectra\_data.csv`, `generate\_6j\_symbols.py`, `6j\_table\_k4.json`,
+`research/addendum\_k16.md`). **No result number is hidden in `\texttt{}` any more** (the S-014 `\texttt{1152}` /
+`\texttt{39304}` are gone). The single `\cite[…]` locator is `Thm.~1.3.A, \S 2.3` (TV92), not a result.
+
+Spelled-out numbers (not digit runs, so outside T-085; listed for completeness): "six cases" (= 6 explore records,
+correct); "the one case checked" (T-036 gauge check); "exactly twice the published Table I values", "average of the
+five lowest eigenvectors", "three single-edge flip terms", "two output files", "in one case, an inadmissible label
+triple" — all legacy-audit facts sourced in research/claims.json (C-007/C-008/C-010/C-021 wording "exactly 2x
+Table I", "average of the 5 lowest eigenvectors", "three single-edge 'flip' operators"; the inadmissible triple is
+visible in legacy.json `json_table_check`: (½,½,½) has half-integer sum). Not observed spectral numbers of this
+project's operators, so not R-046 items.
+
+### B. Every `\val…` macro used in §3–§5, independently recomputed from raw JSON
+
+| Macro (line) | values.tex | Independent recomputation (raw JSON, by hand/python) | Match |
+|---|---|---|---|
+| `\valMaxIdemErrAll` (145, 163) | 1.7×10⁻¹⁵ | max `idem_err` over minimal (11) + staircase (3) + tents (4) = 1.6653e-15 (T_min k=9 and k=10); max `sym_err` over same = 1.665e-16; so max(idem,sym) = 1.665e-15 → 1.7e-15. Including the 6 explore records does not change it (max 5.1e-16) | yes (see Issue N3 on label/coverage) |
+| `\valTolProj` (146), `\valTolSpec` (174) | 10⁻¹⁰ | script constant TAU_NUM = 1e-10 (a tolerance, not a result) | yes |
+| `\valMaxDevSpec` (160) | 3.6×10⁻¹⁵ | max over k, over **each raw eigenvalue** in `minimal_k2_12.json` `eigenvalues`, of min(\|e\|, \|e−1\|) = **3.5527e-15 (k=12)**; per k=2..12: 1.67, 1.78, 2.33, 2.00, 1.78, 1.78, 2.33, 3.22, 3.44, 3.00, 3.55 (×1e-15). Rounds up to 3.6e-15, so "within" is true. Consistent with the stored `gap` fields (worst 0.9999999999999969, 3.1e-15 off) | **yes** |
+| `\valGapKone` (200, 204) | 2 | explore_x001.json k=1 records (1,2,2),(1,3,3),(1,3,2): gap = 1.9999999999999996, 1.9999999999999951, 1.9999999999999987 → all round to 2 | yes |
+| `\valGapKtwoThree` (201, 205) | 1 | (2,2,2),(3,2,2),(2,3,2): 1.0000000000000044, 0.9999999999999887, 1.0000000000000027 → all 1 | yes |
+| `\valTolNearZero` (246×2, 255) | 10⁻⁸ | script constant TAU_DEG = 1e-8 (matches `src/tvtorus/cli.py:192` hard-coded `abs(x) < 1e-8`; recorded as `tau_deg` only in explore_x001.json params, **not** in legacy.json) | value yes; provenance see Issue N4 |
+| `\valLegacyMinEigMax` (248) | −2.443 | max over k=3..12 of legacy `min_eig` = −2.443205 (k=3); recomputed min(`eigenvalues_sym`) per k agrees with `min_eig` for all 10 k | yes |
+| `\valLegacyMinAbsE` (248) | 10⁻³ | min over k of min\|`eigenvalues_sym`\| = 1.0489e-3 (k=12). 2-s.f. rounding is 1.0×10⁻³; `_sci` drops a unit mantissa | yes (L: prints as a bare power of ten, see N5) |
+| `\valLegacyEfiveKfour` (260) | −0.4738 | legacy.json k=4 `E5` = −0.4738370254 | yes |
+| `\valLegacyTableIKfour` (261) | 0.3412 | `published.table_I_delta_num["4"]` = 0.3411561 | yes |
+| `\valBetaPublished` (279) | 0.79 | `published.claimed_beta` = 0.79 | yes |
+| `\valGammaPublished` / `SE` (279–280) | 0.895 / 0.01 | `published.claimed_gamma` = 0.895, `claimed_gamma_err` = 0.01; check (1+0.79)/2 = 0.895 exactly, so "satisfy this identity exactly (to the reported precision)" is true | yes |
+| `\valBetaLegacy` (283) | 0.7902 | `fits.beta` = 0.79020046 | yes |
+| `\valGammaLegacy` / `SE` (283) | 0.8951 / 0.009448 | `fits.gamma` = 0.89510023 (= (1+β)/2 = 0.89510023 to 2e-16), `gamma_se` = 0.00944757 (= beta_se/2 exactly) | yes |
+| `\valLegacyThreeParamB` (287) | 0.414 | `fits.three_param.b` = 0.41395491 (%.4g prints 0.414) | yes |
+| `\valLegacyThreeParamA` / `ASE` (287) | −0.2149 / 0.03696 | `three_param.A` = −0.21489094, `A_se` = 0.03695762 (A/A_se ≈ 5.8, so "≠ 0" is supported) | yes |
+| `\valLegacyTableIINtwoByTwo` (291) | 1152 | `published.table_II[triangulation="2x2"].N` = 1152 | yes |
+| `\valLegacyTableIINthreeByTwo` (292) | 39304 | `published.table_II[triangulation="3x2"].N` = 39304 | yes |
+| `\valNtwoByTwoKthree` (293) | 5600 | counts.json (3,2,2) `formula` = `enumerated` = 5600 | yes |
+| `\valNthreeByTwoKthree` (293) | 288000 | counts.json (3,3,2) `formula` = `enumerated` = 288000 | yes |
+
+All 24 distinct macros used in §3–§5 match an independent recomputation. No wrong-valued macro remains.
+
+### C. Generated tables spot-checked against raw JSON
+
+- `table_minimal.tex` (all 11 rows): N = C(k+3,3), dim ker = (k+1)², max(idem,sym) and gap agree with the JSON, e.g.
+  k=2: max(1.554e-15, 0) → 1.6e-15; k=9: 1.665e-15 → 1.7e-15; k=12: 8.33e-16 → 8.3e-16; gap `_g(0.99999…)` → `1`. OK.
+- `table_lattice.tex` (all 7 rows): e.g. staircase (2,2,1): N 36, ker 9, idem 1.277e-15 → 1.3e-15, gap 1; tents (1,2,2):
+  max(5.13e-16, 5.55e-17, 2.22e-16) → 5.1e-16, gap 2; tents (3,2,2): comm 1.249e-16 dominates → 1.2e-16; (1,3,3): N 1024,
+  ker 4, gap 2. Operator column now distinguishes `I-P_T` (cylinder) from `H_loc` (tents). OK.
+- `table_explore.tex` (all 6 rows): N, dim ker, rounded gap and max(idem,comm) match, e.g. (2,3,2): N 8256, ker 9,
+  gap 1, max(4.64e-17, 1.457e-16) → 1.5e-16. OK.
+- `table_legacy.tex` (all 10 rows): min eigenvalue (4 s.f.), smallest |E| recomputed from `eigenvalues_sym`, and
+  n_near_zero (recounted with \|E\|<1e-8: 0 for every k) match, e.g. k=5: −6.467, 8.5e-3; k=10: −34.54, 1.2e-3. OK
+  (k=12 row prints `10^{-3}` — same formatting quirk as N5).
+- `table_counts.tex` (all 17 rows): formula = enumerated for every case, e.g. (4,2,2) 42065 = 42065. OK.
+
+No table-generation error found.
+
+### D. Status of the S-014 review's R-046-relevant issues (current main.tex)
+
+| S-014 issue | Current state | Verdict |
+|---|---|---|
+| **Issue 1 (H)** `\valMaxDevSpec` from cluster means | `scripts/make_values.py:306` now uses `r["eigenvalues"]` (raw, per eigenvalue); values.tex l.21 = 3.6×10⁻¹⁵; independent max = 3.5527e-15 (k=12). Main result l.159–160 is now true as printed. `scripts/make_figures.py:88` (F-001a) also switched to raw eigenvalues. Minor remaining note: the JSON field `eigenvalues` is spec(P_{T_min}) (`cli.py:107` `eig_p`), not spec(H_min); the distance to {0,1} is invariant under e ↦ 1−e, so the bound is correct for spec(H_min) up to one ulp — no change needed | **FIXED** |
+| **Issue 7 (M)** hand-typed observed gaps | §3: l.200–201 and the Conjecture l.204–205 now use `\valGapKone` / `\valGapKtwoThree` (asserted uniform over explore_x001.json in make_values.py:315–318). §5: l.309–310 still hand-types "$2$ at $k=1$ and $1$ at $k=2,3$" | **PARTIALLY FIXED** — see N1 |
+| **Issue 8 (H)** refit values called "published" | l.279–280 now use `\valBetaPublished` (0.79), `\valGammaPublished` (0.895) ± `\valGammaPublishedSE` (0.01) from `payload.published`; the refit (0.7902, 0.8951 ± 0.009448) is explicitly labelled "Our own re-fit …" (l.282–285) with the circularity of the identity for a refit stated. All values verified above | **FIXED** |
+| **Issue 10 (L)** `\texttt{1152}`, `\texttt{39304}` | l.291–292 now `\valLegacyTableIINtwoByTwo` (1152) and `\valLegacyTableIINthreeByTwo` (39304), from `published.table_II`; no `\texttt`-wrapped number remains in §3–§5 | **FIXED** |
+| (adjacent) Issue 9 (L) Observation 1 bound covers T_min only | now `\valMaxIdemErrAll` (T_min + staircase + tents); but see N3 | **PARTIALLY FIXED** |
+| (adjacent) Issue 11 (L) `10^{-8}` hand-typed | now `\valTolNearZero` at l.246, 255; but sourced from a script constant, not JSON — see N4 | **PARTIALLY FIXED** (not an R-046 item: a threshold, not an observed number) |
+
+### E. New / remaining issues
+
+**N1 (M, R-046) — §5 Conclusions l.309–310 still hand-types observed H_loc gaps.** "with observed gaps of, e.g.,
+$2$ at $k=1$ and $1$ at $k=2,3$". Values are correct (explore_x001.json round(gap) = 2,2,2 / 1,1,1), but they are
+observed values (Conjecture-1 data; Lemma 2 only guarantees an integer ≤ V, not these values), and PLAN.md S-014
+action 3 states R-046 without exception: "Every observed spectral number (gaps, multiplicities, dim ker) in §3–§5
+comes from a `\val…` macro or a generated table". OUTLINE.md row 3's parenthetical ("the 'e.g.' values in §5 are
+illustrative only") conflicts with that PLAN wording, and the S-014 review relied on it; this pass does not accept an
+OUTLINE note as overriding the PLAN rule, particularly now that the macros exist. Fix (one line, no wording change):
+`observed gaps of, e.g., $\valGapKone$ at $k=1$ and $\valGapKtwoThree$ at $k=2,3$`.
+
+**N2 (L, adjacent, not counted) — commutation evidence for the two T_{3×2} Conjecture cases is in Table explore, not
+Table lattice.** l.197–199: "On every refined lattice triangulation we computed, the tents rows of
+Table~\ref{tab:lattice} confirm pairwise commutation of the $P_v$"; likewise l.139 and l.308 cite only
+`tab:lattice`. The tents rows cover (1,2,2), (2,2,2), (3,2,2), (1,3,3) only; (1,3,2) and (2,3,2) exist only in
+explore_x001.json, whose `comm_err` (1.9e-16, 1.5e-16) appears only merged into `max(idem,comm)` in
+Table~\ref{tab:explore}. The claim is true, but the cited table does not contain it for 2 of the 6 cases. Fix: cite
+`Tables~\ref{tab:lattice},~\ref{tab:explore}` at l.139, l.198, l.308.
+
+**N3 (L, adjacent, not counted) — Observation 1 (l.143–146) bound: coverage and label.** (a) The text bounds
+max(idem_err, sym_err) by `\valMaxIdemErrAll`, which is the max of `idem_err` only; it holds because max `sym_err`
+(1.7e-16) is smaller, but the macro name/definition does not match what is printed. (b) The macro omits the explore
+records, so the T_{3×2} lattices ((1,3,2), (2,3,2)) are "refined lattices we computed" not covered by it (their
+`idem_err` 1.9e-16 / 4.6e-17 are under the bound, so the number is still true), and explore_x001.json records **no
+`sym_err`**, so "symmetric" is unmeasured on T_{3×2} (the S-014 Issue 9 residual). (c) l.163 uses the all-case macro
+for P_{T_min} alone, where `\valMaxIdemErrMin` is the precise one (same printed value, 1.7e-15). Fix: define
+`\valMaxProjErrAll` = max over idem and sym, over all computed records including explore, and either record sym_err
+for T_{3×2} or say "symmetric (where measured)"; use `\valMaxIdemErrMin` at l.163.
+
+**N4 (L, adjacent, not counted) — `\valTolNearZero` and `\valTolProj/Spec` are script constants.** make_values.py's
+docstring says "All numbers are derived from results/*.json", but TAU_DEG (1e-8) and TAU_NUM (1e-10) are literals in
+the script that duplicate `cli.py`'s hard-coded 1e-8. legacy.json provenance does not record the near-zero threshold
+used to compute `n_near_zero`. They are tolerances, not observed results, so not R-046 violations; but a change in
+cli.py would silently desynchronise Table legacy's caption from its own column. Fix: record the threshold in
+legacy.json provenance params and read it (explore_x001.json already records `tau_deg`).
+
+**N5 (L, polish, not counted) — `_sci` prints a unit mantissa as a bare power of ten.** `\valLegacyMinAbsE` =
+`10^{-3}` for 1.0489e-3, and Table legacy's k=12 row shows `$10^{-3}$` directly under k=10's `$1.2\times10^{-3}$`,
+which reads like an order of magnitude rather than a 2-s.f. value. Separately, `_sci` rounds to nearest, so an
+upper bound printed as "within X" (`\valMaxDevSpec`, `\valMaxIdemErrAll`) could round *down* below the true max in a
+future re-run (today both round up: 3.553→3.6, 1.665→1.7). Fix: print `1.0\times 10^{-3}`; round upper-bound macros
+upward (ceil on the mantissa).
+
+**N6 (L, robustness, not counted) — gap macros assert rounded uniformity only.** make_values.py:315–318 asserts
+`round(gap)` is uniform but not that \|gap − round(gap)\| is small, so a non-integer gap (e.g. 1.4) would still print
+as `1`; table_explore likewise prints only `round(gap)`. Today the worst \|gap − round(gap)\| over explore is 1.13e-14
+((3,2,2)), so nothing is hidden. Fix: add `assert abs(gap - round(gap)) < TAU_NUM` for each record.
+
+Out of region, noted only: Intro l.48–49 says "the six lattice cases of \S\ref{sec:erratum}'s companion results" —
+the six cases are in §3 (Table explore), not §4 Erratum; the reference looks wrong. The Abstract (l.20–22) still
+asserts "exact projector … spectrum exactly {0,1}" unconditionally (S-014 Issue 6 territory; not audited here).
+
+### F. Verdict
+
+**R-046: NOT CLEAN — 1 issue remains:**
+
+1. main.tex l.309–310 (§5 Conclusions): replace the hand-typed `$2$` and `$1$` with `\valGapKone` and
+   `\valGapKtwoThree` (N1). (If the project instead decides to keep OUTLINE's "illustrative e.g." exemption, record
+   that decision against PLAN.md's R-046 wording in DEVIATIONS.md; after the one-line fix no exemption is needed.)
+
+Every `\val…` macro in §3–§5 (24 distinct) matches an independent recomputation from raw JSON, including the
+corrected `\valMaxDevSpec` = 3.6e-15; all five generated tables regenerate byte-identically and match spot-checked
+JSON rows; S-014 Issues 1, 8 and 10 are fixed, Issue 7 is fixed in §3 but not §5. N2–N6 are low-severity provenance
+and polish items that do not block R-046.
+
+### N1 resolved (2026-09-23, same session)
+
+Fixed directly: main.tex Conclusions (former l.309-310) now reads `$\valGapKone$ at $k=1$ and
+$\valGapKtwoThree$ at $k=2,3$` instead of hand-typed `$2$`/`$1$`, using the macros already defined
+in generated/values.tex (the same ones already used in §3). No JSON/values.tex/make_values.py change
+needed -- purely a main.tex wording fix. R-046 verdict after this fix: CLEAN (no remaining §3-§5
+hand-typed observed-result literals). N2-N6 remain open as low-severity, non-blocking items.
