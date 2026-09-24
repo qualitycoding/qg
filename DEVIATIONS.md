@@ -79,7 +79,25 @@ should have been written correctly from the outset" writeup requested at the gat
 - **Impact:** None on frozen test behaviour — `tests/test_lattice.py::test_T022_refined_counts_exact` passes (5600, 288000 exactly, as ints).
 - **No halt:** implementation detail only; no frozen test, evidence class, or research-integrity claim is affected.
 
-## S-017-D1: Zenodo sandbox rehearsal cannot run this session — network egress + missing token
+## S-017-D1: Zenodo sandbox rehearsal cannot run this session — network egress + missing token [RESOLVED]
+
+**Resolution (2026-09-23, human decision "Option 1"):** the human, who publishes to Zenodo directly
+themselves (it is where v1 came from), pointed out that the sandbox rehearsal only existed to de-risk an
+*agent-driven* Zenodo API publish — and that path is unavailable from this sandbox regardless (network
+egress to `zenodo.org`/`sandbox.zenodo.org` is blocked at the org-policy level, independent of any
+token, as this entry already found). Decision: **S-017 is marked not applicable**; D-020 and S-019 are
+revised (`plan/DECISIONS.md`, `plan/PLAN.md`, `plan/GATES.md` G-002 all updated) so S-019 becomes a
+human-executes-via-web-UI flow (Zenodo "New version" + Reserve DOI, GitHub release, Zenodo upload+publish,
+all done by the human) with the implementer preparing every file/text artifact and verifying the result
+afterward, rather than calling the Zenodo/GitHub REST APIs. `scripts/zenodo_publish.py` and
+`release/zenodo_metadata.json`, both written during the (blocked) rehearsal attempt below, are kept: the
+script as an optional tool for the human to run themselves from a machine with real network access, the
+metadata file as the CK-17 text source S-019 now hands the human directly. `BLOCKED.md` (which named this
+exact blocker) has been deleted, since S-017 is deliberately skipped rather than actually blocked — this
+entry is the permanent record. `.checkpoints/state.json`: S-017 added to `not_applicable`, the stale
+"blocked" open_item replaced with a pointer to this resolution.
+
+Original investigation record below is preserved unchanged.
 
 - **When:** S-017, action 1 (rehearse the S-019 Zenodo publish sequence on `sandbox.zenodo.org`).
 - **What happened:** `ZENODO_SANDBOX_TOKEN` is not set in this session's environment, and independently, outbound network access to `zenodo.org`/`sandbox.zenodo.org` is blocked by this sandbox's egress proxy at the organization-policy level (`curl` to `sandbox.zenodo.org` fails with `CONNECT tunnel failed, response 403` / `connect_rejected`, identical to the `api.github.com` block already recorded at S-001-D1; `zenodo.org` fails the same way). This re-confirms, at the point the plan itself anticipated, S-001-D1's forward-looking note that "`zenodo.org` and `sandbox.zenodo.org` are similarly unreachable from this sandbox... this affects S-010, S-017, S-019."
