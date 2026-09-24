@@ -12,7 +12,7 @@
   "software.deploys": false
  },
  "phase": "S",
- "subphase": "S-016",
+ "subphase": "S-017",
  "research_round": 3,
  "exploration_round": 0,
  "proof_review_round": 3,
@@ -84,14 +84,15 @@
   "2B.3 deployment tests",
   "3.2 operational forks",
   "2A.5 formal checking",
-  "math/formal/"
+  "math/formal/",
+  "S-017"
  ],
  "artifacts": {
   ".gitattributes": "bd98af756e1c13863660dd8c9508e94d381a34fae9f7fce8ad2e9e973db15913",
   ".gitignore": "0206daa86a6aea765d8b5a057807f269fd5b8c58e147920199b7364d8da33b31",
   "CHANGELOG.md": "c1102d4db4d04ab0e6aa9a0d2449738ec7b62da5f94961aa68a0d8f0079fd8da",
   "CITATION.cff": "d2e69cac60488b0b7a421b1b24f537eec59a9e72172e3229d1c33f5c02f8b0a2",
-  "DEVIATIONS.md": "013882487e6f8a158cf7d30798852b173c9b99b126fa567a3d3a0d42ca7b5352",
+  "DEVIATIONS.md": "3997a7e8f28fc18bbe030130608101abe6b9a5b560e38db865213d8f0bd9a8f0",
   "GATE-G-001.md": "e132dd0438ad7b17d1dfc8c50918208c094fd01d0c73cb4cd856ef6830954b16",
   "HANDOFF.md": "d2fbdc2b741e747546ffa7d671f0acc79e0794bdfb9608a3d787e4fbd102ffa8",
   "LICENSE": "95a0987757cca1ae72074426142f94d2b5d5a4791340c2552ab565fcf608f535",
@@ -145,10 +146,10 @@
   "math/reviews/M-00x-r2.md": "e8b1ff27caea9f41edcb6fffefeabd14cf79a9c2259f181c0677955fd5c2c2d2",
   "math/reviews/M-00x-r3.md": "ab683b057f664c4b179096b2b7ecc2b8b249f9e8f57ef56041e0db9a793f24e8",
   "plan/ASSUMPTIONS.md": "34a457e3e1b8649d36c1ae576a600b1ec258ae8d82339b2fd741a55ee79777a7",
-  "plan/DECISIONS.md": "bb8969dc66cc1aa15c0209e9475cf5200529cfe515d09127e24fed8bb5c66006",
+  "plan/DECISIONS.md": "a0cf76cb83925e2e0f278d851ea26354574a67fc046f45cc6e8071264a74ab1c",
   "plan/ENVIRONMENT.md": "b151a14a6f92baa8c5745fd89a36fb31108fc8c21457c959aed97151e6e3a3ac",
-  "plan/GATES.md": "b7e457da875f0714f0df1cc606a16e0e22ea64593f56aa47878b5a02b757a901",
-  "plan/PLAN.md": "5490900459e997457ced8581e8eb6da44878853e7da701df96d6120f3133fcc2",
+  "plan/GATES.md": "c41557d699e0e02f51e768becea7d1a3d647d035eb49183099e2b825878eae11",
+  "plan/PLAN.md": "3ac4c77e8f75287601e88b38aae139e6f514f4dd3599d43f74dfa4d167ea6811",
   "plan/PROFILE.md": "e297cdc439a145b918cfc1673fe09586fc128839c3779d0530bee144c272ea39",
   "plan/TRACEABILITY.md": "cda06f49a09be80020ec3192e7e0e81fa8dc50c9a4356a8fee4f6ad3eafc3c2c",
   "premortem/RISK_REGISTER.md": "90b11a919c6dc96bf6041203494b4e59fb87e11b5942195cedfa1bbf64b74262",
@@ -160,6 +161,7 @@
   "pyproject.toml": "936411c03a9fc93f81e50bbb0fa92f365095bdd2c4f7965a2a26f96920edf3b0",
   "release/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "release/zenodo_concept_doi.txt": "55e54715036b425bc30fc4ff4edc1be54929f2952f47f2b5eda9bd48d7d3e49e",
+  "release/zenodo_metadata.json": "7eb7dbc2de62d9c103dde00153541926ed84a3bb80ffe14ade01121d334536eb",
   "requirements.full.lock": "c80431ba6dfd8a17d950f7c2b5e806508bfdc28f6ba410adf8488bcb16e0dfbb",
   "requirements.lock": "1c3345d4b8701d1b5b4fba788ba65a00f94cd7bbe6f9d1184ddc6841d143175f",
   "research/NOVELTY.md": "a8c62d8ad9b07f42d144ffeb36fa3f49b9ae2b1491ec8efd4828fede51e79b0d",
@@ -201,6 +203,7 @@
   "scripts/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "scripts/make_figures.py": "d65663e3bd930ac52bdbc7faac0e956f8545f5ee1217b2f207e4f88030cd1a57",
   "scripts/make_values.py": "181230271cbe934b2b0bbee4ea2ae01eebc7b045dfdffce429ae79be299495fc",
+  "scripts/zenodo_publish.py": "d61d7a525954530666279343f751365a391304cbf424dfa11556fa8bc933b770",
   "src/tvtorus/__init__.py": "905279c680d3d3622036127d06ae4e1ababa9e86a0b3fcab7bf1e20f24f3bc54",
   "src/tvtorus/__main__.py": "f35124e530c67e144b61bdfca212301084982fc1408a2315f382617faa6e920f",
   "src/tvtorus/_commit.txt": "2070743a71dbdccd323f1848e8f9f1fd893081c4e779f9f5a3cebcee6b2e467d",
@@ -247,9 +250,10 @@
   "G-001 HALT: awaiting human proceed/proceed-with-rescope/stop response, in-session channel only (GATE-G-001.md, commit 59cb5cdb6b31800a68c56bc329881a2d485f9cea + follow-up)",
   "GITHUB_TOKEN_QG re-supplied by human and confirmed working for git push; api.github.com re-verified blocked at sandbox egress layer independent of token",
   "G-001 resolved: human response proceed-with-rescope 2026-09-22 (Q1 accept, Q2 conjecture, Q3 accept, T-036 frozen test rewrite authorized and applied). Proceeding to S-013.",
-  "S-016 remote-sync verified 2026-09-23: git push to qualitycoding/qg remained blocked by sandbox git-proxy authorization for both tokens (per D-022, manual web upload used instead, per human choice); after re-supplying GITHUB_TOKEN_QG post environment-reset and unsetting ambient proxy-injected GIT_CONFIG_*/GH_TOKEN vars, git fetch succeeded and tree hash of HEAD == origin/impl-tv-remediation (543fcc7...), confirming byte-for-byte identical content; local branch reset to origin tip 56f332e (content-only rename of commit history, no data change); see logs/S-016.txt"
+  "S-016 remote-sync verified 2026-09-23: git push to qualitycoding/qg remained blocked by sandbox git-proxy authorization for both tokens (per D-022, manual web upload used instead, per human choice); after re-supplying GITHUB_TOKEN_QG post environment-reset and unsetting ambient proxy-injected GIT_CONFIG_*/GH_TOKEN vars, git fetch succeeded and tree hash of HEAD == origin/impl-tv-remediation (543fcc7...), confirming byte-for-byte identical content; local branch reset to origin tip 56f332e (content-only rename of commit history, no data change); see logs/S-016.txt",
+  "S-017 marked not applicable (human decision Option 1, 2026-09-23): D-020/S-019/G-002 revised to a human-executes-via-web-UI Zenodo/GitHub publish flow; implementer prepares and verifies, does not call the Zenodo/GitHub APIs. Full rationale in DEVIATIONS.md S-017-D1 [RESOLVED]. BLOCKED.md deleted (was naming this same blocker; no longer applicable since the step is deliberately skipped, not stuck)."
  ],
- "updated_at": "2026-09-23T21:07:19Z",
+ "updated_at": "2026-09-23T21:50:29Z",
  "environment": {
   "subagents": true,
   "tiers": [
