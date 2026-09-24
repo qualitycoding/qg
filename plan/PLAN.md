@@ -30,7 +30,7 @@ Profiles: software, math, computational, publication (plan/PROFILE.md). Notation
 | SC-13 | Exploration X-001 executed within budget; decision recorded at G-001 | T-095, GATE-G-001.md |
 
 ## Steps at a glance
-S-001 setup → S-002 locators → S-003 qgroup → S-004 lattice → S-005 spectrum+legacy → S-006 cylinder → S-007 provenance+CLI → S-008 tents → S-009 production runs → S-010 addendum audit → S-011 exploration → **S-012 G-001** → S-013 figures → S-014 manuscript → S-015 packaging → S-016 final verification + referee simulation → S-017 Zenodo sandbox dry run → **S-018 G-002** → S-019 external actions.
+S-001 setup → S-002 locators → S-003 qgroup → S-004 lattice → S-005 spectrum+legacy → S-006 cylinder → S-007 provenance+CLI → S-008 tents → S-009 production runs → S-010 addendum audit → S-011 exploration → **S-012 G-001** → S-013 figures → S-014 manuscript → S-015 packaging → S-016 final verification + referee simulation → S-017 Zenodo sandbox dry run (N/A, see D-020 revision) → **S-018 G-002** → S-019 external actions (human executes Zenodo/GitHub publish via web UI; implementer prepares/verifies, see D-020 revision).
 
 Commit attribution: see HANDOFF.md "Commit attribution" (D-014).
 
@@ -334,22 +334,28 @@ Commit attribution: see HANDOFF.md "Commit attribution" (D-014).
 - Gate: none
 - Relevant decisions/claims: D-016, D-022, D-024, D-025
 
-### S-017 Zenodo sandbox dry run
+### S-017 Zenodo sandbox dry run — **N/A, marked not applicable (2026-09-23)**
 - Tier: Sonnet
 - Profile: publication
 - Depends on: S-016
-- Inputs: env `ZENODO_SANDBOX_TOKEN`; manuscript/main.pdf; dist zip; CHECKLIST CK-17
-- Actions:
-  1. Write `scripts/zenodo_publish.py` per C-019/D-020/D-024 (Bearer header only, redacted errors; `--sandbox`/`--production`; `--draft-only` saves the draft id to `release/zenodo_draft.json` and the reserved DOI to `release/zenodo_doi.txt`; `--upload-and-publish` reads the draft id from that file; `--edit-description <record_id> <text-file>`; `--create-and-publish <file>` (sandbox only: creates and publishes a bare deposition, used for the dummy v1)). Rehearse on sandbox exactly the S-019 sequence (R-055): `--sandbox --create-and-publish release/sandbox/placeholder.pdf` to publish a dummy v1; `--sandbox --new-version-of <dummy_id> --draft-only`; insert the sandbox DOI into a scratch copy of CITATION.cff/values.tex (not committed); `--sandbox --upload-and-publish` (main.pdf, zip, metadata from `release/zenodo_metadata.json` incl. the AI-use statement, CK-19); assert the published record's `doi` equals the reserved DOI and its files are exactly the uploaded ones (no inherited files); rehearse `--edit-description` on the dummy v1. Sandbox files go to `release/sandbox/` (then delete `release/zenodo_draft.json` and `release/zenodo_doi.txt` created by the rehearsal). Also run the read-only production ownership check of D-020 and save its outcome.
-  2. Save sandbox record URL and the metadata JSON in `release/`.
-  3. Commit `S-017: sandbox dry run`, push.
-- Outputs: scripts/zenodo_publish.py, release/zenodo_metadata.json, release/sandbox_record.txt
-- Evidence produced: none
-- Done when: sandbox record is visible and its files' checksums equal local sha256.
-- Checkpoint: sandbox URL.
-- On failure: API error → fix script; token missing → BLOCKED.md naming `ZENODO_SANDBOX_TOKEN`.
+- **Status: not applicable.** Superseded by the D-020 revision ("Option 1", human decision 2026-09-23):
+  the sandbox rehearsal existed only to de-risk an agent-driven Zenodo API publish; that API flow is
+  itself superseded because (a) this implementer's sandbox cannot reach `zenodo.org`/`sandbox.zenodo.org`
+  at all (org egress policy block, confirmed directly, DEVIATIONS.md S-001-D1/S-017-D1) and (b) the human
+  will execute the real publish themselves via the Zenodo web UI, which needs no scripted rehearsal.
+  Full history of the attempt (what was tried, both blockers, what was still produced without network
+  access) is in DEVIATIONS.md S-017-D1 (marked RESOLVED there). `scripts/zenodo_publish.py` and
+  `release/zenodo_metadata.json` were written during the attempt and are kept: the script as an optional
+  tool for the human to run themselves from a machine with real Zenodo access, the metadata file as the
+  CK-17 text source S-019 now hands the human directly (two fields in it — `license`,
+  `isSupplementedBy` — are explicitly flagged placeholders needing confirmation before real use).
+- Original inputs/actions/outputs (for reference, not executed): env `ZENODO_SANDBOX_TOKEN`;
+  manuscript/main.pdf; dist zip; CHECKLIST CK-17; write `scripts/zenodo_publish.py` per C-019/D-020
+  (original)/D-024, rehearse the full newversion/upload/publish/edit-description sequence on sandbox,
+  save the sandbox record URL. See D-020's preserved original text for the exact commands this would
+  have run.
 - Gate: none
-- Relevant decisions/claims: D-020, C-019
+- Relevant decisions/claims: D-020 (revision), D-022, C-019
 
 ### S-018 Gate G-002
 - Tier: Opus
@@ -365,24 +371,64 @@ Commit attribution: see HANDOFF.md "Commit attribution" (D-014).
 - Gate: G-002
 - Relevant decisions/claims: D-020
 
-### S-019 External actions (only per G-002 response)
+### S-019 External actions (only per G-002 response) — **revised to a human-executes/agent-prepares flow, see D-020**
 - Tier: Sonnet
 - Profile: publication, software
 - Depends on: S-018 (`proceed`, `proceed-zenodo-only` or `proceed-github-only`)
-- Inputs: env `ZENODO_TOKEN`, `GITHUB_TOKEN_QG`; release/*
-- Actions:
-  1. If Zenodo approved: `python scripts/zenodo_publish.py --production --new-version-of 20395773 --draft-only` (D-020): creates the new-version draft with `prereserve_doi`, deletes the inherited files, and writes the reserved DOI to `release/zenodo_doi.txt` (and prints it). If only GitHub is approved, skip to step 4 without a DOI.
-  2. Insert the DOI: CITATION.cff (`doi:` field — CITATION.cff carries no `doi` field before this step), README.md, and the manuscript via `python scripts/make_values.py` (macro `\valZenodoDOI`). Then in this order: `make pdf && cp manuscript/build/main.pdf manuscript/main.pdf`; `python -m pytest -q -m "not slow and not figures and not network"` (never regenerate figures here, R-009); `git add release/zenodo_doi.txt CITATION.cff README.md manuscript/generated manuscript/main.pdf` and commit `S-019: insert DOI`; push; `git archive --format=zip -o dist/tvtorus-repro-v0.1.0.zip HEAD`; checks: `unzip -p dist/tvtorus-repro-v0.1.0.zip CITATION.cff | grep -q "$(cat release/zenodo_doi.txt)"`, `unzip -p dist/tvtorus-repro-v0.1.0.zip release/zenodo_doi.txt` succeeds, and inside the unpacked zip `python scripts/make_values.py --stdout | diff - manuscript/generated/values.tex` is empty (R-045).
-  3. Diff against the G-002-approved commit: `git diff --stat <approved-commit> -- . ':!release' ':!dist' ':!.checkpoints' ':!GATE-G-002.md' ':!manuscript/main.pdf'` may list only CITATION.cff, README.md and manuscript/generated/values.tex, and `git diff <approved-commit> -- CITATION.cff README.md manuscript/generated/values.tex` may only add/replace the DOI string; otherwise stop and write BLOCKED.md.
-  4. If GitHub approved: create the GitHub release **as a draft** with `tag_name` `v0.1.0` and `target_commitish` = the DOI commit (or the approved commit if Zenodo is not approved) — the tag is created only when the draft is published (step 5b), so no public tag exists if Zenodo fails; (`"draft": true`; notes include the AI-use statement, CK-19) with the zip attached.
-  5. If Zenodo approved: `python scripts/zenodo_publish.py --production --upload-and-publish` (uploads manuscript/main.pdf and the rebuilt zip to the same draft; `isSupplementedBy` the GitHub release only if step 4 ran) and record the DOI, concept DOI and file checksums in release/zenodo_record.txt.
-  5b. Assert the published Zenodo record's `doi` equals `release/zenodo_doi.txt`; if not, write BLOCKED.md and do not publish the GitHub release. Otherwise, if step 4 ran, publish the GitHub release (`PATCH …/releases/<id>` with `"draft": false`), which creates tag `v0.1.0`. If G-002 Q7 approved: set the repository default branch to `impl-tv-remediation` (`PATCH /repos/qualitycoding/qg` with `{"default_branch": "impl-tv-remediation"}`) (R-065).
-  6. If G-002 Q4 approved: edit the v1 (and addendum) Zenodo descriptions per D-020 (`--edit-description`).
-  7. Commit `S-019: release`, push. Write `DONE.md` summarising what was published and what the human still does (Codeberg mirror, arXiv).
+- Inputs: release/* (no `ZENODO_TOKEN`/`GITHUB_TOKEN_QG` API calls in the critical path — both
+  `zenodo.org` and `api.github.com` are unreachable from this sandbox regardless, DEVIATIONS.md S-001-D1)
+- Actions (implementer prepares and verifies; the human performs every actual Zenodo/GitHub write —
+  full detail and rationale in the D-020 revision):
+  1. If Zenodo approved: ask the human to start "New version" of `10.5281/zenodo.20395773` on the Zenodo
+     web UI and click "Reserve DOI" on the draft (without publishing), then report the reserved DOI
+     back in-session. If only GitHub is approved, skip to step 4 without a DOI.
+  2. Once the human reports the reserved DOI: insert it into CITATION.cff (`doi:` field), README.md, and
+     the manuscript via `python scripts/make_values.py` (macro `\valZenodoDOI`); `make pdf && cp
+     manuscript/build/main.pdf manuscript/main.pdf`; `python -m pytest -q -m "not slow and not figures
+     and not network"` (never regenerate figures here, R-009); commit `S-019: insert DOI` (push via the
+     manual-upload workaround if the git proxy is still blocked); `git archive --format=zip -o
+     dist/tvtorus-repro-v0.1.0.zip HEAD`; checks: `unzip -p dist/tvtorus-repro-v0.1.0.zip CITATION.cff |
+     grep -q "$(cat release/zenodo_doi.txt)"`, `unzip -p dist/tvtorus-repro-v0.1.0.zip
+     release/zenodo_doi.txt` succeeds, and inside the unpacked zip `python scripts/make_values.py
+     --stdout | diff - manuscript/generated/values.tex` is empty (R-045). Diff against the
+     G-002-approved commit: `git diff --stat <approved-commit> -- . ':!release' ':!dist'
+     ':!.checkpoints' ':!GATE-G-002.md' ':!manuscript/main.pdf'` may list only CITATION.cff, README.md
+     and manuscript/generated/values.tex, and the diff of those files may only add/replace the DOI
+     string; otherwise stop and write BLOCKED.md. Hand the human (`SendUserFile`, or the manual-upload
+     package pattern) `manuscript/main.pdf`, the rebuilt zip, and the CK-17 metadata text from
+     `release/zenodo_metadata.json` (confirm/correct the flagged `license` placeholder first — ask the
+     human for v1's actual license if still unconfirmed) plus, if GitHub is approved, proposed release
+     notes (including the AI-use statement, CK-19) and the `v0.1.0` tag name.
+  3. If GitHub approved: ask the human to create the GitHub release on the DOI commit via the GitHub web
+     UI (`tag_name` `v0.1.0`), upload the zip, paste the prepared release notes, and publish (or save as
+     draft first and publish after the Zenodo record is live, human's choice — the ordering reason for
+     "draft first" was to keep `isSupplementedBy` accurate, which the human can equally guarantee by
+     just doing Zenodo second). Ask them to report the release URL back.
+  4. If Zenodo approved: ask the human to, on the reserved-DOI draft, delete every file inherited from
+     v1 (critical: v1's `paper.pdf` must never be re-published under the v2 DOI), upload `main.pdf` and
+     the zip, paste in the metadata text from step 2 (with `isSupplementedBy` pointing at the actual
+     GitHub release URL from step 3, or omitted if GitHub was not approved), and publish. Ask them to
+     report the published DOI, concept DOI, and record URL back.
+  5. Assert the human-reported published DOI equals `release/zenodo_doi.txt`; if it does not, do not
+     treat the record as final — ask the human to double check by hand and write BLOCKED.md if it's
+     genuinely wrong. Record the DOI, concept DOI, record URL, GitHub release URL and reported file
+     list in `release/zenodo_record.txt`.
+  6. If G-002 Q4 approved: prepare the v1 (and addendum) withdrawal-notice text per D-020 and hand it to
+     the human to paste via the Zenodo UI's edit-description screen; ask them to confirm once done.
+  7. If G-002 Q7 approved: ask the human to set `impl-tv-remediation` as the repository's default branch
+     via GitHub repository settings (R-065) — this is also a plain web-UI action, not an API call.
+  8. Commit `S-019: release` (records release/zenodo_record.txt and any remaining bookkeeping), push (or
+     manual-upload). Write `DONE.md` summarising what was published and what the human still does
+     (Codeberg mirror, arXiv).
 - Outputs: release/zenodo_record.txt, DONE.md
 - Evidence produced: none
-- Done when: public record and release exist, their file checksums match, and the published DOI equals `release/zenodo_doi.txt`.
+- Done when: the human has reported a published Zenodo record and (if approved) GitHub release, the
+  reported DOI equals `release/zenodo_doi.txt`, and release/zenodo_record.txt is filled in.
 - Checkpoint: DOIs, release URL; `pending` = [].
-- On failure: Zenodo publish fails after draft creation → leave the draft unpublished, write BLOCKED.md (never retry publish blindly). The only content difference allowed between the G-002-approved files and the published files is the inserted DOI string (verify with `diff` of text sources; record in release/zenodo_record.txt).
+- On failure: human reports something looks wrong (DOI mismatch, files uploaded in wrong order, v1 files
+  not deleted from the v2 record) → do not paper over it, write BLOCKED.md and ask the human to correct
+  it by hand on Zenodo/GitHub (there is no API rollback available from here either). The only content
+  difference allowed between the G-002-approved files and the published files is the inserted DOI string
+  (verify with `diff` of text sources; record in release/zenodo_record.txt).
 - Gate: none (already approved)
-- Relevant decisions/claims: D-020, A-002, A-004
+- Relevant decisions/claims: D-020 (revision), A-002, A-004
