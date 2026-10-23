@@ -13,7 +13,7 @@
     ],
     "version": "v2",
     "language": "eng",
-    "license": "TBD-CONFIRM-FROM-V1-RECORD",
+    "license": "mit",
     "related_identifiers": [
       {"relation": "isNewVersionOf", "identifier": "10.5281/zenodo.20395773", "scheme": "doi"},
       {"relation": "isSupplementedBy", "identifier": "https://github.com/qualitycoding/qg", "scheme": "url"}

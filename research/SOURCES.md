@@ -41,5 +41,7 @@ Repository https://codeberg.org/ghsc-research/hamil-3-qg-pos-cosmo at commit `3d
 
 Note: the Zenodo `accompanying_files.tar.gz` could not be downloaded during planning (proxy 403). S-010 downloads it and records its hash.
 
+Update 2026-10-23: the human supplied `accompanying_files.tar.gz` (sha256 34702c5c...) and an earlier 9-page print of the paper in-session; see `research/original_v1_materials/README.md`. Not verified byte-identical to the Zenodo copies. The human confirmed the code licence is MIT.
+
 ## Spikes (Tier 1 empirical, this branch)
 `research/spikes/*.py` with outputs `*.out`: S-01 cylinder projector (one-vertex), S-02 naive tent (negative), S-03 staircase lattice, S-04 counting & 6j identities, S-05 legacy reproduction, S-06 TV-normalised tent (from R5 reviewer, re-run by planner), round-3 inline checks.
