@@ -252,6 +252,11 @@ rebuilt, because there is no LaTeX toolchain in this sandbox. Run `make pdf` bef
 committed record for k = 2..12. N, ker_dim, and level multiplicities are identical; levels differ by at most 2.7e-16
 (`review/checks/rerun_minimal.out`). The headline Table 2 is therefore reproducible outside the locked environment.
 
-**Six-case exploration (`configs/explore_x001.json`):** five of six cases had completed at the time of writing (the
-N = 8256 case (2,3,2) was still running), with values matching the committed file. The final comparison will be added
-in a follow-up commit.
+**Six-case exploration (`configs/explore_x001.json`) at HEAD, same non-locked environment:** reproduces all six
+committed records exactly, including (2,3,2) at N = 8256. N, ker_dim, gap and level multiplicities are identical,
+and the maximum level difference is 0 (`review/checks/rerun_explore.out`).
+
+**Effect on D1:** the committed explore file came from a dirty tree, but its numbers are reproduced from clean
+committed code at HEAD. D1 therefore reduces to a provenance-record problem (dirty flag, `env_matches_lock: false`),
+not a correctness problem for Observation 2 or Tables 2 and 5. Regenerating in the locked environment is still
+required, so that the provenance fields are true as published.
