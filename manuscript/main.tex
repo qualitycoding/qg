@@ -259,7 +259,7 @@ not directly comparable at the same $(k,L_x,L_y)$. Source: \texttt{results/latti
 \begin{table}[h]
 \centering
 \input{generated/table_explore}
-\caption{Conjecture~\ref{conj:x001}: the six cases surveyed. Source:
+\caption{Observation~\ref{conj:x001}: the six cases surveyed. Source:
 \texttt{results/explore\_x001.json}.}
 \label{tab:explore}
 \end{table}
@@ -385,8 +385,11 @@ Table~\ref{tab:counts}). The repository's \texttt{generate\_6j\_symbols.py} comp
 as $\mathrm{q\_int}(n) = \sin(n\pi/(2k+4))/\sin(\pi/(2k+4))$ (half powers of $q=e^{i\pi/(k+2)}$), i.e.\
 at level $2k+2$ rather than $k$: its $\mathrm{q\_int}(k+2) = 1/\sin(\pi/(2k+4)) \ne 0$, unlike the
 correct convention's $\qint{k+2}=0$ used throughout this note. The repository's \texttt{6j\_table\_k4.json}
-contains entries inconsistent with tetrahedral symmetry and, in one case, an inadmissible label triple
-(we have not exhaustively quantified how many of the file's entries violate symmetry or by how much).
+has four entries (spin labels), none of which is a correct $q$-$6j$ value at $k=4$: it lists $\{0\,0\,0;\,1\,1\,1\} = \valLegacySixjFileA$ where the
+$q$-Racah value at $k=4$ is $1/\sqrt{d_1} = 1/\sqrt2$; it lists $\{1\,1\,1;\,1\,1\,1\} = \valLegacySixjFileB$ where the value
+is exactly $0$ (the Racah sum reduces to $\qint{4}!\,(1-\qint{5})$ and $\qint{5}=1$ at $k=4$); a third entry
+contains the inadmissible triple $(\tfrac12,\tfrac12,\tfrac12)$; and the fourth lists four triads that
+do not come from any single six-label tetrahedron.
 Finally, the
 repository's separate $k=16$ addendum script (added in a later commit, \texttt{2026-06-01}, i.e.\ after
 v1's publication on \texttt{2026-05-26/27}, so not part of v1's published claims) uses a different operator

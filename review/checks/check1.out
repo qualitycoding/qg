@@ -1,0 +1,19 @@
+tvtorus from /tmp/claude-0/-home-user/1c585f86-6531-58a0-85aa-21bc54994124/scratchpad/wt-f49d81d/src/tvtorus/__init__.py
+== 1. T_min: vectorised path vs general (independent loop) path
+2 max|vec-gen| = 1.1102230246251565e-16 raw asym(vec) = 0.0
+3 max|vec-gen| = 2.220446049250313e-16 raw asym(vec) = 1.6653345369377348e-16
+4 max|vec-gen| = 3.3306690738754696e-16 raw asym(vec) = 1.1102230246251565e-16
+== 2. float64 vs mp50 6j, all admissible 6-tuples sampled, k=12
+nonzero sampled: 1845 max abs err: 7.494005416219807e-16
+== 3. single-edge-triangle pathology: tents on Ly=1 lattices
+(1, 2, 1) triangles touching v0: 4 kept in star: 2 max idem_err: 0.9999999999999994
+(1, 3, 1) triangles touching v0: 4 kept in star: 2 max idem_err: 0.9999999999999994
+(2, 2, 1) triangles touching v0: 4 kept in star: 2 max idem_err: 1.2071067811865464
+== 4. general cylinder: compute lower triangle independently (no mirroring)
+(1, 2, 1) unmirrored: sym_err 0.0 idem_err 3.3306690738754696e-16 rank 4 max|full - code| 0.0
+(2, 2, 1) unmirrored: sym_err 8.326672684688674e-17 idem_err 1.27675647831893e-15 rank 9 max|full - code| 8.326672684688674e-17
+== 5. legacy checks
+csv/TableI ratios: [2.0, 2.0000001]
+3 E[k+1] = 0.39849904499245503 published: 0.4072949 lowest 6: [-2.4432 -0.6853 -0.2017  0.0394  0.3985  0.5295]
+4 E[k+1] = -0.4738370254040946 published: 0.3411561 lowest 6: [-3.6163 -2.1001 -1.5207 -1.0405 -0.8653 -0.4738]
+refit beta 0.7902 gamma 0.8951 +- 0.0094 gamma(k+2) 1.0278

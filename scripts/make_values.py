@@ -305,6 +305,11 @@ def compute_macros() -> list[tuple[str, str]]:
     fits = legacy["payload"].get("fits", {})
     tp = fits.get("three_param", {})
     published = legacy["payload"].get("published", {})
+    # v1's 6j_table_k4.json as archived in results/legacy.json (E4): entries 0 and 2 are the
+    # {0 0 0; 1 1 1} and {1 1 1; 1 1 1} values quoted in the erratum.
+    sixj_file = legacy["payload"].get("json_table_check", {}).get("symbols", [])
+    sixj_file_a = sixj_file[0]["val"] if len(sixj_file) > 2 else None
+    sixj_file_b = sixj_file[2]["val"] if len(sixj_file) > 2 else None
     lattice_recs = [r for r in staircase["payload"]["records"] if r.get("computed", True)] + [
         r for r in tents["payload"]["records"] if r.get("computed", True)
     ]
@@ -399,6 +404,8 @@ def compute_macros() -> list[tuple[str, str]]:
         ("valNthreeByTwoKthree", str(n_3x2_k3)),
         ("valLegacyMinEigMax", _g(legacy_min_eig_max)),
         ("valLegacyMinAbsE", _sci(legacy_min_abs_e, force_mantissa=True)),
+        ("valLegacySixjFileA", _g(sixj_file_a)),
+        ("valLegacySixjFileB", _g(sixj_file_b)),
         ("valBetaPublished", _g(published.get("claimed_beta"))),
         ("valGammaPublished", _g(published.get("claimed_gamma"))),
         ("valGammaPublishedSE", _g(published.get("claimed_gamma_err"))),
@@ -505,7 +512,7 @@ def table_legacy_tex() -> str:
     ]
     for r in recs:
         min_abs = min(abs(e) for e in r["eigenvalues_sym"])
-        lines.append(f"{r['k']} & ${_g(r['min_eig'])}$ & ${_sci(min_abs)}$ & {r['n_near_zero']} \\\\")
+        lines.append(f"{r['k']} & ${_g(r['min_eig'])}$ & ${_sci(min_abs, force_mantissa=True)}$ & {r['n_near_zero']} \\\\")
     lines += ["\\bottomrule", "\\end{tabular}"]
     return "\n".join(lines) + "\n"
 

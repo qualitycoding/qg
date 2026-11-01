@@ -71,6 +71,10 @@ def _load_config(path: str) -> dict:
         construction = cfg.get("construction")
         if construction not in ("cylinder", "tents"):
             _fail(f"'construction' must be 'cylinder' or 'tents' for task {task!r}")
+        if construction == "tents":
+            for c in cases:
+                if c[1] < 2 or c[2] < 2:
+                    _fail(f"construction 'tents' needs Lx >= 2 and Ly >= 2 (distinct vertices per triangle), got {c!r}")
 
     if task in ("minimal", "lattice", "explore"):
         mdd = cfg.get("max_dense_dim")

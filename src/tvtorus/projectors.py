@@ -59,11 +59,13 @@ def _cylinder_minimal(k: int, basis, G: SU2k) -> np.ndarray:
     return P
 
 
-def _cylinder_general(T, k: int, basis, G: SU2k) -> np.ndarray:
+def _cylinder_general(T, k: int, basis, G: SU2k, assume_symmetric: bool = True) -> np.ndarray:
     """General staircase projector (D-003), following research/spikes/spike_staircase_cylinder_lattice.py:
     a direct double loop over basis pairs (i<=j), summing over interior vertex labels t and edge labels delta,
     with the three tetrahedra per triangle memoised. Used for small triangulations (T_min falls to the
-    vectorised path above; production-scale lattices use the sparse tent construction, D-006)."""
+    vectorised path above; production-scale lattices use the sparse tent construction, D-006).
+    assume_symmetric=True evaluates only j >= i and mirrors, so check_projector's sym_err is 0 by
+    construction; pass False to evaluate every entry and make sym_err an independent check (2x cost)."""
     N = len(basis)
     V = T.n_vertices
     E = T.n_edges
@@ -94,7 +96,7 @@ def _cylinder_general(T, k: int, basis, G: SU2k) -> np.ndarray:
     P = np.zeros((N, N))
     for i in range(N):
         x = X[i]
-        for j in range(i, N):
+        for j in range(i if assume_symmetric else 0, N):
             y = X[j]
             tot = 0.0
             for t_assign in interior_t:
@@ -119,13 +121,17 @@ def _cylinder_general(T, k: int, basis, G: SU2k) -> np.ndarray:
                             weight *= dim_vals[de]
                         tot += amp * weight
             val = tot * bw[i] * bw[j] / D2V
-            P[i, j] = P[j, i] = val
+            P[i, j] = val
+            if assume_symmetric:
+                P[j, i] = val
     return P
 
 
-def cylinder_projector(T, k: int, basis=None, max_dense_dim: int = 20000):
+def cylinder_projector(T, k: int, basis=None, max_dense_dim: int = 20000, assume_symmetric: bool = True):
     """Dense real symmetric numpy array P_T = TV amplitude of the staircase triangulation of T x [0,1]
-    in the basis admissible_basis(T,k) (or `basis`). Raises ResourceLimitError if len(basis) > max_dense_dim."""
+    in the basis admissible_basis(T,k) (or `basis`). Raises ResourceLimitError if len(basis) > max_dense_dim.
+    assume_symmetric only affects non-minimal T (see _cylinder_general); the T_min path always evaluates
+    every entry."""
     if basis is None:
         basis = admissible_basis(T, k)
     N = len(basis)
@@ -134,7 +140,7 @@ def cylinder_projector(T, k: int, basis=None, max_dense_dim: int = 20000):
     G = SU2k(k)
     if _is_minimal(T):
         return _cylinder_minimal(k, basis, G)
-    return _cylinder_general(T, k, basis, G)
+    return _cylinder_general(T, k, basis, G, assume_symmetric=assume_symmetric)
 
 
 def _vertex_star(T, v: int):
@@ -149,7 +155,13 @@ def _vertex_star(T, v: int):
         ev = [eid for (u1, u2), eid in pairs if v in (u1, u2)]
         el = [eid for (u1, u2), eid in pairs if v not in (u1, u2)]
         if not el:
-            continue  # degenerate triangle with all three vertices == v (never occurs on genuine lattices)
+            # v occupies two or more corners of this triangle (e.g. torus_lattice with Lx == 1 or Ly == 1,
+            # or T_min). The tent formula below assumes v occurs once per triangle; silently skipping the
+            # triangle used to return operators that are not projectors (idem_err ~ 1 on T_{2x1}, k=1).
+            raise ValueError(
+                f"vertex_projectors: vertex {v} occurs more than once in triangle {(p, q, r)}; "
+                "the tent construction needs every triangle to have three distinct vertices (use Lx, Ly >= 2)"
+            )
         loc.append((ev[0], ev[1], el[0]))
         inc.update(ev)
     return loc, sorted(inc)
