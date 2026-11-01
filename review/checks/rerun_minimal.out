@@ -1,0 +1,12 @@
+2 N 10 10 ker_dim 9 9 gap 1 1 multiplicities equal: True max level diff 0.0e+00
+3 N 20 20 ker_dim 16 16 gap 1 1 multiplicities equal: True max level diff 0.0e+00
+4 N 35 35 ker_dim 25 25 gap 0.999999999999999 0.999999999999999 multiplicities equal: True max level diff 0.0e+00
+5 N 56 56 ker_dim 36 36 gap 0.999999999999998 0.999999999999999 multiplicities equal: True max level diff 2.7e-16
+6 N 84 84 ker_dim 49 49 gap 0.999999999999999 0.999999999999999 multiplicities equal: True max level diff 1.4e-16
+7 N 120 120 ker_dim 64 64 gap 0.999999999999998 0.999999999999998 multiplicities equal: True max level diff 0.0e+00
+8 N 165 165 ker_dim 81 81 gap 0.999999999999998 0.999999999999998 multiplicities equal: True max level diff 0.0e+00
+9 N 220 220 ker_dim 100 100 gap 0.999999999999998 0.999999999999998 multiplicities equal: True max level diff 0.0e+00
+10 N 286 286 ker_dim 121 121 gap 0.999999999999998 0.999999999999998 multiplicities equal: True max level diff 1.9e-16
+11 N 364 364 ker_dim 144 144 gap 0.999999999999998 0.999999999999998 multiplicities equal: True max level diff 1.2e-16
+12 N 455 455 ker_dim 169 169 gap 0.999999999999997 0.999999999999997 multiplicities equal: True max level diff 0.0e+00
+max level difference over all records: 2.7e-16

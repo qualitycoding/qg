@@ -48,7 +48,7 @@ Python 3.11 lock, so it doubles as a portability check.
 |---|---|---|
 | V1 | Frozen manifest `sha256sum -c tests/FROZEN_MANIFEST.sha256` | all OK |
 | V2 | Fast suite `-m "not slow and not network"` | 125 passed, 5 failed. All 5 are environmental: `./legacy` not yet cloned (T-046, passes once cloned from `legacy.bundle`), and no LaTeX toolchain in the sandbox (T-080/081/082/086 need `latexmk`/`chktex`/built PDF). |
-| V3 | Slow suite `-m "slow and not network"` | see §6 |
+| V3 | Slow suite `-m "slow and not network"` | 10 passed in 14 min (`review/checks/slow_suite.out`) |
 | V4 | T_min projector: vectorised path vs the *independent* general double-loop path (`_cylinder_general` applied to T_min), k = 2, 3, 4 | max abs difference 1.1e-16, 2.2e-16, 3.3e-16. Two code paths with different loop structure agree, a stronger check than either alone. |
 | V5 | float64 vs 50-digit 6j symbols at k = 12 (1,845 random non-zero admissible symbols) | max abs error 7.5e-16 |
 | V6 | General cylinder projector with *every* entry evaluated (no mirroring) on T_{2×1}, k = 1, 2 | sym_err 0 and 8.3e-17; idem_err 3.3e-16 and 1.3e-15; rank 4 and 9; equal to the mirrored production matrix to 8e-17. The symmetry the paper could not independently confirm (caveat (i)) holds where tested. |
@@ -248,6 +248,10 @@ rebuilt, because there is no LaTeX toolchain in this sandbox. Run `make pdf` bef
 
 ## 6. Re-run results
 
-*Pending at the time of this commit:* the HEAD re-runs of `configs/minimal_k2_12.json` and
-`configs/explore_x001.json` and the slow test suite were still running. They will be compared with the
-committed results using `review/checks/compare_rerun.py`, and this section will be updated in a follow-up commit.
+**Minimal torus (`configs/minimal_k2_12.json`) at HEAD, Python 3.13 / numpy 2.5.4 (non-locked):** reproduces every
+committed record for k = 2..12. N, ker_dim, and level multiplicities are identical; levels differ by at most 2.7e-16
+(`review/checks/rerun_minimal.out`). The headline Table 2 is therefore reproducible outside the locked environment.
+
+**Six-case exploration (`configs/explore_x001.json`):** five of six cases had completed at the time of writing (the
+N = 8256 case (2,3,2) was still running), with values matching the committed file. The final comparison will be added
+in a follow-up commit.
