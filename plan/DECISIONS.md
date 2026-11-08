@@ -144,6 +144,20 @@ rounded down), `\valTNrowsReproduced`, `\valTNrowsTotal`, `\valTNbetaOwn`, `\val
 `\valVoneDinfPrinted` (4 d.p.), `\valVoneDinfLinear` (3 d.p.), `\valVoneNegAlpha` (4 d.p.), plus a table file
 `manuscript/generated/table_edgeflip.tex` (k, N, z(k), gap_TN, multiplicity, and for k ∈ {3,4,6,12,16} the
 note's printed values). Bounds are rounded in the safe direction (lesson L-20261009T193609Z).
+Sources (each macro is computed by code at `make_values` time; nothing is typed):
+- `valEf*`, `valTVdimKsixteen`: `results/edgeflip_k1_20.json` (z(k), N, gap, involution_err, separation;
+  `valTVdimKsixteen` = (16+1)² computed, `valEfTwoKplusTwoKs` = the k with z(k) = 2(k+1), joined with "and").
+- `valTNrowsReproduced`, `valTNrowsTotal`: `results/legacy_edgeflip.json` `table_1_comparison`.
+- `valTNbetaOwn`, `valTNbetaOwnSE`, `valTNrsqOwn`: `tvtorus.edgeflip.ols_loglog` on `tests/fixtures/tn_published.json`
+  Table 1; `valTNgammaOwn` = `legacy_scaling_fits(...)["gamma"]` on the same data; `valTNgammaSE` = its
+  `gamma_se`.
+- `valTNbetaRep*`, `valTNrsqRep`: `ols_loglog` on the k = 3, 4, 6, 12, 16 gaps of `results/edgeflip_k1_20.json`.
+- `valVonePlegTraceKthree` = N − Σ `eigenvalues_sym` of the k = 3 record of `results/legacy.json`
+  (Tr P_leg = Tr(I − H_leg)).
+- `valVoneRatio`, `valVoneRatioBound`, `valVoneNegAlpha`: `three_point_continuum(V=(1,4,6), D=table_II gaps)` from
+  `tests/fixtures/legacy_published.json`; `valVoneDinfCorrect`: V = (20, 5600, 288000) with 5600 and 288000
+  taken from `results/counts.json` (field `formula` of the records with case k = 3, (Lx, Ly) = (2, 2) and (3, 2)); `valVoneDinfPrinted`: V = the printed
+  N column of `table_II`; `valVoneDinfLinear`: V = (1, 2, 3) (the linear size reading, R5).
 
 **D-122 — Test selection.** `make test` = `python -m pytest -q -m "not network and not release"` (S-101).
 `network` tests run in the CI `network` job (D-106); `release` tests run in S-114 after G-002 (T-151, T-152);
@@ -184,6 +198,8 @@ Engineering forks:
 - **Memory estimate for a step exceeds 60 % of the container limit**: do not start; record "not computed
   (budget)" where the plan allows it (D-112), else halt.
 - **The PDF exceeds 20 pages**: D-114.
+- **`src/` changes after S-108** (e.g. a fix from S-REVIEW or S-ADVERSARIAL): re-run S-105 action 3, S-106 action 2
+  and S-108 actions 3–6 before S-113, so that T-137 holds; log the re-run in `EXECUTION_LOG.md`.
 
 Result-pivot rules (Rule 8):
 - **A production value differs from the planning reference** (SP-03 fixture: z(k), gap, multiplicity; R5's
