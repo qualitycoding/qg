@@ -20,3 +20,24 @@ Common to all figures:
 - Data: `results/minimal_k2_12.json`, `results/lattice_staircase.json`, `results/lattice_tents.json`.
 - Plot: x = k (1..12), y = dim ker H (log scale). Line: (k+1)² ("TV prediction"). Filled circles: computed dim ker H_min (k=2..12). Filled squares: computed dim ker H_loc on lattices (from results). Dashed grey line: k+1 labelled "legacy claim". 
 - Caption requirements: list which triangulations each marker comes from; state that k+1 is the Chern–Simons (Reshetikhin–Turaev) count, not the Turaev–Viro one.
+
+## F-003 — Edge-Flip gap versus k, by parity (run v1tn-20261108T210247Z)
+- Supports: M-018 (gap alternates with parity of k; multiplicity 3/2), erratum statement E6 (the note's single
+  power law mixes two branches; the note's Table 1 rows k < 16 are not reproduced).
+- Data: `results/edgeflip_k1_20.json` (step S-106) and `results/legacy_edgeflip.json` (step S-105); the note's
+  printed Table 1 from `tests/fixtures/tn_published.json` (input under test, plotted as such).
+- Plot: one panel, 6.27 in × 3.4 in, log–log axes. x = k (1..20), y = gap_TN(k). Filled circles (cividis 0.15):
+  even k; filled triangles (cividis 0.75): odd k; open squares (black): the note's printed Table 1 gaps at
+  k = 3, 4, 6, 12, 16, labelled "technical note, Table 1 (as printed)". No fitted line.
+- Caption requirements: state that the computed values come from the note's own operator (H_TN, NOTATION),
+  that only the k = 16 printed value is reproduced (\valTNrowsReproduced of \valTNrowsTotal rows), name the data
+  files, and say "numerical result".
+
+## F-004 — Kernel dimension of H_TN versus k
+- Supports: M-014 (z(k) for k = 1..20; equals 2(k+1) only at k = 14, 16), M-015, erratum statement E5.
+- Data: `results/edgeflip_k1_20.json`.
+- Plot: one panel, 6.27 in × 3.4 in, linear x = k (1..20), log y. Filled circles: z(k). Dashed grey line:
+  2(k+1) ("technical note's formula"). Solid line: (k+1)² ("Turaev–Viro torus dimension"). Open diamonds:
+  dim(ker H_TN ∩ im P_min) for k ≤ 13.
+- Caption requirements: state that z(k) = 2(k+1) only at k = \valEfTwoKplusTwoKs among k ≤ 20, that z(k) never
+  equals (k+1)² for k ≥ 2, and that the zero modes are not all TV states; name the data file; "numerical result".

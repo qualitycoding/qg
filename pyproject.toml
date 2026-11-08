@@ -24,5 +24,6 @@ markers = [
   "network: needs internet (DOI resolution, pip-audit)",
   "manuscript: needs manuscript sources (created in S-014)",
   "figures: needs figure outputs (created in S-013)",
+  "release: release-package checks run only in step S-114 after gate G-002 (run v1tn-20261108T210247Z, D-122)",
 ]
 addopts = "-ra"
