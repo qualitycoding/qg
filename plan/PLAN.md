@@ -197,7 +197,7 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
 - Tier: Opus
 - Profile: math, computational
 - Depends on: S-108
-- Inputs: D-112, `src/tvtorus/projectors.py`, K-…193510 (seed every component)
+- Inputs: D-112, `src/tvtorus/projectors.py`, K-20261009T193510Z-t036-gauge-components (seed every component)
 - Actions:
   1. Estimate memory and time for the T_{2×2}, k = 2 staircase (N = 528) with a vectorised implementation (new private function in `projectors.py`, used only when `assume_symmetric=False` is not requested — or a script under `scripts/gauge_check.py` that imports public functions only; prefer the script to avoid changing `src/` after S-108).
   2. If the estimate exceeds D-112's budget: write `results/gauge_t2x2_k2.json` with `{"computed": false, "reason": "budget", "estimate": …}` via `tvtorus.provenance.write_result`.
@@ -242,8 +242,8 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
   2. Add every D-121 macro and `manuscript/generated/table_edgeflip.tex` to `scripts/make_values.py` (bounds rounded in the safe direction; `\valEfTwoKplusTwoKs` computed by code from the result file).
   3. `.venv/bin/python scripts/make_figures.py && .venv/bin/python scripts/make_values.py`.
   4. `.venv/bin/python -m pytest -q tests/test_figures.py tests/test_figures_v2.py`.
-- Outputs: `scripts/make_figures.py`, `scripts/make_values.py`, `figures/F-003.pdf`, `figures/F-003.meta.json`, `figures/F-004.pdf`, `figures/F-004.meta.json`, `manuscript/generated/values.tex`, `manuscript/generated/table_edgeflip.tex`
-- Evidence produced: F-003, F-004; T-160..T-162 (T-163 after S-112)
+- Outputs: `scripts/make_figures.py`, `scripts/make_values.py`, `figures/F-001.pdf`, `figures/F-001.meta.json`, `figures/F-002.pdf`, `figures/F-002.meta.json` (regenerated from the S-108 results), `figures/F-003.pdf`, `figures/F-003.meta.json`, `figures/F-004.pdf`, `figures/F-004.meta.json`, `manuscript/generated/values.tex`, `manuscript/generated/table_edgeflip.tex`
+- Evidence produced: F-001, F-002 (regenerated), F-003, F-004; T-070..T-072, T-160..T-162 (T-073, T-163 after S-112)
 - Done when: T-070..T-072 and T-160..T-162 pass; post-conditions: both PDFs ≥ 2 kB with embedded fonts; every D-121 macro defined in `values.tex`.
 - Checkpoint: completed S-111
 - On failure: fix scripts; never hand-edit generated files.
@@ -297,8 +297,8 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
 ### S-REVIEW Traditional code review
 - Tier: Opus (fresh context)
 - Profile: software
-- Depends on: S-REFEREE
-- Inputs: `git diff origin/gen-20261108T210247Z-v1-tn-gap-correction..HEAD -- src scripts tools Makefile .github`
+- Depends on: S-REFEREE, S-102
+- Inputs: `git diff origin/gen-20261108T210247Z-v1-tn-gap-correction..HEAD -- src scripts tools Makefile .github` (`.github/` from S-102, or absent under the D-124 fallback, which the reviewer records)
 - Actions: protocol 3.8.1 (bad code, untested paths mapped to frozen tests, security incl. the subprocess in `run_legacy_edgeflip` and pickle use (temporary files written and read only by our own wrapper), outdated dependencies compared by version). Critical/High fixed before S-ADVERSARIAL; each fix of an implementer mistake is a lesson.
 - Outputs: `reviews/CODE_REVIEW.md`
 - Evidence produced: none
@@ -365,7 +365,7 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
 - On failure: Zenodo unreachable → the human completes the upload; record their confirmation verbatim.
 - Gate: G-002
 - Relevant decisions/claims: D-115, D-116, C-150, C-151
-- Lessons applied: L-20261015T150000Z (public artefacts are publication), L-20261009T193608Z, L-20261009T193607Z, L-20261009T193615Z (hash the released PDF only)
+- Lessons applied: L-20261015T090000Z (public artefacts are publication), L-20261009T193608Z, L-20261009T193607Z, L-20261009T193615Z (hash the released PDF only)
 - Exclusive resources: none
 
 ### S-RETRO Retrospective

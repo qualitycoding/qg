@@ -74,7 +74,7 @@ with the proof as a remark ("the standard orthogonality relation implies …").
 
 **D-112 — Referee P3 (staircase vs tents gauge beyond k = 1).** Option (b), bounded: S-110 implements a
 vectorised staircase projector for T_{2×2} and compares it with the TV-normalised tents product at k = 2
-(N = 528) up to a diagonal ±1 gauge (seeded on every connected component, K-…193510). Budget 2 CPU-hours and
+(N = 528) up to a diagonal ±1 gauge (seeded on every connected component, K-20261009T193510Z-t036-gauge-components). Budget 2 CPU-hours and
 8 GB resident memory (lesson L-20261009T193613Z: estimate memory before the run, abort above 60 % of the
 limit). Outcomes: agree within τ_num → report it in Supplemental S1; disagree → halt at G-001 (it would
 contradict the identification of P_T with the TV cylinder); over budget → record "not computed (budget)"
@@ -181,9 +181,10 @@ a workflow file is refused (permission), record it in `DEVIATIONS.md`, run the s
 their logs committed under `logs/ci-local/`, and ask the human at G-002 to add the workflow (not a blocker
 for G-001).
 
-## Decision rules (3.2) — D-125
+## Decision rules (3.2)
 
-The rules below are referred to collectively as D-125.
+**D-125 — Decision rules.** The rules below (engineering forks, result-pivot rules and the default rule) are
+referred to collectively as D-125.
 
 Engineering forks:
 - **An installed package version differs from the lock** (`env_matches_lock` false): delete `.venv`, re-run
@@ -200,6 +201,9 @@ Engineering forks:
 - **The PDF exceeds 20 pages**: D-114.
 - **`src/` changes after S-108** (e.g. a fix from S-REVIEW or S-ADVERSARIAL): re-run S-105 action 3, S-106 action 2
   and S-108 actions 3–6 before S-113, so that T-137 holds; log the re-run in `EXECUTION_LOG.md`.
+- **Any change to `src/`, `scripts/`, `tools/`, `Makefile` or `.github/` after S-ADVERSARIAL** (fixes in S-113 or
+  S-114): a fresh Opus reviewer reviews that diff alone against the S-REVIEW checklist before G-002; findings
+  are appended to `reviews/CODE_REVIEW.md`.
 
 Result-pivot rules (Rule 8):
 - **A production value differs from the planning reference** (SP-03 fixture: z(k), gap, multiplicity; R5's
