@@ -1,0 +1,8 @@
+only at k = 16
+at no other k <= 20 (to be confirmed
+k = 16 and for no other k
+D-005
+D-012
+D-013
+C-0[0-9][0-9]
+A-0[0-9][0-9]

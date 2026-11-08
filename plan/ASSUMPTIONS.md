@@ -59,3 +59,20 @@ the human replied "Defaults"; `P` = resolved by the planner after intake (Global
 |---|---|---|
 | A-131 | Intended contribution: a single correction of both records, showing which claims fail and why, with reproducible code; no claim of new physics (the existing note already says so). | P |
 | A-132 | Archive target Zenodo (A-108); preprint optional (A-108 fallback). Availability statement as in the existing note, updated for the new version. | P |
+
+## Success criteria (0.3.1; measurable; traced in `plan/TRACEABILITY.md`)
+
+| ID | Criterion | Measured by |
+|---|---|---|
+| SC-1 | Every shortcoming of v1, the technical note and the referee report has exactly one verdict and a resolution in `research/GAP_REGISTER.md`. | T-136 |
+| SC-2 | Every `not covered` or `partly covered` gap is closed by a passing test, a regenerated result, or a manuscript paragraph named in its row. | TRACEABILITY §2 complete; tests listed pass |
+| SC-3 | The note's operator is characterised at production level: involutions, PSD sum, non-commutation, kernel dimensions k = 1..20, TV overlap, gap structure. | T-200..T-213, T-226, T-130 |
+| SC-4 | The note's Table 1, code and statistics are checked against its own code. | T-220..T-225, T-227, T-228, T-131 |
+| SC-5 | The further v1 gaps (continuum fit, verification claims, conditioning, missing code, input identities) are checked. | T-110..T-117, T-120, T-121 |
+| SC-6 | Every committed result is produced in the locked Python 3.11 environment from a clean tree, after the last `src/` change, and earlier results are unchanged within tolerance. | T-132..T-134, T-137, T-138, D-118 |
+| SC-7 | One paper builds with pdflatex, ≤ 20 pages, satisfying CK-01..CK-16 and CK-20..CK-30. | T-080..T-090, T-140..T-150, T-160..T-163 |
+| SC-8 | Every mathematical statement is worded to its evidence class. | `math/EVIDENCE_LOG.md`, T-145, S-REFEREE |
+| SC-9 | CI (or the logged fallback) is green on the release candidate, network tests included. | S-113 |
+| SC-10 | The deposit package is complete and no external action happens before G-002. | T-151, T-152, `GATE-G-002.md` |
+| SC-11 | Every earlier frozen test still passes. | `make test` (T-001..T-095, `test_prl_review.py`) |
+| SC-12 | The run's lessons and knowledge items reach the stores after G-003. | S-KNOW done-when |

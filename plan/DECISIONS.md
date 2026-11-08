@@ -167,7 +167,9 @@ a workflow file is refused (permission), record it in `DEVIATIONS.md`, run the s
 their logs committed under `logs/ci-local/`, and ask the human at G-002 to add the workflow (not a blocker
 for G-001).
 
-## Decision rules (3.2)
+## Decision rules (3.2) — D-125
+
+The rules below are referred to collectively as D-125.
 
 Engineering forks:
 - **An installed package version differs from the lock** (`env_matches_lock` false): delete `.venv`, re-run
@@ -196,3 +198,8 @@ Result-pivot rules (Rule 8):
 **Default rule.** Choose the most reversible option that does not expand scope, log it in `DEVIATIONS.md` with
 rationale, and continue — **unless** it touches frozen tests, security, data integrity, a public interface,
 research integrity, or (upward) a statement's evidence class, in which case halt and write `BLOCKED.md`.
+
+**D-126 — X-001 wording (referee P4).** The earlier human ruling (history GATE-G-001 Q2) made X-001 a
+*Conjecture*; the manuscript later changed it to an *Observation* after a simulated review. This run asks the
+human at G-001 Q3; the default if unanswered is the earlier ruling (Conjecture). S-112 applies the answer
+consistently to `manuscript/main.tex`, `CHANGELOG.md` and `math/EVIDENCE_LOG.md`.

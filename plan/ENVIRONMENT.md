@@ -13,7 +13,7 @@ in the planning sandbox (Ubuntu 24.04.5 LTS, x86-64, 4 cores, 15 GB) unless mark
 | Threads | `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1` for every production run | recorded in provenance `hardware` | T-132 |
 | TeX | TeX Live 2023 (Debian `texlive-base 2023.20240207-1`), pdfTeX 1.40.25, latexmk 4.83, ChkTeX 1.7.8, pdffonts (poppler) 24.02.0 | `apt-get install` succeeded; versions printed | round-1 log |
 | Legacy code | `legacy.bundle` → `3d5890d0be619a4ccccbb0b7a00733a7fdd3cf28` | `git bundle list-heads legacy.bundle` | T-115, T-221 |
-| CI runner | `ubuntu-24.04` | protocol 3.9.2 list (verified 2026-11 by the protocol owner); re-check at S-115 with the first run's "Set up job" image line | doc-verified |
+| CI runner | `ubuntu-24.04` | protocol 3.9.2 list (verified 2026-11 by the protocol owner); re-check at S-113 with the first run's "Set up job" image line | doc-verified |
 | actions/checkout | `3d3c42e5aac5ba805825da76410c181273ba90b1` (tag v7.0.1) | `git ls-remote --tags https://github.com/actions/checkout` | round-4 shell log (this file) |
 | actions/setup-python | `6d4fd22b20465ccc0f7354476588e8df7c9ca0e0` (tag v7.1.0) | `git ls-remote --tags https://github.com/actions/setup-python` | as above |
 | actions/upload-artifact | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` (tag v7.0.2) | `git ls-remote --tags https://github.com/actions/upload-artifact` | as above |
