@@ -1,0 +1,5 @@
+vertices exact solutions (alpha, D_inf): [(-0.127329, np.float64(0.465833))]
+edges exact solutions (alpha, D_inf): [(-0.127329, np.float64(0.465833))]
+basis_dim_printed exact solutions (alpha, D_inf): [(0.25517, np.float64(0.389768))]
+basis_dim_correct exact solutions (alpha, D_inf): [(0.155118, np.float64(0.387909))]
+v1 states D_inf(k=3) ~ 0.388 from an 'exact three-parameter' model over three lattice sizes (p.5).
