@@ -30,8 +30,9 @@ def hamiltonian_tn(k: int, precision: str = "float64"):
 
 def count_kernel(singular_values, tol: float = 1e-8, min_separation: float = 1e6) -> dict:
     """Pure helper behind kernel_dimension (D-110): given non-negative singular values (any order), return
-    {'dim', 'largest_zero_sv', 'smallest_nonzero_sv', 'separation'}. Raises ValueError on an empty input or a
-    negative value, and NumericalSeparationError when dim > 0, some value is >= tol, and
+    {'dim', 'largest_zero_sv', 'smallest_nonzero_sv', 'separation'}; with no value below tol: dim 0,
+    largest_zero_sv None, separation inf; with no value >= tol: smallest_nonzero_sv None, separation inf.
+    Raises ValueError on an empty input, a negative value or a non-finite value, and NumericalSeparationError when dim > 0, some value is >= tol, and
     smallest_nonzero_sv / largest_zero_sv < min_separation (largest_zero_sv == 0 counts as infinite separation)."""
     raise NotImplementedError("S-104")
 
@@ -68,7 +69,7 @@ def run_legacy_edgeflip(k: int, legacy_dir: str) -> dict:
 
 def ols_loglog(ks, gaps) -> dict:
     """OLS of ln(gap) on ln(k) with intercept: return {'beta' (= -slope), 'beta_se', 'r2', 'n'}.
-    Raises ValueError for fewer than 3 points, non-positive values, or all-equal k."""
+    Raises ValueError for fewer than 3 points, non-positive or non-finite values, or all-equal k."""
     raise NotImplementedError("S-104")
 
 
@@ -77,5 +78,5 @@ def three_point_continuum(V, D) -> dict:
     Return {'ratio' = (D_1-D_2)/(D_1-D_3), 'ratio_bounds' = (ln(V_2/V_1)/ln(V_3/V_1), 1) (the range of the
     model's ratio over alpha > 0, M-017 generalised; a solution with alpha > 0 exists iff ratio is inside it),
     'solutions': [{'alpha','c','D_inf'}] for alpha in (-50, 0) U (0, 50), 'residual_dof': 0}.
-    Raises ValueError unless exactly three points with distinct positive V are given."""
+    Raises ValueError unless exactly three points with distinct positive finite V and finite D are given."""
     raise NotImplementedError("S-104")

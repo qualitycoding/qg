@@ -14,7 +14,10 @@ records, ready for a Zenodo deposit that only the human performs (gate G-002).
 closes it). 4. `plan/PLAN.md`. 5. `plan/DECISIONS.md` (interfaces D-120..D-122, decision rules D-125).
 6. `plan/GATES.md`. 7. `plan/ENVIRONMENT.md`. 8. `math/NOTATION.md`, `math/STATEMENTS.md`,
 `math/EVIDENCE_LOG.md`. 9. `manuscript/OUTLINE.md` (run section), `manuscript/CHECKLIST.md` (CK-20..CK-32).
-10. `plan/TRACEABILITY.md`. 11. `research/PRIOR_KNOWLEDGE.md` (checklist at the top). 12. `plan/ASSUMPTIONS.md`.
+10. `plan/TRACEABILITY.md`. 11. `research/PRIOR_KNOWLEDGE.md` (checklist at the top; full texts of cited store
+lessons in `research/prior-lessons/`). 12. `plan/ASSUMPTIONS.md`. The protocol itself (sections, appendices,
+Rules 0–15, source tiers) is copied in `plan/reference/planning-protocol-v3.15.md`; the plan's Execution
+conventions are at the top of `plan/PLAN.md`.
 Background: `research/rounds/round-1..4.md`, `R5-adversarial.md`, `research/claims.json`, spikes.
 The earlier run's records are in `history/run-tvrem-20260921T161309Z/` (D-101); IDs there do not collide
 with this run's (D-108).

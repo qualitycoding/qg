@@ -21,16 +21,31 @@ in the planning sandbox (Ubuntu 24.04.5 LTS, x86-64, 4 cores, 15 GB) unless mark
 ## Setup commands (implementer, S-000)
 
 ```bash
-git checkout -b impl-v1tn-20261108T210247Z origin/gen-20261108T210247Z-v1-tn-gap-correction
+# (S-000 action 1 has already created and checked out impl-v1tn-20261108T210247Z)
 make venv                                   # CPython 3.11 venv + requirements.full.lock + editable tvtorus
 .venv/bin/python -c "from tvtorus.provenance import _env_lock_info as f; print(f())"   # must print (..., True)
 git clone -q legacy.bundle legacy && git -C legacy checkout -q 3d5890d   # 'make legacy' after S-101
 sudo apt-get install -y latexmk texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-science chktex poppler-utils   # if absent
 sha256sum -c tests/FROZEN_MANIFEST.sha256   # every line OK
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 ```
+Thread settings: after S-101 the Makefile exports `OMP_NUM_THREADS=1` and `OPENBLAS_NUM_THREADS=1` for every
+target; any command run outside `make` is prefixed with `env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1`
+(an `export` in one shell call does not persist to the next).
 Verified in planning: `make venv` (exit 0), the `_env_lock_info` line (True), the clone and checkout, the
-apt line (as root; `sudo` is a no-op there), `sha256sum -c` (after the freeze commit).
+apt line (run as root in the planning sandbox; if the implementer is not root and `sudo` is unavailable, the
+TeX steps run in CI only and this is logged in `DEVIATIONS.md`), `sha256sum -c` (after the freeze commit).
+
+## Credentials and permissions
+- Git pushes and GitHub reads use the session's attached GitHub access for `qualitycoding/qg` (attached with
+  the session's repository tool, access `push`); no personal token is used and `tools/git_askpass.sh`
+  (earlier run) is not used. The same applies to `qualitycoding/Lessons` and `qualitycoding/knowledge` at
+  S-KNOW (attach with push access first; if attaching fails, use the bundle fallback).
+- GitHub tool names used by steps: `mcp__github__actions_list` (workflow runs for a branch),
+  `mcp__github__actions_get` (run details), `mcp__github__get_job_logs` (job logs, for the image version line),
+  `mcp__github__get_file_contents`; owner `qualitycoding`, repo `qg`.
+- Zenodo token: never used by the implementer (D-115: the human deposits).
+- Default branch of `qualitycoding/qg`: `gen-20260921T161309Z-tv-spectral-gap-remediation` (repository HEAD on
+  2026-11-08).
 
 ## Commands used by plan steps
 
@@ -41,7 +56,7 @@ apt line (as root; `sudo` is a no-op there), `sha256sum -c` (after the freeze co
 | `.venv/bin/python -m tvtorus run --config configs/<name>.json --out results/<name>.json` | spike for existing tasks (earlier run); new tasks implemented at S-105/S-106 (first action: run with the committed config) |
 | `.venv/bin/python scripts/make_figures.py`, `scripts/make_values.py`, `scripts/make_values.py --stdout` | spike (T-160 ran make_figures; T-088 runs `--stdout`) |
 | `cd manuscript && latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=build main.tex` | spike (baseline suite T-080) |
-| `python tools/compare_results.py <committed_dir> <recomputed_dir> [--ignore-key K]` | existing tool (directories; floats within 1e-9); `--ignore-key` added in S-108 with test T-138; first action of S-108 runs it on an identical pair (must report no difference) |
+| `python tools/compare_results.py <committed_dir> <recomputed_dir> [--ignore-key K]` | existing tool (directories; floats within 1e-9); `--ignore-key` added in S-107 with test T-138; S-107's done-when runs it on two copies of `results/` (no difference) |
 | `python tools/gap_counts.py --json`, `python tools/check_statements_dag.py`, `python tools/check_source_register.py` | spike (planning) |
 | `python tools/checkpoint.py <phase> <subphase> '<json>'` | spike (planning) |
 

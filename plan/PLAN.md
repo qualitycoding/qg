@@ -3,11 +3,45 @@
 # Plan: one paper correcting the v1 record and its Edge-Flip technical note
 
 Profiles: `math`, `computational`, `software`, `publication` (`plan/PROFILE.md`). Run `v1tn-20261108T210247Z`.
-Read `HANDOFF.md` first. Every step appends one line to `EXECUTION_LOG.md` per attempt, commits once, rewrites
-`.checkpoints/state.json` in that commit (`python tools/checkpoint.py S <step> '{…}'`), pushes, and checks
-`git ls-remote origin impl-v1tn-20261108T210247Z` equals `git rev-parse HEAD` (Global Rule 6).
-All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1` (D-107).
-"τ_num" = 1e-10 (NOTATION). Heavy steps (S-106, S-108, S-109) never run concurrently (exclusive resource `cpu-heavy`).
+Read `HANDOFF.md` first. Protocol text cited by section number: `plan/reference/planning-protocol-v3.15.md`.
+Store lessons cited by ID: `research/prior-lessons/` (this run's own: `lessons/`).
+
+## Execution conventions (apply to every step)
+
+1. **Interpreter and threads.** After S-101 every Makefile target uses `PY ?= .venv/bin/python` and exports
+   `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1`. Any Python command outside `make` is written
+   `env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python …` (shell exports do not persist between calls).
+   Before S-101, use that literal prefix.
+2. **Commits.** A step may commit several times; its last commit has the message `S-xxx: <title> (done)` and
+   contains the step's checkpoint and its `EXECUTION_LOG.md` line. After every commit: push, then check that
+   `git ls-remote origin impl-v1tn-20261108T210247Z` equals `git rev-parse HEAD` (Global Rule 6); on mismatch,
+   retry the push with backoff 2, 4, 8, 16 s and report a persistent mismatch in `BLOCKED.md`.
+3. **`EXECUTION_LOG.md`** is a Markdown table `| utc | step | attempt | outcome | parent_commit | note |`; one row
+   per attempt; `parent_commit` = `git rev-parse --short HEAD` before the step's last commit (a row cannot hold
+   its own commit's hash; the step's own commit is found by its message).
+4. **Checkpoint.** `python tools/checkpoint.py S <step-id> '{"active_step_id":"<step-id>","completed":["<step-id>"], <extra keys from the step's Checkpoint field>}'`
+   (JSON; extra keys exactly as named in the step).
+5. **Formats.** `DEVIATIONS.md`: one `## <step-id>-D<n>: <title>` section per deviation with lines `What:`,
+   `Why:`, `Old:`, `New:`, `Rule:` (the D-### or default rule applied). `BLOCKED.md`: `Step:`, `What is missing:`,
+   `Evidence:`, `Options:`. `TEST_CHALLENGE.md`: as protocol 2E.4 — `Item:` (T-/M-/F-ID), `Evidence:`, `Proposed fix:`.
+6. **Fresh-context agents** (S-REFEREE, S-REVIEW, S-ADVERSARIAL, S-RETRO, any re-review): spawn a subagent with the
+   named model tier through the agent tool, giving it only the repository and the step text; if that tier is
+   unavailable use the next higher tier (Global Rule 5) and record it in `.checkpoints/state.json`
+   `tier_substitutions`; if no subagents can be spawned, start a new session from the repository alone and record
+   that in `DEVIATIONS.md`. A "Haiku digest" is a short file the cheaper agent writes for the reviewer to read.
+7. **Halt.** Commit and push the gate or blocker record, then end the turn with a message to the human that
+   lists the questions; start no step that depends on the outcome. "Halt at G-001 with …" in an earlier step's
+   failure rule means: write `TEST_CHALLENGE.md` (if a frozen test or fixture is involved) or `BLOCKED.md`, continue
+   only steps that do not depend on the failed result, and carry the record into the G-001 bundle at S-110.
+8. **Test selection.** *Earlier tests* = `tests/test_{exploration,figures,lattice,legacy,manuscript,performance,projectors,provenance_ops,qgroup,security,prl_review}.py`.
+   *New tests* = `tests/test_{edgeflip,v1_gaps,results_v2,figures_v2,manuscript_v2,release}.py`; each new test is
+   expected red until the producing step named in `plan/TRACEABILITY.md` §3. "`make test` passes" before S-112 means:
+   every earlier test passes and every failure is in that expected-red set.
+9. **Resources.** Memory limit = `/sys/fs/cgroup/memory.max` (if `max`, the `total` of `free -b`); the 60 % rule of
+   D-125 uses it. CPU budget: `logs/cpu_hours.tsv` (written by `tools/timed.py`) — any single run ≤ 4 CPU-h and the
+   run total ≤ 40 CPU-h (A-115); exceeding either halts with `BLOCKED.md`. Heavy steps (S-104 actions 2–3, S-106,
+   S-108, S-109) never run concurrently (exclusive resource `cpu-heavy`).
+10. **"τ_num"** = 1e-10 (NOTATION).
 
 ---
 
@@ -20,13 +54,13 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
   1. `git fetch origin gen-20261108T210247Z-v1-tn-gap-correction && git checkout -b impl-v1tn-20261108T210247Z origin/gen-20261108T210247Z-v1-tn-gap-correction && git push -u origin impl-v1tn-20261108T210247Z`.
   2. Run every command of `plan/ENVIRONMENT.md` "Setup commands" in order; `make venv` must exit 0 and the `_env_lock_info` line must print `True`.
   3. `sha256sum -c tests/FROZEN_MANIFEST.sha256` — every line `OK`.
-  4. Probe hosts (one `curl -sS -m 20 -o /dev/null -w '%{http_code}'` each): zenodo.org/api/records/20395773, zenodo.org/api/records/20524252, codeberg.org/api/v1/repos/ghsc-research/hamil-3-qg-pos-cosmo, doi.org/10.5281/zenodo.20524252, arxiv.org/abs/1006.3501, api.github.com, pypi.org/simple/numpy/. Record codes in `EXECUTION_LOG.md`.
-  5. If zenodo.org and codeberg.org answer 200: `.venv/bin/python -m pytest -q -m network tests/test_v1_gaps.py` (T-120, T-121) must pass; otherwise record "network tests deferred to CI (D-106)".
-  6. Check permissions: `git push` works (action 1); GitHub API read of the repository through the GitHub tools works; record whether `.github/workflows/` can be pushed only at S-102 (D-124).
+  4. Probe hosts (one `curl -sS -m 20 -o /dev/null -w '%{http_code}'` each): zenodo.org/api/records/20395773, zenodo.org/api/records/20524252, codeberg.org/api/v1/repos/ghsc-research/hamil-3-qg-pos-cosmo, doi.org/10.5281/zenodo.20524252, arxiv.org/abs/1006.3501, api.github.com, pypi.org/simple/numpy/. Record codes in `EXECUTION_LOG.md` (note column). Expected: 200 for pypi.org (required — else `BLOCKED.md`); any other code for the rest is recorded and handled by D-106 (CI channel) or D-105/D-111 fallbacks; nothing else depends on them here.
+  5. If zenodo.org and codeberg.org answer 200: `env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q -m network tests/test_v1_gaps.py` (T-120, T-121) must pass; if T-120 fails because the live head moved, apply D-104 (log, keep the pinned bundle, note for S-112) and continue; otherwise record "network tests deferred to CI (D-106)".
+  6. Check permissions: `git push` works (action 1); `mcp__github__get_file_contents` (owner `qualitycoding`, repo `qg`, path `README.md`, ref `impl-v1tn-20261108T210247Z`) returns the file. Workflow-file push permission is tested at S-102, not here (record "deferred to S-102").
   7. Create `EXECUTION_LOG.md` (header: `utc | step | attempt | outcome | commit | note`) and `DEVIATIONS.md` (header only).
 - Outputs: `EXECUTION_LOG.md`, `DEVIATIONS.md`, `.venv/` (ignored), `legacy/` (ignored)
 - Evidence produced: none
-- Done when: actions 2–3 succeed; T-120/T-121 pass or are recorded as deferred; post-conditions: `EXECUTION_LOG.md` exists with ≥ 1 line after the header; `DEVIATIONS.md` exists.
+- Done when: actions 2–3 succeed; pypi.org answered 200; T-120/T-121 pass, or are recorded as deferred, or D-104 was applied; post-conditions: `EXECUTION_LOG.md` exists with ≥ 1 line after the header; `DEVIATIONS.md` exists.
 - Checkpoint: `{"phase":"S","subphase":"S-000","active_step_id":"S-000","completed":["S-000"]}`
 - On failure: write `BLOCKED.md` listing exactly what is missing (package, host, permission); stop before any delivery step.
 - Gate: none
@@ -41,12 +75,12 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
 - Inputs: `Makefile`, `README.md`, D-122
 - Actions:
   1. Add Makefile target `legacy:` → `test -d legacy || git clone -q legacy.bundle legacy; git -C legacy checkout -q 3d5890d0be619a4ccccbb0b7a00733a7fdd3cf28` (literal SHA; the target text must contain `legacy.bundle` and `3d5890d`).
-  2. Change `test:` to `python -m pytest -q -m "not network and not release"`; add `test-network:` → `python -m pytest -q -m network` and `test-release:` → `python -m pytest -q -m release`.
-  3. README: add a "Requirements" paragraph naming `make venv`, `make legacy`, TeX Live with `latexmk` and `chktex`, and `poppler-utils`; replace the README's title paragraph to say the repository corrects both records (DOIs …773 and …252). Keep the existing reproduction section.
+  2. At the top of the Makefile add `PY ?= .venv/bin/python` and `export OMP_NUM_THREADS=1` and `export OPENBLAS_NUM_THREADS=1`; replace `python` by `$(PY)` in every recipe that runs Python (`results`, `figures`, `values`, `test`, `test-all`). Change `test:` to `$(PY) -m pytest -q -m "not network and not release"`, `test-all:` to `$(PY) -m pytest -q -m "not release"`, and add `test-network:` → `$(PY) -m pytest -q -m network` and `test-release:` → `$(PY) -m pytest -q -m release`.
+  3. README: (a) directly under the first heading insert one paragraph: "This repository corrects two Zenodo records: the v1 paper (10.5281/zenodo.20395773) and its Edge-Flip technical note (10.5281/zenodo.20524252)."; (b) add a section `## Requirements` naming `make venv`, `make legacy`, TeX Live with `latexmk` and `chktex`, and `poppler-utils`; (c) leave every other section unchanged (S-112 revisits wording after the paper).
   4. `.venv/bin/python -m pytest -q tests/test_results_v2.py::test_T135_test_setup_documented`.
 - Outputs: `Makefile`, `README.md`
 - Evidence produced: T-135
-- Done when: T-135 passes; `make legacy` run twice exits 0 both times (idempotent).
+- Done when: T-135 passes; `rm -rf legacy && make legacy && make legacy` exits 0 (`legacy/` is an ignored clone; the second run must be a no-op) and `git -C legacy rev-parse HEAD` = `3d5890d0be619a4ccccbb0b7a00733a7fdd3cf28`.
 - Checkpoint: completed S-101
 - On failure: fix the Makefile/README text; retry ≤ 3 times; then `BLOCKED.md`.
 - Gate: none
@@ -62,8 +96,8 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
 - Actions:
   1. Write `.github/workflows/ci.yml` exactly as D-124: `on: [push, pull_request, workflow_dispatch]`; jobs `test` and `network` on `ubuntu-24.04`, `strategy.fail-fast: false`, action pins by SHA with the tag in a comment; job `test` ends with a step `test -s manuscript/build/main.pdf` (fails if absent) and then uploads it with `actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9` (`if-no-files-found: error`). No `continue-on-error`, `|| true` or `set +e` anywhere.
   2. Commit and push. If the push is refused because of workflow permissions: remove the file from the commit, log in `DEVIATIONS.md` (D-124 fallback) and continue; S-113 then uses the local fallback.
-  3. Read the run status via the GitHub tools (`actions_list` for the workflow on `impl-v1tn-20261108T210247Z`). A red run is expected now (stubs); record the run URL only.
-- Outputs: `.github/workflows/ci.yml`
+  3. Poll `mcp__github__actions_list` (owner `qualitycoding`, repo `qg`, branch `impl-v1tn-20261108T210247Z`) every 60 s for up to 30 min until a run for the pushed commit appears; record its URL. A red run is expected now (stubs). If no run appears in 30 min, or Actions are disabled for the repository, apply the D-124 fallback. The push uses the session's attached GitHub access (ENVIRONMENT, Credentials).
+- Outputs: `.github/workflows/ci.yml`, `.gitattributes` (line `tests/** text eol=lf`)
 - Evidence produced: none (CI evidence at S-113)
 - Done when: the workflow file is on the remote branch and a run exists for its commit, or the fallback is logged; `grep -nE 'continue-on-error|\|\| true|set \+e' .github/workflows/ci.yml` prints nothing.
 - Checkpoint: completed S-102, `ci_available: true|false`
@@ -79,15 +113,15 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
 - Depends on: S-000
 - Inputs: D-105, D-111, D-113, `manuscript/refs.bib`, `math/EVIDENCE_LOG.md`, C-143, C-144
 - Actions:
-  1. Probe arxiv.org/abs/1006.3501, arxiv.org/abs/1010.1222 and a source for Müger 2003 (doi.org/10.1016/S0022-4049(02)00248-7 via the CI network job is acceptable). Record each outcome in `research/SOURCES-implementation.md` and append rows to the source register (R7 rule for late sources).
+  1. Probe (curl from the implementer's sandbox) arxiv.org/abs/1006.3501, arxiv.org/abs/1010.1222 and https://doi.org/10.1016/S0022-4049(02)00248-7 (Müger 2003). Append one row per source checked to the table of `knowledge/K-20261108T235900Z-source-register-tv-torus-correction.md` in the same 12-column format (R7 late-source rule), update the counts in its `statement`, mirror the row into `research/SOURCES.md`, and run `python tools/check_source_register.py` (must exit 0).
   2. If reachable: read the theorem statements; pin (i) TV_C ≅ RT_{Z(C)} (theorem number, page) and (ii) Z(C) ≅ C ⊠ C̄ for modular C. Read the hypotheses and record that SU(2)_k at q = e^{iπ/(k+2)} with all spins is modular (cite the locator used).
   3. Apply D-105: branch 1 (pinned) → refs.bib entries with `note = {Thm …, p. …; read YYYY-MM-DD}`, EVIDENCE_LOG M-004 → `cited`; branch 2 → no change, prepare G-001 Q4.
   4. Apply D-111 for M-008/M-011 similarly (KR89/CFS95 or any reachable Tier-1 text).
-  5. Referee P9: if the DOI 10.1142/9789812798329_0012 resolves (CI network job) and its registered title matches KR89, fix the refs.bib comment to say so; otherwise remove the `doi` field and the contradictory comment.
-  6. Referee P5 per D-113: remove the inline "Vidal et al." text and its claim from `manuscript/main.tex` (S-112 does the surrounding wording).
-- Outputs: `research/SOURCES-implementation.md`, register rows, `manuscript/refs.bib`, `math/EVIDENCE_LOG.md`
+  5. Referee P9: `curl -sSL -m 20 -H 'Accept: application/vnd.citationstyles.csl+json' https://doi.org/10.1142/9789812798329_0012`; if it answers and the title matches KR89, fix the refs.bib comment to say so; otherwise (unreachable or mismatch) remove the `doi` field and the contradictory comment.
+  6. Record the D-113 decision for P5 (the text change itself is in S-112 action 5).
+- Outputs: register rows (`knowledge/K-20261108T235900Z-source-register-tv-torus-correction.md`), `research/SOURCES.md`, `manuscript/refs.bib`, `math/EVIDENCE_LOG.md`
 - Evidence produced: M-004/M-008/M-011 classes (upgraded only with locators)
-- Done when: every attempted source has a recorded outcome; T-145 passes; EVIDENCE_LOG rows match the chosen branch; post-condition: `research/SOURCES-implementation.md` non-empty.
+- Done when: every attempted source has a register row; `python tools/check_source_register.py` exits 0; EVIDENCE_LOG rows for M-004, M-008, M-011 match the chosen branches (T-145 is checked at S-112).
 - Checkpoint: completed S-103, `m004_class`, `m008_class`, `m011_class`
 - On failure: unreachable → branch 2 (not a failure).
 - Gate: none (feeds G-001 Q4)
@@ -101,18 +135,18 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
 - Depends on: S-101
 - Inputs: `src/tvtorus/edgeflip.py` (stubs, D-120 docstrings), `math/NOTATION.md`, `tests/test_edgeflip.py`, `tests/test_v1_gaps.py`, `research/spikes/sp02_flip_structure/run.py`, `research/spikes/sp03_kernel_robust/run.py`, D-110, D-119
 - Actions:
-  1. Implement every function exactly to its docstring. `flip_operators` uses `SU2k(k, precision)` with the legacy argument order (C-112); `count_kernel` implements D-110; `kernel_dimension` uses `numpy.linalg.svd` of the stacked matrix; `gap_tn` uses `numpy.linalg.eigvalsh`; `tv_overlap` uses `cylinder_projector(minimal_torus(), k)` and `scipy.linalg.orth`/SVD for the intersection; `run_legacy_edgeflip` follows D-119 (subprocess, one textual replacement, 600 s timeout, pickled `evals`/`H` via a wrapper written to a temporary directory outside the tree); `ols_loglog` with intercept and the standard OLS slope SE; `three_point_continuum` scans α ∈ (−50, 0) ∪ (0, 50) on a log grid, brackets sign changes, refines with `scipy.optimize.brentq` (only inside brackets) and returns `ratio_bounds` per the docstring.
+  1. Implement every function exactly to its docstring. `flip_operators` uses `SU2k(k, precision)` on `admissible_basis(minimal_torus(), k)` (the same lexicographic (a,b,c) order as the legacy script's nested loops) with entries (F_a)[(a,b,c),(a',b,c)] = √(d_a d_a')·sixj(b,c,a,b,c,a'), (F_b)[(a,b,c),(a,b',c)] = √(d_b d_b')·sixj(a,c,b,a,c,b'), (F_c)[(a,b,c),(a,b,c')] = √(d_c d_c')·sixj(a,b,c,a,b,c') (twice-spin labels; C-112; `research/spikes/sp03_kernel_robust/run.py` is a working reference); `count_kernel` implements D-110; `kernel_dimension` uses `numpy.linalg.svd` of the stacked matrix; `gap_tn` uses `numpy.linalg.eigvalsh`; `tv_overlap` uses `cylinder_projector(minimal_torus(), k)` and `scipy.linalg.orth`/SVD for the intersection; `run_legacy_edgeflip` follows D-119 (subprocess, one textual replacement, 600 s timeout, pickled `evals`/`H` via a wrapper written to a temporary directory outside the tree); `ols_loglog` with intercept and the standard OLS slope SE; `three_point_continuum` evaluates the residual at 4000 log-spaced |α| in [1e-6, 50] on each side of 0, brackets every sign change between neighbouring finite values, refines with `scipy.optimize.brentq` inside each bracket (xtol 1e-14), and returns `ratio_bounds` per the docstring (as `research/spikes/sp04_statistics/continuum.py`); `count_kernel` with no value below `tol` returns dim 0, `largest_zero_sv` None, `separation` inf, and with no value ≥ tol returns `smallest_nonzero_sv` None, `separation` inf; all functions raise `ValueError` for non-finite inputs.
   2. Run `.venv/bin/python -m pytest -q tests/test_edgeflip.py tests/test_v1_gaps.py -m "not network"` (includes slow T-200s; ≈ 10 min).
-  3. Run `.venv/bin/python -m pytest -q -m "not network and not release"` for regressions in earlier tests.
+  3. Run `make test` and check convention 8 (every earlier test passes; failures only in the expected-red set).
 - Outputs: `src/tvtorus/edgeflip.py`
 - Evidence produced: T-200..T-213, T-220..T-228, T-110..T-117 pass; M-010 (entrywise, T-203)
-- Done when: all tests named in action 2 pass; every earlier test passes; post-condition: `grep -c NotImplementedError src/tvtorus/edgeflip.py` = 0.
+- Done when: all tests named in action 2 pass; convention 8 holds for `make test`; post-condition: `grep -c 'raise NotImplementedError' src/tvtorus/edgeflip.py` = 0.
 - Checkpoint: completed S-104
 - On failure: a frozen-test failure that the implementation cannot fix without contradicting the docstring → result-pivot rule "production value differs from the planning reference" (D-125 list in DECISIONS); never edit a frozen test (2E.3).
 - Gate: none
 - Relevant decisions/claims: D-110, D-119, D-120, C-111..C-121, C-135
 - Lessons applied: L-20261008T151500Z (expected values from executed references), L-20261004T150500Z (re-run the whole suite after numeric changes), L-20261009T123011Z (dedicated exception classes), L-20261008T223321Z (check the module does not already exist elsewhere), L-20261108T220000Z (stream per-level output in long loops)
-- Exclusive resources: cpu-heavy (action 2)
+- Exclusive resources: cpu-heavy (actions 2–3)
 
 ### S-105 CLI tasks and the legacy Edge-Flip reproduction result
 - Tier: Sonnet
@@ -120,9 +154,9 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
 - Depends on: S-104
 - Inputs: `src/tvtorus/cli.py`, D-120, `tests/fixtures/tn_published.json`
 - Actions:
-  1. Add tasks `edgeflip` and `legacy_edgeflip` to `VALID_TASKS` with config validation (exit 2 on invalid config) and record builders per D-120; `minimal` and `lattice` records gain `ker_dim_from_H` (count of eigenvalues of H below τ_deg = 1e-8); `lattice` accepts `"assume_symmetric": false` passed to `cylinder_projector`.
+  1. Add tasks `edgeflip` and `legacy_edgeflip` to `VALID_TASKS` with the validation, record fields and comparison rule of D-120 (exit 2 on invalid config); `minimal` and `lattice` records gain `ker_dim_from_H` as defined in D-120; `lattice` accepts `"assume_symmetric": false` passed to `cylinder_projector`. The new tasks do not use the CLI's per-step cache (single atomic write).
   2. Write `configs/edgeflip_k1_20.json` = `{"task": "edgeflip", "k": [1,2,…,20], "tv_k_max": 13}` and `configs/legacy_edgeflip.json` = `{"task": "legacy_edgeflip", "k": [3, 4, 6, 12, 16], "legacy_dir": "legacy"}`.
-  3. Commit (clean tree), then `python tools/timed.py legacy_edgeflip -- .venv/bin/python -m tvtorus run --config configs/legacy_edgeflip.json --out results/legacy_edgeflip.json`.
+  3. Commit, check `git status --porcelain -- src configs pyproject.toml` prints nothing (the paths `tvtorus.provenance` treats as making a result `-dirty`), then `env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python tools/timed.py legacy_edgeflip -- .venv/bin/python -m tvtorus run --config configs/legacy_edgeflip.json --out results/legacy_edgeflip.json`.
   4. `.venv/bin/python -m pytest -q tests/test_results_v2.py::test_T131_legacy_edgeflip_results`.
 - Outputs: `src/tvtorus/cli.py`, `configs/edgeflip_k1_20.json`, `configs/legacy_edgeflip.json`, `results/legacy_edgeflip.json`, `logs/cpu_hours.tsv`
 - Evidence produced: T-131; `table_1_comparison` (C-111)
@@ -140,14 +174,14 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
 - Depends on: S-105
 - Inputs: `configs/edgeflip_k1_20.json`
 - Actions:
-  1. Memory pre-flight: N ≤ 1771, dense 3N × N stacked matrix ≈ 75 MB; `tv` block for k ≤ 13 (N ≤ 560): proceed (lesson L-20261009T193613Z).
-  2. `python tools/timed.py edgeflip -- .venv/bin/python -m tvtorus run --config configs/edgeflip_k1_20.json --out results/edgeflip_k1_20.json` (resumable per k through the CLI's step cache, as the existing tasks; expected < 30 min, measured planning time for k ≤ 20 without the TV block ≈ 20 min).
+  1. Memory pre-flight: peak ≈ 4 dense N × N float64 matrices plus the 3N × N stack at N = 1771 ≈ 0.2 GB; proceed if below 60 % of the convention-9 limit, else `BLOCKED.md`.
+  2. `env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python tools/timed.py edgeflip -- .venv/bin/python -m tvtorus run --config configs/edgeflip_k1_20.json --out results/edgeflip_k1_20.json` (single run, expected < 30 min; planning measured ≈ 20 min for k ≤ 20 without the TV block).
   3. `.venv/bin/python -m pytest -q tests/test_results_v2.py::test_T130_edgeflip_results`.
 - Outputs: `results/edgeflip_k1_20.json`, `logs/cpu_hours.tsv`
 - Evidence produced: T-130; M-013..M-015, M-018 production evidence
 - Done when: T-130 passes; post-condition: 20 records; provenance clean and locked.
 - Checkpoint: completed S-106, CPU hours used
-- On failure: a value differs from SP-03 → result-pivot rule (re-run k at mp50; persisting → halt G-001 with a test challenge).
+- On failure: a value differs from SP-03 → result-pivot rule: re-run with a temporary config `{"task": "edgeflip", "k": [<k>], "tv_k_max": 0, "precision": "mp50"}` written to `logs/mp50-k<k>.json` (output to `logs/`, not `results/`); if the difference persists, `TEST_CHALLENGE.md` (convention 7).
 - Gate: none
 - Relevant decisions/claims: D-110, D-120, C-116..C-121
 - Lessons applied: L-20261009T193613Z (memory pre-flight), L-20261009T192617Z (resumable slices)
@@ -159,7 +193,7 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
 - Depends on: S-105
 - Inputs: `tools/compare_results.py`, D-118
 - Actions:
-  1. Add repeatable `--ignore-key K` to `tools/compare_results.py` (drops key K at every depth of `payload` on both sides before comparison); keep the existing usage string otherwise.
+  1. Convert `tools/compare_results.py` to `argparse` (positional `committed_dir`, `recomputed_dir`; repeatable `--ignore-key K` that drops key K at every depth of `payload` on both sides before comparing); compare its existing six file names plus `lattice_tents_optional.json`, `edgeflip_k1_20.json`, `legacy_edgeflip.json` when present in both directories, and report a file present in only one as a difference; exit 0 only if no difference.
   2. `.venv/bin/python -m pytest -q tests/test_results_v2.py::test_T138_compare_results_ignore_key`.
 - Outputs: `tools/compare_results.py`
 - Evidence produced: T-138
@@ -177,12 +211,12 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
 - Depends on: S-105, S-106, S-107 (no `src/` change may follow this step: T-137)
 - Inputs: `configs/*.json` (earlier six plus `lattice_tents_optional.json`), `results/*.json`
 - Actions:
-  1. `cp -r results results.before` (ignored by git: add `results.before/` to `.gitignore` in this commit).
-  2. Edit `configs/lattice_staircase.json` to add `"assume_symmetric": false` (referee P10) — the only config change; log it in `DEVIATIONS.md`.
-  3. Clean tree check: `git status --porcelain` prints nothing (commit first).
-  4. For each earlier config (counts, explore_x001, lattice_staircase, lattice_tents, lattice_tents_optional, legacy, minimal_k2_12): delete its result, then `python tools/timed.py <name> -- .venv/bin/python -m tvtorus run --config configs/<name>.json --out results/<name>.json`. Memory pre-flight per case from the earlier run's logs (lattice_tents_optional records "not computed (budget)" cases unchanged).
+  1. Add `results.before/` to `.gitignore`; edit `configs/lattice_staircase.json` to add `"assume_symmetric": false` (referee P10, the only config change; log in `DEVIATIONS.md`); commit both.
+  2. `rm -rf results.before && cp -r results results.before`.
+  3. Clean tree check: `git status --porcelain` prints nothing.
+  4. For each earlier config (counts, explore_x001, lattice_staircase, lattice_tents, lattice_tents_optional, legacy, minimal_k2_12): delete its result, then `env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python tools/timed.py <name> -- .venv/bin/python -m tvtorus run --config configs/<name>.json --out results/<name>.json`. Memory pre-flight per config from `history/run-tvrem-20260921T161309Z/logs/cpu_hours.tsv` (time) and the earlier records' N (memory ≈ 8N² bytes per dense matrix); `lattice_tents_optional` is re-run with its unchanged config, whose CLI path writes the `not computed (budget)` records itself (the earlier run's mechanism).
   5. `python tools/compare_results.py results.before results --ignore-key ker_dim_from_H` → must exit 0 (D-118). `sym_err` of lattice_staircase may change from exactly 0 to a measured value ≤ τ_num; that is the purpose of P10 and is within tolerance.
-  6. `.venv/bin/python -m pytest -q tests/test_results_v2.py` (T-132..T-134, T-137) and the earlier tests that read results.
+  6. `make test` (convention 8) — T-132..T-134, T-137, T-138 and every earlier test must pass.
 - Outputs: `results/*.json` (all regenerated), `configs/lattice_staircase.json`, `logs/cpu_hours.tsv`, `logs/S-108-compare.txt`
 - Evidence produced: T-132, T-133, T-134, T-137; regenerated M-005, M-007 evidence
 - Done when: action 5 exits 0 and action 6 passes; post-condition: every `results/*.json` provenance has `env_matches_lock` true and a clean 40-hex `git_commit`.
@@ -199,9 +233,9 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
 - Depends on: S-108
 - Inputs: D-112, `src/tvtorus/projectors.py`, K-20261009T193510Z-t036-gauge-components (seed every component)
 - Actions:
-  1. Estimate memory and time for the T_{2×2}, k = 2 staircase (N = 528) with a vectorised implementation (new private function in `projectors.py`, used only when `assume_symmetric=False` is not requested — or a script under `scripts/gauge_check.py` that imports public functions only; prefer the script to avoid changing `src/` after S-108).
+  1. Write `scripts/gauge_check.py` (no change to `src/`: it may import private helpers of `tvtorus.projectors` and `tvtorus.lattice`). Estimate: memory ≈ 8·N² bytes per dense matrix (N = 528 → 2.2 MB) plus the staircase evaluation's working set, measured by running the script first at k = 1 (N = 32) and extrapolating time ∝ N³; stop if the estimate exceeds D-112's budget.
   2. If the estimate exceeds D-112's budget: write `results/gauge_t2x2_k2.json` with `{"computed": false, "reason": "budget", "estimate": …}` via `tvtorus.provenance.write_result`.
-  3. Else compute P_staircase and the tents product, find the diagonal ±1 gauge seeded on every connected component of the support graph, and record `{"computed": true, "max_residual": …, "components": …, "agree": max_residual <= 1e-10}`.
+  3. Else compute P_staircase and the tents product, find the diagonal ±1 gauge with the component-seeded propagation implemented in frozen test T-036 (`tests/test_projectors.py`, lines 66–107: seed +1 in every connected component of the support graph, propagate signs, assert every state visited), and record `{"computed": true, "max_residual": …, "components": …, "agree": max_residual <= 1e-10}`.
 - Outputs: `scripts/gauge_check.py`, `results/gauge_t2x2_k2.json`
 - Evidence produced: G-001 bundle item 4 (result-agnostic: no frozen expected value, Rule 8)
 - Done when: the result file exists, parses, has `computed`, and (if computed) `max_residual` and `agree`; provenance clean and locked.
@@ -218,9 +252,9 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
 - Depends on: S-103, S-106, S-108, S-109
 - Inputs: `plan/GATES.md` G-001
 - Actions:
-  1. Extend `scripts/make_values.py --gate-table` with an Edge-Flip table, the Table 1 comparison and the gauge result (reading results only).
+  1. Extend `scripts/make_values.py --gate-table` with an Edge-Flip table (k, N, z(k), separation, gap, multiplicity, dim(ker ∩ im P_min)), the Table 1 comparison and the gauge result (reading results only).
   2. Write `GATE-G-001.md` with the bundle items and the questions of `plan/GATES.md`, verbatim.
-  3. Commit, push, halt. While halted, S-102 follow-ups and S-113 preparation may continue; nothing from S-111 onwards.
+  3. Run `make test` and list its failures against the expected-red set (convention 8) in the bundle. Commit, push, halt (convention 7). While halted only S-102 follow-ups may continue.
   4. On response: record it in `GATE-G-001.md` in the same commit that applies it (D-126 for Q3 → `CHANGELOG.md`, `math/EVIDENCE_LOG.md`).
 - Outputs: `GATE-G-001.md`, `scripts/make_values.py`
 - Evidence produced: none
@@ -238,10 +272,10 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
 - Depends on: S-110 (`proceed`)
 - Inputs: `figures/SPEC.md` F-003, F-004; D-121
 - Actions:
-  1. Add F-003 and F-004 to `scripts/make_figures.py` exactly per SPEC (meta.json with source sha256s).
-  2. Add every D-121 macro and `manuscript/generated/table_edgeflip.tex` to `scripts/make_values.py` (bounds rounded in the safe direction; `\valEfTwoKplusTwoKs` computed by code from the result file).
+  1. Add F-003 and F-004 to `scripts/make_figures.py` per SPEC; each meta.json lists the `results/` files under `sources` (exactly those of T-162) and the fixture `tests/fixtures/tn_published.json` (F-003 only) under a separate key `inputs` with its sha256.
+  2. Add every D-121 macro and `manuscript/generated/table_edgeflip.tex` to `scripts/make_values.py` (bounds rounded in the safe direction; `\valEfTwoKplusTwoKs` computed by code from the result file). The table is a `tabular` with columns k, N, z(k), gap_TN (6 d.p.), multiplicity, and for k ∈ {3,4,6,12,16} the note's printed zero modes and gap (other rows "–"), rows k = 1..20, `\small`, no `longtable`.
   3. `.venv/bin/python scripts/make_figures.py && .venv/bin/python scripts/make_values.py`.
-  4. `.venv/bin/python -m pytest -q tests/test_figures.py tests/test_figures_v2.py`.
+  4. `env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q tests/test_figures.py tests/test_figures_v2.py -k "not T073 and not T163"` (T-073 and T-163 need the paper, S-112).
 - Outputs: `scripts/make_figures.py`, `scripts/make_values.py`, `figures/F-001.pdf`, `figures/F-001.meta.json`, `figures/F-002.pdf`, `figures/F-002.meta.json` (regenerated from the S-108 results), `figures/F-003.pdf`, `figures/F-003.meta.json`, `figures/F-004.pdf`, `figures/F-004.meta.json`, `manuscript/generated/values.tex`, `manuscript/generated/table_edgeflip.tex`
 - Evidence produced: F-001, F-002 (regenerated), F-003, F-004; T-070..T-072, T-160..T-162 (T-073, T-163 after S-112)
 - Done when: T-070..T-072 and T-160..T-162 pass; post-conditions: both PDFs ≥ 2 kB with embedded fonts; every D-121 macro defined in `values.tex`.
@@ -258,15 +292,16 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
 - Depends on: S-111, S-103
 - Inputs: `manuscript/OUTLINE.md` (run section), `manuscript/CHECKLIST.md` CK-20..CK-30, `research/GAP_REGISTER.md`, `math/STATEMENTS.md`, `math/EVIDENCE_LOG.md`, `math/proofs/`, G-001 response
 - Actions:
-  1. Rewrite title and abstract per OUTLINE; add both DOIs and both checksums (introduction).
-  2. Edit E4's last paragraph (the k = 16 script is the note's code); write E5, E6, E7 per OUTLINE with `\label{err:E5}` etc.; every number via a D-121 macro; every mathematical statement worded to its class in EVIDENCE_LOG (Rule 7); the note's claims only inside `legacyquote`.
+  1. Rewrite title and abstract per OUTLINE. Constraints the frozen tests impose: `\title{…}` is followed directly by `\author` (T-140); the title contains "technical note" and "(k+1)" (T-140); the abstract contains both DOIs `10.5281/zenodo.20395773` and `10.5281/zenodo.20524252` (T-140) and ≤ 1920 characters (T-086); the introduction quotes both md5 checksums inside `\texttt{…}` (T-147; `\texttt` contents are exempt from T-085's numeral rule).
+  2. Edit E4's last paragraph (the k = 16 script is the note's code); write E5, E6, E7 as `\paragraph{E5: …}` etc. inside `\section{Erratum}` with `\label{err:E5}` etc. (T-141); every number via a D-121 macro; the note's printed numbers and phrases (β = 1.88 ± 0.06, γ = 1.44, "parity-doubled", "gap collapse", …; T-144 list) only inside `legacyquote`. Wording by class: `proved` → Lemma; `cited` → stated with `\cite[locator]`; `numerically-supported` → Observation with bounds; `heuristic` → Remark; numbers in OUTLINE ("Lemma 3", "Observation 5") are indicative — use LaTeX labels and counters. Macro placement (all 25 must appear, T-142): E5 — `valEfKernelList`, `valEfTwoKplusTwoKs`, `valEfZeroKsixteen`, `valEfNKsixteen`, `valTVdimKsixteen`, `valEfMaxInvolutionErr`, `valEfMinSeparation`; E6 — `valEfGapKsixteen`, `valTNrowsReproduced`, `valTNrowsTotal`, `valTNbetaOwn`, `valTNbetaOwnSE`, `valTNrsqOwn`, `valTNbetaRep`, `valTNbetaRepSE`, `valTNrsqRep`, `valTNgammaSE`, `valTNgammaOwn`; E7 — `valVonePlegTraceKthree`, `valVoneRatio`, `valVoneRatioBound`, `valVoneDinfCorrect`, `valVoneDinfPrinted`, `valVoneDinfLinear`, `valVoneNegAlpha`.
   3. Add `\section*{Supplemental Material}` with `\label{sm:matrix-elements}` (P_T, P_v, P_leg, F_x formulae as displayed equations) and `\label{sm:proofs}` (proofs of Prop. 1, Lemmas 1–2, M-012, M-017 and M-011 per its class; at least five `proof` environments) and S3 tables (`\input{generated/table_edgeflip}`).
   4. Apply the G-001 Q3 ruling (X-001 wording) and update `CHANGELOG.md` to match (referee P4).
-  5. Update "Use of AI Tools" (CK-29) and "Code and Data Availability" (CK-30); remove "Vidal et al." (D-113).
+  5. Update `\section*{Use of AI Tools}` (must contain "Claude", "not peer review", "technical note"; T-148) and `\section*{Code and Data Availability}` (must contain `edgeflip\_k1\_20.json`, `legacy\_edgeflip.json`, `20524252`; T-149). D-113: delete the clause beginning "see also Vidal et al." (main.tex line ≈ 240) together with the claim it supports, and rewrite the sentence so it reads grammatically without it (T-146).
   6. Include F-003 and F-004 with labels `fig:F-003`, `fig:F-004` and reference them.
   7. `cd manuscript && latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=build main.tex`; then `.venv/bin/python -m pytest -q tests/test_manuscript.py tests/test_manuscript_v2.py tests/test_figures_v2.py -m "not network"`. Run `chktex` after each section (lesson L-20261009T193610Z).
   8. If pages > 20: D-114.
-- Outputs: `manuscript/main.tex`, `manuscript/preamble.tex` (only new macros for NOTATION symbols, defined once), `manuscript/refs.bib`, `CHANGELOG.md`, `manuscript/build/main.pdf` (ignored)
+  9. Copy `manuscript/build/main.pdf` to the tracked `manuscript/main.pdf` (the file the README and the deposit use); update README wording that describes the paper (one paragraph).
+- Outputs: `manuscript/main.tex`, `manuscript/preamble.tex` (only new macros for NOTATION symbols, defined once), `manuscript/refs.bib`, `CHANGELOG.md`, `manuscript/main.pdf` (tracked copy), `README.md`
 - Evidence produced: T-080..T-090, T-140..T-150, T-163
 - Done when: those tests pass; post-conditions: PDF exists, `pdfinfo` pages ≤ 20, `pdffonts` all embedded, `pdftotext` contains "20524252".
 - Checkpoint: completed S-112, page count
@@ -282,8 +317,8 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
 - Depends on: S-112
 - Inputs: `manuscript/build/main.pdf`, repository at HEAD
 - Actions:
-  1. Two referee reports and an editor's letter, as for a Comment/correction format; check every claim against its evidence ID and every number against `results/`.
-  2. Every required change is fixed by the implementer (not the referee) through S-112's machinery; new tests only through the Phase 2 machinery (unfreeze, add, red-verify, re-freeze — planning agent amendment).
+  1. Two referee reports and an editor's letter in the format of the earlier `manuscript/REFEREE-sim.md` (numbered findings R1.x, R2.x with severity; editor's decision); check every claim against its evidence ID and every number against `results/`.
+  2. Every required change is fixed by the implementer (not the referee) through S-112's actions. If a finding needs a new or changed frozen test, the implementer writes `TEST_CHALLENGE.md` (Item: "addition") and halts (convention 7); the planning agent amends (2E.4).
 - Outputs: `manuscript/REFEREE-sim-v2.md`, `manuscript/RESPONSE-sim-v2.md`
 - Evidence produced: none
 - Done when: every required change is marked fixed with its commit, or rejected with a reason in RESPONSE; manuscript tests still pass.
@@ -299,7 +334,7 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
 - Profile: software
 - Depends on: S-REFEREE, S-102
 - Inputs: `git diff origin/gen-20261108T210247Z-v1-tn-gap-correction..HEAD -- src scripts tools Makefile .github` (`.github/` from S-102, or absent under the D-124 fallback, which the reviewer records)
-- Actions: protocol 3.8.1 (bad code, untested paths mapped to frozen tests, security incl. the subprocess in `run_legacy_edgeflip` and pickle use (temporary files written and read only by our own wrapper), outdated dependencies compared by version). Critical/High fixed before S-ADVERSARIAL; each fix of an implementer mistake is a lesson.
+- Actions: protocol 3.8.1 (bad code, untested paths mapped to frozen tests, security incl. the subprocess in `run_legacy_edgeflip` and pickle use (temporary files written and read only by our own wrapper), outdated dependencies compared by version against `https://pypi.org/pypi/<name>/json`). Output goes to the new directory `reviews/` (distinct from the earlier `review/`). Critical/High fixed before S-ADVERSARIAL; each fix of an implementer mistake is a lesson.
 - Outputs: `reviews/CODE_REVIEW.md`
 - Evidence produced: none
 - Done when: every finding links to a fix commit or an R-### entry; `make test` passes.
@@ -315,7 +350,7 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
 - Profile: software, computational
 - Depends on: S-REVIEW
 - Inputs: the package, CLI, configs, results
-- Actions: protocol 3.8.2: malformed configs (types, ranges, k = 0/41, bool k), a legacy directory missing or tampered (wrong hash), timeouts, NaN/inf in inputs to `ols_loglog`/`three_point_continuum`, separation failures, very large k with `precision="mp50"`, concurrent CLI runs writing the same result (atomic write). Confirmed breaks become frozen tests via the Phase 2 machinery or accepted risks; Critical/High block S-114.
+- Actions: protocol 3.8.2. Expected behaviour (anything else is a break): malformed configs → exit 2 (D-120 rules); legacy directory missing → `FileNotFoundError`; a modified `calc-for-k-16.py` → the result's `script_sha256` differs and T-131 fails (no silent acceptance); legacy timeout → `RuntimeError`; NaN/inf input to `ols_loglog`/`three_point_continuum` → `ValueError`; separation failure → `NumericalSeparationError`; k > 40 → `ValueError`; two CLI runs writing one result → the atomic write leaves one complete file. Confirmed breaks: fix, and request a frozen test through `TEST_CHALLENGE.md` (Item: "addition") or record an accepted risk; Critical/High block S-114.
 - Outputs: `reviews/ADVERSARIAL_REVIEW.md`
 - Evidence produced: new T-### if any
 - Done when: every break is fixed with a test or an accepted risk with severity; `make test` passes.
@@ -332,11 +367,11 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
 - Depends on: S-ADVERSARIAL, S-102
 - Inputs: `.github/workflows/ci.yml` or the D-124 fallback
 - Actions:
-  1. Push; read the run for HEAD through the GitHub tools; both jobs must conclude `success`; record the run URL, the "Set up job" image version line, and the PDF artefact name in `EXECUTION_LOG.md`.
-  2. Fallback (no CI): run `make test` and `make test-network` locally in `.venv`; commit their full logs to `logs/ci-local/`; network tests that cannot reach their host here are a failure to report at G-002, not a pass.
+  1. Push; poll `mcp__github__actions_list` for the run of HEAD (60 s interval, ≤ 60 min); `mcp__github__actions_get` must show both jobs `success`; read the image version line with `mcp__github__get_job_logs`; record the run URL, image line and artefact name `main-pdf` in `EXECUTION_LOG.md`.
+  2. Fallback (no CI): run `make test` and `make test-network` locally; commit their full logs to `logs/ci-local/`.
 - Outputs: `EXECUTION_LOG.md` lines; `logs/ci-local/*.log` (fallback only)
 - Evidence produced: CI evidence for G-002
-- Done when: both jobs green for HEAD (or fallback logs show every test passed); post-condition: the artefact `main.pdf` exists in the run (or locally).
+- Done when: both jobs green for HEAD; or (fallback) `make test` passed and every `make test-network` failure is an unreachable host, listed for G-002 as an open item; post-condition: the artefact `main-pdf` exists in the run (or `manuscript/build/main.pdf` locally).
 - Checkpoint: completed S-113, run URL
 - On failure: fix the cause (never the workflow's strictness); pip-audit finding → D-125 engineering rule.
 - Gate: none
@@ -350,15 +385,15 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
 - Depends on: S-113
 - Inputs: D-115, D-116, `release/zenodo_metadata.json`, `CITATION.cff`, `CHANGELOG.md`
 - Actions:
-  1. Update `release/zenodo_metadata.json`: version "v2", title from OUTLINE, description including the AI-use statement (CK-19), creators `G. H. S. C. Research`, licence CC-BY-4.0 (text) with MIT for code noted, related identifiers per D-115.
-  2. Write `release/tn_notice/notice.tex` (one page) and `release/tn_notice.json`; build `notice.pdf` with latexmk.
-  3. `CITATION.cff` and `CHANGELOG.md`: version 0.2.0 (unreleased until G-002).
-  4. Build the reproducibility archive with the earlier run's archive command (README "Reproduce"), record its sha256.
-  5. Run `make test`; record the summary line.
+  1. Update `release/zenodo_metadata.json` exactly as specified in D-115 (delete `_open_items`).
+  2. Write `release/tn_notice/notice.tex` and `release/tn_notice.json` per D-116; build `notice.pdf` with `latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=release/tn_notice release/tn_notice/notice.tex`.
+  3. `CITATION.cff` and `CHANGELOG.md`: version 0.2.0 (the package version is already 0.2.0 in `pyproject.toml` and `tvtorus.__version__`), marked unreleased until G-002.
+  4. Build the reproducibility archive: `mkdir -p dist && git archive --format=zip -o dist/tvtorus-repro-v0.2.0.zip HEAD` (as the earlier run's S-015; `dist/` is ignored); record its sha256.
+  5. Run `make test`; push; wait for CI on this commit (S-113 action 1); record both.
   6. Write `GATE-G-002.md` (bundle and questions verbatim from `plan/GATES.md`); commit, push, halt.
-  7. On `deposit`: the human reserves the DOI and pastes it; set `\valZenodoDOI` and `\valZenodoConceptDOI` (concept DOI 10.5281/zenodo.20395772, C-150) in `scripts/make_values.py` inputs (`release/zenodo_concept_doi.txt` and a new `release/zenodo_version_doi.txt`), regenerate, rebuild.
-  8. `.venv/bin/python -m pytest -q -m release` (T-151, T-152) must pass; then the human uploads and publishes; verify via the Zenodo API (or human confirmation) and record in `GATE-G-002.md`. On `deposit-notice` repeat 7–8 for the notice. On `tag`: tag `v0.2.0` and open the merge as instructed.
-- Outputs: `release/*`, `CITATION.cff`, `CHANGELOG.md`, `GATE-G-002.md`
+  7. On `deposit`: the human reserves the DOI and pastes it; write it to `release/zenodo_doi.txt` and `10.5281/zenodo.20395772` to `release/zenodo_concept_doi.txt` (C-150), run `make values` and rebuild the PDF; copy it to `manuscript/main.pdf`; push and wait for CI (S-113 action 1).
+  8. Release tests per `plan/GATES.md` ("Release tests by response") must pass; then the human uploads and publishes; verify via `https://zenodo.org/api/records/<id>` (or record the human's confirmation verbatim) in `GATE-G-002.md`. On `deposit-notice` do the same for the notice (its DOI goes into `release/tn_notice.json` and the notice is rebuilt). On `tag`: per `plan/GATES.md` (tag, then pull request into the default branch; the human merges).
+- Outputs: `release/zenodo_metadata.json`, `release/tn_notice/notice.tex`, `release/tn_notice/notice.pdf`, `release/tn_notice.json`, `release/zenodo_doi.txt`, `release/zenodo_concept_doi.txt`, `manuscript/generated/values.tex`, `manuscript/main.pdf`, `CITATION.cff`, `CHANGELOG.md`, `GATE-G-002.md`
 - Evidence produced: T-151, T-152
 - Done when: `GATE-G-002.md` records the response and every approved action's verification; or `hold`/`stop` recorded.
 - Checkpoint: `{"gate":"G-002", "actions_done": [...]}`
@@ -376,7 +411,7 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
 - Actions: answer protocol 3.7.1 questions 1–5 (including the 1a diff of workflows/manifests against `plan/ENVIRONMENT.md`); write lessons and knowledge items for every gap; amend the source register for late sources.
 - Outputs: `RETROSPECTIVE.md`, new `lessons/L-*.md`, `knowledge/K-*.md`
 - Evidence produced: none
-- Done when: every finding links to an L- or K- file; `python` Appendix C schema check (in `tools/check_knowledge_schema.py`, created here from the protocol's listing) exits 0.
+- Done when: every finding links to an L- or K- file; `python tools/check_knowledge_schema.py` (Appendix C, already in the repository) exits 0; `python tools/gap_counts.py --json` exits 0 and T-136 passes (SC-1 re-check).
 - Checkpoint: completed S-RETRO
 - On failure: n/a
 - Gate: none
@@ -389,7 +424,7 @@ All Python runs use `.venv/bin/python` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THRE
 - Profile: all
 - Depends on: S-RETRO
 - Inputs: `lessons/`, `knowledge/` (including the planner's), A-118
-- Actions: protocol 3.7.2: write `GATE-G-003.md`, halt; on sign-off copy into `qualitycoding/Lessons` (`lessons/<primary-tag>/`) and `qualitycoding/knowledge` (`knowledge/<subject>/`), add `subject:edge-flip-hamiltonian` to the knowledge store's `TAXONOMY.md` (D-102), regenerate indexes with each store's `scripts/build_index.py`, run each store's schema script, push; on rejection pull, regenerate, retry ≤ 3 per store; fallback bundles.
+- Actions: protocol 3.7.2 (`plan/reference/planning-protocol-v3.15.md`): write `GATE-G-003.md`, halt. On `push-to-proposed` (or `push-to: …` with the named targets): attach each store with push access through the session's repository tool, clone it, copy `lessons/*.md` (and `research/`-independent planner lessons already in `lessons/`) to `lessons/<primary-tag>/` and `knowledge/*.md` to `knowledge/<first subject without 'subject:'>/`, add `subject:edge-flip-hamiltonian` to the knowledge store's `TAXONOMY.md` (D-102), run each store's `python scripts/build_index.py` and `python scripts/check_knowledge_schema.py` (exit 0), commit, push; on rejection fetch, rebase, regenerate indexes, retry ≤ 3 per store. If attaching or pushing still fails: `git bundle create lessons-v1tn-20261108T210247Z.bundle <branch>` (and `knowledge-…`) in the repository root, commit them, report their paths. On `do-not-push`: record it and stop.
 - Outputs: `GATE-G-003.md`; pushes to the stores (or bundles)
 - Evidence produced: none
 - Done when: protocol 3.7.2 item 4.

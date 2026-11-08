@@ -42,7 +42,7 @@ every gap that is not yet covered; and produce **one paper** that corrects both 
 | `math/EXPLORATION.md` (new entries) | As 2A.0. The file is kept from the previous run as history; this run adds nothing to it. |
 | `plan/OPERATIONS.md` | `software.deploys = false`. |
 | 2B.3 Deployment tests | `software.deploys = false`. |
-| 3.9 items 5–6 (Android, iOS) | No mobile platforms at intake (A-121). |
+| 3.9 items 5–6 (Android, iOS) | No mobile platforms at intake (A-122). |
 | 3.10 Audio listening validation | `audio = false`. |
 | 3.11 Learning-exercise pathway | `courseware = false`. |
 | 3.4 `[software, if software.deploys]` runbook | `software.deploys = false`. |

@@ -8,7 +8,7 @@ repository at the generation branch's base `cd9d7af`:
 - `not covered`: nothing in the repository addresses it.
 
 "Resolution" names the plan step and evidence that closes the gap (`plan/PLAN.md`, `plan/TRACEABILITY.md`).
-Erratum labels E1–E4 are the existing note's; E5–E8 are new in this run (`manuscript/OUTLINE.md`).
+Erratum labels E1–E4 are the existing note's; E5–E7 are new in this run (`manuscript/OUTLINE.md`).
 
 ## A. v1 paper (Zenodo 10.5281/zenodo.20395773, `paper.pdf` md5 `fb567c89…` = `legacy.bundle` sha256 `d14e3e68…`, C-104)
 

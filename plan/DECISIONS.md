@@ -25,12 +25,14 @@ equals the live Codeberg `main` (C-103). Rule: T-120 runs at S-000 and in S-114;
 moved, record the new head in `DEVIATIONS.md`, keep the pinned bundle as the reference, and add one sentence to
 the paper's introduction naming both commits. Do not re-run anything against the new head.
 
-**D-105 — M-004 (dim 𝓗_TV(T²) = (k+1)²) citation (referee P2).** Step S-103 tries to open Turaev–Virelizier
+**D-105 — M-004 (dim 𝓗_TV(T²) = (k+1)²) citation (referee P2).** "Tier 1" and "locator" are as defined in
+`plan/reference/planning-protocol-v3.15.md` (R2 source tiers; Rule 7): a peer-reviewed paper, monograph or
+official specification, with an exact theorem, equation or page number, read from the source itself. Step S-103 tries to open Turaev–Virelizier
 (arXiv:1006.3501; monograph PM 322, 2017), Balsam (arXiv:1010.1222) and Müger (2003) and to pin, for each, the
 theorem number that gives (i) TV_C ≅ RT_{Z(C)} for spherical fusion C and (ii) Z(C) ≅ C ⊠ C̄ for modular C.
 - If (i) and (ii) are pinned with locators read from the source: set M-004 to `cited` in
   `math/EVIDENCE_LOG.md`, add the entries to `refs.bib` with the locator in a `note` field, and state M-004
-  with `\cite[Thm …]{…}` (T-145 branch 1).
+  with `\cite[Thm …]{…}` (T-145 branch 1; checked at S-112, when main.tex is edited).
 - Otherwise: M-004 stays `numerically-supported`; the paper keeps the fallback wording "consistent with the
   Turaev–Viro state-space dimension (k+1)²" (T-145 branch 2) and G-001 asks the human whether they can
   supply the locators (Q4). Never state M-004 as a theorem without the locator (Rule 7).
@@ -72,7 +74,7 @@ tetrahedral symmetry (KR89, CFS95; or any Tier-1 text reachable). If pinned: M-0
 (Lemma 3). Otherwise M-008 stays `numerically-supported` and M-011 is stated as an Observation for k = 1..20
 with the proof as a remark ("the standard orthogonality relation implies …").
 
-**D-112 — Referee P3 (staircase vs tents gauge beyond k = 1).** Option (b), bounded: S-110 implements a
+**D-112 — Referee P3 (staircase vs tents gauge beyond k = 1).** Option (b), bounded: S-109 implements a
 vectorised staircase projector for T_{2×2} and compares it with the TV-normalised tents product at k = 2
 (N = 528) up to a diagonal ±1 gauge (seeded on every connected component, K-20261009T193510Z-t036-gauge-components). Budget 2 CPU-hours and
 8 GB resident memory (lesson L-20261009T193613Z: estimate memory before the run, abort above 60 % of the
@@ -95,8 +97,25 @@ identifiers: `isNewVersionOf` 10.5281/zenodo.20395773 (implicit in versioning) a
 10.5281/zenodo.20524252 by default — the human may choose another relation at G-002). The implementer then
 fills the DOI macros (S-114) and the human uploads the final PDF and archive. `scripts/zenodo_publish.py`
 is not used for publication unless the human asks at G-002.
+`release/zenodo_metadata.json` after S-114: keep the file's structure (`_comment`, `metadata`); delete
+`_open_items`; `metadata.title` = the paper's title; `upload_type` "publication", `publication_type` "article";
+`creators` [{"name": "G. H. S. C. Research"}]; `version` "v2"; `language` "eng"; `license` "cc-by-4.0" (the v1
+record's licence, C-104; the description states that the code in the archive is MIT); `related_identifiers` =
+[{"relation": "isNewVersionOf", "identifier": "10.5281/zenodo.20395773", "scheme": "doi"},
+{"relation": "references", "identifier": "10.5281/zenodo.20524252", "scheme": "doi"}] plus
+{"relation": "isSupplementedBy", "identifier": "<GitHub release URL>", "scheme": "url"} only if G-002 approves
+`tag`; `description` = the abstract followed by the AI-use paragraph (CK-19); `notes` names the release or, without
+one, the repository URL. DOI inputs for `make_values.py`: `release/zenodo_doi.txt` (version DOI, written from the
+human's G-002 response) and `release/zenodo_concept_doi.txt` (10.5281/zenodo.20395772, C-150) — the files the
+script already reads (line 423).
 
-**D-116 — Optional notice on the technical note's record.** S-114 prepares `release/tn_notice/notice.tex`
+**D-116 — Optional notice on the technical note's record.** Contents: title "Notice: the claims of this
+technical note are corrected"; one paragraph stating that the claims listed in E5–E6 of the combined paper
+(zero-mode formula, Table 1 rows k < 16, the exponent β and γ) are withdrawn and why in one sentence each, citing
+the combined paper's version DOI; byline as the paper; CC BY 4.0. `release/tn_notice.json` has the same keys as
+`release/zenodo_metadata.json` with title as above, version "v2", resource type publication/other, and
+related identifiers `isNewVersionOf` 10.5281/zenodo.20524252 and `isReferencedBy` <combined paper version DOI>.
+S-114 prepares `release/tn_notice/notice.tex`
 (one page: the note's claims are corrected in the combined paper, with its DOI) and
 `release/tn_notice.json` (Zenodo metadata for a version 2 of 10.5281/zenodo.20524252). Deposited only if
 the human answers `deposit-notice` at G-002.
@@ -108,14 +127,15 @@ challenge (2E.4), not a reason to edit either.
 **D-118 — Regeneration comparison.** When S-108 regenerates an earlier result in the locked environment, the
 new file must agree with the committed one under the earlier run's comparison tool and tolerance (D-007 of
 that run: ints, strings, bools exactly; floats within 1e-9; provenance ignored):
-`python tools/compare_results.py results.before/ results/ --ignore-key ker_dim_from_H` (S-108 adds the
+`python tools/compare_results.py results.before/ results/ --ignore-key ker_dim_from_H` (S-107 adds the
 repeatable `--ignore-key` option, which drops the named keys from both sides before comparing; its own test
 is T-138), where `results.before/` is a copy of `results/` taken at the start of S-108. Any
 disagreement halts at G-001 with the diff; values are never edited to agree.
 
 **D-119 — Running legacy code.** `run_legacy_edgeflip` executes `legacy/calc-for-k-16.py` in a subprocess
 (the `.venv` interpreter, `OMP_NUM_THREADS=1`), with exactly one textual change (`k_val = 16` → `k_val = <k>`)
-and a 600 s timeout per k; the script's printed output and its `evals`/`H` (pickled to a temporary file by a
+and a 600 s timeout per k, using the interpreter `sys.executable` of the calling process (the `.venv` interpreter
+in production); the script's printed output and its `evals`/`H` (pickled to a temporary file by a
 wrapper that `exec`s the patched source) are returned. Never import legacy code into the package.
 
 ## Interfaces (2B.1)
@@ -131,11 +151,25 @@ wrapper that `exec`s the patched source) are returned. Never import legacy code 
   `results/legacy_edgeflip.json`, payload `{"records": [run_legacy_edgeflip(k) without 'stdout' over 10 kB],
   "table_1_comparison": [{k, printed_zero_modes, printed_gap, script_zero_modes_1e-7, script_gap_first_above_1e-5,
   reproduced: bool}]}`.
-Config validation errors exit with code 2 (as the existing tasks). Production records of `minimal` and
+Config validation (exit code 2 with a message, as the existing tasks): `k` a non-empty list of distinct plain
+ints in 1..40 (bools rejected), ascending; `tv_k_max` a plain int in 0..20 (default 13); optional `precision` in
+{"float64", "mp50"} (default "float64"; used by `flip_operators` for every k of the run); for
+`legacy_edgeflip`, `k` ⊆ 1..20 and `legacy_dir` an existing directory containing `calc-for-k-16.py`.
+Record fields: `sym_err` = max over x of max|F_x − F_xᵀ|; `involution_err` = max over x of max|F_x² − I|;
+`projector_err` = min over x of max|F_x² − F_x|; `ker_dim`, `separation`, `largest_zero_sv`,
+`smallest_nonzero_sv` from `kernel_dimension`; `ker_dim_from_H` = number of eigenvalues of H_TN below 1e-8;
+`gap`, `gap_mult`, `lambda_min`, `lambda_max` from `gap_tn`; `tv` = `tv_overlap(k)` for k ≤ tv_k_max.
+`table_1_comparison` row: `reproduced` = (script zero modes with eig < 1e-7 equal the printed count) AND
+(round(script gap, 6) equals the printed gap), the gap being the first eigenvalue > 1e-5 minus the lowest.
+The run is a single atomic write (no per-k cache; re-run the whole task if interrupted: ≈ 20 min).
+For `minimal` and `lattice` records, `ker_dim_from_H` = multiplicity of the level 0 in the record's `levels`
+(the full spectrum is computed for every record in `minimal_k2_12`, `lattice_staircase`, `lattice_tents`); a
+record without `levels` (sparse-only cases of `lattice_tents_optional`) gets no `ker_dim_from_H` (T-133 does not
+read that file). Production records of `minimal` and
 `lattice` gain `ker_dim_from_H` (referee C3), and `lattice` accepts `"assume_symmetric": false` (referee P10).
 
 **D-121 — Manuscript macros.** `scripts/make_values.py` emits, from `results/*.json` and
-`tests/fixtures/tn_published.json` only: `\valEfKernelList` (z(k), k = 1..20, comma-separated),
+`tests/fixtures/*.json` only, through the functions named in the Sources list below: `\valEfKernelList` (z(k), k = 1..20, comma-separated),
 `\valEfTwoKplusTwoKs` ("14 and 16", computed), `\valEfZeroKsixteen`, `\valEfNKsixteen`, `\valTVdimKsixteen`,
 `\valEfGapKsixteen` (6 d.p.), `\valEfMaxInvolutionErr` (1 s.f., rounded up), `\valEfMinSeparation` (1 s.f.,
 rounded down), `\valTNrowsReproduced`, `\valTNrowsTotal`, `\valTNbetaOwn`, `\valTNbetaOwnSE`, `\valTNrsqOwn`,
@@ -173,8 +207,11 @@ tvtorus, R5's own Racah formula), and a mutation run over numpy-heavy code would
 `actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0`, `actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2`, with `python-version: "3.11.18"`,
 then `make venv`, `make legacy`, `sudo apt-get install -y latexmk texlive-latex-recommended
 texlive-latex-extra texlive-fonts-recommended texlive-science chktex poppler-utils`, `make test`) and
-`network` (same setup, `python -m pytest -q -m network`), `fail-fast: false`, no `continue-on-error`,
-artefact post-condition: the job uploads `manuscript/build/main.pdf` and fails if it is absent. Waivers
+`network` (same setup, then `make test-network`), `fail-fast: false`, no `continue-on-error`,
+artefact post-condition: `make test` builds `manuscript/build/main.pdf` (frozen T-080 runs latexmk), the next
+step `test -s manuscript/build/main.pdf` fails if it is absent, and the upload step (artefact name `main-pdf`,
+`if-no-files-found: error`) publishes it. The Makefile's `PY ?= .venv/bin/python` (S-101) makes both jobs use the
+locked venv; the `network` job runs `make test-network`. Waivers
 (3.9.3): ARM64 — the artefact is a Python package validated only on x86-64 (A-122), no ARM claim is made;
 libc-variant — no native code; oldest-toolchain — the lock is exact, there is no supported range. If pushing
 a workflow file is refused (permission), record it in `DEVIATIONS.md`, run the same commands locally with
