@@ -1,0 +1,22 @@
+{
+ "_source": "Checksums read on 2026-11-08 from https://zenodo.org/api/records/<id> (files[].checksum) and computed locally (research/rounds/round-1.md, round-2.md).",
+ "v1_record": "10.5281/zenodo.20395773",
+ "v1_paper_pdf": {
+  "md5": "fb567c89fa133406d9a2ffccd43ea31c",
+  "size": 3424777,
+  "sha256": "d14e3e687fb0adc77c990f27e4847bd4c1dfa07a174cdbf5e78ecded35a5e743"
+ },
+ "v1_tarball": {
+  "md5": "7d5fc30d22dd092cf34db9118cc77b50",
+  "size": 1852217,
+  "sha256": "34702c5ca4cd065c767a0e38faad7db4bf927630356e3eebd93347747b078b67"
+ },
+ "tn_record": "10.5281/zenodo.20524252",
+ "tn_pdf": {
+  "name": "note 1.pdf",
+  "md5": "36c9a78f0a0d41fdb1b528a88517cbbd",
+  "size": 462134,
+  "sha256": "79eb752a835a71a9077c2ca4dc4ddc31d599ba28df1340482e00873a27ffc1c2"
+ },
+ "legacy_commit": "3d5890d0be619a4ccccbb0b7a00733a7fdd3cf28"
+}

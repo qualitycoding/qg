@@ -1,0 +1,61 @@
+{
+ "_source": "Values as printed in the technical note 'note 1.pdf' (Zenodo 10.5281/zenodo.20524252 v1.0; sha256 79eb752a835a71a9077c2ca4dc4ddc31d599ba28df1340482e00873a27ffc1c2). Table 1 p.2; abstract p.1; \u00a7II p.1-2; \u00a7III p.2. Every value checked visually against a 200 dpi rendering of the page and, where present, the pdftotext layer (lesson L-20261108T213000Z). INPUTS under test, not results of this project.",
+ "table_1": [
+  {
+   "k": 3,
+   "N": 20,
+   "zero_modes": 8,
+   "gap": 0.252313
+  },
+  {
+   "k": 4,
+   "N": 35,
+   "zero_modes": 10,
+   "gap": 0.165412
+  },
+  {
+   "k": 6,
+   "N": 84,
+   "zero_modes": 14,
+   "gap": 0.086431
+  },
+  {
+   "k": 12,
+   "N": 455,
+   "zero_modes": 26,
+   "gap": 0.024561
+  },
+  {
+   "k": 16,
+   "N": 969,
+   "zero_modes": 34,
+   "gap": 0.010145
+  }
+ ],
+ "claimed_beta": 1.88,
+ "claimed_beta_err": 0.06,
+ "claimed_r2": 0.999,
+ "claimed_gamma": 1.44,
+ "claimed_gamma_err": 0.03,
+ "claimed_parent_gamma": 0.9,
+ "claimed_zero_modes_formula": "2 x (k + 1)",
+ "claimed_triplet": "E_{34..36}, 3-fold",
+ "claimed_ground_state_floor": 1e-15,
+ "legacy_files": {
+  "calc-for-k-16.py": "construction",
+  "calc-eig-k-16.py": "post-processing",
+  "k-16-cal-results.txt": "console log",
+  "eig-k-16.txt": "first 40 eigenvalues"
+ },
+ "legacy_outputs": {
+  "k-16-cal-results.txt": {
+   "zero_modes": 34,
+   "expected_printed": 17,
+   "gap": 0.0
+  },
+  "eig-k-16.txt": {
+   "zero_modes": 34,
+   "gap": 0.0101453192
+  }
+ }
+}

@@ -11,3 +11,8 @@
 11 364 inv 5.8e-15 proj 2.0e+00 comm 1.17 ker 6 2k+2 24 gap 0.058116 mult 2 S3 8.9e-16 TVrank 144 ker⊂TV 8.9e-01 [F,P] 2.9e-01 vsLegacy None
 12 455 inv 2.9e-15 proj 2.0e+00 comm 1.16 ker 24 2k+2 26 gap 0.016762 mult 3 S3 8.9e-16 TVrank 169 ker⊂TV 9.1e-01 [F,P] 2.7e-01 vsLegacy 2.042810365310288e-14
 13 560 inv 7.8e-15 proj 2.0e+00 comm 1.16 ker 8 2k+2 28 gap 0.043705 mult 2 S3 8.9e-16 TVrank 196 ker⊂TV 9.2e-01 [F,P] 2.4e-01 vsLegacy None
+
+[killed]
+# NOTE (planner, 2026-11-08): run stopped by the planner during k = 14 (reference projector P_min too slow
+# at N = 680). This streamed log is the evidence for k = 1..13; out.json was never written (written only at
+# the end; lesson L-20261108T220000Z). Kernel counts, gaps and multiplicities for k = 1..20 are in SP-03.

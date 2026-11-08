@@ -1,0 +1,54 @@
+
+=== legacy
+k=3 N=20 asym=0.0e+00 TN=(zero 8, gap 0.252313)  thr1e-12:(2, 0.381966) thr1e-07:(2, 0.381966) thr1e-05:(2, 0.381966) thr0.001:(2, 0.381966) thr0.01:(2, 0.381966) ev[2(k+1)]-ev0:5.618034 ev[k+1]-ev0:0.763932 second_level:0.763932 first_over_k:0.127322 ev[k+1]-ev0 over k:0.254644  MATCH:[]
+k=4 N=35 asym=0.0e+00 TN=(zero 10, gap 0.165412)  thr1e-12:(8, 0.090687) thr1e-07:(8, 0.090687) thr1e-05:(8, 0.090687) thr0.001:(8, 0.090687) thr0.01:(8, 0.090687) ev[2(k+1)]-ev0:0.090687 ev[k+1]-ev0:0.000000 second_level:0.267949 first_over_k:0.022672 ev[k+1]-ev0 over k:0.000000  MATCH:[]
+k=6 N=84 asym=0.0e+00 TN=(zero 14, gap 0.086431)  thr1e-12:(12, 0.051184) thr1e-07:(12, 0.051184) thr1e-05:(12, 0.051184) thr0.001:(12, 0.051184) thr0.01:(12, 0.051184) ev[2(k+1)]-ev0:0.051184 ev[k+1]-ev0:0.000000 second_level:0.152241 first_over_k:0.008531 ev[k+1]-ev0 over k:0.000000  MATCH:[]
+k=12 N=455 asym=0.0e+00 TN=(zero 26, gap 0.024561)  thr1e-12:(24, 0.016762) thr1e-07:(24, 0.016762) thr1e-05:(24, 0.016762) thr0.001:(24, 0.016762) thr0.01:(24, 0.016762) ev[2(k+1)]-ev0:0.016762 ev[k+1]-ev0:0.000000 second_level:0.050144 first_over_k:0.001397 ev[k+1]-ev0 over k:0.000000  MATCH:[]
+
+=== theta=pi/k
+k=3: build failed: TypeError: float() argument must be a string or a real number, not 'mpc'
+k=4: build failed: TypeError: float() argument must be a string or a real number, not 'mpc'
+k=6: build failed: TypeError: float() argument must be a string or a real number, not 'mpc'
+
+=== theta=pi/(k+1)
+k=3 N=20 asym=0.0e+00 TN=(zero 8, gap 0.252313)  thr1e-12:(6, 6.866698655411094e+26) thr1e-07:(6, 6.866698655411094e+26) thr1e-05:(6, 6.866698655411094e+26) thr0.001:(6, 6.866698655411094e+26) thr0.01:(6, 6.866698655411094e+26) ev[2(k+1)]-ev0:797164306406107579202666496.000000 ev[k+1]-ev0:686669865541098238677876736.000000 second_level:5.797933 first_over_k:0.067356 ev[k+1]-ev0 over k:228889955180366091012538368.000000  MATCH:[]
+k=4 N=35 asym=0.0e+00 TN=(zero 10, gap 0.165412)  thr1e-12:(19, 8.323418840036608e+42) thr1e-07:(19, 8.323418840036608e+42) thr1e-05:(19, 8.323418840036608e+42) thr0.001:(19, 8.323418840036608e+42) thr0.01:(19, 8.323418840036608e+42) ev[2(k+1)]-ev0:4601072773731747336975771214522006911320064.000000 ev[k+1]-ev0:3722346066304862756967866719722320684908544.000000 second_level:5.618034 first_over_k:0.190983 ev[k+1]-ev0 over k:930586516576215689241966679930580171227136.000000  MATCH:[]
+k=6 N=84 asym=0.0e+00 TN=(zero 14, gap 0.086431)  thr1e-12:(51, 1.5897018169335998e+43) thr1e-07:(51, 1.5897018169335998e+43) thr1e-05:(51, 1.5897018169335998e+43) thr0.001:(51, 1.5897018169335998e+43) thr0.01:(51, 1.5897018169335998e+43) ev[2(k+1)]-ev0:11647545250414104604526161236087028022509568.000000 ev[k+1]-ev0:7865158519451842170948388319849603965911040.000000 second_level:2.111455 first_over_k:0.121947 ev[k+1]-ev0 over k:1310859753241973643577229749750755873521664.000000  MATCH:[]
+k=12 N=455 asym=0.0e+00 TN=(zero 26, gap 0.024561)  thr1e-12:(217, 8.477481162511754e+43) thr1e-07:(217, 8.477481162511754e+43) thr1e-05:(217, 8.477481162511754e+43) thr0.001:(217, 8.477481162511754e+43) thr0.01:(217, 8.477481162511754e+43) ev[2(k+1)]-ev0:62644058724693956481386337916249641767141376.000000 ev[k+1]-ev0:38737235550732864793538138466672524191072256.000000 second_level:0.116993 first_over_k:0.009194 ev[k+1]-ev0 over k:3228102962561071859804838324659331199401984.000000  MATCH:[]
+
+=== theta=2pi/(k+2) (q=e^{2pi i/(k+2)})
+k=3: build failed: TypeError: float() argument must be a string or a real number, not 'mpc'
+k=4: build failed: TypeError: float() argument must be a string or a real number, not 'mpc'
+k=6: build failed: TypeError: float() argument must be a string or a real number, not 'mpc'
+
+=== q fixed at level 16, basis at k
+k=3 N=20 asym=0.0e+00 TN=(zero 8, gap 0.252313)  thr1e-12:(2, 0.652704) thr1e-07:(2, 0.652704) thr1e-05:(2, 0.652704) thr0.001:(2, 0.652704) thr0.01:(2, 0.652704) ev[2(k+1)]-ev0:3.802237 ev[k+1]-ev0:1.004288 second_level:1.004288 first_over_k:0.217568 ev[k+1]-ev0 over k:0.334763  MATCH:[]
+k=4 N=35 asym=0.0e+00 TN=(zero 10, gap 0.165412)  thr1e-12:(2, 0.407143) thr1e-07:(2, 0.407143) thr1e-05:(2, 0.407143) thr0.001:(2, 0.407143) thr0.01:(2, 0.407143) ev[2(k+1)]-ev0:1.047735 ev[k+1]-ev0:0.773318 second_level:0.773318 first_over_k:0.101786 ev[k+1]-ev0 over k:0.193330  MATCH:[]
+k=6 N=84 asym=0.0e+00 TN=(zero 14, gap 0.086431)  thr1e-12:(3, 0.254104) thr1e-07:(3, 0.254104) thr1e-05:(3, 0.254104) thr0.001:(3, 0.254104) thr0.01:(3, 0.254104) ev[2(k+1)]-ev0:0.832083 ev[k+1]-ev0:0.513950 second_level:0.417497 first_over_k:0.042351 ev[k+1]-ev0 over k:0.085658  MATCH:[]
+k=12 N=455 asym=0.0e+00 TN=(zero 26, gap 0.024561)  thr1e-12:(5, 0.065808) thr1e-07:(5, 0.065808) thr1e-05:(5, 0.065808) thr0.001:(5, 0.065808) thr0.01:(5, 0.065808) ev[2(k+1)]-ev0:0.404211 ev[k+1]-ev0:0.200977 second_level:0.073218 first_over_k:0.005484 ev[k+1]-ev0 over k:0.016748  MATCH:[]
+
+=== no sqrt(d d') normalisation
+k=3 N=20 asym=0.0e+00 TN=(zero 8, gap 0.252313)  thr1e-12:(1, 0.803102) thr1e-07:(1, 0.803102) thr1e-05:(1, 0.803102) thr0.001:(1, 0.803102) thr0.01:(1, 0.803102) ev[2(k+1)]-ev0:4.854102 ev[k+1]-ev0:1.511306 second_level:1.145898 first_over_k:0.267701 ev[k+1]-ev0 over k:0.503769  MATCH:[]
+k=4 N=35 asym=0.0e+00 TN=(zero 10, gap 0.165412)  thr1e-12:(4, 1.0) thr1e-07:(4, 1.0) thr1e-05:(4, 1.0) thr0.001:(4, 1.0) thr0.01:(4, 1.0) ev[2(k+1)]-ev0:1.145427 ev[k+1]-ev0:1.000000 second_level:1.077703 first_over_k:0.250000 ev[k+1]-ev0 over k:0.250000  MATCH:[]
+k=6 N=84 asym=0.0e+00 TN=(zero 14, gap 0.086431)  thr1e-12:(4, 1.232675) thr1e-07:(4, 1.232675) thr1e-05:(4, 1.232675) thr0.001:(4, 1.232675) thr0.01:(4, 1.232675) ev[2(k+1)]-ev0:1.395323 ev[k+1]-ev0:1.240378 second_level:1.240378 first_over_k:0.205446 ev[k+1]-ev0 over k:0.206730  MATCH:[]
+k=12 N=455 asym=0.0e+00 TN=(zero 26, gap 0.024561)  thr1e-12:(4, 1.330373) thr1e-07:(4, 1.330373) thr1e-05:(4, 1.330373) thr0.001:(4, 1.330373) thr0.01:(4, 1.330373) ev[2(k+1)]-ev0:1.875352 ev[k+1]-ev0:1.526210 second_level:1.330385 first_over_k:0.110864 ev[k+1]-ev0 over k:0.127184  MATCH:[]
+
+=== weight d_a'
+k=3 N=20 asym=3.8e-01 TN=(zero 8, gap 0.252313)  thr1e-12:(2, 0.402781) thr1e-07:(2, 0.402781) thr1e-05:(2, 0.402781) thr0.001:(2, 0.402781) thr0.01:(2, 0.402781) ev[2(k+1)]-ev0:5.638849 ev[k+1]-ev0:0.763932 second_level:0.743117 first_over_k:0.127322 ev[k+1]-ev0 over k:0.254644  MATCH:[]
+k=4 N=35 asym=5.8e-01 TN=(zero 10, gap 0.165412)  thr1e-12:(8, 0.152071) thr1e-07:(8, 0.152071) thr1e-05:(8, 0.152071) thr0.001:(8, 0.152071) thr0.01:(8, 0.152071) ev[2(k+1)]-ev0:0.152071 ev[k+1]-ev0:0.091650 second_level:0.249359 first_over_k:0.015105 ev[k+1]-ev0 over k:0.022913  MATCH:[]
+k=6 N=84 asym=7.7e-01 TN=(zero 14, gap 0.086431)  thr1e-12:(15, 0.20822) thr1e-07:(15, 0.20822) thr1e-05:(15, 0.20822) thr0.001:(15, 0.20822) thr0.01:(15, 0.20822) ev[2(k+1)]-ev0:0.104347 ev[k+1]-ev0:0.096659 second_level:0.248274 first_over_k:0.017312 ev[k+1]-ev0 over k:0.016110  MATCH:[]
+
+=== weight d_a d_a'
+k=3 N=20 asym=0.0e+00 TN=(zero 8, gap 0.252313)  thr1e-12:(7, 7.266931) thr1e-07:(7, 7.266931) thr1e-05:(7, 7.266931) thr0.001:(7, 7.266931) thr0.01:(7, 7.266931) ev[2(k+1)]-ev0:7.266931 ev[k+1]-ev0:0.854102 second_level:6.412829 first_over_k:2.000000 ev[k+1]-ev0 over k:0.284701  MATCH:[]
+k=4 N=35 asym=0.0e+00 TN=(zero 10, gap 0.165412)  thr1e-12:(22, 6.324555) thr1e-07:(22, 6.324555) thr1e-05:(22, 6.324555) thr0.001:(22, 6.324555) thr0.01:(22, 6.324555) ev[2(k+1)]-ev0:1.162278 ev[k+1]-ev0:0.481248 second_level:6.074133 first_over_k:1.040569 ev[k+1]-ev0 over k:0.120312  MATCH:[]
+k=6 N=84 asym=0.0e+00 TN=(zero 14, gap 0.086431)  thr1e-12:(41, 4.288246) thr1e-07:(41, 4.288246) thr1e-05:(41, 4.288246) thr0.001:(41, 4.288246) thr0.01:(41, 4.288246) ev[2(k+1)]-ev0:1.720333 ev[k+1]-ev0:1.279181 second_level:0.447605 first_over_k:0.007601 ev[k+1]-ev0 over k:0.213197  MATCH:[]
+
+=== integer spins only (j=0..k)
+k=3 N=5 asym=0.0e+00 TN=(zero 8, gap 0.252313)  thr1e-12:(2, 0.381966) thr1e-07:(2, 0.381966) thr1e-05:(2, 0.381966) thr0.001:(2, 0.381966) thr0.01:(2, 0.381966) ev[2(k+1)]-ev0:None ev[k+1]-ev0:5.236068 second_level:5.236068 first_over_k:0.127322 ev[k+1]-ev0 over k:1.745356  MATCH:[]
+k=4 N=11 asym=0.0e+00 TN=(zero 10, gap 0.165412)  thr1e-12:(8, 1.0) thr1e-07:(8, 1.0) thr1e-05:(8, 1.0) thr0.001:(8, 1.0) thr0.01:(8, 1.0) ev[2(k+1)]-ev0:4.000000 ev[k+1]-ev0:0.000000 second_level:4.000000 first_over_k:0.250000 ev[k+1]-ev0 over k:0.000000  MATCH:[]
+k=6 N=24 asym=0.0e+00 TN=(zero 14, gap 0.086431)  thr1e-12:(12, 0.585786) thr1e-07:(12, 0.585786) thr1e-05:(12, 0.585786) thr0.001:(12, 0.585786) thr0.01:(12, 0.585786) ev[2(k+1)]-ev0:0.585786 ev[k+1]-ev0:0.000000 second_level:2.000000 first_over_k:0.097631 ev[k+1]-ev0 over k:0.000000  MATCH:[]
+
+=== H = 3I + sum F (sign flip)
+k=3 N=20 asym=0.0e+00 TN=(zero 8, gap 0.252313)  thr1e-12:(6, 0.381966) thr1e-07:(6, 0.381966) thr1e-05:(6, 0.381966) thr0.001:(6, 0.381966) thr0.01:(6, 0.381966) ev[2(k+1)]-ev0:0.381966 ev[k+1]-ev0:0.000000 second_level:0.763932 first_over_k:0.127322 ev[k+1]-ev0 over k:0.000000  MATCH:[]
+k=4 N=35 asym=0.0e+00 TN=(zero 10, gap 0.165412)  thr1e-12:(0, 0.0) thr1e-07:(0, 0.0) thr1e-05:(0, 0.0) thr0.001:(0, 0.0) thr0.01:(0, 0.0) ev[2(k+1)]-ev0:1.177262 ev[k+1]-ev0:0.177262 second_level:0.267949 first_over_k:0.022672 ev[k+1]-ev0 over k:0.044316  MATCH:[]
+k=6 N=84 asym=0.0e+00 TN=(zero 14, gap 0.086431)  thr1e-12:(0, 0.0) thr1e-07:(0, 0.0) thr1e-05:(0, 0.0) thr0.001:(0, 0.0) thr0.01:(0, 0.0) ev[2(k+1)]-ev0:0.677486 ev[k+1]-ev0:0.239541 second_level:0.152241 first_over_k:0.008531 ev[k+1]-ev0 over k:0.039924  MATCH:[]

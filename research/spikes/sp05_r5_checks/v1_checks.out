@@ -1,0 +1,32 @@
+k=3 mirrored=True Tr(P_leg)=-3.149500 #|E|<1e-14=0 #|E|<1e-8=0 min|E|=3.937e-02 minRe(E)=-2.4432 maxRe(E)=3.7316
+k=3 mirrored=False Tr(P_leg)=-3.149500 #|E|<1e-14=0 #|E|<1e-8=0 min|E|=3.240e-01 minRe(E)=-2.3034 maxRe(E)=2.9623
+TV projector trace k=3: 16.0
+k=4 mirrored=True Tr(P_leg)=4.618802 #|E|<1e-14=0 #|E|<1e-8=0 min|E|=5.418e-02 minRe(E)=-3.6163 maxRe(E)=6.1430
+k=4 mirrored=False Tr(P_leg)=4.618802 #|E|<1e-14=0 #|E|<1e-8=0 min|E|=5.499e-02 minRe(E)=-3.1960 maxRe(E)=5.8698
+k=5 mirrored=True Tr(P_leg)=-6.561847 #|E|<1e-14=0 #|E|<1e-8=0 min|E|=8.479e-03 minRe(E)=-6.4665 maxRe(E)=7.9795
+k=5 mirrored=False Tr(P_leg)=-6.561847 #|E|<1e-14=0 #|E|<1e-8=0 min|E|=4.168e-02 minRe(E)=-6.2165 maxRe(E)=7.6197
+k=6 mirrored=True Tr(P_leg)=8.921770 #|E|<1e-14=0 #|E|<1e-8=0 min|E|=3.376e-02 minRe(E)=-9.4256 maxRe(E)=11.8684
+k=6 mirrored=False Tr(P_leg)=8.921770 #|E|<1e-14=0 #|E|<1e-8=0 min|E|=1.260e-01 minRe(E)=-9.1559 maxRe(E)=11.5472
+k=7 mirrored=True Tr(P_leg)=-11.793934 #|E|<1e-14=0 #|E|<1e-8=0 min|E|=1.057e-02 minRe(E)=-14.3280 maxRe(E)=15.8766
+k=7 mirrored=False Tr(P_leg)=-11.793934 #|E|<1e-14=0 #|E|<1e-8=0 min|E|=8.911e-02 minRe(E)=-13.9359 maxRe(E)=15.7179
+k=8 mirrored=True Tr(P_leg)=15.155418 #|E|<1e-14=0 #|E|<1e-8=0 min|E|=5.410e-02 minRe(E)=-19.5217 maxRe(E)=21.8785
+k=8 mirrored=False Tr(P_leg)=15.155418 #|E|<1e-14=0 #|E|<1e-8=0 min|E|=2.443e-02 minRe(E)=-19.3387 maxRe(E)=21.5545
+k=9 mirrored=True Tr(P_leg)=-19.076258 #|E|<1e-14=0 #|E|<1e-8=0 min|E|=7.247e-03 minRe(E)=-26.5212 maxRe(E)=28.3793
+k=9 mirrored=False Tr(P_leg)=-19.076258 #|E|<1e-14=0 #|E|<1e-8=0 min|E|=1.901e-01 minRe(E)=-26.2593 maxRe(E)=28.2359
+k=10 mirrored=True Tr(P_leg)=23.547005 #|E|<1e-14=0 #|E|<1e-8=0 min|E|=1.180e-03 minRe(E)=-34.5375 maxRe(E)=36.4179
+k=10 mirrored=False Tr(P_leg)=23.547005 #|E|<1e-14=0 #|E|<1e-8=0 min|E|=8.033e-02 minRe(E)=-34.3900 maxRe(E)=36.2705
+k=11 mirrored=True Tr(P_leg)=-28.623607 #|E|<1e-14=0 #|E|<1e-8=0 min|E|=1.954e-02 minRe(E)=-43.6173 maxRe(E)=46.0346
+k=11 mirrored=False Tr(P_leg)=-28.623607 #|E|<1e-14=0 #|E|<1e-8=0 min|E|=1.353e-01 minRe(E)=-43.6528 maxRe(E)=45.9051
+k=12 mirrored=True Tr(P_leg)=34.303494 #|E|<1e-14=0 #|E|<1e-8=0 min|E|=1.049e-03 minRe(E)=-54.8678 maxRe(E)=56.1903
+k=12 mirrored=False Tr(P_leg)=34.303494 #|E|<1e-14=0 #|E|<1e-8=0 min|E|=1.332e-02 minRe(E)=-54.8207 maxRe(E)=56.4048
+['level_k', 'triangulation', 'basis_dim', 'gap_num', 'gap_phys_units']
+['3', 'minimal', '20', '0.81458980', '0.27153'] ratio to Table I: [0.66666683]
+['4', 'minimal', '35', '0.68231221', '0.17058'] ratio to Table I: [0.500005716]
+['5', 'minimal', '56', '0.58340157', '0.11668'] ratio to Table I: [0.39999893]
+['6', 'minimal', '84', '0.50652138', '0.08442'] ratio to Table I: [0.333332425]
+['7', 'minimal', '120', '0.44621081', '0.06374'] ratio to Table I: [0.285694564]
+['8', 'minimal', '165', '0.39820554', '0.04978'] ratio to Table I: [0.250021635]
+['9', 'minimal', '220', '0.35921044', '0.03991'] ratio to Table I: [0.222209577]
+['10', 'minimal', '286', '0.32688412', '0.03269'] ratio to Table I: [0.200009716]
+['11', 'minimal', '364', '0.30001021', '0.02727'] ratio to Table I: [0.181793819]
+['12', 'minimal', '455', '0.27684110', '0.02307'] ratio to Table I: [0.166666004]

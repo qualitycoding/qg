@@ -25,6 +25,13 @@
 | H_min | I − P_{T_min} on 𝓗_{T_min}. |
 | H_loc | Σ_v (I − P_v) on 𝓗_T. |
 | P_leg, H_leg | Legacy operator: (P_leg)_{αβ} = √(d_a d_b d_c d_{a'} d_{b'} d_{c'})/D · {a b c; a' b' c'} with upper-triangle symmetrisation as in legacy figure_4_breathing_mode.py; H_leg = I − P_leg. |
+| Θ | Theta graph: two trivalent vertices joined by three edges; the dual graph of T_min. Its admissible labellings (a,b,c) are the basis of 𝓗_{T_min}. (This run, A-127.) |
+| F_a, F_b, F_c | Technical note's single-edge "flip" operators on 𝓗_{T_min}: (F_a)_{(a,b,c),(a',b,c)} = √(d_a d_{a'}) {b c a; b c a'}, zero unless both triples are admissible; F_b, F_c likewise with the kept pair (a,c), (a,b) in that order (legacy `calc-for-k-16.py`, C-112). |
+| H_TN | Technical note's operator H_TN = 3I − F_a − F_b − F_c on 𝓗_{T_min}. Called "Edge-Flip Hamiltonian" in the note; this project never calls it a Hamiltonian constraint. |
+| Q_x | Q_x = (I − F_x)/2, x ∈ {a,b,c}. |
+| P_min | P_{T_min}, the TV cylinder projector on 𝓗_{T_min} (= P_T for T = T_min). |
+| z(k) | dim ker H_TN at level k, counted as the number of singular values of [I−F_a; I−F_b; I−F_c] below τ_ker = 1e-8, accepted only if the smallest singular value above τ_ker exceeds the largest below it by a factor ≥ 1e6 (D-110). |
+| gap_TN(k) | Smallest eigenvalue of H_TN greater than τ_deg (H_TN ≥ 0, M-012), with its multiplicity counted within 1e-9. |
 | gap(H) | Smallest eigenvalue of H strictly greater than λ_min(H) + τ_deg, with τ_deg = 1e-8. |
 | τ_num | Numerical tolerance for identities in binary64: 1e-10 absolute on matrix entries unless a test states otherwise. |
 
