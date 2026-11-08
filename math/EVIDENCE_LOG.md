@@ -15,3 +15,17 @@ Current evidence class of every M-###, copied from math/STATEMENTS.md "Current" 
 | M-009 | proved | S-001 (initial, from plan freeze) | Complete proof in math/proofs/M-009.md, passed adversarial review. |
 
 Conjecture X-001: numerically-supported on all 6 computed cases (S-011, results/explore_x001.json, math/EXPLORATION.md Outcome). **G-001 Q2 ruling: stated as a Conjecture** in the manuscript (human response, 2026-09-22), with the citation caveat that no prior published statement was found in the S-011 literature search (research/NOVELTY.md).
+
+## Run v1tn-20261108T210247Z (plan freeze 2026-11-09)
+
+| ID | Class | Since | Rationale |
+|---|---|---|---|
+| M-010 | numerically-supported | planning (SP-01, SP-02, R5) | Legacy script and two independent rebuilds agree (spectra ≤ 2e-14); entrywise check is T-203 at S-104. |
+| M-011 | numerically-supported (k = 1..20, error ≤ 2e-14) | planning | Written proof accepted (reviews M-011-r1 accept-with-fixes → fixed, M-011-r2 accept) but relies on M-008 orthogonality, which is `numerically-supported`; D-111 sets `proved` only if S-103 pins M-008 to `cited`. |
+| M-012 | proved | planning | Proof accepted (M-012-r1 accept-with-fixes → fixed, M-012-r2 accept). No external dependency. |
+| M-013 | numerically-supported | planning (SP-02; R5 to k = 20) | Observation; production T-201, T-202. |
+| M-014 | numerically-supported | planning (SP-03; R5) | Corrected after R5 (2(k+1) at k = 14 and 16). Production T-210. |
+| M-015 | numerically-supported | planning (SP-02; R5 intersection dims) | Wording: not all zero modes are TV states. Production T-211. |
+| M-016 | heuristic | planning | Remark only. |
+| M-017 | proved | planning | Proof accepted (M-017-r1, -r2 accept-with-fixes → fixed; M-017-r3 accept). |
+| M-018 | numerically-supported | planning (SP-03) | Observation; production T-212, T-226. |

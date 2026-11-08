@@ -1,0 +1,51 @@
+# Environment (1.4) and command/pin verification (1.3.6)
+
+Every pin below was checked to exist on 2026-11-08 (column "Existence check"); every literal command was run
+in the planning sandbox (Ubuntu 24.04.5 LTS, x86-64, 4 cores, 15 GB) unless marked "doc-verified".
+
+## Pins
+
+| Item | Pin | Existence check | Verified by |
+|---|---|---|---|
+| Python (production) | CPython 3.11.18 (`/usr/bin/python3.11` locally; CI: setup-python `3.11.18`) | `/usr/bin/python3.11 --version` → 3.11.18; actions/python-versions manifest lists 3.11.18 for linux x64 24.04 | `research/spikes/sp06_locked_env/env_check.out` |
+| Python packages | `requirements.full.lock` sha256 `c80431ba6dfd8a17d950f7c2b5e806508bfdc28f6ba410adf8488bcb16e0dfbb` (numpy 2.4.4, scipy 1.17.1 with scipy-openblas, mpmath 1.3.0, matplotlib 3.10.9, pytest 9.0.3, pip-audit as locked) | installed from PyPI by `make venv` | `sp06_locked_env/make_venv.log` (exit 0, 27 s) |
+| Lock fingerprint | `env_lock_sha256` = sha256 of `requirements.full.lock`; `env_matches_lock` = True in `.venv` | `tvtorus.provenance._env_lock_info()` | `sp06_locked_env/env_check.out` |
+| Threads | `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1` for every production run | recorded in provenance `hardware` | T-132 |
+| TeX | TeX Live 2023 (Debian `texlive-base 2023.20240207-1`), pdfTeX 1.40.25, latexmk 4.83, ChkTeX 1.7.8, pdffonts (poppler) 24.02.0 | `apt-get install` succeeded; versions printed | round-1 log |
+| Legacy code | `legacy.bundle` → `3d5890d0be619a4ccccbb0b7a00733a7fdd3cf28` | `git bundle list-heads legacy.bundle` | T-115, T-221 |
+| CI runner | `ubuntu-24.04` | protocol 3.9.2 list (verified 2026-11 by the protocol owner); re-check at S-115 with the first run's "Set up job" image line | doc-verified |
+| actions/checkout | `3d3c42e5aac5ba805825da76410c181273ba90b1` (tag v7.0.1) | `git ls-remote --tags https://github.com/actions/checkout` | round-4 shell log (this file) |
+| actions/setup-python | `6d4fd22b20465ccc0f7354476588e8df7c9ca0e0` (tag v7.1.0) | `git ls-remote --tags https://github.com/actions/setup-python` | as above |
+| actions/upload-artifact | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` (tag v7.0.2) | `git ls-remote --tags https://github.com/actions/upload-artifact` | as above |
+
+## Setup commands (implementer, S-000)
+
+```bash
+git checkout -b impl-v1tn-20261108T210247Z origin/gen-20261108T210247Z-v1-tn-gap-correction
+make venv                                   # CPython 3.11 venv + requirements.full.lock + editable tvtorus
+.venv/bin/python -c "from tvtorus.provenance import _env_lock_info as f; print(f())"   # must print (..., True)
+git clone -q legacy.bundle legacy && git -C legacy checkout -q 3d5890d   # 'make legacy' after S-101
+sudo apt-get install -y latexmk texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-science chktex poppler-utils   # if absent
+sha256sum -c tests/FROZEN_MANIFEST.sha256   # every line OK
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+```
+Verified in planning: `make venv` (exit 0), the `_env_lock_info` line (True), the clone and checkout, the
+apt line (as root; `sudo` is a no-op there), `sha256sum -c` (after the freeze commit).
+
+## Commands used by plan steps
+
+| Command | Verified |
+|---|---|
+| `.venv/bin/python -m pytest -q -m "not network and not release"` | spike (planning ran the same selection without `release`; marker added D-122) |
+| `.venv/bin/python -m pytest -q <file>::<test>` | spike (red phase) |
+| `.venv/bin/python -m tvtorus run --config configs/<name>.json --out results/<name>.json` | spike for existing tasks (earlier run); new tasks implemented at S-105/S-106 (first action: run with the committed config) |
+| `.venv/bin/python scripts/make_figures.py`, `scripts/make_values.py`, `scripts/make_values.py --stdout` | spike (T-160 ran make_figures; T-088 runs `--stdout`) |
+| `cd manuscript && latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=build main.tex` | spike (baseline suite T-080) |
+| `python tools/compare_results.py <committed_dir> <recomputed_dir> [--ignore-key K]` | existing tool (directories; floats within 1e-9); `--ignore-key` added in S-108 with test T-138; first action of S-108 runs it on an identical pair (must report no difference) |
+| `python tools/gap_counts.py --json`, `python tools/check_statements_dag.py`, `python tools/check_source_register.py` | spike (planning) |
+| `python tools/checkpoint.py <phase> <subphase> '<json>'` | spike (planning) |
+
+## Not used
+
+`scripts/zenodo_publish.py` (D-115) unless the human asks at G-002; `tools/freeze.sh` (planner only;
+Immutability Rule).

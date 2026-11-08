@@ -117,3 +117,22 @@ def test_T137_src_not_newer_than_results():
                              capture_output=True, text=True)
         assert out.returncode == 0, out.stderr
         assert out.stdout.strip() == "", (name, out.stdout)
+
+
+def test_T138_compare_results_ignore_key(tmp_path):
+    """T-138 (D-118): tools/compare_results.py accepts a repeatable --ignore-key; identical directories compare clean
+    (exit 0); a changed float beyond 1e-9 is reported (exit != 0); a key present on one side only is reported unless it
+    is ignored."""
+    import shutil
+    a, b = tmp_path / "a", tmp_path / "b"
+    shutil.copytree(RES, a); shutil.copytree(RES, b)
+    rec = json.loads((a / "minimal_k2_12.json").read_text())
+    run = lambda *x: subprocess.run(["python", "tools/compare_results.py", str(a), str(b), *x], cwd=ROOT, capture_output=True, text=True)
+    assert run().returncode == 0
+    rec2 = json.loads(json.dumps(rec)); rec2["payload"]["records"][0]["gap"] += 1e-6
+    (b / "minimal_k2_12.json").write_text(json.dumps(rec2))
+    assert run().returncode != 0
+    rec3 = json.loads(json.dumps(rec)); rec3["payload"]["records"][0]["ker_dim_from_H"] = rec3["payload"]["records"][0]["ker_dim"]
+    (b / "minimal_k2_12.json").write_text(json.dumps(rec3))
+    assert run().returncode != 0
+    assert run("--ignore-key", "ker_dim_from_H").returncode == 0

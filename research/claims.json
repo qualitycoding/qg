@@ -570,12 +570,12 @@
     "doi": "10.1515/9781400871605",
     "title": "Carter, Flath, Saito, The Classical and Quantum 6j-Symbols (CFS95)",
     "version": "1995",
-    "locator": "Ch. 2-3 (recoupling); in refs.bib",
+    "locator": "NOT opened in this run (earlier run: UNOBTAINABLE); listed for completeness, not counted",
     "accessed": "2026-11-08",
     "tier": 1
    }
   ],
-  "confidence": "corroborated",
+  "confidence": "single-source",
   "evidence_class": "cited",
   "contradicted_by": [],
   "informs": [
