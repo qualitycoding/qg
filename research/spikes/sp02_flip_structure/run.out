@@ -1,0 +1,13 @@
+1 4 inv 4.4e-16 proj 2.0e+00 comm 0.00 ker 1 2k+2 4 gap 6.0 mult 3 S3 0.0e+00 TVrank 4 ker⊂TV 2.2e-16 [F,P] 0.0e+00 vsLegacy None
+2 10 inv 8.9e-16 proj 2.0e+00 comm 1.41 ker 4 2k+2 6 gap 0.202067 mult 3 S3 0.0e+00 TVrank 9 ker⊂TV 2.5e-01 [F,P] 5.6e-16 vsLegacy None
+3 20 inv 4.4e-16 proj 2.0e+00 comm 1.27 ker 2 2k+2 8 gap 0.381966 mult 2 S3 8.9e-16 TVrank 16 ker⊂TV 4.5e-01 [F,P] 4.3e-01 vsLegacy 5.329070518200751e-15
+4 35 inv 2.7e-15 proj 2.0e+00 comm 1.22 ker 8 2k+2 10 gap 0.090687 mult 3 S3 2.2e-16 TVrank 25 ker⊂TV 6.0e-01 [F,P] 3.5e-01 vsLegacy 4.884981308350689e-15
+5 56 inv 1.1e-15 proj 2.0e+00 comm 1.20 ker 3 2k+2 12 gap 0.198062 mult 2 S3 8.9e-16 TVrank 36 ker⊂TV 6.8e-01 [F,P] 3.7e-01 vsLegacy None
+6 84 inv 2.0e-15 proj 2.0e+00 comm 1.31 ker 12 2k+2 14 gap 0.051184 mult 3 S3 0.0e+00 TVrank 49 ker⊂TV 7.6e-01 [F,P] 3.4e-01 vsLegacy 8.881784197001252e-15
+7 120 inv 2.0e-15 proj 2.0e+00 comm 1.18 ker 4 2k+2 16 gap 0.120615 mult 2 S3 2.2e-16 TVrank 64 ker⊂TV 7.9e-01 [F,P] 3.5e-01 vsLegacy None
+8 165 inv 1.4e-15 proj 2.0e+00 comm 1.18 ker 16 2k+2 18 gap 0.032808 mult 3 S3 4.4e-16 TVrank 81 ker⊂TV 8.3e-01 [F,P] 3.1e-01 vsLegacy None
+9 220 inv 2.7e-15 proj 2.0e+00 comm 1.17 ker 5 2k+2 20 gap 0.081014 mult 2 S3 8.9e-16 TVrank 100 ker⊂TV 8.6e-01 [F,P] 2.9e-01 vsLegacy None
+10 286 inv 4.7e-15 proj 2.0e+00 comm 1.22 ker 23 2k+2 22 gap 0.022803 mult 3 S3 8.9e-16 TVrank 121 ker⊂TV 8.8e-01 [F,P] 3.0e-01 vsLegacy None
+11 364 inv 5.8e-15 proj 2.0e+00 comm 1.17 ker 6 2k+2 24 gap 0.058116 mult 2 S3 8.9e-16 TVrank 144 ker⊂TV 8.9e-01 [F,P] 2.9e-01 vsLegacy None
+12 455 inv 2.9e-15 proj 2.0e+00 comm 1.16 ker 24 2k+2 26 gap 0.016762 mult 3 S3 8.9e-16 TVrank 169 ker⊂TV 9.1e-01 [F,P] 2.7e-01 vsLegacy 2.042810365310288e-14
+13 560 inv 7.8e-15 proj 2.0e+00 comm 1.16 ker 8 2k+2 28 gap 0.043705 mult 2 S3 8.9e-16 TVrank 196 ker⊂TV 9.2e-01 [F,P] 2.4e-01 vsLegacy None

@@ -1,0 +1,6 @@
+k= 3 N=20 (TN 20) zero<1e-7=2 zero<=1e-5=2 (TN 8) gap=0.381966 (TN 0.252313) gap[k+1]-[0]=7.639e-01 first-level multiplicity=2 min=-6.66e-16 max=6.0000
+k= 4 N=35 (TN 35) zero<1e-7=8 zero<=1e-5=8 (TN 10) gap=0.090687 (TN 0.165412) gap[k+1]-[0]=1.526e-15 first-level multiplicity=3 min=-1.51e-15 max=5.9093
+k= 6 N=84 (TN 84) zero<1e-7=12 zero<=1e-5=12 (TN 14) gap=0.051184 (TN 0.086431) gap[k+1]-[0]=2.123e-15 first-level multiplicity=3 min=-2.00e-15 max=5.9488
+k=12 N=455 (TN 455) zero<1e-7=24 zero<=1e-5=24 (TN 26) gap=0.016762 (TN 0.024561) gap[k+1]-[0]=1.356e-15 first-level multiplicity=3 min=-1.29e-15 max=5.9832
+k=16 N=969 (TN 969) zero<1e-7=34 zero<=1e-5=34 (TN 34) gap=0.010145 (TN 0.010145) gap[k+1]-[0]=2.080e-15 first-level multiplicity=3 min=-2.06e-15 max=5.9899
+OLS log gap = a + b log k: b=-1.9636 +- 0.2678, R2=0.94715; beta=-b=1.964; gamma=(1+beta)/2=1.482
