@@ -6,3 +6,5 @@ __pycache__/
 *.egg-info/
 manuscript/build/
 dist/
+logs/*_run.log
+logs/*_pid.txt

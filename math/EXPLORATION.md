@@ -19,3 +19,37 @@ By M-001/M-002 all gaps are integers; no power-law scaling can exist. Rejected.
 
 ## Exit
 X-001 is **converted into an implementer exploration step (S-011) followed by gate G-001**, with the Rule 8 result-pivot rule above. It can only ever be stated as a Conjecture/Observation (Rule 7), never as a theorem.
+
+## Outcome (S-011, 2026-09-22)
+
+`results/explore_x001.json` (git commit range covering the fixed `--resume` re-serialization) records all
+6 configured cases as `valid: true` (idempotence and commutator errors below `1e-9`, most below `1e-15`):
+
+| case (k, Lx, Ly) | N | ker_dim | gap |
+|---|---|---|---|
+| (1, 2, 2) | 32 | 4 | 2 (1.9999999999999996) |
+| (1, 3, 3) | 1024 | 4 | 2 (1.9999999999999951) |
+| (1, 3, 2) | 128 | 4 | 2 (1.9999999999999987) |
+| (2, 2, 2) | 528 | 9 | 1 (1.0000000000000044) |
+| (3, 2, 2) | 5600 | 16 | 1 (0.9999999999999887) |
+| (2, 3, 2) | 8256 | 9 | 1 (1.0000000000000027) |
+
+(One case, (2,3,2), needed the plan's sanctioned single `--resume` retry after an out-of-memory kill on
+the first attempt caused by unrelated concurrent load in this implementer session -- see DEVIATIONS.md
+S-011-D1. The retry, run alone, succeeded cleanly.)
+
+Every computed case is consistent with X-001's statement (gap = 2 for k = 1, gap = 1 for k in {2, 3}); no
+case contradicts it, so the switching rule's "drop" branch is not triggered.
+
+**Verdict (per Rule 7 and the switching rule):** X-001 is reported as a **numerically-supported
+Observation/Conjecture, restricted to these six computed cases** -- never as a Theorem. Per S-011 action 3
+(research/NOVELTY.md's literature-check section, queries 9-11), no prior published statement of this exact
+integer-gap dichotomy was found in the searches available this session; this is disclosed as a search
+limitation (the citation caveat below), not a claim of priority. Final wording (Conjecture vs. data-only
+table) is decided at **G-001 (Q2)**, per plan/GATES.md's explicit default (data-only table unless the human
+answers Q2 with "conjecture").
+
+Suggested manuscript sentence (subject to G-001 Q2): "On the six lattice/level cases we computed
+(Table X), the vertex-Hamiltonian gap takes the value 2 for k = 1 and 1 for k in {2, 3}; we did not find
+this stated in the literature in a search performed at S-011 (research/NOVELTY.md), and note it only as
+an observation on these cases, not a general theorem."

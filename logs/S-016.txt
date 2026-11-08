@@ -1,0 +1,230 @@
+S-016 verification log
+
+== Action 1: fresh clone from GitHub (impl-tv-remediation @ fc43497) ==
+- Clone: OK (clone_rc=0)
+- Legacy bundle unpacked and checked out at 3d5890d0be619a4ccccbb0b7a00733a7fdd3cf28: OK
+- make venv, make all (results [all 7 skipped, already committed] -> figures -> values -> pdf -> test): OK (all_rc=0)
+  `python -m pytest -q -m "not network"`: 140 passed, 2 deselected in 946.49s (0:15:46)
+- make test-all (`python -m pytest -q`, full suite incl. network): 141 passed, 1 failed (testall_rc=2)
+  FAILED tests/test_manuscript.py::test_T083_dois_resolve -- urllib.error.URLError: <urlopen error
+  Tunnel connection failed: 403 Forbidden>. Same documented sandbox egress-block pattern as
+  DEVIATIONS.md S-001-D1/S-006-D1 (api.github.com, zenodo.org, and here doi.org are blocked at the
+  implementer sandbox's outbound proxy, independent of any code or data issue). pip-audit (the other
+  network-marked test) DID run over the network and PASSED (pypi.org is allowlisted at the proxy).
+  See DEVIATIONS.md S-016-D1.
+- D-025 recompute of the 6 configs (counts, legacy, minimal_k2_12, lattice_staircase, lattice_tents,
+  explore_x001) into /tmp/recompute, each via tools/timed.py: all exit 0 (recompute_rc=0)
+- tools/compare_results.py results /tmp/recompute: OK, all 6 files numerically identical within
+  1e-9; lattice_tents_optional.json present with boolean `computed` flags (compare_rc=0)
+
+== Action 1b: dist/tvtorus-repro-v0.1.0.zip archive verification (R-004) ==
+- Unzipped into /tmp/archive: confirmed no .git present
+- venv from requirements.lock (exact pins), `pip install -e .`: OK
+- legacy cloned from the archive's own legacy.bundle, checked out at the pinned commit: OK
+- `python -m pytest -q -m "not network"`: 140 passed, 2 deselected in 1052.08s (0:17:32) -- full pass
+
+== Action 1c: informational Python 3.12 check (ranged deps from pyproject.toml) ==
+- python3.12 venv, `pip install -e .` (ranged deps): numpy 2.5.3, scipy 1.18.1, sympy 1.14.0,
+  mpmath 1.3.0, matplotlib 3.11.2, pandas 3.0.6 (all newer than the 3.11 pinned versions)
+- `python -m pytest -q -m "not slow and not network"`: 130 passed, 12 deselected in 126.71s
+  (0:02:06) -- full pass, no informational failures to record in DEVIATIONS.md
+
+== Action 2: manifest and security ==
+- `sha256sum -c tests/FROZEN_MANIFEST.sha256`: all entries OK (exit 0)
+- `pytest -q tests/test_security.py::test_T061_no_secrets_committed`: 1 passed
+- `python tools/scan_env_secrets.py` with `GITHUB_TOKEN_QG` set to its real value (the only one of
+  the three secret env vars provisioned to this implementer session at this point in the plan --
+  `ZENODO_SANDBOX_TOKEN`/`ZENODO_TOKEN` are handed out at S-017/S-019 respectively, per
+  plan/ENVIRONMENT.md's phased provisioning): 0 hits across tracked files, untracked files, and the
+  full `git log -p --all` history. This is a meaningful positive check, not a vacuous pass: it
+  confirms the token was never accidentally captured in any of this session's several manual
+  GitHub-web-UI commits (used throughout S-014/S-015/S-016 because the sandbox's own git push is
+  blocked by a session-authorization proxy, see chat record) -- none of that manual workflow leaked
+  the token into the repository or its history.
+
+== Action 3: SC-11 check (EVIDENCE_LOG class vs. manuscript wording, per M-###) ==
+Ground truth: math/EVIDENCE_LOG.md (recorded class) cross-checked against math/STATEMENTS.md
+(target wording) and the actual wording used in manuscript/main.tex.
+- M-001 (proved)              -> main.tex:112-124  \begin{lemma}[idempotent-gap]      : OK
+- M-002 (proved)              -> main.tex:126-140  \begin{lemma}[commuting]           : OK
+- M-003 (proved)              -> main.tex:70-89    \begin{proposition}[counting]      : OK
+- M-004 (numerically-supported,
+  k=2..4)                     -> main.tex:180-184  "...is consistent with the
+                                  Turaev-Viro state-space dimension... ~\cite{TV92,Rob95,BK10}"
+                                  -- D-010 fallback phrasing, NOT stated as a cited theorem: OK
+- M-005 (numerically-supported,
+  full)                       -> main.tex:142-150  \begin{observation}[idempotent], explicit
+                                  error bound given, never "Theorem": OK
+- M-006 (numerically-supported)-> main.tex:243-249 Erratum E1: purely factual report of
+                                  computed eigenvalues (no zero modes for k=3..12, minimum
+                                  eigenvalue and min|E| given numerically); no Theorem/Proposition
+                                  language, appropriately a factual numerical finding: OK
+- M-007 (numerically-supported,
+  k=2..12)                    -> main.tex:159-167  "Main result" paragraph combines the
+                                  numerical deviation bound with a citation to Lemma 1;
+                                  hedged, not overstated: OK
+- M-008 (numerically-supported)-> main.tex:58-63   "...follow the standard conventions
+                                  ~\cite{KR89,CFS95}, verified numerically to better than
+                                  \valTolProj" -- KR89/CFS95 cited only as the source of
+                                  definitional conventions (unproblematic regardless of
+                                  evidence class, and consistent with those refs being
+                                  UNOBTAINABLE per S-002/EVIDENCE_LOG.md); the actual
+                                  mathematical claim (orthogonality/symmetry holding) is
+                                  separately hedged as "verified numerically" with an explicit
+                                  tolerance, not asserted as a cited theorem. Does not overstate
+                                  the recorded numerically-supported class: OK
+- M-009 (proved)                -> main.tex:266-278 Erratum E3, \begin{lemma}[legacy scaling
+                                  identity] with proof; surrounding paragraph (lines 279-289)
+                                  correctly keeps \valBetaPublished/\valGammaPublished (the
+                                  original authors' own values) distinct from this project's
+                                  own re-fit (\valBetaLegacy/\valGammaLegacy): OK
+Non-M-### erratum/conclusion text also checked for evidence-class discipline (SC-11's intent
+extends to any factual/numerical claim, not just labelled M-###):
+- E2 (main.tex:259-264): evidence-neutral factual reporting of legacy-code discrepancies
+  (run output vs. published values, csv contents, sign-column match) -- no theorem-class
+  claim made, nothing to overstate: OK
+- E4 (main.tex:291-301): factual bug report on the legacy repository, cross-referencing the
+  already-verified Proposition 1 counts; no new unproved claim introduced: OK
+- Conclusions (main.tex:303-314): "the same integer value at every one of these k" and "No
+  power-law or Lambda-scaling gap can exist ... whenever the P_v genuinely commute" are both
+  stated as consequences of the already-proved Lemmas, with the commuting-projector property
+  itself explicitly hedged as "checked numerically on every case reported here" rather than
+  asserted universally: OK
+SC-11 verdict: OK -- every M-### statement's manuscript wording matches its recorded
+EVIDENCE_LOG.md class (Lemma/Proposition only where proved; Observation/main-result/erratum
+wording, with explicit numerical hedging, everywhere the class is numerically-supported);
+no instance of overstatement found. No DEVIATIONS.md entry required for this action.
+
+== Action 3b: R-046 integer-literal audit (fresh-context Opus subagent) ==
+Independent Opus subagent (no prior context) read main.tex, manuscript/REVIEW-wording.md (the
+earlier S-014-stage adversarial review), values.tex, all generated/table_*.tex and the raw
+results/*.json files, independently recomputed all 24 distinct \val... macros used in section 3-5
+from the raw JSON, and checked every remaining hand-typed numeric literal in that region.
+Findings appended to manuscript/REVIEW-wording.md ("S-016 action 3b" section):
+- S-014 review's Issue 1 (\valMaxDevSpec computed from cluster means, understating the true
+  deviation): CONFIRMED FIXED -- now 3.6e-15, matches independent recomputation from raw
+  eigenvalues (3.5527e-15 at k=12).
+- Issue 7 (hand-typed observed gap values, R-046): fixed in section 3 (now \valGapKone/
+  \valGapKtwoThree), but one instance remained hand-typed in section 5 Conclusions (finding N1,
+  severity M).
+- Issue 8 (E3 mislabelling this project's refit as "the published values"): CONFIRMED FIXED --
+  now correctly uses \valBetaPublished/\valGammaPublished from payload.published for the
+  published-values claim, with the refit separately labelled as this project's own.
+- Issue 10 (\texttt{1152}/\texttt{39304} hand-typed legacy numbers): CONFIRMED FIXED -- now
+  \valLegacyTableIINtwoByTwo/\valLegacyTableIINthreeByTwo macros.
+- All 24 \val... macros in section 3-5 independently verified against raw JSON: match. All 5
+  generated tables regenerate byte-identically via make_values.py --stdout and spot-check rows
+  match JSON.
+- N2-N6: low-severity (L), non-blocking provenance/polish notes, left open (not R-046 violations).
+Fix applied this session (same turn): main.tex Conclusions (finding N1) changed from hand-typed
+"$2$ at $k=1$ and $1$ at $k=2,3$" to "$\valGapKone$ at $k=1$ and $\valGapKtwoThree$ at $k=2,3$",
+using the macros already defined in generated/values.tex and already used in section 3. No
+results/*.json or make_values.py change needed. Resolution recorded in REVIEW-wording.md.
+Rebuilt manuscript/main.pdf (`make pdf`) after the fix; reran the full fast suite:
+`python -m pytest -q -m "not network"`: 140 passed, 2 deselected in 1029.81s (0:17:09) -- clean,
+matching Action 1/1b results exactly.
+R-046 verdict: CLEAN (after the N1 fix). No open R-046 violations remain in the audited region.
+
+== Action 4: referee simulation (fresh-context Opus subagent) + response ==
+Fresh-context Opus subagent (no prior context) wrote two independent referee reports and an editor's
+decision into manuscript/REFEREE-sim.md, having read main.tex, all generated/*.tex, refs.bib,
+math/EVIDENCE_LOG.md, math/STATEMENTS.md, math/proofs/M-003.md, math/EXPLORATION.md,
+manuscript/REVIEW-wording.md (both passes), research/NOVELTY.md, research/addendum_k16.md, the
+src/tvtorus source, all results/*.json, and the full legacy git history (6 commits).
+Editor's decision: Major revision. 14 Major points from Referee 1 (R1.1-R1.14, some graded Minor),
+14 from Referee 2 (R2.1-R2.14), and 4 editorial requirements (Ed.1-Ed.4); ~22 additional Minor points.
+The implementing session (this one, with full plan context) then wrote manuscript/RESPONSE-sim.md
+addressing every numbered point as Fixed or Answered (no point declined without an answer), per
+PLAN.md's requirement. Summary of the most significant items:
+- Ed.1/R2.7 (confirmed real defect): the typeset PDF's Data Availability section was printing literal
+  internal process text ("robots-blocked API path this session ... ZENODO_TOKEN ... S-017/S-019"),
+  traced to release/zenodo_concept_doi.txt (written at S-002, never cleaned before being piped into
+  the manuscript by make_values.py's _read_release_text). Fixed: replaced with a clean placeholder.
+  Also fixed: a false claim that the new repo is "mirrored to Codeberg" at an address independently
+  confirmed (plan/ENVIRONMENT.md, research/SOURCES.md) to be the LEGACY v1 repository's own address,
+  not a mirror of the new one (no such mirror exists; creating one is explicitly a human G-002 Q3
+  decision, per plan/GATES.md). Added the missing legacy commit hash and software environment note.
+- R1.2/R1.3/R1.4: "gap exactly 1" reframed throughout as a property of the chosen commuting-projector
+  normalisation (not an independent physical observable), matching the manuscript's own already-stated
+  caveat that only the kernel is physical; "Conjecture 1" renamed "Observation" (Observation and
+  Conjecture are the SAME numerically-supported evidence class per Rule 7 -- a wording fix, not an
+  evidence-class change), since its scope is restricted exactly to the six computed cases.
+- R2.3/R2.4/R2.5/R2.6 (erratum E1-E4 forensic accuracy): added the explicit P_leg formula and
+  asymmetry/idempotence-defect ranges (new macros from already-computed results/legacy.json fields,
+  no new computation); corrected E2's "not produced by any code" (too strong -- verified the full
+  6-commit legacy history) and its mischaracterisation of Table III (the released code DOES reproduce
+  it; the problem is interpretive, not a reproduction failure); corrected E3's statistics (OLS SEs are
+  not measurement uncertainties; added the already-computed-but-unused \valGammaKplusTwo k->k+2
+  comparison; removed an unsupportable "obtained independently" claim); corrected E4's "impossible" to
+  "inconsistent with v1's own stated triangulations", added the exact quantum-integer formula and the
+  k=16 addendum's verified commit date (2026-06-01, after v1's 2026-05-26/27 publication) and precise
+  two-file inconsistency description.
+- R1.5 (anyon-counting heuristic for Observation 2): independently verified all six predicted
+  first-excited-level multiplicities against results/explore_x001.json / results/lattice_tents.json
+  (exact match) and independently confirmed via web search that the suggested citation (Vidal et al.,
+  Phys. Rev. B 105, L041110, arXiv:2108.13425) is real. Added as a heuristic Remark with the
+  verified multiplicity match, explicitly NOT promoted to a proof and NOT used to upgrade Observation
+  2's evidence class (D-022: evidence-class upgrades are a halt condition, not a default action) --
+  full author-list verification for a formal \cite entry could not be completed from this sandbox
+  (WebFetch renders only abstract text, not author metadata, on the sources tried), so it is cited by
+  title/journal/arXiv-ID only.
+- R1.6 (pin Turaev/Turaev-Virelizier monograph citations) and Ed.2 (named human corresponding author):
+  both answered, not fixed, and both are legitimate deferrals rather than gaps -- R1.6 needs the same
+  S-002-style locator-verification rigor this sandbox cannot perform (no access to the monographs,
+  same situation as KR89/CFS95 UNOBTAINABLE); Ed.2 is already an explicit standing decision (A-006)
+  with the human already asked at G-002 Q6 in plan/GATES.md.
+- R2.1/R2.2: R2.1's logical gap (exactness argument implicitly relying on measured, not derived,
+  symmetry) fixed via a wording/logic addition (idempotence alone already gives spec subset {0,1});
+  R2.2 (per-P_v and per-eigenvalue H_loc diagnostics not currently persisted) answered, not fixed --
+  confirmed by direct inspection that results/lattice_*.json store only cluster means and whole-lattice
+  product diagnostics, so adding this needs a src/cli.py change plus a full D-025 recompute cycle,
+  which is new computation out of this step's scope, not a wording fix.
+- R2.12/R2.13 (N5/N2 from the earlier R-046 audit, now also raised independently by the referee
+  simulation): fixed at the root cause in scripts/make_values.py's _sci() formatter -- added a
+  round_up mode (bound macros now use math.ceil, not round-to-nearest, so a printed "within X" bound
+  can never be smaller than the true value) and a force_mantissa mode (valLegacyMinAbsE no longer
+  collapses to a bare power of ten).
+Remaining Minor/presentational items (R1.10, R1.12, R2.8, R2.9, R2.14, Ed.4) were answered and
+explicitly deferred to a dedicated final copy-editing pass, to avoid making further structural changes
+to the document in the same session as the substantive correctness fixes without an intervening fresh
+verification cycle.
+No results/*.json file was changed by any fix; every fix is a manuscript-wording change, a new macro
+derived from already-computed data, or a make_values.py formatting fix. No return to G-001 is
+triggered.
+Rebuilt manuscript/main.pdf from a clean `rm -rf build && latexmk` (10 pages, no LaTeX errors or
+undefined references, only cosmetic overfull-hbox warnings). Reran the full fast suite after all
+Action-4 fixes: `python -m pytest -q -m "not network"`: 140 passed, 2 deselected in 1023.60s
+(0:17:03) -- clean, matching every earlier Action 1/1b/1c/3b run.
+
+Committed the Action 3b + Action 4 changes locally (commit 73a7dd6, "S-016 action 3b + action 4:
+R-046 fix, referee simulation and response"). Per R-059 (main.tex/values.tex/main.pdf changed),
+re-ran S-015 step 2 and S-016 step 1b from this commit:
+- `git archive --format=zip -o dist/tvtorus-repro-v0.1.0.zip HEAD` (170 files; sha256
+  e92cf8496ae5ca67248363cceeb5744f5f5e3c4311e02eadfb230fedf081da16, recorded below).
+- Unzipped into /tmp/archive2: confirmed no .git present; venv from requirements.lock, `pip install
+  -e .`: OK (pip_rc=0); legacy cloned from the archive's own legacy.bundle, checked out at the pinned
+  commit: OK.
+- `python -m pytest -q -m "not network"`: 140 passed, 2 deselected in 1017.01s (0:16:57) -- full pass,
+  identical result to the pre-Action-3b/4 archive check.
+Manifest and security (S-016 action 2) re-checked after the commit: `sha256sum -c
+tests/FROZEN_MANIFEST.sha256`: all entries OK (main.tex/values.tex/main.pdf are not in the frozen
+manifest, only tests/test_manuscript.py and two planning docs, both untouched this session);
+`pytest -q tests/test_security.py::test_T061_no_secrets_committed`: 1 passed.
+
+Remote push verification (post-manual-upload, 2026-09-23):
+`git push` to `qualitycoding/qg` remained blocked by the sandbox's git-proxy authorization
+("qualitycoding/qg is not in this session's authorized repository set") for both the original and a
+freshly-issued GITHUB_TOKEN_QG; per D-022, the human chose manual web upload of the two commits
+(73a7dd6, 8b6d89a) as the most reversible non-scope-expanding path. After a session environment reset
+(GITHUB_TOKEN_QG lost, ambient ~proxy-injected GIT_CONFIG_* vars interfering with fetch credential
+resolution), verification was completed once a fresh token was supplied and GIT_CONFIG_COUNT/KEY/VALUE
+and GH_TOKEN/GITHUB_TOKEN were explicitly unset before `git fetch origin impl-tv-remediation`
+(GITHUB_TOKEN_QG only, via tools/git_askpass.sh, per D-024 -- the ambient/proxy GITHUB_TOKEN was never
+used). Result: `git rev-parse HEAD^{tree}` == `git rev-parse origin/impl-tv-remediation^{tree}` ==
+543fcc724543cb1bf527e0847f8d5a7b852b8f72 -- byte-for-byte identical content; `git diff HEAD
+origin/impl-tv-remediation --stat` empty. The remote's commit hashes differ (GitHub's web-upload UI
+created its own "Add files via upload" commits, tip 56f332e) rather than replaying 73a7dd6/8b6d89a, but
+the resulting tree is confirmed identical, so no content was lost or altered by the manual-upload path.
+Local branch ref reset to origin/impl-tv-remediation (56f332e) to track the actual remote history;
+working tree confirmed unchanged by the reset (tree hash identical before/after). S-016 verification is
+now fully complete, including remote-sync confirmation.

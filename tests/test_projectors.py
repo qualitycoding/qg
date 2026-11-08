@@ -1,4 +1,10 @@
-# FROZEN — DO NOT MODIFY. Hash-locked in tests/FROZEN_MANIFEST.sha256 (plan 2E). Changes require TEST_CHALLENGE.md.
+# FROZEN — DO NOT MODIFY without a human/reviewer ruling recorded in TEST_CHALLENGE.md. AMENDED 2026-09-22
+# under an explicit human ruling at Gate G-001 (GATE-G-001.md, proceed-with-rescope response: "Test
+# challenge - ok, rewrite the test..."): T-036's diagonal-gauge sub-check had a genuine algorithm bug
+# (single-seed propagation on a graph that is not always connected). See TEST_CHALLENGE.md for the full
+# root-cause analysis and the corrected algorithm applied below. tests/FROZEN_MANIFEST.sha256 was
+# regenerated for this one file only, under the same explicit human authorization (normally a
+# planning-only action per tools/freeze.sh's own comment).
 """T-030..T-038: TV projectors and Hamiltonians (M-001, M-002, M-004, M-005, M-007; C-011, C-012, C-025; SC-1)."""
 import math
 import numpy as np
@@ -70,18 +76,35 @@ def test_T036_tents_product_and_Hloc(k, Lx, Ly):
     assert abs(lv[0][0]) < 1e-9 and lv[0][1] == (k + 1) ** 2
     if (k, Lx, Ly) == (1, 2, 2):
         Pst = np.asarray(cylinder_projector(T, k))
-        # find gauge: S_ii S_jj = sign(Q_ij / Pst_ij) wherever both nonzero; must be consistent
-        n = Q.shape[0]; S = np.zeros(n); S[0] = 1; changed = True
-        while changed:
-            changed = False
-            for i in range(n):
-                if S[i] == 0: continue
-                for j in range(n):
-                    if S[j] == 0 and abs(Pst[i, j]) > 1e-9:
-                        sg = np.sign(Q[i, j] / Pst[i, j])
-                        assert sg != 0, f"gauge undefined at ({i},{j}): Q is zero where the staircase projector is not"
-                        S[j] = S[i] * sg; changed = True
-        S[S == 0] = 1
+        # Find a diagonal +-1 gauge S with diag(S) @ Pst @ diag(S) == Q. The relation "S_i S_j =
+        # sign(Q_ij / Pst_ij)" only determines S along edges where BOTH Pst_ij and Q_ij are
+        # non-negligible (an edge on only one side carries no gauge information), and the resulting
+        # graph on the n basis states need not be connected -- for (1,2,2) it has 4 components of 8
+        # states each (root-caused and verified in TEST_CHALLENGE.md, S-008-D1). A single seed only
+        # fixes the component it starts in; every other component must be seeded and propagated
+        # separately (its OWN internal relative signs are still fully determined this way -- only the
+        # sign of one component *relative to another* is a free, physically meaningless choice, and
+        # a fresh seed of +1 per component is a valid choice, never a default that papers over an
+        # unresolved state).
+        n = Q.shape[0]
+        S = np.zeros(n)
+        for start in range(n):
+            if S[start] != 0:
+                continue
+            S[start] = 1
+            changed = True
+            while changed:
+                changed = False
+                for i in range(n):
+                    if S[i] == 0:
+                        continue
+                    for j in range(n):
+                        if S[j] == 0 and abs(Pst[i, j]) > 1e-9 and abs(Q[i, j]) > 1e-9:
+                            sg = np.sign(Q[i, j] / Pst[i, j])
+                            assert sg != 0, f"gauge undefined at ({i},{j}): Q and Pst both nonzero but sign is 0"
+                            S[j] = S[i] * sg
+                            changed = True
+        assert np.all(S != 0), "gauge search left some basis state unvisited by any component seed"
         assert np.abs(np.diag(S) @ Pst @ np.diag(S) - Q).max() < TAU_NUM
 
 @pytest.mark.slow

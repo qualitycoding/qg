@@ -1,54 +1,80 @@
-# qg: corrected Turaev-Viro spectral-gap computation (`tvtorus`)
+# tvtorus — corrected Turaev–Viro spectral-gap computation
 
-This repository corrects the Zenodo record
-[10.5281/zenodo.20395773](https://doi.org/10.5281/zenodo.20395773), "Spectral gap of the Hamiltonian constraint
-in 2+1D quantum gravity with positive cosmological constant". The original code was at
-`codeberg.org/ghsc-research/hamil-3-qg-pos-cosmo`, commit `3d5890d`.
+This repository is a correction to Zenodo record [`10.5281/zenodo.20395773`](https://doi.org/10.5281/zenodo.20395773),
+"Spectral gap of the Hamiltonian constraint in 2+1D quantum gravity with positive cosmological
+constant" (legacy code: `codeberg.org/ghsc-research/hamil-3-qg-pos-cosmo` @ `3d5890d`).
 
-**The original headline, a gap growing as the cosmological constant to the power 0.895, is withdrawn.** The
-original code does not build a projector: its operator has no zero modes and has a negative eigenvalue at
-every computed `k = 3,...,12`. The corrected work builds the Turaev-Viro projector Hamiltonian on triangulated
-tori and finds, numerically, that its spectrum is exactly `{0, 1}` at every computed `k` (gap exactly 1), with
-ground-space dimension `(k+1)^2`.
+## Correction notice
 
-## Where the work is
+The v1 headline claim — a spectral gap growing as a fractional power of the cosmological constant
+(gap ∝ Λ^0.895) — is **withdrawn**. The v1 code does not build a projector: the operator it
+diagonalises has no zero modes and a negative eigenvalue at every computed `k = 3,…,12`. This
+repository instead builds the actual Turaev–Viro projector Hamiltonian on triangulated tori and
+shows numerically that its spectrum is exactly `{0, 1}` (gap exactly `1`, not merely close to it)
+at every computed `k`, with ground-space dimension `(k+1)²`. Full details, the root-cause erratum,
+and every caveat on scope are in `manuscript/main.pdf` (built from `manuscript/main.tex`). This is
+a correction to a physics claim, not a rebuttal of the legacy code as engineering: the erratum
+section explains precisely what the v1 operator actually computes.
 
-This default branch (`gen-20260921T161309Z-tv-spectral-gap-remediation`) holds the **plan** and only
-stubs of the code: every function in `src/tvtorus/` raises `NotImplemented`. It is the starting point that the
-implementing agent worked from.
+## What's here
 
-| Branch | Contents |
-|---|---|
-| `impl-tv-remediation` | The implementation: the working `tvtorus` package, committed results for seven configurations, figures, the manuscript sources and built PDF, the legacy-reproduction bundle, and a full README with reproduction steps |
-| `prl-review` | `impl-tv-remediation` plus `review/`: a referee-style report and the check scripts behind it. It is an AI-generated review, not peer review. Its conclusion is that the physics of the correction is right but that it is not suitable as a Letter |
+- `src/tvtorus/` — the verified package (quantum-group data, lattice/torus geometry, cylinder and
+  vertex projectors, spectrum utilities, the legacy-reproduction module, and a provenance-tracked
+  CLI).
+- `tests/` — the frozen test suite (`tests/FROZEN_MANIFEST.sha256` hash-locks it; verify with
+  `sha256sum -c tests/FROZEN_MANIFEST.sha256`).
+- `configs/`, `results/` — the exact configuration and output (with provenance: git commit, package
+  versions, timestamps) for every computation cited in the manuscript.
+- `figures/`, `scripts/make_figures.py`, `scripts/make_values.py` — figures and every numeric value
+  quoted in the manuscript, generated programmatically from `results/*.json` (never hand-typed).
+- `manuscript/` — the correction note's LaTeX sources and the built PDF (`manuscript/main.pdf`).
+- `math/` — the written proofs behind every `proved`/`cited` statement in the manuscript, and the
+  evidence-class log (`math/EVIDENCE_LOG.md`) recording exactly what class (proved / cited /
+  numerically-supported / heuristic) each mathematical statement carries.
+- `legacy.bundle` — a complete `git bundle` snapshot of the original (withdrawn) v1 repository at
+  the pinned commit used throughout this note, so the erratum's claims about v1's behaviour can be
+  independently verified without depending on the legacy host staying up.
+- `review/` — an AI-generated, PRL-style referee report (`review/PRL_REVIEW.md`) with the independent check
+  scripts and outputs behind it (`review/checks/`). It is not peer review. Its conclusion is that the physics of
+  the correction is right but that the note is not suitable as a Letter.
+- `plan/`, `research/`, `premortem/`, `DEVIATIONS.md`, `.checkpoints/` — the process record: the
+  step-by-step plan this correction was built under, its decisions, literature research, risk
+  register, and every deviation from plan with its rationale. Kept for transparency and
+  reproducibility auditing, not required reading to use the code.
 
-Start with the README on `impl-tv-remediation`.
+## Reproduction
 
-## Status
-
-- The plan has 19 steps, 58 frozen tests and 3 human gates. Work reached step S-017 and the
-  headline-results gate (G-001). One frozen test (T-036) was found to be wrong, and was rewritten under an explicit
-  human ruling at that gate.
-- The release step (S-018) is **not done**: nothing has been published, and the changelog marks version 0.1.0 as
-  unreleased pending approval at gate G-002.
-
-## Reproduce (from `impl-tv-remediation`)
-
-Validated on Linux x86-64 with Python 3.11 and the pinned wheels in `requirements.lock`:
+Validated platform: **Linux x86_64, Python 3.11**, using the OpenBLAS-linked wheels pinned in
+`requirements.lock` / `requirements.full.lock` (exact reproduction pins; `pyproject.toml`'s own
+dependency ranges are for general use on newer Python, tried informationally in verification but
+not used to produce the published numbers).
 
 ```bash
-git clone https://github.com/qualitycoding/qg.git && cd qg
-git checkout impl-tv-remediation
-make venv && source .venv/bin/activate
-make all       # results (already committed) -> figures -> values -> manuscript PDF -> tests
+git clone https://github.com/qualitycoding/qg.git
+cd qg
+make venv   # creates .venv/ in the repo and installs the exact pinned dependencies
+source .venv/bin/activate
+make all    # results (skips configs already computed) -> figures -> values -> PDF -> tests
 ```
 
-## What is on this branch
+`make all` runs, in order: `results` (re-runs any `configs/*.json` whose `results/*.json` is
+missing — all seven are already committed, so a fresh clone's `results` step is a no-op
+verification, not a recomputation), `figures`, `values`, `pdf` (builds
+`manuscript/build/main.pdf` from the LaTeX sources), and `test` (the full non-network test suite,
+including the frozen suite, the figure/manuscript checks, and the slow production-scale tests).
 
-`plan/` (steps, decisions, gates), `math/` (notation, statements, proofs, exploration), `research/`,
-`premortem/`, `tests/` (frozen suite with `tests/FROZEN_MANIFEST.sha256`), `configs/`, `figures/SPEC.md`,
-`manuscript/` outline and checklist, and `HANDOFF.md`.
+Individual targets: `make results`, `make figures`, `make values`, `make pdf`, `make test` (fast +
+slow + figures + manuscript, no network), `make test-all` (adds the two tests that need internet:
+DOI resolution and `pip-audit`).
+
+`.venv/` is the only thing `make venv` creates outside version control; nothing else needs a
+network connection once the pinned wheels are installed (all computation and the LaTeX build are
+fully offline).
 
 ## Licences
 
-Code: MIT (`LICENSE`). Manuscript text and figures: CC BY 4.0 (`LICENSE-text` on the implementation branch).
+Code is MIT (`LICENSE`). The manuscript text and figures are CC BY 4.0 (`LICENSE-text`).
+
+## Citing this work
+
+See `CITATION.cff`.

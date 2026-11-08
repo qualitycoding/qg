@@ -1,0 +1,19 @@
+{
+ "figure": "F-002",
+ "sources": [
+  {
+   "path": "results/minimal_k2_12.json",
+   "sha256": "01bf9369c3ed898461a4278cb2362c9af692e2b9dc13a8828b1e656439206d3c"
+  },
+  {
+   "path": "results/lattice_staircase.json",
+   "sha256": "5cb6d23a4408ec05d7455041a06a5211b5fabba9a2a8c1c2537a961bdc3f4fe3"
+  },
+  {
+   "path": "results/lattice_tents.json",
+   "sha256": "c594dd4cb3f245dd69b424aa91c9cc01dbb4a52a9becf2865a3c6b9f63bfb87d"
+  }
+ ],
+ "script": "scripts/make_figures.py",
+ "git_commit": "88bb74df72e4000b63e19a35281de2c4f77d4d0f"
+}

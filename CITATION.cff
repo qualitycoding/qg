@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, or cite the correction note it accompanies, please cite both as below."
+title: "tvtorus: verified Turaev-Viro SU(2)_k projector Hamiltonians on triangulated tori (correction of Zenodo 10.5281/zenodo.20395773)"
+version: 0.1.0
+date-released: "2026-09-22"
+type: software
+authors:
+  - name: "G. H. S. C. Research"
+license: MIT
+repository-code: "https://github.com/qualitycoding/qg"
+url: "https://github.com/qualitycoding/qg"
+abstract: >-
+  Verified Python implementation of Turaev-Viro projectors and Hamiltonian spectra on triangulated
+  tori, produced to correct the withdrawn headline claim of Zenodo record
+  10.5281/zenodo.20395773. The corrected minimal-torus Hamiltonian has spectrum exactly {0, 1}
+  (gap exactly 1) at each computed k = 2,...,12, with ground-space dimension (k+1)^2. Includes the
+  frozen test suite, all production configurations and results with provenance, figure/value
+  generation scripts, the written mathematical proofs, and the correction manuscript sources.
+preferred-citation:
+  type: article
+  title: >-
+    Correction to `Spectral gap of the Hamiltonian constraint in 2+1D quantum gravity with
+    positive cosmological constant': Turaev-Viro projector Hamiltonians on the torus have integer
+    spectra
+  authors:
+    - name: "G. H. S. C. Research"
+  date-released: "2026-09-22"
+  # DOI is reserved and added here once the corrected Zenodo version is published (S-019).

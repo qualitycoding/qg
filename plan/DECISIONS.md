@@ -88,6 +88,64 @@ If CK-14 (> 20 pages) fails: move material to `manuscript/supplement.tex` in the
 - API returns an unexpected shape (scipy/numpy): the reproduction environment uses the exact pins of requirements.lock (runtime deps in pyproject are ranged, R-006); treat as a bug in our code.
 
 ## D-020 Zenodo and external actions (G-002)
+
+**Revision (2026-09-23, human decision "Option 1"):** the agent-driven API flow below is **superseded**
+for the actual Zenodo/GitHub publish actions. Rationale: (1) this implementer's sandbox cannot reach
+`zenodo.org`/`sandbox.zenodo.org` or `api.github.com` over the network at all — an organization egress
+policy block, confirmed directly (DEVIATIONS.md S-001-D1, S-017-D1), not a token problem — so the
+scripted flow literally cannot run from here regardless of tokens supplied; (2) the human account owner
+already publishes to Zenodo directly (it is where the v1 record came from) and will execute the actual
+publish themselves via the Zenodo/GitHub web UIs, which needs no rehearsal. **S-017 (sandbox dry run)
+is therefore marked not applicable** (DEVIATIONS.md S-017-D1, resolved) — its rehearsal existed only to
+de-risk the API script below, which is no longer what executes the real publish.
+
+The new S-019 division of labour: the implementer *prepares* every artifact and piece of text a human
+needs to publish by hand, and *verifies* the result afterward; the human performs every actual Zenodo
+and GitHub write.
+1. **Human, via the Zenodo web UI:** open record `10.5281/zenodo.20395773`, start "New version". This
+   creates a draft that inherits v1's files. On the draft's edit-metadata screen, click "Reserve DOI"
+   (this is the web-UI equivalent of the API's `prereserve_doi`; it reserves the DOI without publishing)
+   and report the reserved DOI back in-session.
+2. **Implementer:** insert that DOI into `CITATION.cff`, `README.md` and the manuscript (macro
+   `\valZenodoDOI` via `scripts/make_values.py`); `make pdf`; run
+   `pytest -q -m "not slow and not figures and not network"`; commit `S-019: insert DOI`; rebuild
+   `dist/tvtorus-repro-v0.1.0.zip`; run the same checks D-020 always required (`CITATION.cff` contains
+   the DOI string, `release/zenodo_doi.txt` present in the zip, `make_values.py --stdout` matches
+   `manuscript/generated/values.tex`); diff against the G-002-approved commit (only `CITATION.cff`,
+   `README.md`, `manuscript/generated/values.tex`, `manuscript/main.pdf` may differ, and only by the DOI
+   string) — same acceptance criteria as the old S-019 step 3, just checked before handing files over
+   rather than before an API call. Hands the human `main.pdf` and the rebuilt zip (`SendUserFile`, or the
+   manual-upload package pattern if a connected folder isn't in play), plus the exact metadata text: CK-17
+   fields from `release/zenodo_metadata.json` (title, creators, description including the CK-19 AI-use
+   statement, license — confirm the real v1 license, the file's placeholder is not real — and
+   `related_identifiers`), and, if a GitHub release is approved, the proposed release notes and
+   `v0.1.0` tag name.
+3. **Human, via the GitHub web UI (only if G-002 approved it):** create release `v0.1.0` on the DOI
+   commit, as a draft first if a Zenodo/GitHub sequencing check is wanted, upload the zip, paste the
+   prepared release notes (with the AI-use statement, CK-19), publish.
+4. **Human, via the Zenodo web UI:** on the reserved-DOI draft, **delete every file inherited from
+   v1** (critical — v1's `paper.pdf` must never be re-published under the v2 DOI, same precaution the
+   API flow always required) before uploading anything; upload `main.pdf` and the zip; paste in the
+   metadata text from step 2, including `isSupplementedBy` pointing at the actual GitHub release URL
+   once it exists (omit that relation if GitHub was not approved); publish. Report the published DOI
+   and record URL back in-session.
+5. **Implementer:** confirm the published DOI equals the one reserved and inserted in step 2 (if not,
+   something went wrong — do not treat the record as final without asking the human to check by hand);
+   record DOI, concept DOI and the human-reported file list in `release/zenodo_record.txt`; if G-002 Q4
+   approved editing v1's (and the k=16 addendum's) description, prepare that withdrawal text for the
+   human to paste via the Zenodo UI's edit screen (same `edit`/`publish` action pair, done by hand) rather
+   than calling the API.
+
+`scripts/zenodo_publish.py` (written in S-017) is kept in the repo as an optional tool the human can run
+themselves from a machine with real Zenodo network access and their own `ZENODO_SANDBOX_TOKEN`/
+`ZENODO_TOKEN`, but is no longer a required part of S-019's critical path, and nothing in this project
+depends on it having been exercised.
+
+---
+
+**Original decision (2026-09-2x planning), preserved for reference — describes the API-driven flow the
+revision above supersedes:**
+
 Before G-002: dry run on sandbox.zenodo.org with `ZENODO_SANDBOX_TOKEN` (create a deposition, upload files, set metadata, and publish on the sandbox to validate the whole flow; sandbox DOIs use the 10.5072 test prefix and are not real records). After G-002 `proceed`: `POST https://zenodo.org/api/deposit/depositions/<latest_version_id>/actions/newversion`, follow `links.latest_draft`, replace files, set metadata (CK-17), publish. The latest version id is read from `GET https://zenodo.org/api/records/20395773` (`links.latest` / versions). Before G-002, an authenticated read-only `GET https://zenodo.org/api/deposit/depositions/<latest_id>` confirms the token owner can edit the record (ownership check; result in the G-002 bundle). In the new-version draft, delete every inherited file (`DELETE .../files/<file_id>`) before uploading the v2 files, so v1's paper.pdf is never re-published as v2. Sandbox dry run (S-017) must exercise the same path: publish a dummy v1 on sandbox, then newversion → delete inherited files → upload → publish. Order in S-019: reserve the Zenodo DOI in the draft → insert it and commit → GitHub release on that commit (if approved) → upload and publish on Zenodo (so `isSupplementedBy` points to an existing release; if GitHub is not approved, omit that relation). Before S-019 the human confirms (G-002 Q5) that the GitHub→Zenodo integration webhook is OFF for qualitycoding/qg (to avoid a second concept DOI). After publishing v2 (if approved, G-002 Q4): edit the metadata description of v1 (and of the k=16 addendum record, if found) to begin with "CORRECTED/WITHDRAWN CLAIMS — see version 2: <DOI>" via the `edit`/`publish` actions on the published deposition. After G-002: the new-version draft is created with `"prereserve_doi": true` in its metadata; the reserved DOI (`metadata.prereserve_doi.doi`) is written into CITATION.cff, README.md and the manuscript, files are rebuilt, uploaded to the draft, then published (S-019). GitHub release tag `v0.1.0` is created by S-019 if approved; the Codeberg mirror and any arXiv submission are human actions listed in the G-002 bundle.
 
 ## D-021 k=16 addendum (A-003)
