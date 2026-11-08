@@ -60,7 +60,7 @@ earlier run's gates (`history/run-tvrem-20260921T161309Z/GATE-G-001.md`); this r
 `math/NOTATION.md`, `figures/SPEC.md`, `manuscript/OUTLINE.md`, `manuscript/CHECKLIST.md` and
 `pyproject.toml`. This run changes them only by appending (rows M-010..M-018 and the regenerated topological
 order line; NOTATION rows; SPEC F-003/F-004; OUTLINE and CHECKLIST sections headed "run v1tn-…"; one pytest
-marker). `git diff cd9d7af -- <file>` shows no removed line except STATEMENTS' topological-order line. Every
+marker; `version` 0.1.0 → 0.2.0 in `pyproject.toml`, with `tvtorus.__version__` to match). `git diff cd9d7af -- <file>` shows no removed line except STATEMENTS' topological-order line. Every
 earlier test file and fixture is unchanged. The manifest is regenerated with `tools/freeze.sh` at the end of
 Phase 2 (planner only).
 
