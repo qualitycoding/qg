@@ -24,8 +24,9 @@ irreversible action. The commit applying a response also updates `GATE-<id>.md` 
 7. Any `DEVIATIONS.md` entries and test challenges since S-000.
 
 **Questions:**
-- Q1. Do you accept the Edge-Flip findings (z(k) list; 2(k+1) only at k = 14, 16; not all zero modes are TV
-  states; the note's Table 1 rows k < 16 not reproduced) as the basis for erratum paragraphs E5–E6?
+- Q1. Do you accept the Edge-Flip findings (z(k) list; 2(k+1) only at k = 14, 16; F_c commutes with P_min only
+  in the D_c sign convention, F_a and F_b as built; in either convention not all zero modes are TV states; the
+  note's Table 1 rows k < 16 not reproduced) as the basis for erratum paragraphs E5–E6?
 - Q2. Do you accept the regenerated earlier results (unchanged within D-118 tolerance) as the published
   numbers?
 - Q3. Referee item P4: the earlier G-001 ruled X-001 a *Conjecture*; the current manuscript calls it an
@@ -61,6 +62,12 @@ description and the release notes (CK-19).
 - Q3. Also deposit the one-page notice as version 2 of 10.5281/zenodo.20524252?
 - Q4. Tag `v0.2.0` on the default branch and merge the implementation branch?
 - Q5. If the workflow file could not be pushed (D-124): will you add it?
+- Q6. Deposit title and description (shown verbatim from `release/deposit_title.txt` and
+  `release/deposit_description.html`): approve or give corrections.
+- Q7. Repository visibility (`release/repo_visibility.txt`): keep the GitHub link out of the paper and metadata
+  (`archive-only`, default while private) or make the repository public first (`public`, a human action)?
+- Q8. The archive excludes `research/prior-lessons/`, `lessons/`, `knowledge/` (store texts): keep excluded (default) or include?
+- Q9. The archive self-test log `dist/check.log` (S-114 action 4b): accept?
 
 **Allowed responses:** `deposit` / `deposit-notice` / `tag` (any combination, each explicit), `revise: <text>`,
 `hold` (no external action; stop after S-RETRO, S-KNOW), `stop`.

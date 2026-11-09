@@ -18,5 +18,8 @@
   "size": 462134,
   "sha256": "79eb752a835a71a9077c2ca4dc4ddc31d599ba28df1340482e00873a27ffc1c2"
  },
- "legacy_commit": "3d5890d0be619a4ccccbb0b7a00733a7fdd3cf28"
+ "legacy_commit": "3d5890d0be619a4ccccbb0b7a00733a7fdd3cf28",
+ "legacy_script_sha256": {
+  "calc-for-k-16.py": "f401b284e7c2879fc96b3065835264067c7f6157821146f6bb55307853c3550e"
+ }
 }

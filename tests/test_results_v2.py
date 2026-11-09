@@ -48,7 +48,8 @@ def test_T131_legacy_edgeflip_results():
     d = _load("legacy_edgeflip.json")
     recs = {r["k"]: r for r in d["payload"]["records"]}
     assert sorted(recs) == [3, 4, 6, 12, 16]
-    sha = hashlib.sha256((ROOT / "legacy" / "calc-for-k-16.py").read_bytes()).hexdigest()
+    sha = json.loads((FIX / "zenodo_inputs.json").read_text())["legacy_script_sha256"]["calc-for-k-16.py"]   # pinned, R-132
+    assert hashlib.sha256((ROOT / "legacy" / "calc-for-k-16.py").read_bytes()).hexdigest() == sha
     for k, r in recs.items():
         assert r["script_sha256"] == sha and r["N"] == comb(k + 3, 3) and len(r["evals"]) == r["N"]
         assert r["H_max_abs_diff_vs_tvtorus"] <= 1e-12
@@ -109,8 +110,16 @@ def test_T136_gap_register_complete():
 
 
 def test_T137_src_not_newer_than_results():
-    """T-137 (lesson L-20261009T193614Z): no commit after a result's git_commit changed src/tvtorus (results reflect the
-    code that is shipped)."""
+    """T-137 (lesson L-20261009T193614Z; archive branch added for R-124): no commit after a result's git_commit changed
+    src/tvtorus (results reflect the code that is shipped). In a deposited archive (no .git), every src/tvtorus/*.py
+    instead matches the sha256 recorded in release/src_manifest.json (written by S-108 at the results' commit)."""
+    if not (ROOT / ".git").exists():
+        man = json.loads(must_read(ROOT / "release" / "src_manifest.json"))
+        files = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "src" / "tvtorus").glob("*.py"))
+        assert sorted(man) == files
+        for f in files:
+            assert hashlib.sha256((ROOT / f).read_bytes()).hexdigest() == man[f], f
+        return
     for name in ("edgeflip_k1_20.json", "legacy_edgeflip.json", "minimal_k2_12.json"):
         c = _load(name)["provenance"]["git_commit"]
         out = subprocess.run(["git", "diff", "--name-only", c, "HEAD", "--", "src/tvtorus"], cwd=ROOT,

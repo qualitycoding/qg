@@ -1,0 +1,11 @@
+k= 1 N=  4 raw[Fa,Fb,Fc]=0.0e+00,0.0e+00,0.0e+00 | Da:0.0e+00,0.0e+00,0.0e+00 ker=1 ker∩TV=1 | Db:0.0e+00,0.0e+00,0.0e+00 ker=1 ker∩TV=1 | Dc:0.0e+00,0.0e+00,0.0e+00 ker=1 ker∩TV=1 | raw ker=1 ker∩TV=1
+k= 2 N= 10 raw[Fa,Fb,Fc]=5.6e-16,4.4e-16,1.1e-16 | Da:5.6e-16,4.4e-16,1.1e-16 ker=4 ker∩TV=3 | Db:5.6e-16,4.4e-16,1.1e-16 ker=4 ker∩TV=3 | Dc:5.6e-16,4.4e-16,2.2e-16 ker=4 ker∩TV=3 | raw ker=4 ker∩TV=3
+k= 3 N= 20 raw[Fa,Fb,Fc]=8.9e-16,8.9e-16,4.3e-01 | Da:4.3e-01,8.9e-16,4.3e-01 ker=2 ker∩TV=1 | Db:8.9e-16,4.3e-01,4.3e-01 ker=2 ker∩TV=1 | Dc:8.9e-16,8.9e-16,5.6e-16 ker=2 ker∩TV=1 | raw ker=2 ker∩TV=1
+k= 4 N= 35 raw[Fa,Fb,Fc]=1.4e-15,1.4e-15,3.5e-01 | Da:3.5e-01,1.4e-15,3.5e-01 ker=8 ker∩TV=4 | Db:1.4e-15,3.5e-01,3.5e-01 ker=8 ker∩TV=4 | Dc:1.4e-15,1.4e-15,1.2e-15 ker=8 ker∩TV=4 | raw ker=8 ker∩TV=4
+k= 5 N= 56 raw[Fa,Fb,Fc]=5.6e-16,5.6e-16,3.7e-01 | Da:3.7e-01,5.6e-16,3.7e-01 ker=3 ker∩TV=0 | Db:5.6e-16,3.7e-01,3.7e-01 ker=3 ker∩TV=0 | Dc:5.6e-16,5.6e-16,4.4e-16 ker=3 ker∩TV=1 | raw ker=3 ker∩TV=1
+k= 6 N= 84 raw[Fa,Fb,Fc]=7.8e-16,7.8e-16,3.4e-01 | Da:3.4e-01,7.8e-16,3.4e-01 ker=12 ker∩TV=3 | Db:7.8e-16,3.4e-01,3.4e-01 ker=12 ker∩TV=3 | Dc:7.8e-16,7.8e-16,5.6e-16 ker=12 ker∩TV=4 | raw ker=12 ker∩TV=3
+k= 7 N=120 raw[Fa,Fb,Fc]=1.0e-15,1.1e-15,3.5e-01 | Da:3.5e-01,1.1e-15,3.5e-01 ker=4 ker∩TV=0 | Db:1.0e-15,3.5e-01,3.5e-01 ker=4 ker∩TV=0 | Dc:1.0e-15,1.1e-15,1.0e-15 ker=4 ker∩TV=1 | raw ker=4 ker∩TV=1
+k= 8 N=165 raw[Fa,Fb,Fc]=7.8e-16,7.8e-16,3.1e-01 | Da:3.1e-01,7.8e-16,3.1e-01 ker=16 ker∩TV=0 | Db:7.8e-16,3.1e-01,3.1e-01 ker=16 ker∩TV=0 | Dc:7.8e-16,7.8e-16,6.7e-16 ker=16 ker∩TV=4 | raw ker=16 ker∩TV=3
+k= 9 N=220 raw[Fa,Fb,Fc]=1.2e-15,1.1e-15,2.9e-01 | Da:2.9e-01,1.1e-15,2.9e-01 ker=5 ker∩TV=0 | Db:1.2e-15,2.9e-01,2.9e-01 ker=5 ker∩TV=0 | Dc:1.2e-15,1.1e-15,1.2e-15 ker=5 ker∩TV=1 | raw ker=5 ker∩TV=1
+k=10 N=286 raw[Fa,Fb,Fc]=1.3e-15,1.3e-15,3.0e-01 | Da:3.0e-01,1.3e-15,3.0e-01 ker=23 ker∩TV=0 | Db:1.3e-15,3.0e-01,3.0e-01 ker=23 ker∩TV=0 | Dc:1.3e-15,1.3e-15,8.9e-16 ker=23 ker∩TV=7 | raw ker=23 ker∩TV=3
+k=11 N=364 raw[Fa,Fb,Fc]=1.2e-15,1.1e-15,2.9e-01 | Da:2.9e-01,1.1e-15,2.9e-01 ker=6 ker∩TV=0 | Db:1.2e-15,2.9e-01,2.9e-01 ker=6 ker∩TV=0 | Dc:1.2e-15,1.1e-15,9.4e-16 ker=6 ker∩TV=1 | raw ker=6 ker∩TV=1

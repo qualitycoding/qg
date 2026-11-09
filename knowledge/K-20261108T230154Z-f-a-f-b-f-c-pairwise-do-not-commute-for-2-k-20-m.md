@@ -1,6 +1,6 @@
 ---
 id: K-20261108T230154Z-f-a-f-b-f-c-pairwise-do-not-commute-for-2-k-20-m
-statement: "F_a, F_b, F_c pairwise do not commute for 2 <= k <= 20 (max commutator entry >= 1.1); they commute at k = 1."
+statement: "F_a, F_b, F_c pairwise do not commute for 2 <= k <= 20 (max commutator entry >= 1.1); they commute at k = 1. (Pairwise non-commutation is unchanged by the diagonal sign conjugation D_c of C-163.)"
 status: current
 supersedes: []
 tags: [domain:quantum-gravity, subject:edge-flip-hamiltonian, phase:research]

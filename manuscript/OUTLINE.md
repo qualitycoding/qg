@@ -1,6 +1,6 @@
 # Manuscript outline (every claim → evidence ID)
 
-Working title (D-026): **"Correction to 'Spectral gap of the Hamiltonian constraint in 2+1D quantum gravity with positive cosmological constant': Turaev–Viro projector Hamiltonians on the torus have integer spectra"**
+Working title of the earlier run (D-026; superseded by the run v1tn title below): **"Correction to 'Spectral gap of the Hamiltonian constraint in 2+1D quantum gravity with positive cosmological constant': Turaev–Viro projector Hamiltonians on the torus have integer spectra"**
 Byline: G. H. S. C. Research (A-006). Class: `article`, 11pt, a4paper (A-014). Files: `manuscript/main.tex`, `manuscript/preamble.tex`, `manuscript/refs.bib`, `manuscript/generated/values.tex`.
 Numbers in results blocks (`%BEGIN-RESULTS` … `%END-RESULTS`) come only from `\val…` macros (T-085, T-088).
 
@@ -32,8 +32,9 @@ Numbers in results blocks (`%BEGIN-RESULTS` … `%END-RESULTS`) come only from `
 ## Run v1tn-20261108T210247Z: one paper correcting both records (amendment D-109; A-104)
 
 **Title (replaces D-026's working title; referee P1):** "Correction to 'Spectral gap of the Hamiltonian
-constraint in 2+1D quantum gravity with positive cosmological constant' and its Edge-Flip technical note: the
-published operators are not Turaev–Viro constraints, and the torus ground space has dimension (k+1)²".
+constraint in 2+1D quantum gravity with positive cosmological constant' and its Edge-Flip technical note:
+neither published operator's kernel is the Turaev–Viro state space, which has dimension (k+1)²" (narrowed after
+pre-mortem R-120/R-131; M-004's wording follows its evidence class in the body).
 
 | § | Paragraph-level claim | Evidence | Wording constraint |
 |---|---|---|---|
@@ -41,7 +42,7 @@ published operators are not Turaev–Viro constraints, and the torus ground spac
 | 1 Introduction | Two records are corrected: v1 (DOI …773) and the technical note (DOI …252, isSupplementTo v1). Checksums of both PDFs. | C-101, C-104, CK-28 | |
 | 2 Setup | Defines Θ, F_x, H_TN, Q_x as in NOTATION. | C-112, M-010 | Never calls H_TN a Hamiltonian constraint |
 | 4 Erratum E4 (edit) | The k = 16 script is the technical note's code (not "outside v1's claims"); details move to E5/E6. | C-110, C-129 | |
-| 4 Erratum E5 (new) | The note's operator: F_x are involutions (Lemma 3 or Observation 3), H_TN = 2ΣQ_x ⪰ 0 exactly (Lemma 4); F_x do not commute with each other or with P_min (Obs. 4); z(k) list, = 2(k+1) only at k = 14, 16; z(16) = 34 ≠ 289 (Obs. 5, F-004); not all zero modes are TV states (Obs. 6); no refinement exists; remark on F-moves as basis changes (M-016, Remark). | M-010..M-016, F-004, T-200..T-213 | evidence-class wording per Rule 7; "Observation" for numerical |
+| 4 Erratum E5 (new) | The note's operator: F_x are involutions (Lemma 3 or Observation 3), H_TN = 2ΣQ_x ⪰ 0 exactly (Lemma 4); the F_x do not commute pairwise (Obs. 4); F_a, F_b commute with P_min as built and F_c only after the sign change D_c (Obs. 4b, M-019); z(k) list, = 2(k+1) only at k = 14, 16; z(16) = 34 ≠ 289 (Obs. 5, F-004); not all zero modes are TV states (Obs. 6); no refinement exists; remark on F-moves as basis changes (M-016, Remark). | M-010..M-016, F-004, T-200..T-213 | evidence-class wording per Rule 7; "Observation" for numerical |
 | 4 Erratum E6 (new) | The note's numbers: Table 1 rows k < 16 not reproduced (table generated from `results/legacy_edgeflip.json`); printed zero-mode column equals 2(k+1) exactly; two k = 16 output files disagree; OLS on its own table gives β = 1.873 ± 0.119, R² = 0.988 (printed ± 0.06 equals SE(γ)); γ = (1+β)/2 by Lemma (M-009); gap alternates with parity (Obs. 7, F-003); "high precision" applies only to 6j evaluation; legacy get_6j omits the integer-sum check (footnote). | C-111, C-125..C-129, C-162, M-009, M-018, F-003, T-220..T-228 | numbers only via macros |
 | 4 Erratum E7 (new) | Further v1 gaps: continuum interpolation (Lemma 5, M-017; readings of V; zero residual dof); III.D verification claims false (Tr P_leg = −3.15, rank 16); III.E conditioning premise false; §V interpretations rest on a non-PSD operator and unreported Hellinger/KL values; no runnable lattice code or symmetry table. | M-017, C-135..C-141, T-110..T-117 | |
 | 5 Conclusions | Adds the technical note to the withdrawn claims. | E5–E7 | |

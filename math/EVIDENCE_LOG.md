@@ -28,4 +28,5 @@ Conjecture X-001: numerically-supported on all 6 computed cases (S-011, results/
 | M-015 | numerically-supported | planning (SP-02; R5 intersection dims) | Wording: not all zero modes are TV states. Production T-211. |
 | M-016 | heuristic | planning | Remark only. |
 | M-017 | proved | planning | Proof accepted (M-017-r1, -r2 accept-with-fixes → fixed; M-017-r3 accept). |
+| M-019 | numerically-supported | planning (SP-07, pre-mortem round 1) | Sign-convention observation; production T-202, T-229. M-013 narrowed to pairwise non-commutation and M-015 restated in both conventions (R-120). |
 | M-018 | numerically-supported | planning (SP-03) | Observation; production T-212, T-226. |

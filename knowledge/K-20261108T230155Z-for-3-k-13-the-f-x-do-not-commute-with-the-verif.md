@@ -1,7 +1,7 @@
 ---
 id: K-20261108T230155Z-for-3-k-13-the-f-x-do-not-commute-with-the-verif
 statement: "For 3 <= k <= 13 the F_x do not commute with the verified TV projector P_min on T_min (max |[F_x,P]| >= 0.24); they do for k = 1, 2."
-status: current
+status: superseded
 supersedes: []
 tags: [domain:quantum-gravity, subject:edge-flip-hamiltonian, phase:research]
 applies_to_version: "version-independent"

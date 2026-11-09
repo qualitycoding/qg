@@ -139,3 +139,42 @@ def test_T150_pdf_text_clean():
     for bad in ("TODO", "DEBUG", "FIXME", "XXX", "??"):
         assert bad not in txt, bad
     assert "20524252" in txt
+
+
+def test_T154_pdf_strings_clean():
+    """T-154 (R-121): the LaTeX log has no 'Token not allowed in a PDF string' warning (hyperref dropped characters)."""
+    log = must_read(MS / "build" / "main.log")
+    assert "Token not allowed in a PDF string" not in log
+
+
+def test_T156_cited_paths_exist_in_archive():
+    """T-156 (R-125): every repository path quoted in main.tex inside \\texttt{...} (containing '/' or ending in .md, .json,
+    .py, .tex, .bundle) exists and is not export-ignored, so the deposited archive contains it."""
+    tex = _tex()
+    ign = []
+    ga = ROOT / ".gitattributes"
+    if ga.exists():
+        ign = [l.split()[0].rstrip("/*") for l in ga.read_text().splitlines() if "export-ignore" in l]
+    for raw in re.findall(r"\\texttt\{([^}]*)\}", tex):
+        p = raw.replace("\\_", "_").strip()
+        if " " in p or p.startswith(("http", "10.")) or not ("/" in p or p.endswith((".md", ".json", ".py", ".tex", ".bundle"))):
+            continue
+        if p.startswith(("arXiv:", "Phys.")):
+            continue
+        assert (ROOT / p).exists(), p
+        assert not any(p == i or p.startswith(i + "/") for i in ign), p
+
+
+def test_T157_bound_macros_safe_direction():
+    """T-157 (R-129, lesson L-20261009T193609Z): \\valEfMaxInvolutionErr is >= every involution_err and
+    \\valEfMinSeparation is <= every separation in results/edgeflip_k1_20.json."""
+    gen = must_read(MS / "generated" / "values.tex")
+    def val(m):
+        t = re.search(r"\\newcommand\{\\" + m + r"\}\{([^}]*)\}", gen).group(1)
+        t = t.replace("\\times", "x").replace("$", "").replace(" ", "")
+        mm = re.fullmatch(r"([0-9.]+)(?:x10\^\{?(-?\d+)\}?)?", t) or re.fullmatch(r"([0-9.]+)e(-?\d+)", t)
+        assert mm, t
+        return float(mm.group(1)) * (10 ** int(mm.group(2)) if mm.group(2) else 1)
+    recs = json.loads(must_read(ROOT / "results" / "edgeflip_k1_20.json"))["payload"]["records"]
+    assert val("valEfMaxInvolutionErr") >= max(r["involution_err"] for r in recs)
+    assert val("valEfMinSeparation") <= min(r["separation"] for r in recs)

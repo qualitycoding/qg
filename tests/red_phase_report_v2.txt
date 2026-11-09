@@ -1,5 +1,6 @@
 # Red-phase report, run v1tn-20261108T210247Z (2026-11-08, Python 3.13 planning sandbox, stubs in src/tvtorus/edgeflip.py)
 # Amended 2026-11-09 after cold read pass 2: T-134 reads lattice cases from r["case"]; T-138 uses a probe key. Both still fail cleanly before implementation (T-134: assume_symmetric absent from params; T-138: --ignore-key unknown).
+# Amended after pre-mortem round 1 (R-120..R-138): T-201 per pair, T-202 per x (legacy convention), new T-229, T-230 (D_c convention), T-131/T-203 pinned legacy sha, T-137 archive branch, new T-153, T-155 (release), T-154, T-156, T-157 (manuscript). All new/changed tests fail cleanly against the stubs or missing artefacts, except T-154 (guard: current build log has no PDF-string warning; must stay green).
 # Command: python -m pytest -q tests/test_edgeflip.py tests/test_v1_gaps.py tests/test_results_v2.py tests/test_figures_v2.py tests/test_manuscript_v2.py tests/test_release.py -m 'not network' -rA --tb=line
 # Result: 168 failed, 13 passed, 2 deselected (network).
 # Every failure is NotImplementedError('S-104') from a stub, a missing artefact the plan creates (conftest.must_read), or an assertion on manuscript/metadata content not yet written. No collection error, syntax error or fixture error.

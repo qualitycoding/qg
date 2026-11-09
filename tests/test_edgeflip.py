@@ -13,6 +13,7 @@ from conftest import ROOT, FIX, TAU_NUM, comb
 
 LEGACY = ROOT / "legacy"
 SP03 = json.loads((FIX / "edgeflip_sp03.json").read_text())["per_k"]
+SP07 = json.loads((FIX / "edgeflip_sp07_gauge.json").read_text())["per_k"]
 TN = json.loads((FIX / "tn_published.json").read_text())
 FAST = range(1, 13)
 SLOW = range(13, 21)
@@ -49,23 +50,50 @@ def test_T200s_flips_are_involutions_slow(k):
 
 @pytest.mark.parametrize("k", range(1, 21))
 def test_T201_flips_do_not_commute(k):
-    """T-201 (M-013, C-114): pairwise commutators vanish at k = 1 and have an entry >= 1 for every 2 <= k <= 20."""
+    """T-201 (M-013, C-114; amended for R-126): for EACH pair (x, y) the commutator vanishes at k = 1 and has an entry
+    >= 1 for every 2 <= k <= 20."""
     F = [np.asarray(f) for f in flip_operators(k)]
-    m = max(np.abs(F[i] @ F[j] - F[j] @ F[i]).max() for i, j in ((0, 1), (0, 2), (1, 2)))
-    if k == 1:
-        assert m <= TAU_NUM
-    else:
-        assert m >= 1.0
+    for i, j in ((0, 1), (0, 2), (1, 2)):
+        m = np.abs(F[i] @ F[j] - F[j] @ F[i]).max()
+        if k == 1:
+            assert m <= TAU_NUM
+        else:
+            assert m >= 1.0, (k, i, j)
 
 
 @pytest.mark.parametrize("k", range(1, 11))
 def test_T202_flips_vs_tv_projector(k):
-    """T-202 (M-013, C-115): [F_x, P_min] = 0 for k = 1, 2 and max entry >= 0.2 for 3 <= k <= 10 (fast range; k <= 13 in T-211 records)."""
-    r = tv_overlap(k)
-    if k <= 2:
-        assert r["max_commutator_F_P"] <= TAU_NUM
-    else:
-        assert r["max_commutator_F_P"] >= 0.2
+    """T-202 (M-019, C-163; amended for R-120): in the legacy convention F_a and F_b commute with P_min for every k, and
+    F_c commutes for k = 1, 2 and has a commutator entry >= 0.2 for 3 <= k <= 10."""
+    r = tv_overlap(k, gauge="legacy")
+    c = r["commutator_F_P"]
+    assert r["gauge"] == "legacy"
+    assert c["a"] <= TAU_NUM and c["b"] <= TAU_NUM
+    assert (c["c"] <= TAU_NUM) if k <= 2 else (c["c"] >= 0.2)
+    assert r["max_commutator_F_P"] == max(c.values())
+
+
+@pytest.mark.parametrize("k", range(1, 12))
+def test_T229_dc_convention_commutes(k):
+    """T-229 (M-019, C-163): in the D_c convention all three flips commute with P_min (entries <= TAU_NUM), and the
+    spectrum of H_TN is unchanged (gap and kernel dimension as in the legacy convention)."""
+    r = tv_overlap(k, gauge="dc")
+    assert r["gauge"] == "dc"
+    assert max(r["commutator_F_P"].values()) <= TAU_NUM
+    assert r["ker_dim"] == SP03[str(k)]["ker_dim"] == tv_overlap(k, gauge="legacy")["ker_dim"]
+
+
+@pytest.mark.parametrize("k", range(1, 12))
+def test_T230_kernel_tv_intersection_by_convention(k):
+    """T-230 (M-015, C-163): dim(ker H_TN cap im P_min) equals the SP-07 reference in each convention; for k >= 2 it is
+    smaller than dim ker H_TN in both."""
+    for gauge, key in (("legacy", "ker_in_tv_legacy"), ("dc", "ker_in_tv_dc")):
+        r = tv_overlap(k, gauge=gauge)
+        assert r["dim_kernel_in_tv"] == SP07[str(k)][key], (gauge, k)
+        if k >= 2:
+            assert r["dim_kernel_in_tv"] < r["ker_dim"]
+    with pytest.raises(ValueError):
+        tv_overlap(k, gauge="other")
 
 
 @pytest.mark.parametrize("k", (3, 4, 6, 12, 16))
@@ -74,7 +102,8 @@ def test_T203_legacy_script_is_H_TN(k):
     the same spectrum within 1e-12; script hash equals the committed legacy file's."""
     r = run_legacy_edgeflip(k, str(LEGACY))
     assert r["N"] == comb(k + 3, 3)
-    assert r["script_sha256"] == hashlib.sha256((LEGACY / "calc-for-k-16.py").read_bytes()).hexdigest()
+    pinned = json.loads((FIX / "zenodo_inputs.json").read_text())["legacy_script_sha256"]["calc-for-k-16.py"]
+    assert r["script_sha256"] == hashlib.sha256((LEGACY / "calc-for-k-16.py").read_bytes()).hexdigest() == pinned   # R-132
     assert r["H_max_abs_diff_vs_tvtorus"] <= 1e-12
     ev = np.linalg.eigvalsh(np.asarray(hamiltonian_tn(k)))
     assert np.abs(np.sort(np.asarray(r["evals"])) - ev).max() <= 1e-12

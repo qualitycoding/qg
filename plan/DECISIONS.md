@@ -165,10 +165,12 @@ ints in 1..40 (bools rejected), ascending; `tv_k_max` a plain int in 0..20 (defa
 Record fields: `sym_err` = max over x of max|F_x − F_xᵀ|; `involution_err` = max over x of max|F_x² − I|;
 `projector_err` = min over x of max|F_x² − F_x|; `ker_dim`, `separation`, `largest_zero_sv`,
 `smallest_nonzero_sv` from `kernel_dimension`; `ker_dim_from_H` = number of eigenvalues of H_TN below 1e-8;
-`gap`, `gap_mult`, `lambda_min`, `lambda_max` from `gap_tn`; `tv` = `tv_overlap(k)` for k ≤ tv_k_max.
+`gap`, `gap_mult`, `lambda_min`, `lambda_max` from `gap_tn`; `tv` = `tv_overlap(k, gauge="legacy")` and
+`tv_dc` = `tv_overlap(k, gauge="dc")` for k ≤ tv_k_max (both conventions, M-019, R-120).
 `table_1_comparison` row: `reproduced` = (script zero modes with eig < 1e-7 equal the printed count) AND
 (round(script gap, 6) equals the printed gap), the gap being the first eigenvalue > 1e-5 minus the lowest.
-The run is a single atomic write (no per-k cache; re-run the whole task if interrupted: ≈ 20 min).
+The `edgeflip` task appends one JSON line per completed k to `<out>.partial.jsonl` and, with `--resume`, skips k
+already present; the final result is one atomic write (R-122).
 For `minimal` and `lattice` records, `ker_dim_from_H` = multiplicity of the level 0 in the record's `levels`
 (the full spectrum is computed for every record in `minimal_k2_12`, `lattice_staircase`, `lattice_tents`); a
 record without `levels` (sparse-only cases of `lattice_tents_optional`) gets no `ker_dim_from_H` (T-133 does not
@@ -269,7 +271,7 @@ research integrity, or (upward) a statement's evidence class, in which case halt
 human at G-001 Q3; the default if unanswered is the earlier ruling (Conjecture). S-112 applies the answer
 consistently to `manuscript/main.tex`, `CHANGELOG.md` and `math/EVIDENCE_LOG.md`.
 
-**D-128 — Gauge-check outcome in the paper.** S-109 extrapolates the run time of `_cylinder_general` from k = 1
+**D-128 — Gauge-check outcome in the paper.** (Write the macro in math mode: `$\valGaugeMaxResidual$`, R-136.) S-109 extrapolates the run time of `_cylinder_general` from k = 1
 (time ∝ N³ times the interior-labelling count); writing a new vectorised staircase implementation is out of scope
 for this run (the expected outcome is "not computed (budget)"). Paper text by outcome (Supplemental S1, one
 sentence each), after G-001 Q5:

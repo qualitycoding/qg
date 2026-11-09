@@ -30,3 +30,30 @@ def test_T152_dois_filled():
         m = re.search(r"\\newcommand\{\\" + macro + r"\}\{([^}]*)\}", vals)
         assert m and re.fullmatch(DOI, m.group(1).strip()), (macro, m and m.group(1))
     assert not re.search(r"to be filled|not assigned|not yet published|placeholder", vals, flags=re.I)
+
+
+def test_T153_deposit_text():
+    """T-153 (R-121): release/deposit_title.txt equals the PDF's Title metadata and metadata.title; it contains
+    "(k+1)²"; title and release/deposit_description.html contain no LaTeX ('\\', '$', '{', '}') and none of the
+    withdrawn phrases ("integer spectra", "(k + 1) (not")."""
+    import subprocess
+    title = must_read(ROOT / "release" / "deposit_title.txt").strip()
+    desc = must_read(ROOT / "release" / "deposit_description.html")
+    info = subprocess.run(["pdfinfo", str(ROOT / "manuscript" / "main.pdf")], capture_output=True, text=True, check=True).stdout
+    pdf_title = re.search(r"^Title:\s+(.*)$", info, flags=re.M).group(1).strip()
+    md = json.loads(must_read(ROOT / "release" / "zenodo_metadata.json"))
+    assert title == pdf_title == md.get("metadata", md)["title"]
+    assert "(k+1)²" in title
+    for t in (title, desc):
+        for bad in ("\\", "$", "{", "}", "integer spectra", "(k + 1) (not"):
+            assert bad not in t, bad
+
+
+def test_T155_repository_visibility_consistent():
+    """T-155 (R-123): release/repo_visibility.txt is 'public' or 'private'; if private, neither main.tex nor the Zenodo
+    metadata cites github.com/qualitycoding/qg."""
+    vis = must_read(ROOT / "release" / "repo_visibility.txt").strip()
+    assert vis in ("public", "private")
+    if vis == "private":
+        assert "github.com/qualitycoding/qg" not in must_read(ROOT / "manuscript" / "main.tex")
+        assert "github.com/qualitycoding/qg" not in must_read(ROOT / "release" / "zenodo_metadata.json")

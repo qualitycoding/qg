@@ -30,6 +30,7 @@
 | H_TN | Technical note's operator H_TN = 3I − F_a − F_b − F_c on 𝓗_{T_min}. Called "Edge-Flip Hamiltonian" in the note; this project never calls it a Hamiltonian constraint. |
 | Q_x | Q_x = (I − F_x)/2, x ∈ {a,b,c}. |
 | P_min | P_{T_min}, the TV cylinder projector on 𝓗_{T_min} (= P_T for T = T_min). |
+| D_c | Diagonal sign matrix on 𝓗_{T_min}: (D_c)_{(a,b,c),(a,b,c)} = (−1)^{⌊c⌋} for the spin c of edge c (twice-spin n_c: (−1)^{⌊n_c/2⌋}). "D_c convention": F_x ↦ D_c F_x D_c. (Run v1tn, R-120.) |
 | z(k) | dim ker H_TN at level k, counted as the number of singular values of [I−F_a; I−F_b; I−F_c] below τ_ker = 1e-8, accepted only if the smallest singular value above τ_ker exceeds the largest below it by a factor ≥ 1e6 (D-110). |
 | gap_TN(k) | Smallest eigenvalue of H_TN greater than τ_deg (H_TN ≥ 0, M-012), with its multiplicity counted within 1e-9. |
 | gap(H) | Smallest eigenvalue of H strictly greater than λ_min(H) + τ_deg, with τ_deg = 1e-8. |
