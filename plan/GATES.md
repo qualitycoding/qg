@@ -33,7 +33,8 @@ irreversible action. The commit applying a response also updates `GATE-<id>.md` 
 - Q4. If S-103 could not pin the TV–RT locators: can you supply them (paper, theorem number), or should
   M-004 keep the "consistent with" wording?
 - Q5. If the gauge check (D-112) was not computed or disagreed: how should the paper describe the identification
-  of P_T with the TV cylinder?
+  of P_T with the TV cylinder (default: the D-128 sentence for its outcome)? And should a vectorised staircase
+  implementation be commissioned as follow-up work outside this run?
 
 **Allowed responses** (one line each, in the response message): `proceed`, optionally followed by
 `Q3=Conjecture|Observation`, `Q4=keep-fallback|supply-locators: <text>`, `Q5=keep-caveat|<text>`; unanswered
