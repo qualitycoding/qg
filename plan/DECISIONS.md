@@ -108,8 +108,8 @@ is not used for publication unless the human asks at G-002.
 record's licence, C-104; the description states that the code in the archive is MIT); `related_identifiers` =
 [{"relation": "isNewVersionOf", "identifier": "10.5281/zenodo.20395773", "scheme": "doi"},
 {"relation": "references", "identifier": "10.5281/zenodo.20524252", "scheme": "doi"}] plus
-{"relation": "isSupplementedBy", "identifier": "<GitHub release URL>", "scheme": "url"} only if G-002 approves
-`tag`; `description` = the abstract followed by the AI-use paragraph (CK-19); `notes` names the release or, without
+{"relation": "isSupplementedBy", "identifier": "https://github.com/qualitycoding/qg/tree/v0.2.0", "scheme": "url"}
+only if G-002 approves `tag` (a tag, not a GitHub release, is created); `description` = the abstract followed by the AI-use paragraph (CK-19); `notes` names the release or, without
 one, the repository URL. DOI inputs for `make_values.py`: `release/zenodo_doi.txt` (version DOI, written from the
 human's G-002 response) and `release/zenodo_concept_doi.txt` (10.5281/zenodo.20395772, C-150) — the files the
 script already reads (line 423).
@@ -153,7 +153,7 @@ wrapper that `exec`s the patched source) are returned. Never import legacy code 
   largest_zero_sv, smallest_nonzero_sv, gap, gap_mult, lambda_min, lambda_max, tv?}]}` where `tv` (k ≤
   tv_k_max) = `tv_overlap(k)`.
 - `{"task": "legacy_edgeflip", "k": [3, 4, 6, 12, 16], "legacy_dir": "legacy"}` →
-  `results/legacy_edgeflip.json`, payload `{"records": [run_legacy_edgeflip(k) without 'stdout' over 10 kB],
+  `results/legacy_edgeflip.json`, payload `{"records": [run_legacy_edgeflip(k) with the key `stdout` removed and its first 2000 characters stored as `stdout_head`],
   "table_1_comparison": [{k, printed_zero_modes, printed_gap, script_zero_modes_1e-7, script_gap_first_above_1e-5,
   reproduced: bool}]}`.
 Config validation (exit code 2 with a message, as the existing tasks): `k` a non-empty list of distinct plain
@@ -195,8 +195,8 @@ Sources (each macro is computed by code at `make_values` time; nothing is typed)
 - `valVonePlegTraceKthree` = N − Σ `eigenvalues_sym` of the k = 3 record of `results/legacy.json`
   (Tr P_leg = Tr(I − H_leg)).
 - `valVoneRatio`, `valVoneRatioBound`, `valVoneNegAlpha`: `three_point_continuum(V=(1,4,6), D=table_II gaps)` from
-  `tests/fixtures/legacy_published.json`; `valVoneDinfCorrect`: V = (20, 5600, 288000) with 5600 and 288000
-  taken from `results/counts.json` (field `formula` of the records with case k = 3, (Lx, Ly) = (2, 2) and (3, 2)); `valVoneDinfPrinted`: V = the printed
+  `tests/fixtures/legacy_published.json`; `valVoneDinfCorrect`: V = (20, 5600, 288000), all three
+  taken from `results/counts.json` (field `formula` of the records with case k = 3, (Lx, Ly) = (1, 1), (2, 2) and (3, 2)); `valVoneDinfPrinted`: V = the printed
   N column of `table_II`; `valVoneDinfLinear`: V = (1, 2, 3) (the linear size reading, R5).
 
 **D-122 — Test selection.** `make test` = `python -m pytest -q -m "not network and not release"` (S-101).

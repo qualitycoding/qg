@@ -71,8 +71,8 @@ description and the release notes (CK-19).
 merges it.
 
 **Branches:** each approved action is taken exactly once, in the order: human reserves the DOI(s) in the
-Zenodo UI and pastes them into the response → S-114 action 8 fills the DOI macros, rebuilds, runs
-`pytest -m release` (T-151, T-152) → human uploads PDF and archive and publishes → implementer verifies the
+Zenodo UI and pastes them into the response → S-114 action 7 fills the DOI macros and rebuilds, action 8 runs
+the release tests (T-151, T-152) → human uploads PDF and archive and publishes → implementer verifies the
 record through `https://zenodo.org/api/records/<id>` (or the human confirms if unreachable) and records it in
 `GATE-G-002.md`. `revise` → apply, rebuild, re-request G-002. Never publish, deposit, tag or merge without the
 explicit response.
