@@ -21,13 +21,17 @@ One new subject tag, `subject:edge-flip-hamiltonian`, is added to the knowledge 
 (CC BY 4.0, C-102), unmodified, with attribution in its README. It is an input under test.
 
 **D-104 — Legacy reference.** The pinned `legacy.bundle` @ `3d5890d` is the code under test; on 2026-11-08 it
-equals the live Codeberg `main` (C-103). Rule: T-120 runs at S-000 and in S-114; if the live head has
+equals the live Codeberg `main` (C-103). Rule: T-120 runs at S-000 and in the CI `network` job; if the live head has
 moved, record the new head in `DEVIATIONS.md`, keep the pinned bundle as the reference, and add one sentence to
 the paper's introduction naming both commits. Do not re-run anything against the new head.
 
 **D-105 — M-004 (dim 𝓗_TV(T²) = (k+1)²) citation (referee P2).** "Tier 1" and "locator" are as defined in
 `plan/reference/planning-protocol-v3.15.md` (R2 source tiers; Rule 7): a peer-reviewed paper, monograph or
-official specification, with an exact theorem, equation or page number, read from the source itself. Step S-103 tries to open Turaev–Virelizier
+official specification, with an exact theorem, equation or page number, read from the source itself. An arXiv
+preprint is Tier 2 and is not enough for `cited` on its own; it may be used only to locate the theorem, whose
+number and statement must then be read in the published version (journal article or the PM 322 monograph).
+Search bound for D-105 and D-111: the sources named here plus, for M-008, CFS95 and KR89 (refs.bib) — nothing
+else; one attempt per source per channel. Step S-103 tries to open Turaev–Virelizier
 (arXiv:1006.3501; monograph PM 322, 2017), Balsam (arXiv:1010.1222) and Müger (2003) and to pin, for each, the
 theorem number that gives (i) TV_C ≅ RT_{Z(C)} for spherical fusion C and (ii) Z(C) ≅ C ⊠ C̄ for modular C.
 - If (i) and (ii) are pinned with locators read from the source: set M-004 to `cited` in
@@ -89,7 +93,8 @@ verification date and channel (T-146).
 
 **D-114 — Length.** The combined paper including Supplemental Material stays ≤ 20 pages (CK-14, frozen
 T-086). If exceeded, apply the run's supplementary-move priority in `manuscript/OUTLINE.md`, then the
-earlier list.
+earlier list, skipping any move that would leave fewer than five `proof` environments after
+`\label{sm:proofs}` (T-143); if no permitted move remains, halt with `BLOCKED.md`.
 
 **D-115 — Zenodo deposit route.** Human-performed at G-002 through the web UI: "New version" of
 10.5281/zenodo.20395773, "Reserve DOI", metadata from `release/zenodo_metadata.json` (version "v2"; related
@@ -118,7 +123,7 @@ related identifiers `isNewVersionOf` 10.5281/zenodo.20524252 and `isReferencedBy
 S-114 prepares `release/tn_notice/notice.tex`
 (one page: the note's claims are corrected in the combined paper, with its DOI) and
 `release/tn_notice.json` (Zenodo metadata for a version 2 of 10.5281/zenodo.20524252). Deposited only if
-the human answers `deposit-notice` at G-002.
+the human answers `deposit` and `deposit-notice` at G-002, after the paper's deposit (its DOI is cited).
 
 **D-117 — Earlier tests stay authoritative.** All earlier frozen tests (T-001..T-095 and
 `tests/test_prl_review.py`) must keep passing; a conflict between an earlier test and this plan is a test
@@ -153,7 +158,8 @@ wrapper that `exec`s the patched source) are returned. Never import legacy code 
   reproduced: bool}]}`.
 Config validation (exit code 2 with a message, as the existing tasks): `k` a non-empty list of distinct plain
 ints in 1..40 (bools rejected), ascending; `tv_k_max` a plain int in 0..20 (default 13); optional `precision` in
-{"float64", "mp50"} (default "float64"; used by `flip_operators` for every k of the run); for
+{"float64", "mp50"} (default "float64"; passed to `kernel_dimension`, `gap_tn` and `tv_overlap`, which pass it to
+`flip_operators`); for
 `legacy_edgeflip`, `k` ⊆ 1..20 and `legacy_dir` an existing directory containing `calc-for-k-16.py`.
 Record fields: `sym_err` = max over x of max|F_x − F_xᵀ|; `involution_err` = max over x of max|F_x² − I|;
 `projector_err` = min over x of max|F_x² − F_x|; `ker_dim`, `separation`, `largest_zero_sv`,
@@ -205,7 +211,7 @@ tvtorus, R5's own Racah formula), and a mutation run over numpy-heavy code would
 **D-124 — CI (3.9).** Add `.github/workflows/ci.yml`: jobs `test` (runner `ubuntu-24.04`,
 `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1`,
 `actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0`, `actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2`, with `python-version: "3.11.18"`,
-then `make venv`, `make legacy`, `sudo apt-get install -y latexmk texlive-latex-recommended
+with `actions/checkout` input `fetch-depth: 0` (T-137 diffs against result commits), then `make venv`, a step `echo "$PWD/.venv/bin" >> "$GITHUB_PATH"` (puts `pip-audit` and the venv on PATH for T-062), `make legacy`, `sudo apt-get install -y latexmk texlive-latex-recommended
 texlive-latex-extra texlive-fonts-recommended texlive-science chktex poppler-utils`, `make test`) and
 `network` (same setup, then `make test-network`), `fail-fast: false`, no `continue-on-error`,
 artefact post-condition: `make test` builds `manuscript/build/main.pdf` (frozen T-080 runs latexmk), the next
@@ -236,8 +242,9 @@ Engineering forks:
 - **Memory estimate for a step exceeds 60 % of the container limit**: do not start; record "not computed
   (budget)" where the plan allows it (D-112), else halt.
 - **The PDF exceeds 20 pages**: D-114.
-- **`src/` changes after S-108** (e.g. a fix from S-REVIEW or S-ADVERSARIAL): re-run S-105 action 3, S-106 action 2
-  and S-108 actions 3–6 before S-113, so that T-137 holds; log the re-run in `EXECUTION_LOG.md`.
+- **`src/` changes after S-108** (e.g. a fix from S-REVIEW or S-ADVERSARIAL): recreate `results.before/` from git
+  (`rm -rf results.before && mkdir results.before && git archive <commit of 'S-108: … (done)'> results | tar -x -C results.before --strip-components=1`),
+  then re-run S-105 action 3, S-106 action 2 and S-108 actions 3–6 before S-113, so that T-137 holds; log the re-run in `EXECUTION_LOG.md`.
 - **Any change to `src/`, `scripts/`, `tools/`, `Makefile` or `.github/` after S-ADVERSARIAL** (fixes in S-113 or
   S-114): a fresh Opus reviewer reviews that diff alone against the S-REVIEW checklist before G-002; findings
   are appended to `reviews/CODE_REVIEW.md`.

@@ -57,8 +57,8 @@ not depend on its outcome, never an external or irreversible action.
 - PDF: `cd manuscript && latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=build main.tex`.
 
 ## Execution log
-`EXECUTION_LOG.md`: one line per step attempt — UTC time, step ID, attempt, outcome (pass/fail/blocked),
-commit hash, note.
+`EXECUTION_LOG.md`: one table row per step attempt — `| utc | step | attempt | outcome | parent_commit | note |`
+(PLAN execution convention 3).
 
 ## Rules restated verbatim
 

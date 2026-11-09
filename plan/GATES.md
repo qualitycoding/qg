@@ -65,7 +65,7 @@ description and the release notes (CK-19).
 `hold` (no external action; stop after S-RETRO, S-KNOW), `stop`.
 
 **Release tests by response:** `deposit` → T-151 and T-152 (`make test-release`) after the DOI is filled;
-`deposit-notice` alone → T-151 only (`pytest -q -m release -k T151`), because T-152 checks the main paper's DOI.
+`deposit-notice` is valid only together with `deposit` (the notice cites the combined paper's version DOI, which exists only after that deposit); the notice is deposited after the paper.
 **Tag and merge (Q4):** tag `v0.2.0` on the implementation branch head, then open a pull request from
 `impl-v1tn-20261108T210247Z` into the default branch `gen-20260921T161309Z-tv-spectral-gap-remediation`; the human
 merges it.

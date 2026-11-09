@@ -37,7 +37,7 @@ def count_kernel(singular_values, tol: float = 1e-8, min_separation: float = 1e6
     raise NotImplementedError("S-104")
 
 
-def kernel_dimension(k: int, tol: float = 1e-8, min_separation: float = 1e6) -> dict:
+def kernel_dimension(k: int, tol: float = 1e-8, min_separation: float = 1e6, precision: str = "float64") -> dict:
     """Return {'k', 'N', 'dim', 'largest_zero_sv', 'smallest_nonzero_sv', 'separation'} where 'dim' is the number
     of singular values of the stacked matrix [I-F_a; I-F_b; I-F_c] below `tol` (D-110). 'largest_zero_sv' is None
     when dim == 0 and 'separation' is then float('inf'). Raises NumericalSeparationError when dim > 0 and
@@ -45,17 +45,20 @@ def kernel_dimension(k: int, tol: float = 1e-8, min_separation: float = 1e6) -> 
     raise NotImplementedError("S-104")
 
 
-def gap_tn(k: int, tau_deg: float = 1e-8, tau_mult: float = 1e-9) -> dict:
+def gap_tn(k: int, tau_deg: float = 1e-8, tau_mult: float = 1e-9, precision: str = "float64") -> dict:
     """Return {'k', 'gap', 'multiplicity', 'lambda_min', 'lambda_max'}: gap is the smallest eigenvalue of H_TN
     greater than tau_deg; multiplicity counts eigenvalues within tau_mult of it."""
     raise NotImplementedError("S-104")
 
 
-def tv_overlap(k: int, tol: float = 1e-8) -> dict:
+def tv_overlap(k: int, tol: float = 1e-8, precision: str = "float64") -> dict:
     """Return {'k', 'ker_dim', 'tv_rank', 'max_kernel_residual', 'dim_kernel_in_tv', 'max_commutator_F_P',
     'max_commutator_F_F'} comparing ker H_TN with im P_min (cylinder_projector(minimal_torus(), k)):
     max_kernel_residual = max |P_min K - K| over an orthonormal kernel basis K; dim_kernel_in_tv = dim(ker H_TN
-    intersect im P_min), computed as the number of singular values of (I - P_min) K below tol."""
+    intersect im P_min), computed as the number of singular values of (I - P_min) K below tol;
+    max_commutator_F_P = max over x in {a,b,c} of max_ij |(F_x P_min - P_min F_x)_ij|;
+    max_commutator_F_F = max over pairs (a,b), (a,c), (b,c) of max_ij |(F_x F_y - F_y F_x)_ij|.
+    `precision` (all three functions above) is passed to flip_operators."""
     raise NotImplementedError("S-104")
 
 
