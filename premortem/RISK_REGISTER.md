@@ -11,3 +11,4 @@ Severity per Global Rule 4; likelihood L/M/H. Mitigations name the plan control.
 | R-112 | Mutation testing omitted (D-123); a weak test could let a wrong implementation pass. | technical correctness | Medium | L | Budget | D-123 | Value-level tests against three independent constructions; S-ADVERSARIAL | accepted |
 
 Further risks are added by the pre-mortem rounds (`premortem/round-N.md`).
+| R-113 | The amendments made after cold-read pass 5 (the protocol's last pass: deposit title from `pdftitle`, gauge macro owner, memory pre-flight multiplier) were not verified by a further cold read. | implementer misinterpretation | High → Medium after mitigation | L | Cold-read pass limit (3.6.3) | `plan/cold-read/pass-5.md`, S-108, S-111, S-112 | Each amendment is a single explicit sentence naming file, value and rule; the pre-mortem round 1 re-reads the changed steps under the "implementer misinterpretation" lens | mitigated (to be confirmed in round 1) |
