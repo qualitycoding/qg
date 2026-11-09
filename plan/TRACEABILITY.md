@@ -81,8 +81,10 @@ test docstrings; the other sections are maintained in place between STATIC marke
 |---|---|---|---|---|
 | T-200 | `tests/test_edgeflip.py::test_T200_flips_are_involutions_not_projectors` | M-011, C-113, G-T01 | SC-3 | S-104 |
 | T-200s | `tests/test_edgeflip.py::test_T200s_flips_are_involutions_slow` | M-011 | SC-3 | S-104 |
-| T-201 | `tests/test_edgeflip.py::test_T201_flips_do_not_commute` | M-013, C-114 | SC-3 | S-104 |
-| T-202 | `tests/test_edgeflip.py::test_T202_flips_vs_tv_projector` | M-013, C-115 | SC-3 | S-104 |
+| T-201 | `tests/test_edgeflip.py::test_T201_flips_do_not_commute` | M-013, C-114; amended for R-126 | SC-3 | S-104 |
+| T-202 | `tests/test_edgeflip.py::test_T202_flips_vs_tv_projector` | M-019, C-163; amended for R-120 | SC-3 | S-104 |
+| T-229 | `tests/test_edgeflip.py::test_T229_dc_convention_commutes` | M-019, C-163 | SC-3 | S-104 |
+| T-230 | `tests/test_edgeflip.py::test_T230_kernel_tv_intersection_by_convention` | M-015, C-163 | SC-3 | S-104 |
 | T-203 | `tests/test_edgeflip.py::test_T203_legacy_script_is_H_TN` | M-010, C-112 | SC-3 | S-104 |
 | T-204 | `tests/test_edgeflip.py::test_T204_sum_of_projectors_psd` | M-012, C-120, G-T10 | SC-3 | S-104 |
 | T-205 | `tests/test_edgeflip.py::test_T205_s3_covariance` | C-118, G-T09 | SC-3 | S-104 |
@@ -116,8 +118,13 @@ test docstrings; the other sections are maintained in place between STATIC marke
 | T-148 | `tests/test_manuscript_v2.py::test_T148_ai_statement` | CK-29, A-111 | SC-7 | S-112 |
 | T-149 | `tests/test_manuscript_v2.py::test_T149_data_availability` | CK-30 | SC-7 | S-112 |
 | T-150 | `tests/test_manuscript_v2.py::test_T150_pdf_text_clean` | lesson L-20261009T193607Z | SC-7 | S-112 |
+| T-154 | `tests/test_manuscript_v2.py::test_T154_pdf_strings_clean` | R-121 | SC-7 | S-112 |
+| T-156 | `tests/test_manuscript_v2.py::test_T156_cited_paths_exist_in_archive` | R-125 | SC-7 | S-112 |
+| T-157 | `tests/test_manuscript_v2.py::test_T157_bound_macros_safe_direction` | R-129, lesson L-20261009T193609Z | SC-7 | S-111 |
 | T-151 | `tests/test_release.py::test_T151_zenodo_metadata` | CK-17, CK-31, A-108 | SC-10 | S-114 |
 | T-152 | `tests/test_release.py::test_T152_dois_filled` | CK-32, referee P11 | SC-10 | S-114 |
+| T-153 | `tests/test_release.py::test_T153_deposit_text` | R-121 | SC-10 | S-114 |
+| T-155 | `tests/test_release.py::test_T155_repository_visibility_consistent` | R-123 | SC-10 | S-114 |
 | T-130 | `tests/test_results_v2.py::test_T130_edgeflip_results` | M-012..M-015, M-018; C-113..C-121 | SC-3/SC-4 | S-106 |
 | T-131 | `tests/test_results_v2.py::test_T131_legacy_edgeflip_results` | M-010, C-111, C-129 | SC-3/SC-4 | S-105 |
 | T-132 | `tests/test_results_v2.py::test_T132_locked_clean_provenance` | G-R16, referee D1 | SC-6 | S-108 |
@@ -125,7 +132,7 @@ test docstrings; the other sections are maintained in place between STATIC marke
 | T-134 | `tests/test_results_v2.py::test_T134_staircase_symmetry_measured` | G-R10, referee P10 | SC-6 | S-108 |
 | T-135 | `tests/test_results_v2.py::test_T135_test_setup_documented` | G-R17, referee D2 | SC-11 | S-101 |
 | T-136 | `tests/test_results_v2.py::test_T136_gap_register_complete` | A-103 | SC-1 | planning (passes) |
-| T-137 | `tests/test_results_v2.py::test_T137_src_not_newer_than_results` | lesson L-20261009T193614Z | SC-6 | S-108 |
+| T-137 | `tests/test_results_v2.py::test_T137_src_not_newer_than_results` | lesson L-20261009T193614Z; archive branch added for R-124 | SC-6 | S-108 |
 | T-138 | `tests/test_results_v2.py::test_T138_compare_results_ignore_key` | D-118 | SC-6 | S-107 |
 | T-110 | `tests/test_v1_gaps.py::test_T110_no_positive_exponent_for_vertices_or_edges` | M-017, C-135, G-V07 | SC-5 | S-104 |
 | T-111 | `tests/test_v1_gaps.py::test_T111_basis_dimension_reading` | C-135, G-V07 | SC-5 | S-104 |
