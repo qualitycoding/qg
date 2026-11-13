@@ -148,8 +148,11 @@ def test_T154_pdf_strings_clean():
 
 
 def test_T156_cited_paths_exist_in_archive():
-    """T-156 (R-125): every repository path quoted in main.tex inside \\texttt{...} (containing '/' or ending in .md, .json,
-    .py, .tex, .bundle) exists and is not export-ignored, so the deposited archive contains it."""
+    """T-156 (R-125; narrowed after the post-pre-mortem cold read): every path quoted in main.tex inside \\texttt{...}
+    that starts with a top-level directory of this repository (results/, research/, math/, manuscript/, history/,
+    tests/, src/, scripts/, tools/, configs/, release/, figures/, review/) and contains no glob character exists and is
+    not export-ignored, so the deposited archive contains it. Legacy-repository file names, URLs and dates are not
+    repository paths and are not checked."""
     tex = _tex()
     ign = []
     ga = ROOT / ".gitattributes"
@@ -157,9 +160,9 @@ def test_T156_cited_paths_exist_in_archive():
         ign = [l.split()[0].rstrip("/*") for l in ga.read_text().splitlines() if "export-ignore" in l]
     for raw in re.findall(r"\\texttt\{([^}]*)\}", tex):
         p = raw.replace("\\_", "_").strip()
-        if " " in p or p.startswith(("http", "10.")) or not ("/" in p or p.endswith((".md", ".json", ".py", ".tex", ".bundle"))):
-            continue
-        if p.startswith(("arXiv:", "Phys.")):
+        tops = ("results/", "research/", "math/", "manuscript/", "history/", "tests/", "src/", "scripts/", "tools/",
+                "configs/", "release/", "figures/", "review/")
+        if " " in p or not p.startswith(tops) or any(c in p for c in "*?[]"):
             continue
         assert (ROOT / p).exists(), p
         assert not any(p == i or p.startswith(i + "/") for i in ign), p

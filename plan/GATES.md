@@ -69,8 +69,11 @@ description and the release notes (CK-19).
 - Q8. The archive excludes `research/prior-lessons/`, `lessons/`, `knowledge/` (store texts): keep excluded (default) or include?
 - Q9. The archive self-test log `dist/check.log` (S-114 action 4b): accept?
 
-**Allowed responses:** `deposit` / `deposit-notice` / `tag` (any combination, each explicit), `revise: <text>`,
-`hold` (no external action; stop after S-RETRO, S-KNOW), `stop`.
+**Allowed responses:** `deposit` / `deposit-notice` / `tag` (any combination, each explicit), optionally followed by
+`Q6=approve|<corrections>`, `Q7=archive-only|public`, `Q8=exclude|include`, `Q9=accept|<text>` (defaults:
+approve, archive-only, exclude, accept); or `revise: <text>`, `hold` (no external action; stop after S-RETRO,
+S-KNOW), `stop`. `Q8=include` removes the three `export-ignore` lines added in S-114 action 3b and the archive is
+rebuilt; `Q7=public` follows S-114 action 7.
 
 **Release tests by response:** `deposit` → T-151 and T-152 (`make test-release`) after the DOI is filled;
 `deposit-notice` is valid only together with `deposit` (the notice cites the combined paper's version DOI, which exists only after that deposit); the notice is deposited after the paper.

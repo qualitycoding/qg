@@ -109,9 +109,8 @@ is not used for publication unless the human asks at G-002.
 record's licence, C-104; the description states that the code in the archive is MIT); `related_identifiers` =
 [{"relation": "isNewVersionOf", "identifier": "10.5281/zenodo.20395773", "scheme": "doi"},
 {"relation": "references", "identifier": "10.5281/zenodo.20524252", "scheme": "doi"}] plus
-{"relation": "isSupplementedBy", "identifier": "https://github.com/qualitycoding/qg/tree/v0.2.0", "scheme": "url"}
-only if G-002 approves `tag` (a tag, not a GitHub release, is created); `description` = the abstract followed by the AI-use paragraph (CK-19); `notes` names the release or, without
-one, the repository URL. DOI inputs for `make_values.py`: `release/zenodo_doi.txt` (version DOI, written from the
+{"relation": "isSupplementedBy", "identifier": "https://github.com/qualitycoding/qg" (or `…/tree/v0.2.0` if `tag`
+is approved), "scheme": "url"} only after a G-002 `Q7=public` answer; `description` = the abstract followed by the AI-use paragraph (CK-19); `notes` names the deposited reproducibility archive (and the repository URL only after `Q7=public`). DOI inputs for `make_values.py`: `release/zenodo_doi.txt` (version DOI, written from the
 human's G-002 response) and `release/zenodo_concept_doi.txt` (10.5281/zenodo.20395772, C-150) — the files the
 script already reads (line 423).
 
@@ -170,7 +169,9 @@ Record fields: `sym_err` = max over x of max|F_x − F_xᵀ|; `involution_err` =
 `table_1_comparison` row: `reproduced` = (script zero modes with eig < 1e-7 equal the printed count) AND
 (round(script gap, 6) equals the printed gap), the gap being the first eigenvalue > 1e-5 minus the lowest.
 The `edgeflip` task appends one JSON line per completed k to `<out>.partial.jsonl` and, with `--resume`, skips k
-already present; the final result is one atomic write (R-122).
+already present; the final result is one atomic write, after which `<out>.partial.jsonl` is deleted; a run without `--resume`
+deletes any existing `<out>.partial.jsonl` first (R-122). S-108 re-runs `edgeflip_k1_20` without `--resume`, so
+every record is recomputed at S-108's commit.
 For `minimal` and `lattice` records, `ker_dim_from_H` = multiplicity of the level 0 in the record's `levels`
 (the full spectrum is computed for every record in `minimal_k2_12`, `lattice_staircase`, `lattice_tents`); a
 record without `levels` (sparse-only cases of `lattice_tents_optional`) gets no `ker_dim_from_H` (T-133 does not
