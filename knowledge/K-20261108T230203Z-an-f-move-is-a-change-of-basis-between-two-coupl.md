@@ -12,4 +12,4 @@ discovered_by: planner
 run: gen-20261108T210247Z-v1-tn-gap-correction
 recorded_at: 2026-11-08T23:02:03Z
 ---
-Generated from research/claims.json C-123 (kind mathematical, evidence class cited). All sources: Quantum Geometry II: the mathematics of LQG (3D gravity lectures) (F-move section (search snippet)); Carter, Flath, Saito, The Classical and Quantum 6j-Symbols (CFS95) (NOT opened in this run (earlier run: UNOBTAINABLE); listed for completeness, not counted).
+Generated from research/claims.json C-123 (kind mathematical, evidence class heuristic). All sources: Quantum Geometry II: the mathematics of LQG (3D gravity lectures) (F-move section (search snippet)); Carter, Flath, Saito, The Classical and Quantum 6j-Symbols (CFS95) (NOT opened in this run (earlier run: UNOBTAINABLE); listed for completeness, not counted).

@@ -16,10 +16,11 @@ for f in sorted(glob.glob("tests/test_*.py")):
 def num(t): return int(re.match(r"T-(\d+)", t).group(1))
 def sc(t):
     n = num(t)
+    if n == 231: return "SC-7"
     if 200 <= n <= 213 or n in (226, 229, 230): return "SC-3"
     if 220 <= n <= 228: return "SC-4"
     if n in (153, 155): return "SC-10"
-    if n in (154, 156, 157): return "SC-7"
+    if n in (154, 156, 157, 231): return "SC-7"
     if 110 <= n <= 121: return "SC-5"
     if n in (130, 131): return "SC-3/SC-4"
     if n == 135: return "SC-11"
@@ -31,6 +32,7 @@ def sc(t):
 def st(t):
     n = num(t)
     if 200 <= n <= 230 or 110 <= n <= 117: return "S-104"
+    if n == 231: return "S-112"
     if n in (120, 121): return "S-000, S-113"
     return {131: "S-105", 130: "S-106", 138: "S-107", 132: "S-108", 133: "S-108", 134: "S-108", 137: "S-108",
             135: "S-101", 136: "planning (passes)", 160: "S-111", 161: "S-111", 162: "S-111", 163: "S-112",

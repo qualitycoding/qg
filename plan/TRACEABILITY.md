@@ -119,8 +119,9 @@ test docstrings; the other sections are maintained in place between STATIC marke
 | T-149 | `tests/test_manuscript_v2.py::test_T149_data_availability` | CK-30 | SC-7 | S-112 |
 | T-150 | `tests/test_manuscript_v2.py::test_T150_pdf_text_clean` | lesson L-20261009T193607Z | SC-7 | S-112 |
 | T-154 | `tests/test_manuscript_v2.py::test_T154_pdf_strings_clean` | R-121 | SC-7 | S-112 |
-| T-156 | `tests/test_manuscript_v2.py::test_T156_cited_paths_exist_in_archive` | R-125 | SC-7 | S-112 |
+| T-156 | `tests/test_manuscript_v2.py::test_T156_cited_paths_exist_in_archive` | R-125; narrowed after the post-pre-mortem cold read | SC-7 | S-112 |
 | T-157 | `tests/test_manuscript_v2.py::test_T157_bound_macros_safe_direction` | R-129, lesson L-20261009T193609Z | SC-7 | S-111 |
+| T-231 | `tests/test_manuscript_v2.py::test_T231_e5_commutator_macros` | R-141, R-147, M-019 | SC-7 | S-112 |
 | T-151 | `tests/test_release.py::test_T151_zenodo_metadata` | CK-17, CK-31, A-108 | SC-10 | S-114 |
 | T-152 | `tests/test_release.py::test_T152_dois_filled` | CK-32, referee P11 | SC-10 | S-114 |
 | T-153 | `tests/test_release.py::test_T153_deposit_text` | R-121 | SC-10 | S-114 |

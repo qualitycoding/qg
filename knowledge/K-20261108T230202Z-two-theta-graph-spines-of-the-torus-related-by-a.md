@@ -12,4 +12,4 @@ discovered_by: planner
 run: gen-20261108T210247Z-v1-tn-gap-correction
 recorded_at: 2026-11-08T23:02:02Z
 ---
-Generated from research/claims.json C-122 (kind mathematical, evidence class cited). All sources: Complexity of 3-manifolds (survey) (theta-graphs on the torus (search snippet only; full text unreachable)).
+Generated from research/claims.json C-122 (kind mathematical, evidence class heuristic). All sources: Complexity of 3-manifolds (survey) (theta-graphs on the torus (search snippet only; full text unreachable)).

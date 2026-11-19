@@ -54,7 +54,8 @@ def gap_tn(k: int, tau_deg: float = 1e-8, tau_mult: float = 1e-9, precision: str
 def tv_overlap(k: int, tol: float = 1e-8, precision: str = "float64", gauge: str = "legacy") -> dict:
     """Return {'k', 'ker_dim', 'tv_rank', 'max_kernel_residual', 'dim_kernel_in_tv', 'max_commutator_F_P',
     'max_commutator_F_F'} comparing ker H_TN with im P_min (cylinder_projector(minimal_torus(), k)):
-    max_kernel_residual = max |P_min K - K| over an orthonormal kernel basis K; dim_kernel_in_tv = dim(ker H_TN
+    max_kernel_residual = largest singular value of (I - P_min) K for an orthonormal kernel basis K (basis-independent,
+    R-143); P_min is computed once per (k) and cached for the process (R-142); dim_kernel_in_tv = dim(ker H_TN
     intersect im P_min), computed as the number of singular values of (I - P_min) K below tol;
     max_commutator_F_P = max over x in {a,b,c} of max_ij |(F_x P_min - P_min F_x)_ij|;
     max_commutator_F_F = max over pairs (a,b), (a,c), (b,c) of max_ij |(F_x F_y - F_y F_x)_ij|;

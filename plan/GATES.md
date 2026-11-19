@@ -75,11 +75,14 @@ approve, archive-only, exclude, accept); or `revise: <text>`, `hold` (no externa
 S-KNOW), `stop`. `Q8=include` removes the three `export-ignore` lines added in S-114 action 3b and the archive is
 rebuilt; `Q7=public` follows S-114 action 7.
 
-**Release tests by response:** `deposit` → T-151 and T-152 (`make test-release`) after the DOI is filled;
+**Release tests by response:** `deposit` → all release tests (T-151, T-152, T-153, T-155; `make test-release`) after the DOI is filled (T-153 and T-155 also run before G-002, S-114 action 5);
 `deposit-notice` is valid only together with `deposit` (the notice cites the combined paper's version DOI, which exists only after that deposit); the notice is deposited after the paper.
 **Tag and merge (Q4):** tag `v0.2.0` on the implementation branch head, then open a pull request from
 `impl-v1tn-20261108T210247Z` into the default branch `gen-20260921T161309Z-tv-spectral-gap-remediation`; the human
 merges it.
+
+**Uploads:** the human uploads exactly the PDF and archive whose sha256 values S-114 action 7 records in
+`GATE-G-002.md` (R-140).
 
 **Branches:** each approved action is taken exactly once, in the order: human reserves the DOI(s) in the
 Zenodo UI and pastes them into the response → S-114 action 7 fills the DOI macros and rebuilds, action 8 runs

@@ -202,6 +202,9 @@ Sources (each macro is computed by code at `make_values` time; nothing is typed)
   `tests/fixtures/legacy_published.json`; `valVoneDinfCorrect`: V = (20, 5600, 288000), all three
   taken from `results/counts.json` (field `formula` of the records with case k = 3, (Lx, Ly) = (1, 1), (2, 2) and (3, 2)); `valVoneDinfPrinted`: V = the printed
   N column of `table_II`; `valVoneDinfLinear`: V = (1, 2, 3) (the linear size reading, R5).
+- Added after the pre-mortem (defined in PLAN S-111 action 2; T-231): `valEfKerTVLegacyList`, `valEfKerTVDcList`,
+  `valEfMinCommFcLegacy`, `valEfMaxCommDc` (`results/edgeflip_k1_20.json` `tv`/`tv_dc`), `valGaugeMaxResidual`
+  (`results/gauge_t2x2_k2.json`). "Every number via a D-121 macro" includes these.
 
 **D-122 — Test selection.** `make test` = `python -m pytest -q -m "not network and not release"` (S-101).
 `network` tests run in the CI `network` job (D-106); `release` tests run in S-114 after G-002 (T-151, T-152);

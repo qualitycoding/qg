@@ -33,7 +33,7 @@ Numbers in results blocks (`%BEGIN-RESULTS` … `%END-RESULTS`) come only from `
 
 **Title (replaces D-026's working title; referee P1):** "Correction to 'Spectral gap of the Hamiltonian
 constraint in 2+1D quantum gravity with positive cosmological constant' and its Edge-Flip technical note:
-neither published operator's kernel is the Turaev–Viro state space, which has dimension (k+1)²" (narrowed after
+neither published operator's kernel is the Turaev–Viro state space, whose dimension is (k+1)² at every computed level" (narrowed after
 pre-mortem R-120/R-131; M-004's wording follows its evidence class in the body).
 
 | § | Paragraph-level claim | Evidence | Wording constraint |

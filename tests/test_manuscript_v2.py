@@ -181,3 +181,29 @@ def test_T157_bound_macros_safe_direction():
     recs = json.loads(must_read(ROOT / "results" / "edgeflip_k1_20.json"))["payload"]["records"]
     assert val("valEfMaxInvolutionErr") >= max(r["involution_err"] for r in recs)
     assert val("valEfMinSeparation") <= min(r["separation"] for r in recs)
+
+
+def test_T231_e5_commutator_macros():
+    """T-231 (R-141, R-147, M-019): \\valEfMinCommFcLegacy <= min over 3 <= k <= 13 of the legacy F_c commutator;
+    \\valEfMaxCommDc >= every D_c commutator and every legacy F_a, F_b commutator (k <= 13); \\valGaugeMaxResidual >=
+    max_residual when the gauge check was computed; the four E5 macros are used in main.tex."""
+    gen = must_read(MS / "generated" / "values.tex")
+    def raw(m):
+        return re.search(r"\\newcommand\{\\" + m + r"\}\{([^}]*)\}", gen).group(1)
+    def num(t):
+        t = t.replace("\\times", "x").replace("$", "").replace(" ", "")
+        mm = re.fullmatch(r"([0-9.]+)(?:x10\^\{?(-?\d+)\}?)?", t) or re.fullmatch(r"([0-9.]+)e(-?\d+)", t)
+        assert mm, t
+        return float(mm.group(1)) * (10 ** int(mm.group(2)) if mm.group(2) else 1)
+    recs = {r["k"]: r for r in json.loads(must_read(ROOT / "results" / "edgeflip_k1_20.json"))["payload"]["records"]}
+    legacy_c = [recs[k]["tv"]["commutator_F_P"]["c"] for k in range(3, 14)]
+    bounded = [recs[k]["tv_dc"]["commutator_F_P"][x] for k in range(1, 14) for x in "abc"]
+    bounded += [recs[k]["tv"]["commutator_F_P"][x] for k in range(1, 14) for x in "ab"]
+    assert num(raw("valEfMinCommFcLegacy")) <= min(legacy_c)
+    assert num(raw("valEfMaxCommDc")) >= max(bounded)
+    g = json.loads(must_read(ROOT / "results" / "gauge_t2x2_k2.json"))["payload"]
+    if g.get("computed"):
+        assert num(raw("valGaugeMaxResidual")) >= g["max_residual"]
+    tex = _tex()
+    for m in ("valEfMinCommFcLegacy", "valEfMaxCommDc", "valEfKerTVDcList", "valEfKerTVLegacyList"):
+        assert "\\" + m in tex, m

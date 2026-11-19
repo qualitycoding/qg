@@ -544,7 +544,7 @@
    }
   ],
   "confidence": "single-source",
-  "evidence_class": "cited",
+  "evidence_class": "heuristic",
   "contradicted_by": [],
   "informs": [
    "E5 wording"
@@ -576,7 +576,7 @@
    }
   ],
   "confidence": "single-source",
-  "evidence_class": "cited",
+  "evidence_class": "heuristic",
   "contradicted_by": [],
   "informs": [
    "E5 wording",

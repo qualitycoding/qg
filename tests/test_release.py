@@ -44,8 +44,10 @@ def test_T153_deposit_text():
     md = json.loads(must_read(ROOT / "release" / "zenodo_metadata.json"))
     assert title == pdf_title == md.get("metadata", md)["title"]
     assert "(k+1)²" in title
+    assert "(k+1)²" in desc and "10.5281/zenodo.20395773" in desc and "10.5281/zenodo.20524252" in desc   # R-150
+    assert "Claude" in desc and "not peer review" in desc                                                 # AI-use paragraph
     for t in (title, desc):
-        for bad in ("\\", "$", "{", "}", "integer spectra", "(k + 1) (not"):
+        for bad in ("\\", "$", "{", "}", "`", "integer spectra", "(k + 1) (not", "(k+1)2", "(k+1)^2"):
             assert bad not in t, bad
 
 
