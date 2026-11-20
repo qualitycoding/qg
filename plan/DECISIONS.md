@@ -245,7 +245,7 @@ Engineering forks:
 - **A legacy subprocess exceeds 600 s or fails**: record stderr; retry once; then halt with `BLOCKED.md` (the
   reproduction is a headline result).
 - **pip-audit reports a vulnerability in a pinned package** (CI `network` job): follow the earlier run's rule —
-  upgrade the pin only if the upgrade keeps every frozen test green, log it in `DEVIATIONS.md`; else record a
+  upgrade the pin only if the upgrade keeps every frozen test green (before S-112: every earlier test green and failures only in the expected-red set, PLAN convention 8; R-209), log it in `DEVIATIONS.md`; else record a
   risk at G-002.
 - **Memory estimate for a step exceeds 60 % of the container limit**: do not start; record "not computed
   (budget)" where the plan allows it (D-112), else halt.

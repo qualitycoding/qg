@@ -100,7 +100,7 @@ Lesson store `qualitycoding/Lessons` @ `9934bb5` and knowledge store `qualitycod
 | L-20261004T102003Z-window-semantics-off-by-one | High | tech:python | applied: test inputs counted explicitly (T-210 per k, T-130 record count) |
 | L-20261107T201003Z-tests-were-specified-for-owner-only-controls-that-an-agent-holding-the | Medium | applies:all | applied: G-002 is procedural (the human acts); no test presumes two identities |
 | L-20261107T201002Z-amendment-rounds-left-stale-wording-that-contradicted-the-new-decision | Medium | applies:all | applied: superseded-phrase grep in the cold-read checker (`tools/stale_phrases.txt`, 3.6) |
-| L-20261105T233000Z-detached-loops-need-durable-storage | Medium | tech:git | N/A: no detached loops (stable environment) |
+| L-20261105T233000Z-detached-loops-need-durable-storage | Medium | tech:git | applied: PLAN convention 11 (restart after a recycled container; results committed per step) |
 | L-20261105T215500Z-bootstrap-branch-reset-is-not-idempotent | Medium | tech:git | applied: S-101 |
 | L-20261105T221000Z-source-facts-lost-in-context-reset | Medium | applies:all | applied: round logs list sources as checked (round-1..4) |
 | L-20261104T010000Z-spike-workload-exceeded-call-lifetime | Medium | tech:python | N/A: audio/DSP domain, not part of this task |
