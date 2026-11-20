@@ -64,7 +64,7 @@ earlier run's gates (`history/run-tvrem-20260921T161309Z/GATE-G-001.md`); this r
 `math/NOTATION.md`, `figures/SPEC.md`, `manuscript/OUTLINE.md`, `manuscript/CHECKLIST.md` and
 `pyproject.toml`. This run changes them only by appending (rows M-010..M-018 and the regenerated topological
 order line; NOTATION rows; SPEC F-003/F-004; OUTLINE and CHECKLIST sections headed "run v1tn-…"; one pytest
-marker; `version` 0.1.0 → 0.2.0 in `pyproject.toml`, with `tvtorus.__version__` to match). `git diff cd9d7af -- <file>` shows no removed line except STATEMENTS' topological-order line. Every
+marker; `version` 0.1.0 → 0.2.0 in `pyproject.toml`, with `tvtorus.__version__` to match). Correction after the 4.7 audit (D-129): not every amendment was append-only — CHECKLIST CK-17 and CK-19 were rewritten in place (pre-mortem R-190), OUTLINE's working-title line and back-matter row were rewritten (R-137, R-169), and `pyproject.toml`'s version line was replaced (0.1.0 → 0.2.0); every other change appends. Each in-place edit is listed here, and the earlier tests that read these files still pass (T-086 reads CHECKLIST items only through main.tex). Every
 earlier test file and fixture is unchanged. The manifest is regenerated with `tools/freeze.sh` at the end of
 Phase 2 (planner only).
 
@@ -288,3 +288,18 @@ sentence each), after G-001 Q5:
 - `disagree`, or any Q5 text: the wording given in the human's Q5 answer, verbatim, and the disagreement is
   disclosed with \valGaugeMaxResidual.
 G-001 Q5 also asks whether to fund a vectorised implementation as follow-up work (outside this run).
+
+**D-129 — Amendment after the assumption audit (4.7, pass 1).** Falsified premises and their corrections:
+(1) D-106: on 2026-11-20 doi.org and arxiv.org were reachable from the sandbox (help.zenodo.org, info/export.arxiv.org,
+sandbox.zenodo.org, Crossref, DataCite, link.springer.com still blocked). S-103 therefore probes first (as planned);
+arXiv versions are Tier 2 and only locate theorems (D-105): Turaev–Virelizier arXiv:1006.3501 Thm 11.1, Thm 11.2,
+Lemma 11.3 and the abstract of Müger, JPAA 180 (2003) are recorded as C-164 (single-source, Tier 2); M-004 stays
+`numerically-supported` unless the published versions are read. (2) D-113: the Vidal reference is verifiable
+(arXiv:2108.13425, single author J. Vidal, Phys. Rev. B 105, L041110 (2022)); "et al." is wrong. The decision stands for a
+different reason: the content claim the sentence supports (the H_loc multiplicities follow from the Levin–Wen
+spectrum) has not been checked, so S-112 still removes it; a later run may reinstate it through refs.bib with a
+verification note (T-146). (3) D-109: corrected above. (4) A-114, A-129: tolerances corrected to absolute.
+(5) SC-2: gap rows G-R02, G-R09, G-R16 now name this run's steps (S-103, S-103, S-108). (6) T-151's docstring no
+longer claims a notice check (frozen-test docstring amended, re-frozen; behaviour unchanged).
+Unverifiable items and their controls are risks R-220..R-230. G-001's bundle adds item 8: the intake answers as
+recorded (A-101..A-132, SC-1..SC-12) for one-line confirmation.

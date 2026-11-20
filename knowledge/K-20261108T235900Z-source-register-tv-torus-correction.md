@@ -1,13 +1,13 @@
 ---
 id: K-20261108T235900Z-source-register-tv-torus-correction
-statement: "Source register for the run correcting the Turaev-Viro torus spectral-gap records (v1 and the Edge-Flip technical note), run gen-20261108T210247Z: 42 external sources checked, 4 corroborating, 7 not relevant, 12 unreachable, 19 used; 25 have an unknown or no stated licence."
+statement: "Source register for the run correcting the Turaev-Viro torus spectral-gap records (v1 and the Edge-Flip technical note), run gen-20261108T210247Z: 46 external sources checked, 4 corroborating, 7 not relevant, 12 unreachable, 23 used; 25 have an unknown or no stated licence."
 status: current
 supersedes: []
 tags: [subject:edge-flip-hamiltonian, domain:quantum-gravity, phase:research, kind:source-register]
 applies_to_version: version-independent
 source: { url: "", doi: "", title: "Source register, run gen-20261108T210247Z", locator: "table below", accessed: 2026-11-08, tier: n/a }
 confidence: verified
-derived_from: [C-101, C-102, C-103, C-104, C-105, C-110, C-111, C-112, C-122, C-123, C-125, C-128, C-129, C-130, C-131, C-132, C-133, C-134, C-135, C-136, C-137, C-138, C-140, C-141, C-142, C-143, C-144, C-150, C-151, C-152, C-160, C-161, C-162]
+derived_from: [C-164, C-165, C-101, C-102, C-103, C-104, C-105, C-110, C-111, C-112, C-122, C-123, C-125, C-128, C-129, C-130, C-131, C-132, C-133, C-134, C-135, C-136, C-137, C-138, C-140, C-141, C-142, C-143, C-144, C-150, C-151, C-152, C-160, C-161, C-162]
 discovered_by: planner
 run: gen-20261108T210247Z-v1-tn-gap-correction
 recorded_at: 2026-11-08T23:59:00Z
@@ -59,3 +59,7 @@ are not sources (R0.5). `confidence` becomes `verified` once the R7 review (step
 | 40 | AI referee report review/PRL_REVIEW.md (earlier session, this repository) | review/PRL_REVIEW.md | cd9d7af | 2026-11-08 | 3 | used | Referee items P1-P11, C1-C4, D1-D2; reviewer-knowledge pointers to TV=RT literature. | C-142, C-144 | MIT (repository LICENSE, read); LICENSE-text's CC-BY-4.0 scopes manuscript/ and figures/ only, so review/ falls under the repository default | adapt with attribution | none |
 | 41 | Existing correction note and evidence (this repository at cd9d7af: manuscript/main.tex, results/*.json, math/proofs, tests) | manuscript/main.tex | cd9d7af | 2026-11-08 | 1 | used | What the earlier correction already covers (E1-E4, Main Result). | C-130..C-134, C-136, C-137 | MIT (code) / CC-BY-4.0 (text), LICENSE and LICENSE-text read | adapt with attribution | none |
 | 42 | Human-supplied v1 materials (research/original_v1_materials) | research/original_v1_materials/README.md | 2026-10-23 | 2026-11-08 | 1 | used | Earlier print of v1 and the tarball (checksums). | C-105 | as v1 record (CC-BY-4.0; code MIT) | redistribute with attribution | none |
+| 43 | Turaev, Virelizier, On two approaches to 3-dimensional TQFTs (arXiv abstract and PDF; re-checked by the 4.7 audit) | https://arxiv.org/abs/1006.3501 ; arXiv:1006.3501v5 | v5 | 2026-11-20 | 2 | used | TV_C = RT_Z(C) for spherical fusion C: Thm 11.1, Thm 11.2, Lemma 11.3 (arXiv numbering). | C-164 | arXiv.org perpetual non-exclusive licence (arXiv abstract page, read) | quote briefly with attribution | reachable on 2026-11-20 (blocked 2026-11-08) |
+| 44 | Mueger, From subfactors to categories and topology II, J. Pure Appl. Algebra 180 (2003) — arXiv abstract | https://arxiv.org/abs/math/0111205 | arXiv version | 2026-11-20 | 2 | used | Z(C) modular; number of simple objects of Z(C) = torus state-space dimension; Z(C) = C x C~ for modular C (abstract). | C-164 | arXiv.org perpetual non-exclusive licence (abstract page, read) | quote briefly with attribution | published JPAA version unreachable |
+| 45 | Vidal, Partition function of the Levin-Wen model (arXiv abstract) | https://arxiv.org/abs/2108.13425 | v1 | 2026-11-20 | 2 | used | Single author J. Vidal; journal-ref Phys. Rev. B 105, L041110 (2022). | C-165 | arXiv.org perpetual non-exclusive licence (abstract page, read) | quote briefly with attribution | none |
+| 46 | doi.org resolver (re-probed by the 4.7 audit) | https://doi.org/ | - | 2026-11-20 | - | used | Reachable (HTTP 302) on 2026-11-20. | D-129 | n/a | read only | reachable 2026-11-20 (blocked 2026-11-08) |

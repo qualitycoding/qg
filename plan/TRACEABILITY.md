@@ -58,21 +58,21 @@ test docstrings; the other sections are maintained in place between STATIC marke
 | G-T15 | not covered | E6 footnote; T-228. |
 | G-T14 | covered (no gap) | M-003, T-020.. . Stated in E6 for balance. |
 | G-R01 | not covered (title unchanged) | New title covering both records (OUTLINE §0). |
-| G-R02 | not covered | Pin locators (Turaev–Virelizier; Balsam; Müger) at S-005; arXiv blocked in planning (D-105); M-004 upgrade rule. |
+| G-R02 | not covered | Pin locators (Turaev–Virelizier; Balsam; Müger) at S-103 (D-105; arXiv reachable since 2026-11-20 but Tier 2 only, D-129); M-004 upgrade rule. |
 | G-R03 | not covered | Supplemental Material §S1 (formulae); option (b) k = 2 gauge check on T_{2×2} as bounded step with decision rule (D-112). |
 | G-R04 | partly covered (caption fixed; CHANGELOG and the ruling stil | Human ruling at G-001 of this run (question Q3). |
 | G-R05 | not covered | Verify via Zenodo-reachable channels or human at gate; else remove the sentence (D-113). |
 | G-R06 | not covered | Supplemental Material §S2 proofs (Prop. 1, Lemmas 1–2, new M-012, M-017). |
 | G-R07 | open at `cd9d7af`; **closed by this run's research**: Zenodo | Quote both checksums in the paper (E-intro). |
 | G-R08 | covered (fixed on prl-review) | — |
-| G-R09 | not covered | S-008 edit; check DOI or drop. |
+| G-R09 | not covered | S-103 action 5: check DOI or drop. |
 | G-R10 | not covered | Regenerate `lattice_staircase.json` with `assume_symmetric=False` (bounded), update caveat. |
 | G-R11 | not covered (expected before G-002) | Filled at G-002 from reserved DOI. |
 | G-R12 | covered (fixed + tests) | — |
 | G-R13 | covered (parameter added) | Used by G-R10. |
 | G-R14 | not covered | Production records add `ker_dim_from_H`; test. |
 | G-R15 | covered | — |
-| G-R16 | not covered | Regenerate all results in the locked Python 3.11 env from a clean tree (S-009 equivalent), provenance test. |
+| G-R16 | not covered | Regenerate all results in the locked Python 3.11 env from a clean tree (S-108), provenance test T-132. |
 | G-R17 | not covered | `make legacy` target; README requirements. |
 
 ## 3. Test → requirement (generated from the frozen test docstrings)

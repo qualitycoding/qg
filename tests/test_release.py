@@ -12,8 +12,8 @@ DOI = r"10\.5281/zenodo\.\d{6,10}"
 
 def test_T151_zenodo_metadata():
     """T-151 (CK-17, CK-31, A-108): release/zenodo_metadata.json names version 'v2', CC-BY-4.0 for text, both related
-    records (isNewVersionOf ...773 and a relation to ...252), and creators as in CITATION.cff; the optional note
-    notice exists if the human chose it at G-002 (release/tn_notice.json, same checks)."""
+    records (isNewVersionOf ...773 and a relation to ...252), licence cc-by-4.0, publication_type preprint and the
+    creator spelling of the existing records. (The notice metadata is checked inline in S-114 action 2, R-188.)"""
     md = json.loads(must_read(ROOT / "release" / "zenodo_metadata.json"))
     m = md.get("metadata", md)
     assert m["version"] == "v2"

@@ -33,7 +33,7 @@ def claim_ids():
     for c in json.load(open("research/claims.json")):
         for s in c["sources"]:
             u = s["doi"] or s["url"]
-            if u.startswith(("research/spikes", "math/proofs/M-01", "knowledge/", "search", "tests/", "results/", "math/proofs/M-009", "research/original", "review/", "manuscript/", "math/reviews/")):
+            if u.startswith(("research/spikes", "math/proofs/M-01", "knowledge/", "search", "tests/", "results/", "math/proofs/M-009", "research/original", "review/", "manuscript/", "math/reviews/", "premortem/")):
                 continue
             ids.add(norm(u))
     return ids

@@ -22,6 +22,8 @@ irreversible action. The commit applying a response also updates `GATE-<id>.md` 
 6. Test summary for HEAD: `make test` output tail, with the expected-red set listed separately (tests that
    S-111/S-112/S-114 make green: T-140..T-150, T-160..T-163); any other failure is a blocker. `git rev-parse HEAD`.
 7. Any `DEVIATIONS.md` entries and test challenges since S-000.
+8. The intake answers as recorded in `plan/ASSUMPTIONS.md` (A-101..A-132, SC-1..SC-12), for one-line confirmation
+   (audit note, D-129).
 
 **Questions:**
 - Q1. Do you accept the Edge-Flip findings (z(k) list; 2(k+1) only at k = 14, 16; F_c commutes with P_min only

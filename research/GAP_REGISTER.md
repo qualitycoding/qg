@@ -55,21 +55,21 @@ Erratum labels E1–E4 are the existing note's; E5–E7 are new in this run (`ma
 | ID | Item | Verdict at `cd9d7af` | Resolution |
 |---|---|---|---|
 | G-R01 | P1 title overclaims | not covered (title unchanged) | New title covering both records (OUTLINE §0). |
-| G-R02 | P2 cite TV = RT(Z(C)) for dim (k+1)² | not covered | Pin locators (Turaev–Virelizier; Balsam; Müger) at S-005; arXiv blocked in planning (D-105); M-004 upgrade rule. |
+| G-R02 | P2 cite TV = RT(Z(C)) for dim (k+1)² | not covered | Pin locators (Turaev–Virelizier; Balsam; Müger) at S-103 (D-105; arXiv reachable since 2026-11-20 but Tier 2 only, D-129); M-004 upgrade rule. |
 | G-R03 | P3 matrix elements and gauge argument | not covered | Supplemental Material §S1 (formulae); option (b) k = 2 gauge check on T_{2×2} as bounded step with decision rule (D-112). |
 | G-R04 | P4 X-001 status vs human ruling | partly covered (caption fixed; CHANGELOG and the ruling still open) | Human ruling at G-001 of this run (question Q3). |
 | G-R05 | P5 Vidal reference unverified | not covered | Verify via Zenodo-reachable channels or human at gate; else remove the sentence (D-113). |
 | G-R06 | P6 self-containment | not covered | Supplemental Material §S2 proofs (Prop. 1, Lemmas 1–2, new M-012, M-017). |
 | G-R07 | P7 pin the v1 PDF | open at `cd9d7af`; **closed by this run's research**: Zenodo's `paper.pdf` md5 `fb567c89fa133406d9a2ffccd43ea31c` equals the legacy bundle's file; tarball md5 `7d5fc30d…` equals the supplied tarball (C-104, C-105). | Quote both checksums in the paper (E-intro). |
 | G-R08 | P8 E4 wording of `6j_table_k4.json` | covered (fixed on prl-review) | — |
-| G-R09 | P9 refs.bib KR89 comment | not covered | S-008 edit; check DOI or drop. |
+| G-R09 | P9 refs.bib KR89 comment | not covered | S-103 action 5: check DOI or drop. |
 | G-R10 | P10 caveat (i) symmetry | not covered | Regenerate `lattice_staircase.json` with `assume_symmetric=False` (bounded), update caveat. |
 | G-R11 | P11 placeholders in Data Availability | not covered (expected before G-002) | Filled at G-002 from reserved DOI. |
 | G-R12 | C1 vertex_projectors bug | covered (fixed + tests) | — |
 | G-R13 | C2 mirroring | covered (parameter added) | Used by G-R10. |
 | G-R14 | C3 ker_dim from H | not covered | Production records add `ker_dim_from_H`; test. |
 | G-R15 | C4 number formatting | covered | — |
-| G-R16 | D1 results not in locked env / dirty trees | not covered | Regenerate all results in the locked Python 3.11 env from a clean tree (S-009 equivalent), provenance test. |
+| G-R16 | D1 results not in locked env / dirty trees | not covered | Regenerate all results in the locked Python 3.11 env from a clean tree (S-108), provenance test T-132. |
 | G-R17 | D2 unstated test setup | not covered | `make legacy` target; README requirements. |
 
 ## Counts

@@ -20,7 +20,7 @@ the human replied "Defaults"; `P` = resolved by the planner after intake (Global
 | A-111 | **AI disclosure.** AI assistance is disclosed in an acknowledgements/methods statement. No generative-AI imagery anywhere. | D (10) |
 | A-112 | **Licences.** Code MIT (`LICENSE`); manuscript text and figures CC BY 4.0 (`LICENSE-text`). | D (11) |
 | A-113 | **Deposit.** The plan prepares the deposit package only; every Zenodo or arXiv upload waits at `G-002`. | D (12) |
-| A-114 | **Precision and reproducibility.** IEEE double precision; reproducibility within the existing tolerances (1e-10 relative on spectra), not bitwise. | D (13) |
+| A-114 | **Precision and reproducibility.** IEEE double precision; reproducibility within the existing absolute tolerances (τ_num = 1e-10 on matrix entries and eigenvalues in tests; 1e-9 for result comparison, `tools/compare_results.py`, D-118), not bitwise (corrected after the 4.7 audit). | D (13) |
 | A-115 | **Hardware and budget.** This 4-core, 15 GB container (or an equivalent the implementer records). At most 4 CPU-hours per run and 40 CPU-hours in total; anything larger stops at a gate. | D (14) |
 | A-116 | **Project nature** `hobby`. Redistributable references preferred; private references allowed under Rule 15. | D (15) |
 | A-117 | **Subject and tags.** Subject: correcting the Turaev–Viro torus spectral-gap records (v1 and the Edge-Flip technical note). Tags: `domain:quantum-gravity`, `domain:technical-writing`, `tech:python`, `tech:numpy`, `tech:latex`, `tech:zenodo`, `tech:pytest`, `tech:git`; subjects `subject:turaev-viro-torus-state-space`, `subject:legacy-code-audit`, `subject:edge-flip-hamiltonian` (new), `subject:zenodo-versioning`. Intake proposed `domain:topological-quantum-field-theory` and `subject:turaev-viro-torus-spectrum`; neither is in the store taxonomy, and `domain:quantum-gravity` is defined there to cover Turaev–Viro lattice models, so the existing tags are used instead (D-102). | D (16), P |
@@ -50,7 +50,7 @@ the human replied "Defaults"; `P` = resolved by the planner after intake (Global
 
 | ID | Assumption | Source |
 |---|---|---|
-| A-129 | Double precision; eigenvalues compared within 1e-10 relative (absolute 1e-10 for values below 1); zero modes counted with the threshold rule recorded in `plan/DECISIONS.md`. | P (from A-114) |
+| A-129 | Double precision; eigenvalues compared within 1e-10 absolute in tests (τ_num) and 1e-9 absolute between result files (corrected after the 4.7 audit); zero modes counted with the threshold rule recorded in `plan/DECISIONS.md`. | P (from A-114) |
 | A-130 | Target hardware as A-115; thread count `OMP_NUM_THREADS=1` for reproducibility runs, as the existing package. | P |
 
 ## Publication intake (0.3.5)
