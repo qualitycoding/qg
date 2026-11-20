@@ -60,14 +60,15 @@ description and the release notes (CK-19).
 - Q1. Deposit the combined paper as a new version of 10.5281/zenodo.20395773 with this metadata?
 - Q2. Relation to 10.5281/zenodo.20524252: keep `references` (default) or choose another relation?
 - Q3. Also deposit the one-page notice as version 2 of 10.5281/zenodo.20524252?
-- Q4. Tag `v0.2.0` on the default branch and merge the implementation branch?
+- Q4. Tag `v0.2.0` on commit A (S-114 action 7: the commit whose tree is the deposited archive) and open a pull request into the default branch?
 - Q5. If the workflow file could not be pushed (D-124): will you add it?
 - Q6. Deposit title and description (shown verbatim from `release/deposit_title.txt` and
-  `release/deposit_description.html`): approve or give corrections.
+  `release/deposit_description.html`, next to `pdftotext` of the PDF's abstract page for side-by-side comparison,
+  R-160): approve or give corrections.
 - Q7. Repository visibility (`release/repo_visibility.txt`): keep the GitHub link out of the paper and metadata
   (`archive-only`, default while private) or make the repository public first (`public`, a human action)?
-- Q8. The archive excludes `research/prior-lessons/`, `lessons/`, `knowledge/` (store texts): keep excluded (default) or include?
-- Q9. The archive self-test log `dist/check.log` (S-114 action 4b): accept?
+- Q8. The archive excludes `research/prior-lessons/`, `research/PRIOR_KNOWLEDGE.md`, `lessons/`, `knowledge/` (store texts): keep excluded (default) or include?
+- Q9. The archive self-test logs `logs/S-114-archive-check.txt` and `logs/S-114-archive-check-final.txt` (S-114 actions 4b, 7): accept?
 
 **Allowed responses:** `deposit` / `deposit-notice` / `tag` (any combination, each explicit), optionally followed by
 `Q6=approve|<corrections>`, `Q7=archive-only|public`, `Q8=exclude|include`, `Q9=accept|<text>` (defaults:
@@ -77,7 +78,7 @@ rebuilt; `Q7=public` follows S-114 action 7.
 
 **Release tests by response:** `deposit` → all release tests (T-151, T-152, T-153, T-155; `make test-release`) after the DOI is filled (T-153 and T-155 also run before G-002, S-114 action 5);
 `deposit-notice` is valid only together with `deposit` (the notice cites the combined paper's version DOI, which exists only after that deposit); the notice is deposited after the paper.
-**Tag and merge (Q4):** tag `v0.2.0` on the implementation branch head, then open a pull request from
+**Tag and merge (Q4):** tag `v0.2.0` on commit A of S-114 action 7, then open a pull request from
 `impl-v1tn-20261108T210247Z` into the default branch `gen-20260921T161309Z-tv-spectral-gap-remediation`; the human
 merges it.
 

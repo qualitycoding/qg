@@ -1185,7 +1185,7 @@
    }
   ],
   "confidence": "single-source",
-  "evidence_class": "cited",
+  "evidence_class": "heuristic",
   "contradicted_by": [],
   "informs": [
    "M-004",
@@ -1210,7 +1210,7 @@
    }
   ],
   "confidence": "inferred",
-  "evidence_class": "cited",
+  "evidence_class": "heuristic",
   "contradicted_by": [],
   "informs": [
    "M-004",

@@ -17,6 +17,7 @@ def test_T151_zenodo_metadata():
     md = json.loads(must_read(ROOT / "release" / "zenodo_metadata.json"))
     m = md.get("metadata", md)
     assert m["version"] == "v2"
+    assert m["license"] == "cc-by-4.0"                                         # R-165
     rel = {(r["relation"], r["identifier"]) for r in m["related_identifiers"]}
     assert ("isNewVersionOf", "10.5281/zenodo.20395773") in rel
     assert any(i == "10.5281/zenodo.20524252" for _, i in rel)
@@ -47,8 +48,14 @@ def test_T153_deposit_text():
     assert "(k+1)²" in desc and "10.5281/zenodo.20395773" in desc and "10.5281/zenodo.20524252" in desc   # R-150
     assert "Claude" in desc and "not peer review" in desc                                                 # AI-use paragraph
     for t in (title, desc):
-        for bad in ("\\", "$", "{", "}", "`", "integer spectra", "(k + 1) (not", "(k+1)2", "(k+1)^2"):
+        for bad in ("\\", "$", "{", "}", "`", "^", "_", "integer spectra", "(k + 1) (not", "(k+1)2", "(k+1)^2"):
             assert bad not in t, bad
+    tex = must_read(ROOT / "manuscript" / "main.tex")
+    vals = must_read(ROOT / "manuscript" / "generated" / "values.tex")
+    abstract = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", tex, flags=re.S).group(1)
+    for m in sorted(set(re.findall(r"\\(val[A-Za-z]+)", abstract))):          # R-160: every macro's value survives
+        v = re.search(r"\\newcommand\{\\" + m + r"\}\{([^}]*)\}", vals).group(1)
+        assert v.replace("$", "").strip() in desc, m
 
 
 def test_T155_repository_visibility_consistent():

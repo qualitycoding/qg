@@ -36,6 +36,11 @@ def test_T130_edgeflip_results():
         assert abs(r["gap"] - ref["gap"]) <= TAU_NUM and r["gap_mult"] == ref["gap_mult"]
         assert r["lambda_min"] >= -TAU_NUM and r["lambda_max"] <= 6 + TAU_NUM
         if k <= 13:
+            d = r["tv_dc"]                                                  # R-161: D_c block checked to k = 13
+            assert d["gauge"] == "dc" and max(d["commutator_F_P"].values()) <= TAU_NUM
+            assert d["tv_rank"] == (k + 1) ** 2 and 0 <= d["dim_kernel_in_tv"] <= r["ker_dim"]
+            if k >= 2:
+                assert d["dim_kernel_in_tv"] < r["ker_dim"]
             t = r["tv"]
             assert t["tv_rank"] == (k + 1) ** 2 and 0 <= t["dim_kernel_in_tv"] <= r["ker_dim"]
             if k >= 2:

@@ -12,4 +12,4 @@ discovered_by: planner
 run: gen-20261108T210247Z-v1-tn-gap-correction
 recorded_at: 2026-11-08T23:02:24Z
 ---
-Generated from research/claims.json C-144 (kind mathematical, evidence class cited). All sources: review/PRL_REVIEW.md P2 (§3.1 P2 (reviewer knowledge, unverified)).
+Generated from research/claims.json C-144 (kind mathematical, evidence class heuristic). All sources: review/PRL_REVIEW.md P2 (§3.1 P2 (reviewer knowledge, unverified)).

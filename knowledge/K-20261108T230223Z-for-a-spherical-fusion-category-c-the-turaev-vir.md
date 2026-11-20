@@ -12,4 +12,4 @@ discovered_by: planner
 run: gen-20261108T210247Z-v1-tn-gap-correction
 recorded_at: 2026-11-08T23:02:23Z
 ---
-Generated from research/claims.json C-143 (kind mathematical, evidence class cited). All sources: Turaev, Virelizier, On two approaches to 3-dimensional TQFTs (abstract via web-search snippet; theorem number NOT pinned).
+Generated from research/claims.json C-143 (kind mathematical, evidence class heuristic). All sources: Turaev, Virelizier, On two approaches to 3-dimensional TQFTs (abstract via web-search snippet; theorem number NOT pinned).

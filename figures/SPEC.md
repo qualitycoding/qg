@@ -38,7 +38,7 @@ Common to all figures:
 - Data: `results/edgeflip_k1_20.json`.
 - Plot: one panel, 6.27 in × 3.4 in, linear x = k (1..20), log y. Filled circles: z(k). Dashed grey line:
   2(k+1) ("technical note's formula"). Solid line: (k+1)² ("Turaev–Viro torus dimension"). Open diamonds:
-  dim(ker H_TN ∩ im P_min) for k ≤ 13 in the legacy convention; open triangles: the same in the D_c convention
-  (records `tv` and `tv_dc`, M-015, M-019).
+  dim(ker H_TN ∩ im P_min) for k ≤ 13 in the D_c convention (record `tv_dc`, M-015, M-019), labelled "in TV space
+  (D_c convention)"; the legacy-convention values are not plotted (Supplemental S3 only, R-146, R-166).
 - Caption requirements: state that z(k) = 2(k+1) only at k = \valEfTwoKplusTwoKs among k ≤ 20, that z(k) never
   equals (k+1)² for k ≥ 2, and that the zero modes are not all TV states; name the data file; "numerical result".
