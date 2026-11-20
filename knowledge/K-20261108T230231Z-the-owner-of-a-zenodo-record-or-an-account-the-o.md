@@ -1,6 +1,6 @@
 ---
 id: K-20261108T230231Z-the-owner-of-a-zenodo-record-or-an-account-the-o
-statement: "The owner of a Zenodo record, or an account the owner has granted edit or manage access through Zenodo sharing (R5, unverified), can create a new version; the deposit token is an implementer credential used only at G-002."
+statement: "The owner of a Zenodo record, or an account the owner has granted edit or manage access through Zenodo sharing (R5, unverified), can create a new version; deposits are made by the human at G-002 (D-115); no token is used by the implementer."
 status: current
 supersedes: []
 tags: [domain:quantum-gravity, subject:zenodo-versioning, tech:zenodo, phase:research]

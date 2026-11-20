@@ -38,7 +38,7 @@ pre-mortem R-120/R-131; M-004's wording follows its evidence class in the body).
 
 | § | Paragraph-level claim | Evidence | Wording constraint |
 |---|---|---|---|
-| Abstract | Adds: the technical note's k = 16 zero-mode count 34 = 2(k+1) and its exponent are withdrawn; its operator is a sum of three non-commuting involutions, not a constraint; its Table 1 rows k < 16 are not produced by its code. Cites both DOIs. | M-011, M-012, M-014, C-111 | ≤ 1920 characters (CK-01); "withdraw" (CK-06) |
+| Abstract | Adds: the technical note's k = 16 zero-mode count 34 = 2(k+1) and its exponent are withdrawn; its operator is a sum of three non-commuting involutions, not a constraint; its Table 1 rows k < 16 are not reproduced by its published script. Cites both DOIs. | M-011, M-012, M-014, C-111 | ≤ 1920 characters (CK-01); "withdraw" (CK-06) |
 | 1 Introduction | Two records are corrected: v1 (DOI …773) and the technical note (DOI …252, isSupplementTo v1). Checksums of both PDFs. | C-101, C-104, CK-28 | |
 | 2 Setup | Defines Θ, F_x, H_TN, Q_x as in NOTATION. | C-112, M-010 | Never calls H_TN a Hamiltonian constraint |
 | 4 Erratum E4 (edit) | The k = 16 script is the technical note's code (not "outside v1's claims"); details move to E5/E6. | C-110, C-129 | |

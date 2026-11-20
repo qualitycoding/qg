@@ -104,8 +104,8 @@ identifiers: `isNewVersionOf` 10.5281/zenodo.20395773 (implicit in versioning) a
 fills the DOI macros (S-114) and the human uploads the final PDF and archive. `scripts/zenodo_publish.py`
 is not used for publication unless the human asks at G-002.
 `release/zenodo_metadata.json` after S-114: keep the file's structure (`_comment`, `metadata`); delete
-`_open_items`; `metadata.title` = the paper's title; `upload_type` "publication", `publication_type` "article";
-`creators` [{"name": "G. H. S. C. Research"}]; `version` "v2"; `language` "eng"; `license` "cc-by-4.0" (the v1
+`_open_items`; `metadata.title` = the paper's title; `upload_type` "publication", `publication_type` "preprint" (as the v1 record; a non-peer-reviewed correction, R-183);
+`creators` [{"name": "G.H.S.C. Research"}] (the spelling of both existing records, R-189; the paper's byline keeps "G. H. S. C. Research", frozen T-086); `version` "v2"; `language` "eng"; `license` "cc-by-4.0" (the v1
 record's licence, C-104; the description states that the code in the archive is MIT); `related_identifiers` =
 [{"relation": "isNewVersionOf", "identifier": "10.5281/zenodo.20395773", "scheme": "doi"},
 {"relation": "references", "identifier": "10.5281/zenodo.20524252", "scheme": "doi"}] plus
@@ -213,7 +213,7 @@ Sources (each macro is computed by code at `make_values` time; nothing is typed)
 **D-123 — Mutation testing opt-out.** `S-MUTATE` is omitted: the new code is a small numerical module whose
 correctness is pinned by value-level frozen tests against three independent constructions (legacy script,
 tvtorus, R5's own Racah formula), and a mutation run over numpy-heavy code would exceed the A-115 budget
-(the full suite already takes ≈ 13 minutes; a mutant run multiplies that per mutant). Accepted with risk R-112.
+(the full suite takes ≈ 13 minutes plus ≈ 30 minutes for the new Edge-Flip tests; a mutant run multiplies that per mutant). Accepted with risk R-112.
 
 **D-124 — CI (3.9).** Add `.github/workflows/ci.yml`: jobs `test` (runner `ubuntu-24.04`,
 `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1`,
@@ -221,7 +221,7 @@ tvtorus, R5's own Racah formula), and a mutation run over numpy-heavy code would
 with `actions/checkout` input `fetch-depth: 0` (T-137 diffs against result commits), then `make venv`, a step `echo "$PWD/.venv/bin" >> "$GITHUB_PATH"` (puts `pip-audit` and the venv on PATH for T-062), `make legacy`, `sudo apt-get install -y latexmk texlive-latex-recommended
 texlive-latex-extra texlive-fonts-recommended texlive-science chktex poppler-utils`, `make test`) and
 `network` (same setup, then `make test-network`), `fail-fast: false`, no `continue-on-error`,
-artefact post-condition: `make test` builds `manuscript/build/main.pdf` (frozen T-080 runs latexmk), the next
+permissions `contents: read`; trigger `on: push` limited to `branches: [impl-v1tn-20261108T210247Z]` plus `workflow_dispatch`, with `concurrency: {group: ci-${{ github.ref }}, cancel-in-progress: true}` (R-185: private repository minutes); a run that does not start within 30 min counts as "no CI" (fallback); artefact post-condition: `make test` builds `manuscript/build/main.pdf` (frozen T-080 runs latexmk), the next
 step `test -s manuscript/build/main.pdf` fails if it is absent, and the upload step (artefact name `main-pdf`,
 `if-no-files-found: error`) publishes it. The Makefile's `PY ?= .venv/bin/python` (S-101) makes both jobs use the
 locked venv; the `network` job runs `make test-network`. Waivers
@@ -241,6 +241,7 @@ Engineering forks:
   `make venv`; if still false, halt with `BLOCKED.md` (never regenerate results outside the lock).
 - **`make venv` cannot download a wheel**: retry 3 times with 30 s backoff; then halt with `BLOCKED.md` naming
   the package and host.
+- **The lock file changes after S-108** (a pip-audit upgrade): treat exactly as a `src/` change after S-108 (re-run S-105 a3, S-106 a2, S-108 a3–6) and check that every result's `env_lock_sha256` equals `sha256sum requirements.full.lock` (R-182).
 - **A legacy subprocess exceeds 600 s or fails**: record stderr; retry once; then halt with `BLOCKED.md` (the
   reproduction is a headline result).
 - **pip-audit reports a vulnerability in a pinned package** (CI `network` job): follow the earlier run's rule —

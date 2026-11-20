@@ -59,7 +59,9 @@ description and the release notes (CK-19).
 **Questions:**
 - Q1. Deposit the combined paper as a new version of 10.5281/zenodo.20395773 with this metadata?
 - Q2. Relation to 10.5281/zenodo.20524252: keep `references` (default) or choose another relation?
-- Q3. Also deposit the one-page notice as version 2 of 10.5281/zenodo.20524252?
+- Q3. The technical note's record: (a) recommended — at least add the related identifier `isReferencedBy` <the paper's
+  version DOI> to 10.5281/zenodo.20524252 (a metadata edit, no new version); (b) also deposit the one-page notice as
+  its version 2 (`deposit-notice`); (c) leave it unchanged (R-191).
 - Q4. Tag `v0.2.0` on commit A (S-114 action 7: the commit whose tree is the deposited archive) and open a pull request into the default branch?
 - Q5. If the workflow file could not be pushed (D-124): will you add it?
 - Q6. Deposit title and description (shown verbatim from `release/deposit_title.txt` and
@@ -82,8 +84,9 @@ rebuilt; `Q7=public` follows S-114 action 7.
 `impl-v1tn-20261108T210247Z` into the default branch `gen-20260921T161309Z-tv-spectral-gap-remediation`; the human
 merges it.
 
-**Uploads:** the human uploads exactly the PDF and archive whose sha256 values S-114 action 7 records in
-`GATE-G-002.md` (R-140).
+**Uploads:** the human uploads exactly the PDF and archive whose sha256/md5/size S-114 action 7 records in
+`GATE-G-002.md` (R-140), compares the file names and sizes shown in the Zenodo draft with that record before
+pressing Publish, and enters the description in the editor's source/HTML mode (R-180).
 
 **Branches:** each approved action is taken exactly once, in the order: human reserves the DOI(s) in the
 Zenodo UI and pastes them into the response → S-114 action 7 fills the DOI macros and rebuilds, action 8 runs

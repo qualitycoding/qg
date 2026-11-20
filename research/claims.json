@@ -1262,7 +1262,7 @@
  },
  {
   "id": "C-151",
-  "claim": "The owner of a Zenodo record, or an account the owner has granted edit or manage access through Zenodo sharing (R5, unverified), can create a new version; the deposit token is an implementer credential used only at G-002.",
+  "claim": "The owner of a Zenodo record, or an account the owner has granted edit or manage access through Zenodo sharing (R5, unverified), can create a new version; deposits are made by the human at G-002 (D-115); no token is used by the implementer.",
   "kind": "policy",
   "load_bearing": true,
   "sources": [

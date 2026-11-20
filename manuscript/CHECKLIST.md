@@ -20,9 +20,9 @@ Automated items are checked by T-086 (and T-080..T-090); manual items are checke
 | CK-14 | ≤ 20 pages including references | A-005 | T-086 |
 | CK-15 | PDF built by pdflatex from sources; fonts embedded | arXiv | T-080, T-071 (figures) |
 | CK-16 | All DOIs resolve | citation accuracy | T-083 (network) |
-| CK-17 | Zenodo metadata: title, creators, description, version "v2", license, related identifiers (isNewVersionOf 10.5281/zenodo.20395773; isSupplementedBy GitHub release) | ZEN-V, ZEN-API | manual, G-002 |
+| CK-17 | Zenodo metadata: title, creators, description, version "v2", license, related identifiers (isNewVersionOf 10.5281/zenodo.20395773; references 10.5281/zenodo.20524252; isSupplementedBy the repository only after G-002 Q7=public) | ZEN-V, ZEN-API, D-115 | T-151, G-002 |
 | CK-18 | arXiv endorsement available for gr-qc (if arXiv route chosen) | ARX-END | manual, G-002 |
-| CK-19 | AI-use statement also present in the Zenodo description and the GitHub release notes (not only in the PDF/README) | A-007, R-025 | manual, G-002 (bundle shows both texts) |
+| CK-19 | AI-use statement also present in the Zenodo description (not only in the PDF/README; no GitHub release is made) | A-007, R-025 | manual, G-002 (bundle shows both texts) |
 
 ## Additions, run v1tn-20261108T210247Z (amendment D-109; checked by T-140..T-152, T-160..T-163)
 

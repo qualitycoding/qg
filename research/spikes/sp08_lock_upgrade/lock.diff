@@ -1,0 +1,16 @@
+3c3
+< certifi==2026.7.22
+---
+> certifi==2026.10.18
+9c9
+< filelock==4.0.1
+---
+> filelock==4.2.1
+19c19
+< msgpack==1.2.2
+---
+> msgpack==1.2.3
+24c24
+< pillow==12.3.0
+---
+> pillow==13.0.0

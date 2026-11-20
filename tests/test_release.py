@@ -18,10 +18,11 @@ def test_T151_zenodo_metadata():
     m = md.get("metadata", md)
     assert m["version"] == "v2"
     assert m["license"] == "cc-by-4.0"                                         # R-165
+    assert m["publication_type"] == "preprint"                                 # R-183
     rel = {(r["relation"], r["identifier"]) for r in m["related_identifiers"]}
     assert ("isNewVersionOf", "10.5281/zenodo.20395773") in rel
     assert any(i == "10.5281/zenodo.20524252" for _, i in rel)
-    assert [c["name"] for c in m["creators"]] == ["G. H. S. C. Research"]
+    assert [c["name"] for c in m["creators"]] == ["G.H.S.C. Research"]   # spelling of the existing records (R-189)
 
 
 def test_T152_dois_filled():

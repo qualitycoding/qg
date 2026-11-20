@@ -1,0 +1,10 @@
+## pip-audit of proposed lock
+WARNING:pip_audit._cli:Consider using a tool like `pip-compile`: https://pip-tools.readthedocs.io/en/latest/#using-hashes
+No known vulnerabilities found
+## freeze vs proposed lock (excluding tvtorus)
+identical
+## figures + values with proposed env
+make_figures ok
+make_values ok
+## earlier fast tests
+38 passed in 10.30s
