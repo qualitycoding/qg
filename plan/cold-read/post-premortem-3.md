@@ -1,0 +1,9 @@
+# Cold read post-premortem-3 (protocol 3.6)
+
+1. S-112 action 1 (abstract math rule and title); category: frozen test vs plan contradiction (T-082). File plan/PLAN.md line 305: "write the square as `\texorpdfstring{$(k+1)^2$}{(k+1)²}`" (title) and the abstract rule's example "`\texorpdfstring{$(k+1)^2$}{(k+1)²}`". T-082 (tests/test_manuscript.py) requires `chktex -q -n1 -n8 -n24 -n36 main.tex` to print nothing; chktex reports "Warning 3: You should enclose the previous parenthesis with `{}'" for `$(k+1)^2$` (verified with a minimal file, both in \title and in the abstract). The existing main.tex uses `${(k+1)}^2$` for exactly this reason. Following the plan literally fails T-082; the plan does not say to write `{(k+1)}^2` in the math argument (or add a chktex suppression), so the implementer must decide on a deviation from explicit text.
+
+2. S-114 action 7 / plan/GATES.md Q4 and "Allowed responses"; category: undecided case / contradiction. GATES: "`deposit` / `deposit-notice` / `tag` (any combination, each explicit)" and "Tag `v0.2.0` on commit A (S-114 action 7 ...)". Commit A, the archive rebuild and the tag step exist only inside action 7, which begins "On `deposit`". Only `deposit-notice` is declared valid solely with `deposit`; a response of `tag` alone has no defined commit to tag (and Q4's "tag only on commit A" contradicts the old "tag the branch head"). Plan does not say whether `tag` alone is invalid, or which commit to tag.
+
+3. plan/GATES.md "Allowed responses" vs S-114 action 3b; category: contradiction. GATES: "`Q8=include` removes the three `export-ignore` lines added in S-114 action 3b". Action 3b now adds four lines (`research/prior-lessons`, `research/PRIOR_KNOWLEDGE.md`, `lessons`, `knowledge`), and Q8 itself lists four paths. The implementer cannot tell whether `research/PRIOR_KNOWLEDGE.md` is removed on `Q8=include`.
+
+Count: 3

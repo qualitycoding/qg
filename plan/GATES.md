@@ -73,11 +73,11 @@ description and the release notes (CK-19).
 **Allowed responses:** `deposit` / `deposit-notice` / `tag` (any combination, each explicit), optionally followed by
 `Q6=approve|<corrections>`, `Q7=archive-only|public`, `Q8=exclude|include`, `Q9=accept|<text>` (defaults:
 approve, archive-only, exclude, accept); or `revise: <text>`, `hold` (no external action; stop after S-RETRO,
-S-KNOW), `stop`. `Q8=include` removes the three `export-ignore` lines added in S-114 action 3b and the archive is
+S-KNOW), `stop`. `Q8=include` removes the four `export-ignore` lines added in S-114 action 3b and the archive is
 rebuilt; `Q7=public` follows S-114 action 7.
 
 **Release tests by response:** `deposit` → all release tests (T-151, T-152, T-153, T-155; `make test-release`) after the DOI is filled (T-153 and T-155 also run before G-002, S-114 action 5);
-`deposit-notice` is valid only together with `deposit` (the notice cites the combined paper's version DOI, which exists only after that deposit); the notice is deposited after the paper.
+`deposit-notice` and `tag` are valid only together with `deposit` (the notice cites the paper's version DOI; the tag goes on commit A, which S-114 action 7 creates only on `deposit`); the notice is deposited after the paper.
 **Tag and merge (Q4):** tag `v0.2.0` on commit A of S-114 action 7, then open a pull request from
 `impl-v1tn-20261108T210247Z` into the default branch `gen-20260921T161309Z-tv-spectral-gap-remediation`; the human
 merges it.
