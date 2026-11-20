@@ -8,8 +8,8 @@ in the planning sandbox (Ubuntu 24.04.5 LTS, x86-64, 4 cores, 15 GB) unless mark
 | Item | Pin | Existence check | Verified by |
 |---|---|---|---|
 | Python (production) | CPython 3.11.18 (`/usr/bin/python3.11` locally; CI: setup-python `3.11.18`) | `/usr/bin/python3.11 --version` → 3.11.18; actions/python-versions manifest lists 3.11.18 for linux x64 24.04 | `research/spikes/sp06_locked_env/env_check.out` |
-| Python packages | `requirements.full.lock` sha256 `c80431ba6dfd8a17d950f7c2b5e806508bfdc28f6ba410adf8488bcb16e0dfbb` (numpy 2.4.4, scipy 1.17.1 with scipy-openblas, mpmath 1.3.0, matplotlib 3.10.9, pytest 9.0.3, pip-audit as locked) | installed from PyPI by `make venv` | `sp06_locked_env/make_venv.log` (exit 0, 27 s) |
-| Lock fingerprint | `env_lock_sha256` = sha256 of `requirements.full.lock`; `env_matches_lock` = True in `.venv` | `tvtorus.provenance._env_lock_info()` | `sp06_locked_env/env_check.out` |
+| Python packages | `requirements.full.lock` after S-000 action 1b: sha256 `5f03d3e1b3f80a8394cf978b74239eca03c1d9adcc2ff105b687b08845a7177c` (numpy 2.4.4, scipy 1.17.1 with scipy-openblas, mpmath 1.3.0, matplotlib 3.10.9, pytest 9.0.3, pillow 13.0.0, certifi 2026.10.18, filelock 4.2.1, msgpack 1.2.3, pip-audit as locked; the pre-upgrade lock was `c80431ba…dfbb`; verified by spike SP-08) | installed from PyPI by `make venv` | `sp06_locked_env/make_venv.log` (exit 0, 27 s) |
+| Lock fingerprint | `env_lock_sha256` = sha256 of `requirements.full.lock` (`5f03d3e1…` after S-000 a1b); `env_matches_lock` = True in `.venv` | `tvtorus.provenance._env_lock_info()` | `sp06_locked_env/env_check.out` |
 | Threads | `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1` for every production run | recorded in provenance `hardware` | T-132 |
 | TeX | TeX Live 2023 (Debian `texlive-base 2023.20240207-1`), pdfTeX 1.40.25, latexmk 4.83, ChkTeX 1.7.8, pdffonts (poppler) 24.02.0 | `apt-get install` succeeded; versions printed | round-1 log |
 | Legacy code | `legacy.bundle` → `3d5890d0be619a4ccccbb0b7a00733a7fdd3cf28` | `git bundle list-heads legacy.bundle` | T-115, T-221 |

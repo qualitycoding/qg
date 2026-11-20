@@ -53,8 +53,7 @@ locators before S-112.
 **Evidence bundle (`GATE-G-002.md`):** built PDF path, page count and sha256; `release/zenodo_metadata.json`
 (rendered as a table); the reproducibility archive file list and sha256; CI run URLs and conclusions for
 the release commit (both jobs); results of T-120/T-121 (network) from CI; `pip-audit` result; the optional
-notice files `release/tn_notice/notice.pdf` and `release/tn_notice.json`; the AI-use texts for the Zenodo
-description and the release notes (CK-19).
+notice files `release/tn_notice/notice.pdf` and `release/tn_notice.json`; the AI-use text of the Zenodo description (CK-19; no GitHub release is made).
 
 **Questions:**
 - Q1. Deposit the combined paper as a new version of 10.5281/zenodo.20395773 with this metadata?
@@ -73,8 +72,8 @@ description and the release notes (CK-19).
 - Q9. The archive self-test logs `logs/S-114-archive-check.txt` and `logs/S-114-archive-check-final.txt` (S-114 actions 4b, 7): accept?
 
 **Allowed responses:** `deposit` / `deposit-notice` / `tag` (any combination, each explicit), optionally followed by
-`Q6=approve|<corrections>`, `Q7=archive-only|public`, `Q8=exclude|include`, `Q9=accept|<text>` (defaults:
-approve, archive-only, exclude, accept); or `revise: <text>`, `hold` (no external action; stop after S-RETRO,
+`Q3=link|notice|none`, `Q6=approve|<corrections>`, `Q7=archive-only|public`, `Q8=exclude|include`, `Q9=accept|<text>` (defaults:
+Q3=link, approve, archive-only, exclude, accept; `Q3=notice` is the same as `deposit-notice`); or `revise: <text>`, `hold` (no external action; stop after S-RETRO,
 S-KNOW), `stop`. `Q8=include` removes the four `export-ignore` lines added in S-114 action 3b and the archive is
 rebuilt; `Q7=public` follows S-114 action 7.
 
