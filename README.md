@@ -1,5 +1,7 @@
 # tvtorus — corrected Turaev–Viro spectral-gap computation
 
+This repository corrects two Zenodo records: the v1 paper (10.5281/zenodo.20395773) and its Edge-Flip technical note (10.5281/zenodo.20524252).
+
 This repository is a correction to Zenodo record [`10.5281/zenodo.20395773`](https://doi.org/10.5281/zenodo.20395773),
 "Spectral gap of the Hamiltonian constraint in 2+1D quantum gravity with positive cosmological
 constant" (legacy code: `codeberg.org/ghsc-research/hamil-3-qg-pos-cosmo` @ `3d5890d`).
@@ -41,6 +43,10 @@ section explains precisely what the v1 operator actually computes.
   step-by-step plan this correction was built under, its decisions, literature research, risk
   register, and every deviation from plan with its rationale. Kept for transparency and
   reproducibility auditing, not required reading to use the code.
+
+## Requirements
+
+`make venv` (CPython 3.11 and the locked packages), `make legacy` (the legacy code at its pinned commit), TeX Live with `latexmk` and `chktex`, and `poppler-utils`.
 
 ## Reproduction
 

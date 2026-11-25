@@ -14,7 +14,7 @@
   "courseware": false
  },
  "phase": "S",
- "subphase": "S-000",
+ "subphase": "S-101",
  "research_round": 4,
  "exploration_round": 0,
  "proof_review_round": 3,
@@ -52,7 +52,8 @@
   "5.1",
   "5.2",
   "5.3",
-  "S-000"
+  "S-000",
+  "S-101"
  ],
  "pending": [],
  "not_applicable": [
@@ -72,12 +73,12 @@
   "CHANGELOG.md": "c1102d4db4d04ab0e6aa9a0d2449738ec7b62da5f94961aa68a0d8f0079fd8da",
   "CITATION.cff": "d2e69cac60488b0b7a421b1b24f537eec59a9e72172e3229d1c33f5c02f8b0a2",
   "DEVIATIONS.md": "7f77269b10d29d8438c0fe53143b93b421361747d89164548d78eb0b0ec85380",
-  "EXECUTION_LOG.md": "a770f45e86f7d075b2fde868d4271ab4176381471028d552675cf3f0fbcfb5f1",
+  "EXECUTION_LOG.md": "058516fe21b54ebf930a8c3fa8fcc0428bca09bd4d0a5d79b84b72d29130c5e0",
   "HANDOFF.md": "cd8c48ce1f4e198c3c5d9a487fd318bea892ba975cce351f651263b1bc3bba43",
   "LICENSE": "95a0987757cca1ae72074426142f94d2b5d5a4791340c2552ab565fcf608f535",
   "LICENSE-text": "c84a226560b3b724aaefdf787e431fe919bb0c01d8e10db1e20dbd5a3bdaf614",
-  "Makefile": "76c3e561cf6f8dbe7f932e225316627f119dc7bf8971f1fe96d3d29736640cd6",
-  "README.md": "65838fcd8b27e7d276e56b14a21e021f57994b7fe8ab3184e26df5380317d1a3",
+  "Makefile": "5006a635b994a344ad0f192593028decbe8b39f4cd499e73366bd50e103a7bc4",
+  "README.md": "2882bdea18467db295779f6f9e6700a4be5ef3fd0c4280c6779c70cf5e06c8e6",
   "configs/counts.json": "66c596ab039cfebb6f34debca87d6fd5110f92c11e6a435328af263471cf605f",
   "configs/explore_x001.json": "d2b76852cf55e25e150cf1296b9cd1391fcb310b1cc698f2974f22b13744b23b",
   "configs/lattice_staircase.json": "73071357952536dedaafe769888fd6312adfca95348db13cf7e1a7ad9c6094ff",
@@ -458,9 +459,9 @@
  },
  "tier_substitutions": [],
  "open_items": [],
- "updated_at": "2026-11-25T16:07:57Z",
+ "updated_at": "2026-11-25T16:08:14Z",
  "sequence": 13,
- "active_step_id": "S-000",
+ "active_step_id": "S-101",
  "environment": {
   "class": "stable",
   "evidence": "Claude cloud session; protocol 0.1 observed class for Claude cloud/remote = stable; files and installed packages persisted across every turn of this session (apt, pip installs, /home/user clones).",
