@@ -14,7 +14,7 @@
   "courseware": false
  },
  "phase": "S",
- "subphase": "S-101",
+ "subphase": "S-102",
  "research_round": 4,
  "exploration_round": 0,
  "proof_review_round": 3,
@@ -53,7 +53,8 @@
   "5.2",
   "5.3",
   "S-000",
-  "S-101"
+  "S-101",
+  "S-102"
  ],
  "pending": [],
  "not_applicable": [
@@ -68,12 +69,13 @@
   "plan/OPERATIONS.md"
  ],
  "artifacts": {
-  ".gitattributes": "bd98af756e1c13863660dd8c9508e94d381a34fae9f7fce8ad2e9e973db15913",
+  ".gitattributes": "ab66df0b4b3469acbcec6339224faf09bfdc904e9ced4a8ff9af37d6cf29841e",
+  ".github/workflows/ci.yml": "4fd919e02336219e8eaf723e2f666fb92f114c4f3007e379d35a3ad0861202b8",
   ".gitignore": "37c104743b8f09c44d91306da94cd4ed92f52f300cc4353d51f7ecfaebb9fe04",
   "CHANGELOG.md": "c1102d4db4d04ab0e6aa9a0d2449738ec7b62da5f94961aa68a0d8f0079fd8da",
   "CITATION.cff": "d2e69cac60488b0b7a421b1b24f537eec59a9e72172e3229d1c33f5c02f8b0a2",
   "DEVIATIONS.md": "7f77269b10d29d8438c0fe53143b93b421361747d89164548d78eb0b0ec85380",
-  "EXECUTION_LOG.md": "058516fe21b54ebf930a8c3fa8fcc0428bca09bd4d0a5d79b84b72d29130c5e0",
+  "EXECUTION_LOG.md": "f1db7275c08a2c8586a2aab0c1ff1fdb0221f8601479afa98cb1b919ababed52",
   "HANDOFF.md": "cd8c48ce1f4e198c3c5d9a487fd318bea892ba975cce351f651263b1bc3bba43",
   "LICENSE": "95a0987757cca1ae72074426142f94d2b5d5a4791340c2552ab565fcf608f535",
   "LICENSE-text": "c84a226560b3b724aaefdf787e431fe919bb0c01d8e10db1e20dbd5a3bdaf614",
@@ -459,9 +461,9 @@
  },
  "tier_substitutions": [],
  "open_items": [],
- "updated_at": "2026-11-25T16:08:14Z",
+ "updated_at": "2026-11-25T16:08:28Z",
  "sequence": 13,
- "active_step_id": "S-101",
+ "active_step_id": "S-102",
  "environment": {
   "class": "stable",
   "evidence": "Claude cloud session; protocol 0.1 observed class for Claude cloud/remote = stable; files and installed packages persisted across every turn of this session (apt, pip installs, /home/user clones).",
@@ -551,5 +553,6 @@
   "L-20261108T230000Z-pattern-claim-read-off-list-by-eye",
   "L-20261109T000500Z-register-licence-and-identity-not-fully-read"
  ],
- "knowledge_added": []
+ "knowledge_added": [],
+ "ci_available": true
 }
