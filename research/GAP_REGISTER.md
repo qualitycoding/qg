@@ -58,7 +58,7 @@ Erratum labels E1–E4 are the existing note's; E5–E7 are new in this run (`ma
 | G-R02 | P2 cite TV = RT(Z(C)) for dim (k+1)² | not covered | Pin locators (Turaev–Virelizier; Balsam; Müger) at S-103 (D-105; arXiv reachable since 2026-11-20 but Tier 2 only, D-129); M-004 upgrade rule. |
 | G-R03 | P3 matrix elements and gauge argument | not covered | Supplemental Material §S1 (formulae); option (b) k = 2 gauge check on T_{2×2} as bounded step with decision rule (D-112). |
 | G-R04 | P4 X-001 status vs human ruling | partly covered (caption fixed; CHANGELOG and the ruling still open) | Human ruling at G-001 of this run (question Q3). |
-| G-R05 | P5 Vidal reference unverified | not covered | Verify via Zenodo-reachable channels or human at gate; else remove the sentence (D-113). |
+| G-R05 | P5 Vidal reference unverified (verifiable since 2026-11-20: single author, C-165, D-129) | not covered | Verify via Zenodo-reachable channels or human at gate; else remove the sentence (D-113). |
 | G-R06 | P6 self-containment | not covered | Supplemental Material §S2 proofs (Prop. 1, Lemmas 1–2, new M-012, M-017). |
 | G-R07 | P7 pin the v1 PDF | open at `cd9d7af`; **closed by this run's research**: Zenodo's `paper.pdf` md5 `fb567c89fa133406d9a2ffccd43ea31c` equals the legacy bundle's file; tarball md5 `7d5fc30d…` equals the supplied tarball (C-104, C-105). | Quote both checksums in the paper (E-intro). |
 | G-R08 | P8 E4 wording of `6j_table_k4.json` | covered (fixed on prl-review) | — |

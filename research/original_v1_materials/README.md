@@ -24,3 +24,10 @@ These are INPUTS under test, not results of this project.
   sha256 a7e12e3c...) is the real table and is what E4 refers to.
 - The tarball hash above resolves the S-010 note that `accompanying_files.tar.gz` could not be downloaded.
   Whether it is byte-identical to the file on the Zenodo record is unverified.
+
+## Link record (Rule 15; added by run v1tn-20261108T210247Z)
+- source: Zenodo record 10.5281/zenodo.20395773 (files `paper.pdf`, `accompanying_files.tar.gz`); this folder holds
+  the human-supplied earlier print and the tarball (md5 7d5fc30d… = the record's file, C-105)
+- licence: CC BY 4.0 for the record (metadata `license.id`, read 2026-11-08); code inside the tarball MIT
+- redistributable: true
+- route: redistributable

@@ -1,4 +1,14 @@
-<!-- STATUS HEADER: written in Phase 5 -->
+**STATUS: READY** — run `v1tn-20261108T210247Z`, protocol v3.15. Profiles: `math`, `computational`, `software`, `publication`.
+
+- Claims by confidence: corroborated 1, inferred 2, single-source 8, verified 38 (total 49).
+- Tests (test functions per file; parametrised cases not counted): test_edgeflip.py 24, test_exploration.py 1, test_figures.py 4, test_figures_v2.py 4, test_lattice.py 5, test_legacy.py 8, test_manuscript.py 10, test_manuscript_v2.py 15, test_performance.py 2, test_prl_review.py 4, test_projectors.py 9, test_provenance_ops.py 6, test_qgroup.py 10, test_release.py 4, test_results_v2.py 9, test_security.py 3, test_v1_gaps.py 10 (total 128).
+- Steps: 20 (S-000 … S-KNOW). Gates: G-001, G-002, G-003.
+- Risks by severity as identified (each now mitigated or accepted; status column of `premortem/RISK_REGISTER.md`): Critical 2, High 8, Low 35, Medium 46 (total 91); none open.
+- Assumption audit: pass 1 98 confirmed / 7 falsified / 11 unverifiable; pass 2 (changed set) 22 confirmed / 6 falsified (all Low, corrected) / 0 unverifiable (`premortem/ASSUMPTION_AUDIT.md`, D-129).
+- Statements by current evidence class: heuristic 1, numerically-supported 12, proved 6 (M-001..M-019); conjectures: X-001 (earlier run).
+- Figures: 4 (F-001, F-002, F-003, F-004). Code review, adversarial review: steps S-REVIEW, S-ADVERSARIAL (implementation); mutation testing opted out (D-123).
+- Cold read: 5 passes (90 → 17 → 7 → 5 → 3 items) plus a re-run after each pre-mortem round; pre-mortem: 5 rounds (Critical/High 2/3 → 0/2 → 0/1 → 0/2 → 0/0).
+- Final consistency check: `plan/FINAL_CHECK.md` (25 PASS, 0 FAIL).
 
 # Plan: one paper correcting the v1 record and its Edge-Flip technical note
 

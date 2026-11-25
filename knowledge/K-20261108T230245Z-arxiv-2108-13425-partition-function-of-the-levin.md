@@ -4,8 +4,8 @@ statement: "arXiv:2108.13425 ('Partition function of the Levin-Wen model') has a
 status: current
 supersedes: []
 tags: [domain:quantum-gravity, subject:edge-flip-hamiltonian, phase:research]
-applies_to_version: "v1"
-source: { url: "https://arxiv.org/abs/2108.13425", doi: "", title: "arXiv:2108.13425 abstract page", locator: "author list, journal-ref (assumption audit, 2026-11-20)", accessed: 2026-11-08, tier: 2 }
+applies_to_version: "v2 (published version)"
+source: { url: "https://arxiv.org/abs/2108.13425", doi: "", title: "arXiv:2108.13425 abstract page", locator: "author list, journal-ref (assumption audit, 2026-11-20)", accessed: 2026-11-20, tier: 2 }
 confidence: verified
 derived_from: [C-165]
 discovered_by: planner

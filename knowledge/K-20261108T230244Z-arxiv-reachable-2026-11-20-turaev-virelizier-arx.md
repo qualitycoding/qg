@@ -5,7 +5,7 @@ status: current
 supersedes: []
 tags: [domain:quantum-gravity, subject:edge-flip-hamiltonian, phase:research]
 applies_to_version: "version-independent"
-source: { url: "https://arxiv.org/abs/1006.3501", doi: "", title: "Turaev, Virelizier, arXiv:1006.3501", locator: "Thm 11.1, Thm 11.2, Lemma 11.3 (assumption audit, 2026-11-20)", accessed: 2026-11-08, tier: 2 }
+source: { url: "https://arxiv.org/abs/1006.3501", doi: "", title: "Turaev, Virelizier, arXiv:1006.3501", locator: "Thm 11.1, Thm 11.2, Lemma 11.3 (assumption audit, 2026-11-20)", accessed: 2026-11-20, tier: 2 }
 confidence: single-source
 derived_from: [C-164]
 discovered_by: planner

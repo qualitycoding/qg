@@ -41,7 +41,7 @@ theorem number that gives (i) TV_C ≅ RT_{Z(C)} for spherical fusion C and (ii)
   Turaev–Viro state-space dimension (k+1)²" (T-145 branch 2) and G-001 asks the human whether they can
   supply the locators (Q4). Never state M-004 as a theorem without the locator (Rule 7).
 
-**D-106 — Unreachable hosts and their channels.** From the planning sandbox doi.org, arxiv.org (and
+**D-106 — Unreachable hosts and their channels.** (Superseded in part by D-129: doi.org and arxiv.org reachable from 2026-11-20; doi.org content negotiation still needs the blocked api.crossref.org.) From the planning sandbox doi.org, arxiv.org (and
 info/export), sandbox.zenodo.org, api.crossref.org, api.datacite.org, help/about/developers.zenodo.org are
 blocked (round-1 log). Channels: (a) the `network`-marked tests (T-083 DOI resolution, pip-audit, T-120,
 T-121) run in the CI job `network` (D-124), whose result is read through the GitHub API; (b) S-000 re-probes
@@ -61,12 +61,13 @@ earlier run's gates (`history/run-tvrem-20260921T161309Z/GATE-G-001.md`); this r
 `GATE-G-00x.md` at the repository root.
 
 **D-109 — Amending the earlier freeze.** The earlier manifest hash-locked `math/STATEMENTS.md`,
-`math/NOTATION.md`, `figures/SPEC.md`, `manuscript/OUTLINE.md`, `manuscript/CHECKLIST.md` and
-`pyproject.toml`. This run changes them only by appending (rows M-010..M-018 and the regenerated topological
-order line; NOTATION rows; SPEC F-003/F-004; OUTLINE and CHECKLIST sections headed "run v1tn-…"; one pytest
-marker; `version` 0.1.0 → 0.2.0 in `pyproject.toml`, with `tvtorus.__version__` to match). Correction after the 4.7 audit (D-129): not every amendment was append-only — CHECKLIST CK-17 and CK-19 were rewritten in place (pre-mortem R-190), OUTLINE's working-title line and back-matter row were rewritten (R-137, R-169), and `pyproject.toml`'s version line was replaced (0.1.0 → 0.2.0); every other change appends. Each in-place edit is listed here, and the earlier tests that read these files still pass (T-086 reads CHECKLIST items only through main.tex). Every
-earlier test file and fixture is unchanged. The manifest is regenerated with `tools/freeze.sh` at the end of
-Phase 2 (planner only).
+`math/NOTATION.md`, `figures/SPEC.md`, `manuscript/OUTLINE.md`, `manuscript/CHECKLIST.md` and `pyproject.toml`.
+This run changes them mostly by appending (rows M-010..M-019, NOTATION rows, SPEC F-003/F-004, OUTLINE and CHECKLIST
+sections headed "run v1tn-…", one pytest marker). In-place edits, all listed here (corrected after both 4.7 audit
+passes, D-129): STATEMENTS' topological-order line and rows M-013, M-015, M-016 (restated after R-120) and the
+review status of M-012/M-017; OUTLINE's working-title line and back-matter row; CHECKLIST CK-17 and CK-19;
+`pyproject.toml`'s version line (0.1.0 → 0.2.0). Every earlier test file and fixture is unchanged, and the earlier
+tests that read these files still pass. The manifest is regenerated with `tools/freeze.sh` (planner only).
 
 **D-110 — Kernel count rule.** z(k) = number of singular values of [I−F_a; I−F_b; I−F_c] below 1e-8, valid
 only if the smallest singular value ≥ 1e-8 exceeds the largest < 1e-8 by a factor ≥ 1e6 (planning minimum
@@ -87,7 +88,7 @@ limit). Outcomes: agree within τ_num → report it in Supplemental S1; disagree
 contradict the identification of P_T with the TV cylinder); over budget → record "not computed (budget)"
 and keep the existing caveat, disclosed at G-001.
 
-**D-113 — Referee P5 (Vidal reference).** The reference cannot be verified from the planning sandbox. S-112
+**D-113 — Referee P5 (Vidal reference).** (Premise corrected by D-129: the reference is verifiable; the decision stands because the supported content claim is unchecked.) The reference cannot be verified from the planning sandbox. S-112
 removes the inline "Vidal et al." sentence and the claim it supports from the paper (the most reversible
 option that does not widen scope); it may be reinstated only through `refs.bib` with a `note` recording the
 verification date and channel (T-146).

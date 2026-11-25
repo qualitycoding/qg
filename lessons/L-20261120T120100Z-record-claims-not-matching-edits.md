@@ -4,7 +4,7 @@ title: Decision text described edits as append-only and tolerances as relative w
 status: active
 supersedes: []
 recurrence_of: L-20261004T162218Z-unmeasured-claims-stated-as-fact
-occurrences: 1
+occurrences: 2
 severity: Medium
 tags: [applies:all, phase:planning, kind:verification-gap]
 recorded_by: planner
@@ -27,3 +27,6 @@ The final consistency check (Phase 5) runs `git diff <base> -- <frozen spec file
 assertions for each frozen test whose docstring names a file.
 ## Evidence
 `premortem/ASSUMPTION_AUDIT.md` §2; D-129.
+
+
+Second occurrence (assumption audit pass 2, 2026-11-25): the D-109 correction itself omitted an in-place edit and A-114's correction misstated the earlier tests' 1e-9; fixed by listing every in-place edit and quoting the test files.

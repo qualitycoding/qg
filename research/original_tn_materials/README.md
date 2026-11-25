@@ -17,3 +17,7 @@ result of this project.
 Code the note cites: `calc-for-k-16.py`, `calc-eig-k-16.py`, `k-16-cal-results.txt`, `eig-k-16.txt` in the
 legacy repository; all are in `legacy.bundle` at commit `3d5890d` ("Add additional code and results for
 k=16", 2026-06-01), which is also the live `main` of the Codeberg repository on 2026-11-08.
+
+## Link record (Rule 15)
+- redistributable: true (CC BY 4.0, read from the record metadata on 2026-11-08)
+- route: redistributable (stored unmodified with attribution)

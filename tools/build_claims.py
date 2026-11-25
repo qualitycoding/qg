@@ -3,6 +3,7 @@ Each row: id, kind, load_bearing, confidence, evidence_class, claim, informs, so
 'accessed' is the date the source was read (2026-11-08 for this run unless stated)."""
 import json
 A = "2026-11-08"
+ACCESSED = {"C-164": "2026-11-20", "C-165": "2026-11-20"}   # sources read by the 4.7 audit (D-129)
 SP = lambda n, loc: ("Spike " + n + " (this run)", "research/spikes/" + n, "branch gen-20261108T210247Z", loc, 1)
 TN = ("Technical note, Zenodo 20524252 v1.0 (note 1.pdf, sha256 79eb752a...)", "10.5281/zenodo.20524252", "1.0 (2026-06-03)", None, 1)
 V1 = ("v1 paper, Zenodo 20395773 (paper.pdf, sha256 d14e3e68...)", "10.5281/zenodo.20395773", "v1 (2026-05-26)", None, 1)
@@ -52,7 +53,7 @@ R = [
  ("C-162","software",False,"verified","n/a","Legacy get_6j (calc-for-k-16.py) does not check that each triad sums to an integer and returns nonzero values on such tuples (e.g. {0 1/2 1/2; 1/2 1/2 1/2} at k = 2 gives -0.7071 instead of 0); the flip loops never evaluate those tuples, and on the tuples they use it agrees with SU2k to <= 1.1e-15 (k <= 10), so H_TN is unaffected.",["G-T15","E6 footnote"],[s(("Review math/reviews/M-011-r1.md finding 6","math/reviews/M-011-r1.md","this run","finding 6",1)), s(LEG,"calc-for-k-16.py delta() line 23")]),
  ("C-163","mathematical",True,"verified","numerically-supported","The non-commutation of the flips with P_min is a sign-convention effect: as built (legacy convention), F_a and F_b commute with P_min (<= 1.4e-15) and only F_c does not (>= 0.29 for 3 <= k <= 11); after conjugating by D_c = diag((-1)^floor(j_c)) all three commute with P_min (<= 1.5e-15, k = 1..11). The spectrum of H_TN is unchanged by this conjugation, but dim(ker H_TN cap im P_min) is not: legacy 1,3,1,4,1,3,1,3,1,3,1 vs D_c 1,3,1,4,1,4,1,4,1,7,1 (k = 1..11). In both conventions the kernel is not contained in im P_min for k >= 2.",["M-013","M-015","M-019","R-120"],[s(SP("sp07_gauge","run.out")), s(("Pre-mortem round 1 probe","premortem/round-1.md","this run","Appendix A",1))]),
  ("C-164","mathematical",True,"single-source","heuristic","arXiv (reachable 2026-11-20): Turaev-Virelizier arXiv:1006.3501 states TV_C = RT_Z(C) (Thm 11.1, Thm 11.2, Lemma 11.3 as numbered in the arXiv version); the abstract of Mueger, J. Pure Appl. Algebra 180 (2003), states that Z(C) is modular with the number of simple objects equal to the torus state-space dimension and Z(C) = C x C~ for modular C. Tier 2 (preprint/abstract): locates the theorems; the published versions (PM 322; JPAA) remain unread, so M-004 is not upgraded (D-105).",["M-004","D-105","D-129"],[s(("Turaev, Virelizier, arXiv:1006.3501","https://arxiv.org/abs/1006.3501","v5","Thm 11.1, Thm 11.2, Lemma 11.3 (assumption audit, 2026-11-20)",2)), s(("Mueger, From subfactors to categories and topology II, JPAA 180 (2003), abstract","https://arxiv.org/abs/math/0111205","arXiv","abstract (assumption audit)",2))]),
- ("C-165","bibliographic",False,"verified","n/a","arXiv:2108.13425 ('Partition function of the Levin-Wen model') has a single author, J. Vidal, published as Phys. Rev. B 105, L041110 (2022); 'Vidal et al.' in the earlier note is wrong.",["D-113","G-R05"],[s(("arXiv:2108.13425 abstract page","https://arxiv.org/abs/2108.13425","v1","author list, journal-ref (assumption audit, 2026-11-20)",2))]),
+ ("C-165","bibliographic",False,"verified","n/a","arXiv:2108.13425 ('Partition function of the Levin-Wen model') has a single author, J. Vidal, published as Phys. Rev. B 105, L041110 (2022); 'Vidal et al.' in the earlier note is wrong.",["D-113","G-R05"],[s(("arXiv:2108.13425 abstract page","https://arxiv.org/abs/2108.13425","v2 (published version)","author list, journal-ref (assumption audit, 2026-11-20)",2))]),
  ("C-140","software",False,"verified","n/a","No commit of the legacy repository contains a 6j lookup table or code exploiting the 144 Regge/tetrahedral symmetries.",["G-V11"],[s(LEG,"file list over every commit; grep (round-2 log)")]),
  ("C-141","software",True,"verified","n/a","No commit of the legacy repository contains runnable code that builds the 2x2 or 3x2 lattice matrices, and none calls ARPACK; sparse_csr_matrix_builder.py claims to build the 2x2 matrix but cannot run (undefined names) (R5).",["G-V12"],[s(LEG,"file list over every commit; grep (round-2 log)")]),
  ("C-142","bibliographic",True,"verified","n/a","Referee report items P8, C1, C2, C4 (and the P4 caption) are fixed on the default branch; P1-P3, P4 (beyond its caption), P5-P7, P9-P11, C3, D1, D2 are open at cd9d7af; P7 is closed by this run's research (C-104).",["G-R01..G-R17"],[s(("review/PRL_REVIEW.md","review/PRL_REVIEW.md","cd9d7af","§3, §5",1)), s(("tests/test_prl_review.py","tests/test_prl_review.py","cd9d7af","",1))]),
@@ -67,6 +68,8 @@ R = [
 ]
 out = []
 for (cid, kind, lb, conf, ev, claim, informs, srcs) in R:
+    for src in srcs:
+        if cid in ACCESSED: src["accessed"] = ACCESSED[cid]
     out.append({"id": cid, "claim": claim, "kind": kind, "load_bearing": lb, "sources": srcs, "confidence": conf,
                 "evidence_class": ev, "contradicted_by": [], "informs": informs})
 json.dump(out, open("research/claims.json", "w"), indent=1, ensure_ascii=False)

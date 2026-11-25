@@ -41,7 +41,8 @@ irreversible action. The commit applying a response also updates `GATE-<id>.md` 
 
 **Allowed responses** (one line each, in the response message): `proceed`, optionally followed by
 `Q3=Conjecture|Observation`, `Q4=keep-fallback|supply-locators: <text>`, `Q5=keep-caveat|<text>`; unanswered
-Q3/Q4/Q5 take the defaults (Conjecture; keep-fallback; keep-caveat). Or `proceed-with-rescope: <text>`, or `stop`.
+Q3/Q4/Q5 take the defaults (Conjecture; keep-fallback; keep-caveat); and `intake=confirmed|<corrections>` for bundle
+item 8 (default: confirmed). Or `proceed-with-rescope: <text>`, or `stop`.
 
 **Branches:** `proceed` → S-111. `proceed-with-rescope` → record the text in `GATE-G-001.md` and
 `DEVIATIONS.md`, apply it, then S-111. `Q4=supply-locators` → S-103 re-runs actions 2–3 with the supplied
@@ -71,6 +72,8 @@ notice files `release/tn_notice/notice.pdf` and `release/tn_notice.json`; the AI
 - Q7. Repository visibility (`release/repo_visibility.txt`): keep the GitHub link out of the paper and metadata
   (`archive-only`, default while private) or make the repository public first (`public`, a human action)?
 - Q8. The archive excludes `research/prior-lessons/`, `research/PRIOR_KNOWLEDGE.md`, `lessons/`, `knowledge/` (store texts): keep excluded (default) or include?
+- Q10. Do you control (own or hold edit/manage rights on) both Zenodo records 10.5281/zenodo.20395773 and
+  10.5281/zenodo.20524252? (R-225)
 - Q9. The archive self-test logs `logs/S-114-archive-check.txt` and `logs/S-114-archive-check-final.txt` (S-114 actions 4b, 7): accept?
 
 **Allowed responses:** `deposit` / `deposit-notice` / `tag` (any combination, each explicit), optionally followed by

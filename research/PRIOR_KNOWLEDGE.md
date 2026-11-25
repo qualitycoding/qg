@@ -73,6 +73,40 @@ Lesson store `qualitycoding/Lessons` @ `9934bb5` and knowledge store `qualitycod
 67. [Low] After a Git index-lock write failure, verify that no Git process is active and inspect the lock before retrying; remove only a confirmed stale lock, never an active operation's lock. — `L-20261104T000900Z-stale-git-index-lock-after-mount-error`
 68. [Low] At intake, verify the knowledge store is reachable and record its location + commit + readability in .checkpoints/state.json; if it postdates the work or is unreadable, record that in research/PRIOR_ — `L-20261101T042300Z-probe-knowledge-store-dont-adopt-defaults`
 
+- [Low] On the second git-transport failure to github.com, switch to the codeload tarball for reads and record push as environment-blocked with a bundle fallback — do not keep retrying git. — `L-20261101T042100Z-github-git-flaky-use-codeload-tarball`
+- [Low] Bound generated artifact-ID search patterns so a reference cannot begin inside a longer uppercase alphanumeric technical token, and test the checker against cryptographic names before treating its output as a plan defect. — `L-20261029T002439Z-artifact-id-boundaries`
+- [Low] Before every Git network command, construct the URL directly from the user-supplied owner/repository pair and compare it character-for-character. — `L-20261028T222647Z-malformed-clone-url`
+- [Low] At the last implementation step, update state.json (phase, steps done, tag) and run `git ls-remote --symref origin HEAD`; the symref must name the branch you released. — `L-20261009T234122Z-checkpoint-state-stale-after-implementation-and-main-not-default`
+- [Low] At intake, list every licence file the plan needs and check that its full text is obtainable in the sandbox (/usr/share/common-licenses or an allowed host); if not, ask the owner for the text before S-001. — `L-20261009T232011Z-licence-text-not-obtainable-offline-pointer-left`
+- [Low] Before a commit that adds a new directory, run git status --short and add files by name, or ignore the directory's build output first. — `L-20261009T232010Z-built-binaries-committed-no-gitignore`
+- [Low] After each implementation step, regenerate the artifacts hash map and updated_at in .checkpoints/state.json from git ls-files and append one line to EXECUTION_LOG.md, with a make target so it is one command. — `L-20261009T232009Z-checkpoint-state-stale-after-implementation`
+- [Low] Compare rebuilt PDFs by pdftotext output (or set SOURCE_DATE_EPOCH and FORCE_SOURCE_DATE=1) and record the hash only of the artefact actually released. — `L-20261009T193615Z-nondeterministic-pdf-hash`
+- [Low] Change 'subphase' only in the checkpoint call made at the start of the step it names; completion/N-A patches must not touch it. — `L-20261009T193605Z-premature-checkpoint-subphase`
+- [Low] Compute every count quoted in a report or prompt from the repository at that moment; never type one. — `L-20261009T192611Z-tracked-file-count-typed-in-a-prompt-was-wrong`
+- [Low] After writing or changing .gitignore, run `git ls-files` against every file the manifest names and fail on any missing one. — `L-20261009T192610Z-gitignore-log-pattern-left-manifest-logs-untracked`
+- [Low] Print the effective parameter values at the start of every study run and compare them with the intended values before the run proceeds. — `L-20261009T192607Z-patch-assumed-applied-mushy-width-default-was-0-02`
+- [Low] After writing or editing .gitignore, run `git check-ignore -v` on every fixture path the tests read and `git status --short --ignored`; every needed file must print nothing from check-ignore. — `L-20261009T191500Z-gitignore-model-pattern-excluded-the-tiny-test-fixtures`
+- [Low] Validate any derived naming or tuning rule against every cell of the published table, in a script committed with the research, before the rule enters the plan or a frozen test. — `L-20261009T160800Z-naming-rule-first-draft-failed-14-of-217-oracle-cells`
+- [Low] Update state.json at the end of every implementation step and append to an execution log with step, commit, time and run id. — `L-20261009T152201Z-the-checkpoint-state-was-never-updated-after-planning-and-th`
+- [Low] Namespace gate IDs by source (for example PUSH-1) or allocate the next free number. — `L-20261009T140014Z-the-addendum-s-gate-id-g-003-collided-with-the-plan-s-own-g-`
+- [Low] Generate every count in a report from the test run, and never type it. — `L-20261009T140011Z-test-category-counts-in-the-traceability-report-were-estimat`
+- [Low] When the spec cites a protocol rule (padding, compact mode), add a test for each variant it names at the freeze, not at implementation. — `L-20261009T140010Z-parsing-slips-found-only-by-the-implementation-compact-frame`
+- [Low] Check that classified counts sum to the collected total and reason-code each test, not just the category. — `L-20261009T140009Z-the-red-verification-classifier-mis-read-junit-failure-and-e`
+- [Low] Stage by explicit file list and read `git diff --cached --stat` before every commit; add .gitignore entries when a tool first writes a log. — `L-20261009T140008Z-a-blanket-git-add-a-committed-emulator-log-files-again`
+- [Low] For a simulator you will drive from tests, check at the first spike that the in-process API exposes every handle you need, and prefer it over the CLI. — `L-20261009T140001Z-the-emulator-s-cli-batch-mode-does-not-print-the-pty-path-so`
+- [Low] Generate every count in a report from a command and paste its output; do not type numbers from memory or from an earlier summary. — `L-20261009T123012Z-status-counts-typed-and-commit-count-misreported`
+- [Low] In red verification, treat any passing test as a defect in the test. Use dedicated exception classes in assertions about failure paths, never builtins that a stub may raise. — `L-20261009T123011Z-red-verification-matched-wrong-exception`
+- [Low] Before writing an oracle spike, print dir() of the module and the signature of the call to be used. — `L-20261009T123008Z-oracle-spike-assumed-library-api`
+- [Low] Compute the budget from the measurement in the same script that writes the test, or state the real multiple. Prefer a budget near 3-5x so a regression can fail. — `L-20261009T123006Z-performance-budget-docstring-wrong-multiple`
+- [Low] Stage by explicit file list and read `git diff --cached --stat` before every commit. — `L-20261009T120016Z-blanket-git-add-swept-in-foreign-file`
+- [Low] Choose the search bound from the required count (Weyl estimate N ~ lambda^2/4) with margin, and assert the row count after generation. — `L-20261009T120006Z-plate-table-too-short-for-mode-budget`
+- [Low] When the user's notes list a project repository that matches the request's subject, clone it first and say in the first reply whether the work is for that repository or for a separate file. — `L-20261009T090806Z-built-new-app-without-checking-the-named-project-repo`
+- [Low] Create the .gitignore (build output directories) before the first `git add -A` in a directory where a build will run, and read `git status --short` before committing. — `L-20261008T223321Z-git-add-all-committed-build-directories`
+- [Low] When told to restart, use only the remote repository and the current conversation as inputs; do not open other sessions' scratchpads. — `L-20261007T150200Z-restart-means-fresh-state`
+- [Low] Compare detector output with ground truth numerically in code (assert the difference is within a tolerance) and format times with divmod, never by eye from rounded strings. — `L-20261004T161501Z-synthetic-ground-truth-misprinted`
+- [Low] Write the intended expression directly and grep the staged diff for multiply-by-zero, TODO and FIXME before committing. — `L-20261004T102006Z-placeholder-arithmetic-left-in-code`
+- [Low] Estimate the attainable score range for each sonority size by random search before choosing calibration targets, and print that range beside the targets. — `L-20261004T102005Z-calibration-targets-before-attainable-range`
+
 ## Each lesson and how it is applied
 
 | Lesson | Severity | Matching tags | Application |
@@ -186,6 +220,42 @@ Lesson store `qualitycoding/Lessons` @ `9934bb5` and knowledge store `qualitycod
 | L-20261104T004000Z-configured-package-index-unreachable | Low | tech:python | applied as a general rule: checklist item (this file, top) |
 | L-20261104T000900Z-stale-git-index-lock-after-mount-error | Low | tech:git | applied as a general rule: checklist item (this file, top) |
 | L-20261101T042300Z-probe-knowledge-store-dont-adopt-defaults | Low | applies:all | applied as a general rule: checklist item (this file, top) |
+
+
+
+| L-20261101T042100Z-github-git-flaky-use-codeload-tarball | Low | tech:git | applied: archive built with git archive and checked (S-114 a4/a7); store bundles only as fallback (S-KNOW) |
+| L-20261029T002439Z-artifact-id-boundaries | Low | tech:python | N/A: attached repository access, no pasted tokens (ENVIRONMENT credentials) |
+| L-20261028T222647Z-malformed-clone-url | Low | tech:git | applied as a general rule: listed in the checklist above |
+| L-20261009T234122Z-checkpoint-state-stale-after-implementation-and-main-not-default | Low | tech:git | applied as a general rule: listed in the checklist above |
+| L-20261009T232011Z-licence-text-not-obtainable-offline-pointer-left | Low | tech:git | applied as a general rule: listed in the checklist above |
+| L-20261009T232010Z-built-binaries-committed-no-gitignore | Low | tech:git | applied: cited in plan/PLAN.md or plan/DECISIONS.md (search for L-20261009T232010Z) |
+| L-20261009T232009Z-checkpoint-state-stale-after-implementation | Low | tech:git | applied as a general rule: listed in the checklist above |
+| L-20261009T193615Z-nondeterministic-pdf-hash | Low | tech:latex | applied: cited in plan/PLAN.md or plan/DECISIONS.md (search for L-20261009T193615Z) |
+| L-20261009T193605Z-premature-checkpoint-subphase | Low | tech:python | applied as a general rule: listed in the checklist above |
+| L-20261009T192611Z-tracked-file-count-typed-in-a-prompt-was-wrong | Low | tech:git | applied as a general rule: listed in the checklist above |
+| L-20261009T192610Z-gitignore-log-pattern-left-manifest-logs-untracked | Low | tech:git | applied as a general rule: listed in the checklist above |
+| L-20261009T192607Z-patch-assumed-applied-mushy-width-default-was-0-02 | Low | tech:python | N/A as written (CFD convergence); intent covered by D-110 threshold-robust counts |
+| L-20261009T191500Z-gitignore-model-pattern-excluded-the-tiny-test-fixtures | Low | tech:git | applied as a general rule: listed in the checklist above |
+| L-20261009T160800Z-naming-rule-first-draft-failed-14-of-217-oracle-cells | Low | tech:python | applied as a general rule: listed in the checklist above |
+| L-20261009T152201Z-the-checkpoint-state-was-never-updated-after-planning-and-th | Low | applies:all | applied as a general rule: listed in the checklist above |
+| L-20261009T140014Z-the-addendum-s-gate-id-g-003-collided-with-the-plan-s-own-g- | Low | applies:all | applied as a general rule: listed in the checklist above |
+| L-20261009T140011Z-test-category-counts-in-the-traceability-report-were-estimat | Low | tech:pytest | applied as a general rule: listed in the checklist above |
+| L-20261009T140010Z-parsing-slips-found-only-by-the-implementation-compact-frame | Low | tech:python | applied as a general rule: listed in the checklist above |
+| L-20261009T140009Z-the-red-verification-classifier-mis-read-junit-failure-and-e | Low | tech:pytest | applied as a general rule: listed in the checklist above |
+| L-20261009T140008Z-a-blanket-git-add-a-committed-emulator-log-files-again | Low | tech:git | applied as a general rule: listed in the checklist above |
+| L-20261009T140001Z-the-emulator-s-cli-batch-mode-does-not-print-the-pty-path-so | Low | tech:python | applied as a general rule: listed in the checklist above |
+| L-20261009T123012Z-status-counts-typed-and-commit-count-misreported | Low | tech:pytest | applied as a general rule: listed in the checklist above |
+| L-20261009T123011Z-red-verification-matched-wrong-exception | Low | tech:pytest | applied: cited in plan/PLAN.md or plan/DECISIONS.md (search for L-20261009T123011Z) |
+| L-20261009T123008Z-oracle-spike-assumed-library-api | Low | tech:python | applied as a general rule: listed in the checklist above |
+| L-20261009T123006Z-performance-budget-docstring-wrong-multiple | Low | tech:pytest | applied as a general rule: listed in the checklist above |
+| L-20261009T120016Z-blanket-git-add-swept-in-foreign-file | Low | tech:git | applied as a general rule: listed in the checklist above |
+| L-20261009T120006Z-plate-table-too-short-for-mode-budget | Low | tech:python | N/A: audio/DSP domain, not part of this task |
+| L-20261009T090806Z-built-new-app-without-checking-the-named-project-repo | Low | tech:git | applied as a general rule: listed in the checklist above |
+| L-20261008T223321Z-git-add-all-committed-build-directories | Low | tech:git | applied: cited in plan/PLAN.md or plan/DECISIONS.md (search for L-20261008T223321Z) |
+| L-20261007T150200Z-restart-means-fresh-state | Low | applies:all | applied as a general rule: listed in the checklist above |
+| L-20261004T161501Z-synthetic-ground-truth-misprinted | Low | tech:python | applied as a general rule: listed in the checklist above |
+| L-20261004T102006Z-placeholder-arithmetic-left-in-code | Low | tech:python | applied as a general rule: listed in the checklist above |
+| L-20261004T102005Z-calibration-targets-before-attainable-range | Low | tech:python | N/A: audio/DSP domain, not part of this task |
 
 ## Knowledge items used (seeded claims or decisions; version check per R0.4)
 

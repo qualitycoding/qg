@@ -4,7 +4,7 @@ title: Source register rows asserted 'no licence stated' and 'identical files' w
 status: active
 supersedes: []
 recurrence_of: L-20261009T092004Z-claims-attributed-to-sources-not-read
-occurrences: 1
+occurrences: 2
 severity: Medium
 tags: [applies:all, domain:technical-writing, phase:research, kind:verification-gap]
 recorded_by: planner
@@ -28,3 +28,6 @@ The R7 review spot-checks licence and identity cells first; any cell with 'none 
 the command that established it.
 ## Evidence
 `research/rounds/R7-review.md`; register rows 7 and 11.
+
+
+Second occurrence (assumption audit pass 2, 2026-11-25): register rows 44 (Müger) and 45 (Vidal) were written with a generic arXiv licence; the pages show 'assumed-1991-2003' and CC BY 4.0 (v2); fixed from the pages.

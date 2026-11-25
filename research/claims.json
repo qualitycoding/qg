@@ -1102,7 +1102,7 @@
     "title": "Turaev, Virelizier, arXiv:1006.3501",
     "version": "v5",
     "locator": "Thm 11.1, Thm 11.2, Lemma 11.3 (assumption audit, 2026-11-20)",
-    "accessed": "2026-11-08",
+    "accessed": "2026-11-20",
     "tier": 2
    },
    {
@@ -1111,7 +1111,7 @@
     "title": "Mueger, From subfactors to categories and topology II, JPAA 180 (2003), abstract",
     "version": "arXiv",
     "locator": "abstract (assumption audit)",
-    "accessed": "2026-11-08",
+    "accessed": "2026-11-20",
     "tier": 2
    }
   ],
@@ -1134,9 +1134,9 @@
     "url": "https://arxiv.org/abs/2108.13425",
     "doi": "",
     "title": "arXiv:2108.13425 abstract page",
-    "version": "v1",
+    "version": "v2 (published version)",
     "locator": "author list, journal-ref (assumption audit, 2026-11-20)",
-    "accessed": "2026-11-08",
+    "accessed": "2026-11-20",
     "tier": 2
    }
   ],

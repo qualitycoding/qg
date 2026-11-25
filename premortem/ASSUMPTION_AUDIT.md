@@ -310,3 +310,133 @@ through 2E.4. The IDs are left for the planner to assign; this audit does not ed
 Falsified items F-1 (D-106) and F-2 (D-113) are load-bearing for S-103 and the evidence class of M-004. F-3..F-7 are
 documentation or traceability corrections. After the amendment, re-audit the changed set: D-105, D-106, D-109, D-113, A-114,
 A-129, the GAP_REGISTER rows G-R02, G-R09 and G-R16, and TRACEABILITY. That is pass 2 of a maximum of 3.
+
+---
+
+## Pass 2 (changed set)
+
+Run `v1tn-20261108T210247Z`, branch `gen-20261108T210247Z-v1-tn-gap-correction` at `fb6c3fa` (amendment D-129). The audit
+was started on 2026-11-20 and finished on 2026-11-25 by a fresh-context agent that wrote neither the plan nor pass 1. After a
+container restart every host probe was run again on 2026-11-25; the results matched the 2026-11-20 probes. The stance was
+adversarial. Scope (4.7.7): the items D-129 changed or added: D-105, D-106, D-109, D-113 (as amended by D-129), A-114, A-129,
+SC-2 (G-R02, G-R09, G-R16 and `plan/TRACEABILITY.md` §2), the T-151 docstring against its body, C-164, C-165, R-220..R-230,
+S-000 action 6b, the factor 2 in S-109 action 1, and source-register rows 43–46. The repository was not modified except for this
+section. Probes ran in `/home/user/qg/.venv` (CPython 3.11.18), each in under 5 minutes, with scripts and downloads in the
+session scratchpad. The probes:
+
+* **Q-A, hosts (2026-11-25):** arxiv.org/abs answers 200 for 1006.3501, math/0111205 and 2108.13425, and arxiv.org/pdf/1006.3501v5
+  answers 200. doi.org answers 302 for 10.5281/zenodo.20395773, 10.1103/PhysRevB.105.L041110, 10.1016/S0022-4049(02)00248-7 and
+  10.1007/978-3-319-49834-8. The following return 000: export.arxiv.org, info.arxiv.org, link.springer.com,
+  linkinghub.elsevier.com, www.sciencedirect.com, journals.aps.org, link.aps.org, help.zenodo.org, sandbox.zenodo.org,
+  api.crossref.org and api.datacite.org. doi.org **content negotiation** (`Accept: application/vnd.citationstyles.csl+json`)
+  redirects to api.crossref.org, and the proxy refuses that with a 403.
+* **Q-B, arXiv pages:** the title, authors, journal-ref, DOI, submission history and the `abs-license` link were read from each abstract page.
+  The TV v5 PDF (72 pages) was converted with `pdftotext`, and the statements of Thm 11.1, Thm 11.2 and Lemma 11.3 were read.
+* **Q-C, repository:** `git diff cd9d7af` was run on the six hash-locked files and on `tests/`. Further checks:
+  * `sha256sum -c tests/FROZEN_MANIFEST.sha256` gives every line OK.
+  * `tools/build_traceability.py` was run on a `git archive` copy, and its output is byte-identical to the committed TRACEABILITY.
+  * `tools/check_source_register.py` exits 0. `tools/gap_counts.py --json` reports 47 rows, none missing.
+  * pytest T-080 and T-086 pass (2 tests).
+  * The tolerance literals in the tests, NOTATION, `tools/compare_results.py` and `src/tvtorus/edgeflip.py` were grepped.
+
+**Totals (pass 2): 28 items. 22 confirmed, 6 falsified, 0 unverifiable.**
+
+| Item | Premise (one sentence) | Falsifying evidence | What was checked | Verdict |
+|---|---|---|---|---|
+| D-105 (with D-129 (1)) | arXiv texts are Tier 2 and only locate theorems. The published versions (PM 322, JPAA 180) cannot be read, so M-004 stays `numerically-supported`. | A published version is readable from the sandbox. | Q-A: doi.org redirects to link.springer.com (PM 322) and linkinghub.elsevier.com (JPAA). Both, and sciencedirect, return 000. The D-105 Tier rule is unchanged. | confirmed |
+| D-106 (as corrected by D-129 (1)) | doi.org and arxiv.org are reachable. help.zenodo.org, info/export.arxiv.org, sandbox.zenodo.org, Crossref, DataCite and link.springer.com are blocked. | Any host behaves otherwise. | Q-A on 2026-11-25: exactly as stated. **Caveat:** doi.org gives only the redirect target (DOI existence). Metadata by content negotiation goes through api.crossref.org, which is blocked (403). So S-103 action 5 (KR89 DOI title check via doi.org with `Accept: csl+json`) will take its "unreachable → drop the doi field" branch. T-083 still needs api.crossref.org and api.datacite.org (`tests/test_manuscript.py` l.49), so R-212 stands. The D-106 paragraph itself still reads "doi.org, arxiv.org … are blocked" and has no pointer to D-129. | confirmed |
+| D-109 (amended) | In the hash-locked files, only the edits it lists (CK-17, CK-19, OUTLINE working title and back-matter row, pyproject version) were made in place; "every other change appends"; earlier tests and fixtures are unchanged; earlier tests that read these files still pass. | `git diff cd9d7af` shows a removed line not in the list. | Q-C: CHECKLIST has 2 removed lines (CK-17, CK-19). OUTLINE has 2 (working title, back matter). pyproject has 1. NOTATION and SPEC have 0. **STATEMENTS has 1 removed line (the topological-order line, replaced in place), which is not in the correction's list.** The amendment also deleted the original sentence that named this exception. The paragraph still opens with "changes them only by appending (… the regenerated topological order line …)", which its own correction contradicts. All other parts hold: every `tests/` change is an addition (`test_release.py` is new in this run); no earlier test reads CHECKLIST, OUTLINE or pyproject; T-080 and T-086 pass. | **falsified** |
+| D-113 (amended by D-129 (2)) | The Vidal reference is verifiable (single author), but the sentence is still removed because the claim it supports (that the H_loc multiplicities follow from the Levin–Wen spectrum) has not been checked. | The applicability has been checked, or S-112 and T-146 do not implement the removal. | Q-B: the abstract (any anyon theory, any trivalent graph on any orientable surface) fits the general description in main.tex l.240–242. main.tex l.243–244 itself says the applicability to the H_loc construction is not confirmed. S-112 action 5 deletes the clause and its dependent clause. T-146 permits reinstatement only via refs.bib with a dated `verified` note. The D-113 paragraph still says "cannot be verified" with no pointer to D-129, and G-R05 still says "Verify … else remove", while D-129 removes the sentence regardless. | confirmed |
+| A-114 (corrected) | The existing tolerances are absolute: τ_num = 1e-10 on matrix entries **and eigenvalues in tests**, and 1e-9 for result comparison. | An existing test compares eigenvalues at a tolerance other than 1e-10. | `math/NOTATION.md` l.37 defines τ_num as 1e-10 "on matrix entries unless a test states otherwise". l.35 counts gap multiplicity within **1e-9**. The earlier frozen tests compare eigenvalues at **1e-9**: `tests/test_projectors.py` l.44, l.46, l.75 (T-032 and the staircase spectrum) and `tests/test_exploration.py` l.24. This run's T-203 uses 1e-12. compare_results uses 1e-9 (correct). The "absolute" part of the correction is right. The "eigenvalues in tests = 1e-10" part is wrong for the existing tests. | **falsified** |
+| A-129 (corrected) | This run's tests compare eigenvalues within 1e-10 absolute (τ_num), and result files are compared within 1e-9 absolute. Zero modes follow D-110. | A new test or tool uses another regime. | T-204, T-212 and T-130 use 1e-10 absolute. T-203 uses 1e-12, which is within the bound. `compare_results.TOL` = 1e-9. D-110 is unchanged. Note: `edgeflip.gap_tn` groups the gap multiplicity at `tau_mult = 1e-9` (src l.48), which A-129 does not mention. | confirmed |
+| SC-2 (G-R02, G-R09, G-R16; TRACEABILITY §2) | Each gap row names a closure that exists in this plan. | A row names a step or test that is absent. | G-R02 → S-103, whose heading names referee P2. G-R09 → S-103 action 5, which exists and is the KR89 DOI check. G-R16 → S-108 (regenerate everything) and T-132, whose docstring cites G-R16. The regenerated TRACEABILITY is identical to the committed file. No `S-0xx` other than S-000 remains in GAP_REGISTER or TRACEABILITY. | confirmed |
+| T-151 docstring vs body | The docstring lists exactly what the body asserts. | The docstring claims a check the body does not make. | The docstring lists v2, CC-BY-4.0/cc-by-4.0, isNewVersionOf …773, a relation to …252, preprint and the creator spelling; the body asserts exactly these 7 conditions. The notice pointer to S-114 action 2 is accurate: action 2 holds the licence and relation assertion. The manifest is OK. | confirmed |
+| C-164 (content) | TV arXiv v5 states TV_C = RT_{Z(C)} (Thm 11.1, Thm 11.2, Lemma 11.3). The Müger abstract states that Z(C) is modular, that #simples of Z(C) = dim of the torus state space, and that Z(C) ≃ C ⊠ C̃ for modular C. | The numbering or the statements differ. | Q-B: Thm 11.1 gives \|M\|_C = τ_{Z(C)}(M) for dim C ≠ 0. Thm 11.2 gives the TQFTs isomorphic. Lemma 11.3 gives equal dimensions for every closed surface, with only S¹×S¹ needed. Müger abstract: (iii) Gelfand–Kazhdan, #simples of Z(C) = dim H_{S¹×S¹} of the triangulation TQFT; (iv) modular; (v) Z(C) ≃ C ⊠ C̃. Journal-ref JPAA 180, 159–219 (2003). | confirmed |
+| C-165 (content) | arXiv:2108.13425 has the single author J. Vidal and was published as Phys. Rev. B 105, L041110 (2022). | A different author list or journal-ref. | Q-B: Authors "J. Vidal"; journal-ref and DOI as stated; doi.org 302 → link.aps.org. | confirmed |
+| C-164, C-165 `sources[].accessed` | The sources were read on the recorded date. | The recorded date is one on which the source could not be read. | `research/claims.json` gives `"accessed": "2026-11-08"` for all three new sources. On that date arXiv was blocked (D-106, register row 28 "arXiv page unreachable"). They were read on 2026-11-20 (locator text; register rows 43–45). Cause: `tools/build_claims.py` hard-codes `A = "2026-11-08"` in `s()`. The wrong date propagates into `knowledge/K-20261108T230244Z-…` and `K-20261108T230245Z-…` (`accessed: 2026-11-08`), which S-KNOW pushes to the store. | **falsified** |
+| R-220 | The SC-9 controls exist: the D-124 fallback and the 30-min no-start rule in S-113. | The controls are absent. | PLAN S-113 action 1 (30 min → "no CI", D-124 fallback) and action 2 (local `make test`, `make test-network`, logs committed). | confirmed |
+| R-221 | S-000 a6b records read and push access, and S-KNOW has a bundle fallback. | The controls are absent. | PLAN S-000 6b exists. S-KNOW has "If attaching or pushing still fails: `git bundle create` …". (See the S-000 6b row for the remarks.) | confirmed |
+| R-222 | Controls: the fallback wording (T-145), G-001 Q4 and C-164. | The controls are absent. | T-145 branch 2 (`tests/test_manuscript_v2.py` l.81), GATES G-001 Q4 and the allowed response `Q4=keep-fallback\|supply-locators`, and C-164 all exist. | confirmed |
+| R-223 | D-111 states M-011 as an Observation with the proof as a remark. | The control is absent. | The D-111 text says exactly this. | confirmed |
+| R-224 | D-114 has a move order and a five-proof floor, and otherwise BLOCKED. | The control is absent. | The D-114 text says this (T-086, T-143, `BLOCKED.md`). | confirmed |
+| R-225 | The human performs the deposits, and G-002 records the outcome. | The control is absent. | D-115, GATES G-002 "Branches" (the record is verified through the API, or the human confirms, in `GATE-G-002.md`). The risk is accepted. Weaker than pass 1's proposal: G-002 does not ask the human to confirm they control owner id 1662957. | confirmed |
+| R-226 | The S-108 comparison is the check, and any difference halts at G-001. | The control is absent. | S-108 action 5 and "On failure: comparison differences → halt at G-001"; D-125 "A regenerated earlier result differs". | confirmed |
+| R-227 | S-109 a1 applies a factor of 2, and the outcome ("not computed", budget) is unchanged. | The factor is absent or too small. | The factor 2 is in PLAN S-109 a1 (see the S-109 row). | confirmed |
+| R-228 | The arXiv route is a fallback only, with a manual G-002 item. | The control is absent. | CK-18 ("manual, G-002") exists. The G-002 gate has no arXiv question and no response that selects the arXiv route, so the item would surface only through `revise`. The risk is accepted (Low). | confirmed |
+| R-229 | The mitigation is "result-pivot rule (D-125): a failing bound halts with TEST_CHALLENGE, not an edit", traced to T-130 and S-106. | The named controls do not cover a failing T-130 TV-block bound at k = 13. | D-125's result-pivot rules cover "a production value differs from the planning reference (SP-03 fixture: z(k), gap, multiplicity)". S-106 "On failure" covers only "a value differs from SP-03". The T-130 `tv`/`tv_dc` bounds at k = 13 are in neither (the SP-07 fixture stops at k = 11). The control that actually halts is PLAN convention 7 (l.32–34: TEST_CHALLENGE when a frozen test is involved), which R-229 does not name. Pass 1's proposed pre-production k = 13 probe was not adopted. | **falsified** |
+| R-230 | G-001 bundle item 8 asks for a one-line confirmation of the intake answers. | The item is absent. | GATES G-001 item 8 exists. The G-001 "Allowed responses" have no token for this confirmation, so a bare `proceed` leaves it implicit. | confirmed |
+| S-000 action 6b | S-000 checks read access to the Lessons and knowledge stores and records whether push is offered, feeding the S-KNOW fallback. | The action is absent or cannot establish what it records. | It is present (PLAN l.67). The session repository tool can attach with push access, so the information is obtainable. Two remarks: `git ls-remote` proves read access only (push must come from the attach result), and 6b is listed **before** action 6. | confirmed |
+| S-109 action 1, factor 2 | The model underestimated measured growth by 1.7–1.9×, so a factor of 2 makes the estimate conservative. | The measured under-estimate is > 2, or the factor changes the branch. | Pass 1 P-G: k = 1→2 gave ×388 measured against ×205 modelled (1.89), and k = 2→3 gave ×110 against ×66 (1.67). Both are under 2. The estimate (≈ 2 × 112 h) is far above the 2 CPU-h budget, so the branch is unaffected. Two remarks: the ratio was measured on T_{2×1}, not T_{2×2}, and the "else compute" branch has no wall-clock limit. | confirmed |
+| Source row 43 (TV arXiv) | Licence: "arXiv.org perpetual non-exclusive licence (arXiv abstract page, read)". | The abstract page shows another licence. | `abs-license` → `licenses/nonexclusive-distrib/1.0/`. v5 is dated 2013-06-24. | confirmed |
+| Source row 44 (Müger arXiv) | Licence: "arXiv.org perpetual non-exclusive licence (abstract page, read)". | The abstract page shows another licence. | `abs-license` → **`licenses/assumed-1991-2003/`** (the licence arXiv assumes for submissions before 2004), not `nonexclusive-distrib/1.0`. The row also carries the same text in `knowledge/K-20261108T235900Z-…` row 44. | **falsified** |
+| Source row 45 (Vidal arXiv) | Licence: "arXiv.org perpetual non-exclusive licence (abstract page, read)"; version v1. | The abstract page shows another licence or version. | `abs-license` → **`creativecommons.org/licenses/by/4.0/`** (CC BY 4.0). The current version is **v2** (2022-01-20, "published version"), which carries the journal-ref the row relies on. C-165's source also says "v1". | **falsified** |
+| Source row 46 (doi.org) | doi.org was reachable on 2026-11-20 (HTTP 302) and blocked on 2026-11-08. | doi.org does not answer. | Q-A on 2026-11-25: 302 for four DOIs. The remark under D-106 applies (redirect only; metadata goes through blocked Crossref). | confirmed |
+
+### Falsified items in pass 2: evidence and consequences
+
+The 4.7.4 IDs (L-, K- and amendment D-) are left for the planner to assign. None of these six items is load-bearing for a
+result, a statement's evidence class or an external action. All of them are documentation or provenance defects of Low severity.
+
+**P2-F1. D-109 (amended) omits the STATEMENTS replacement and contradicts itself.**
+* **Evidence:** `git diff cd9d7af -- math/STATEMENTS.md` removes "Topological order: M-001, … M-007. No cycles." and adds the
+  regenerated line. D-129 rewrote the sentence that recorded this exception, and the new text says "every other change appends".
+  The paragraph's first sentence still says the files are changed "only by appending".
+* **Consequence:** D-109 now misstates a frozen-file change again. This is a recurrence of the pass-1 F-3 pattern and of lesson
+  `L-20261120T120100Z-record-claims-not-matching-edits`.
+* **Correction:** add "STATEMENTS' topological-order line was replaced (regenerated)" to the list of in-place edits, and change
+  "only by appending" to "by appending, except the in-place edits listed below".
+
+**P2-F2. A-114 (corrected) states the eigenvalue tolerance of the existing tests as 1e-10. It is 1e-9.**
+* **Evidence:** `tests/test_projectors.py` l.44, 46, 75 and `tests/test_exploration.py` l.24 use 1e-9. NOTATION l.37 restricts
+  τ_num to matrix entries, and l.35 uses 1e-9 for multiplicities.
+* **Consequence:** low. Nothing implements A-114; it is descriptive. A Methods sentence copied from it would misstate the earlier
+  regime.
+* **Correction:** use the wording "τ_num = 1e-10 absolute on matrix entries; eigenvalue equalities 1e-9 absolute in the earlier
+  tests and for gap multiplicities, 1e-10 (T-204, T-212, T-130) and 1e-12 (T-203) in this run's tests; 1e-9 absolute between
+  result files (D-118)".
+
+**P2-F3. The `accessed` dates of C-164 and C-165 are wrong, and the error has spread to two knowledge items.**
+* **Evidence:** `research/claims.json` records 2026-11-08 for sources that were first readable and read on 2026-11-20. The
+  builder's constant `A` causes this, and `claims_to_knowledge` carries the date into K-…230244Z and K-…230245Z.
+* **Consequence:** the provenance in the store would state that arXiv was read on a day D-106 records it as blocked. The Appendix B
+  `source.accessed` field is wrong in two items bound for the shared store.
+* **Correction:** give `s()` an `accessed` override, set it to 2026-11-20 for these three sources, and regenerate claims.json and
+  the two K-items.
+
+**P2-F4. R-229 names a control (D-125 result-pivot, S-106 "On failure") that does not cover its risk.**
+* **Evidence:** D-125's rule and S-106 "On failure" are scoped to SP-03 values (z, gap, multiplicity). The T-130 `tv`/`tv_dc` bounds
+  at k = 13 are not SP-03 values.
+* **Consequence:** low. Convention 7 still forces a halt with a TEST_CHALLENGE, so no edit-to-pass path exists. But the register
+  points the implementer to the wrong rule.
+* **Correction:** cite convention 7 (PLAN l.32–34) and 2E.4 in R-229. Optionally adopt pass 1's mitigation: probe k = 13 before
+  the S-106 production run and record it under `research/spikes/sp07_gauge/`.
+
+**P2-F5 and P2-F6. Source rows 44 and 45 record a licence that is not the one on the abstract page.**
+* **Evidence:** the Müger page shows `assumed-1991-2003`, and the Vidal page shows CC BY 4.0. Both rows say "arXiv.org perpetual
+  non-exclusive licence (abstract page, read)". Row 45 and C-165 also give v1, while the page now serves v2.
+* **Consequence:** low for use, because the permitted use "quote briefly with attribution" holds under both licences. But the
+  register asserts that the pages were read when they were not read fully. This is a **recurrence** of lesson
+  `L-20261109T000500Z-register-licence-and-identity-not-fully-read` (Medium; its prevention rule is "read the whole terms page
+  before writing a licence cell").
+* **Correction:**
+  * Fix the licence cells (and the row 45 version) in `research/SOURCES.md` and in the source-register knowledge item.
+  * Re-run `tools/check_source_register.py`.
+  * Record the recurrence: increment `occurrences` or add a lesson with `recurrence_of`.
+
+### Further observations (no verdict; for the amendment)
+
+1. **The risk table is broken.** `premortem/RISK_REGISTER.md` has a blank line (l.87) between R-212 and R-220. In Markdown this
+   ends the table, so R-220..R-230 render as headerless text rather than register rows. Delete the blank line. No tool parses the
+   file, so only rendering and human reading are affected.
+2. **Stale text remains elsewhere.** D-106, D-113, C-143 ("arXiv unreachable … theorem number NOT pinned"), R-104 and R-106
+   ("arXiv unreachable") and G-R05 ("Verify … else remove") keep the superseded premise without a pointer to D-129. D-129 appends
+   the correction, as D-108 and D-109 style requires, but a reader of those paragraphs alone gets the old premise. Add
+   "(superseded in part by D-129)" pointers.
+3. **doi.org reachability is narrower than "DOI checks can run".** As the D-106 row notes, content negotiation goes through
+   api.crossref.org. S-103 action 5 will therefore drop the KR89 `doi` field even though the DOI resolves (302 to
+   worldscientific.com). If keeping a correct DOI matters, compare the redirect target with the publisher's KR89 page instead.
+   Otherwise accept the drop.
+4. **Pass 3.** None of the pass-2 falsified items is load-bearing (4.7.7 triggers a re-audit only for load-bearing falsified items),
+   so pass 3 is not required by the protocol. The corrections above are register and wording fixes. If they are applied through a
+   further D-### amendment, a cold read of the changed paragraphs is enough. Pass 3 (the last) remains available if the planner
+   chooses.
