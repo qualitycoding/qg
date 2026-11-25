@@ -1,0 +1,44 @@
+{
+ "provenance": {
+  "git_commit": "5a766f78537a1ccd3862edfbc24c30f0cc2625a7",
+  "env_lock_sha256": "5f03d3e1b3f80a8394cf978b74239eca03c1d9adcc2ff105b687b08845a7177c",
+  "env_matches_lock": true,
+  "seeds": [],
+  "params": {
+   "T": "torus_lattice(2,2)",
+   "k1": 1,
+   "k2": 2,
+   "N1": 32,
+   "N2": 528,
+   "budget_cpu_s": 7200.0
+  },
+  "utc_timestamp": "2026-11-25T18:05:16Z",
+  "hardware": {
+   "machine": "x86_64",
+   "processor": "x86_64",
+   "cpu_count": 4,
+   "omp_num_threads": "1",
+   "openblas_num_threads": "1"
+  },
+  "tvtorus_version": "0.2.0",
+  "software": {
+   "python": "3.11.18",
+   "numpy": "2.4.4",
+   "scipy": "1.17.1",
+   "mpmath": "1.3.0",
+   "blas": "scipy-openblas"
+  }
+ },
+ "payload": {
+  "computed": false,
+  "reason": "budget",
+  "estimate": {
+   "cpu_s": 95651879.58677787,
+   "k1_cpu_s": 16.208825070000003
+  },
+  "k1_check": {
+   "max_residual": 4.579669976578771e-16,
+   "components": 4
+  }
+ }
+}
