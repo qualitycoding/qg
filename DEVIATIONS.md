@@ -26,3 +26,10 @@ What: ran `apt-get update` first (package lists were empty); then the plan's apt
 Why: stale lists.
 Old/New: n/a
 Rule: ENVIRONMENT setup commands.
+
+## S-103-D1: literature locators not pinned
+What: arxiv.org/abs/1006.3501, arxiv.org/abs/1010.1222 and the Müger DOI page were unreachable (proxy HTTP 403), so TV–RT, Z(C)≅C⊠C̄ and KR89/CFS95 locators were not read.
+Why: sandbox egress policy.
+Old: M-004 → cited if pinned.
+New: D-105 branch 2 / D-111 fallback: M-004, M-008, M-011 stay `numerically-supported`; G-001 Q4 prepared. P9: the KR89 `doi` field was removed from refs.bib (title not verifiable); P5 per D-113 (text change in S-112 action 5).
+Rule: D-105, D-111, D-113.

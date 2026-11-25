@@ -14,7 +14,7 @@
   "courseware": false
  },
  "phase": "S",
- "subphase": "S-102",
+ "subphase": "S-103",
  "research_round": 4,
  "exploration_round": 0,
  "proof_review_round": 3,
@@ -54,7 +54,8 @@
   "5.3",
   "S-000",
   "S-101",
-  "S-102"
+  "S-102",
+  "S-103"
  ],
  "pending": [],
  "not_applicable": [
@@ -74,8 +75,8 @@
   ".gitignore": "37c104743b8f09c44d91306da94cd4ed92f52f300cc4353d51f7ecfaebb9fe04",
   "CHANGELOG.md": "c1102d4db4d04ab0e6aa9a0d2449738ec7b62da5f94961aa68a0d8f0079fd8da",
   "CITATION.cff": "d2e69cac60488b0b7a421b1b24f537eec59a9e72172e3229d1c33f5c02f8b0a2",
-  "DEVIATIONS.md": "7f77269b10d29d8438c0fe53143b93b421361747d89164548d78eb0b0ec85380",
-  "EXECUTION_LOG.md": "f1db7275c08a2c8586a2aab0c1ff1fdb0221f8601479afa98cb1b919ababed52",
+  "DEVIATIONS.md": "5e16c48efc167fc7e42eee0a20a22684daedaaf7bdb1584efefbf044d5409fdf",
+  "EXECUTION_LOG.md": "2daeeba95acbc791e10fef8082b4d3358ad83409f5c29ccff711aa81f4aa22ad",
   "HANDOFF.md": "cd8c48ce1f4e198c3c5d9a487fd318bea892ba975cce351f651263b1bc3bba43",
   "LICENSE": "95a0987757cca1ae72074426142f94d2b5d5a4791340c2552ab565fcf608f535",
   "LICENSE-text": "c84a226560b3b724aaefdf787e431fe919bb0c01d8e10db1e20dbd5a3bdaf614",
@@ -185,7 +186,7 @@
   "knowledge/K-20261108T230243Z-the-non-commutation-of-the-flips-with-p-min-is-a.md": "3cb29d2a5cd583dec3801593ebd9e007beb132e832c3ffebe390ac28b4fc4bca",
   "knowledge/K-20261108T230244Z-arxiv-reachable-2026-11-20-turaev-virelizier-arx.md": "41617ab15a44b5fb43b19cd280dffa7be685b26b93e674b544fd2164b42a49b5",
   "knowledge/K-20261108T230245Z-arxiv-2108-13425-partition-function-of-the-levin.md": "c20135c53c5ea0d554a4fee927284ed91c2a4c8c6a7e977919c3107788616ebf",
-  "knowledge/K-20261108T235900Z-source-register-tv-torus-correction.md": "9baa3cc3da3893026d614df94ed5718f383497250108a5823d764da9853c0bd2",
+  "knowledge/K-20261108T235900Z-source-register-tv-torus-correction.md": "51e20633c5313d3546cfe0947c0d7584bccee0aaf9f3103cdec92f2d57ce140c",
   "knowledge/K-20261109T001000Z-k16-technical-note-record-exists.md": "443284af5202096078f1d1ac05fe197d809821b1a1046d4148a5487001c74e10",
   "knowledge/K-20261120T120200Z-sandbox-reachability-2026-11-20.md": "1a5014f74363de24d3dcd584ba0a87979116ab89fde55eb456c5444797828075",
   "legacy.bundle": "b48dab3d3d58e68bd8546eed6da17bf8b0c16b0eef3a3b6361c78112e8318b8a",
@@ -213,7 +214,7 @@
   "manuscript/main.pdf": "84f2830c0940483a713d6b76d24f3fb1b641196ab410b1d41ef12772e1ca4210",
   "manuscript/main.tex": "90b7a9a307773f154c9bfd67c0c2dcd527e85e2462ed906f80d8decc7b7006d9",
   "manuscript/preamble.tex": "363b49924ece77e2aa939fc2d6f36aaff2e032f07534c884da3bc8e35d002c34",
-  "manuscript/refs.bib": "5ece9cef7c584ed888a76c8973ad8bd08e4adfcbd34223d0d6a467c9641205b8",
+  "manuscript/refs.bib": "20e19b48eff2633bdc7a947caaebe93c3d54ef1304c737c64b9829b56f0ae7f6",
   "manuscript/template/README.md": "b70da56983ccef50e3075783c32fe8a22d8bb5117ddc12dbf8d9028670d4401e",
   "math/EVIDENCE_LOG.md": "97295ec7935bede1693e0e07ff46ed15cac40f3844a650d49d5b3ff37d3caf07",
   "math/EXPLORATION.md": "32175019a91e9fef7c32c208a77bbb9325d9f171c704ed961d64f4a25fc94a84",
@@ -288,7 +289,7 @@
   "research/NOVELTY.md": "f48f288081a6bac1e9b3956b2aaf5cc42d9aeb7c7d98f40af84b2dae7e6b4601",
   "research/PRIOR_KNOWLEDGE.md": "3f45031fcc2b821bd6094db48004417bf6cb52973ed2f825a56ad52aae2d4204",
   "research/QUESTIONS.md": "b1f8d15cb05ad256de9a5bca820ca9accce917a2c2aaacfcbbf895a1854dd6e9",
-  "research/SOURCES.md": "62b7611dc26577227358ea150ee05195992b18b2de7f0d80f72dac3ee3066ec9",
+  "research/SOURCES.md": "f735a9063213aec926a26d7df9d7889418659f8354063a6d991bb3b649b43718",
   "research/claims.json": "b49d927c9cfc3162c531d8d4f81d093b3e5e7ff27d6b3df0dc595d618fb15b82",
   "research/original_tn_materials/README.md": "21671c57e88b070bdd0beaf69f39aa932fedabafc01f7549f55f69b1d340d070",
   "research/original_v1_materials/README.md": "ce11bfc0f012b2f3153242c15da66598a5017f16c13865c98d4be0c70dc0ef6d",
@@ -461,9 +462,9 @@
  },
  "tier_substitutions": [],
  "open_items": [],
- "updated_at": "2026-11-25T16:08:28Z",
+ "updated_at": "2026-11-25T16:09:03Z",
  "sequence": 13,
- "active_step_id": "S-102",
+ "active_step_id": "S-103",
  "environment": {
   "class": "stable",
   "evidence": "Claude cloud session; protocol 0.1 observed class for Claude cloud/remote = stable; files and installed packages persisted across every turn of this session (apt, pip installs, /home/user clones).",
@@ -554,5 +555,8 @@
   "L-20261109T000500Z-register-licence-and-identity-not-fully-read"
  ],
  "knowledge_added": [],
- "ci_available": true
+ "ci_available": true,
+ "m004_class": "numerically-supported",
+ "m008_class": "numerically-supported",
+ "m011_class": "numerically-supported"
 }

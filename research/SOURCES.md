@@ -52,3 +52,6 @@ Working list for this run; R7 compiles it into the source register
 | 44 | Mueger, From subfactors to categories and topology II, J. Pure Appl. Algebra 180 (2003) — arXiv abstract | https://arxiv.org/abs/math/0111205 | outcome used; accessed 2026-11-20; licence: arXiv.org perpetual non-exclusive licence (abstract page, read); published JPAA version unreachable |
 | 45 | Vidal, Partition function of the Levin-Wen model (arXiv abstract) | https://arxiv.org/abs/2108.13425 | outcome used; accessed 2026-11-20; licence: arXiv.org perpetual non-exclusive licence (abstract page, read); none |
 | 46 | doi.org resolver (re-probed by the 4.7 audit) | https://doi.org/ | outcome used; accessed 2026-11-20; licence: n/a; reachable 2026-11-20 (blocked 2026-11-08) |
+| 47 | Turaev-Virelizier, Monoidal categories and topological field theory (arXiv abstract) | https://arxiv.org/abs/1006.3501 | outcome unreachable; accessed 2026-11-25; licence: unknown (not read); proxy HTTP 403 |
+| 48 | Turaev-Virelizier, On two approaches to 3-dimensional TQFTs (arXiv abstract) | https://arxiv.org/abs/1010.1222 | outcome unreachable; accessed 2026-11-25; licence: unknown (not read); proxy HTTP 403 |
+| 49 | Mueger 2003 JPAA 180 (publisher DOI page) | https://doi.org/10.1016/S0022-4049(02)00248-7 | outcome unreachable; accessed 2026-11-25; licence: unknown (not read); proxy HTTP 403 |
