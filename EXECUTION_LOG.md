@@ -10,3 +10,4 @@
 | 2026-11-25T16:52:55Z | S-106 | 1 | done | 699cdb5 | T-130 pass; 20 records; cpu 871.6 s (0.242 CPU-h) |
 | 2026-11-25T18:04:57Z | S-108 | 1 | done | 0fcc8b8 | compare OK (9 files, ignore ker_dim_from_H, stdout_head); all results at 32dbdb77; make test 338 pass / 16 fail all expected-red; total cpu 1.09 h |
 | 2026-11-25T18:05:20Z | S-109 | 1 | done | 5a766f7 | not computed (budget): estimate 9.6e7 cpu-s; k=1 gauge residual 4.6e-16, 4 components |
+| 2026-11-25T18:05:52Z | S-110 | 1 | halted at G-001 | bc96e24 | GATE-G-001.md written; waiting for human |

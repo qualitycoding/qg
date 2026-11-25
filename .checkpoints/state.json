@@ -14,7 +14,7 @@
   "courseware": false
  },
  "phase": "S",
- "subphase": "S-109",
+ "subphase": "S-110",
  "research_round": 4,
  "exploration_round": 0,
  "proof_review_round": 3,
@@ -82,7 +82,8 @@
   "CHANGELOG.md": "c1102d4db4d04ab0e6aa9a0d2449738ec7b62da5f94961aa68a0d8f0079fd8da",
   "CITATION.cff": "d2e69cac60488b0b7a421b1b24f537eec59a9e72172e3229d1c33f5c02f8b0a2",
   "DEVIATIONS.md": "d0e5b63a1a0637aef18aa2ee8d131751c1cd181591a7364fd50116f63bb40321",
-  "EXECUTION_LOG.md": "7f1355032196695543eff1e13c4979c4d5c1b66007377896d4e76d30542fd393",
+  "EXECUTION_LOG.md": "cc7a93ea069de56ead03afde9a0471b94a0a559619a81e55d85824fa234bf532",
+  "GATE-G-001.md": "26b69658ec7e81b7fb2e166421cad5d83c51d0dec009ad803f2cdebed034c4bb",
   "HANDOFF.md": "cd8c48ce1f4e198c3c5d9a487fd318bea892ba975cce351f651263b1bc3bba43",
   "LICENSE": "95a0987757cca1ae72074426142f94d2b5d5a4791340c2552ab565fcf608f535",
   "LICENSE-text": "c84a226560b3b724aaefdf787e431fe919bb0c01d8e10db1e20dbd5a3bdaf614",
@@ -417,7 +418,7 @@
   "scripts/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "scripts/gauge_check.py": "c49aa8cc771182b7f9a3df07d82677a95692fcdc58cd459fbe5b0aa5568380ca",
   "scripts/make_figures.py": "d65663e3bd930ac52bdbc7faac0e956f8545f5ee1217b2f207e4f88030cd1a57",
-  "scripts/make_values.py": "1bb36ac31932d2f1591ce75e71b385b9e6a1406f463a51e6533fd2900800fdcd",
+  "scripts/make_values.py": "4c5834a96077071509a53287edca73552684c3ce11451a9c016efd389fdd7afc",
   "scripts/zenodo_publish.py": "d61d7a525954530666279343f751365a391304cbf424dfa11556fa8bc933b770",
   "src/tvtorus/__init__.py": "0b9b64f8e498dfe573d3e997f7f22e6b1f5a4df0de21f9f70994fd98675a6659",
   "src/tvtorus/__main__.py": "f35124e530c67e144b61bdfca212301084982fc1408a2315f382617faa6e920f",
@@ -477,9 +478,9 @@
  },
  "tier_substitutions": [],
  "open_items": [],
- "updated_at": "2026-11-25T18:05:20Z",
+ "updated_at": "2026-11-25T18:05:52Z",
  "sequence": 13,
- "active_step_id": "S-109",
+ "active_step_id": "S-110",
  "environment": {
   "class": "stable",
   "evidence": "Claude cloud session; protocol 0.1 observed class for Claude cloud/remote = stable; files and installed packages persisted across every turn of this session (apt, pip installs, /home/user clones).",
@@ -575,5 +576,7 @@
  "m008_class": "numerically-supported",
  "m011_class": "numerically-supported",
  "cpu_hours": 0.243,
- "outcome": "not computed (budget)"
+ "outcome": "not computed (budget)",
+ "gate": "G-001",
+ "status": "waiting"
 }
