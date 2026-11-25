@@ -14,7 +14,7 @@
   "courseware": false
  },
  "phase": "S",
- "subphase": "S-107",
+ "subphase": "S-106",
  "research_round": 4,
  "exploration_round": 0,
  "proof_review_round": 3,
@@ -58,7 +58,8 @@
   "S-103",
   "S-104",
   "S-105",
-  "S-107"
+  "S-107",
+  "S-106"
  ],
  "pending": [],
  "not_applicable": [
@@ -79,7 +80,7 @@
   "CHANGELOG.md": "c1102d4db4d04ab0e6aa9a0d2449738ec7b62da5f94961aa68a0d8f0079fd8da",
   "CITATION.cff": "d2e69cac60488b0b7a421b1b24f537eec59a9e72172e3229d1c33f5c02f8b0a2",
   "DEVIATIONS.md": "5e16c48efc167fc7e42eee0a20a22684daedaaf7bdb1584efefbf044d5409fdf",
-  "EXECUTION_LOG.md": "1e92b12b323932db557c4634eafc0840b1f253903a2f9fa8b9a0302168b3f989",
+  "EXECUTION_LOG.md": "19e2a6438f1749b76f17f261cdda2705aa25ad9b3118f735ae4b7b623551e408",
   "HANDOFF.md": "cd8c48ce1f4e198c3c5d9a487fd318bea892ba975cce351f651263b1bc3bba43",
   "LICENSE": "95a0987757cca1ae72074426142f94d2b5d5a4791340c2552ab565fcf608f535",
   "LICENSE-text": "c84a226560b3b724aaefdf787e431fe919bb0c01d8e10db1e20dbd5a3bdaf614",
@@ -205,7 +206,7 @@
   "lessons/L-20261120T120000Z-reachability-snapshot-treated-as-fixed.md": "11284ab24ac966a2db45fdcbc4760c355614f4605951a243710bca68d898c3bc",
   "lessons/L-20261120T120100Z-record-claims-not-matching-edits.md": "e5d9fc608b9795d17ae10f53f99a7b6df162e2b3a6c6a9cbe807b2bf900ed3d2",
   "lessons/L-20261125T120000Z-split-on-section-word-dropped-records.md": "f58004d58620cc4b447c20fb8f0881ba63f8c51a3e471b5b124c60dc97a56570",
-  "logs/cpu_hours.tsv": "6af58e4e5b818ce6216a758edcdc8d94c7969b75aceee9e5cff3b2c7b1afbfcb",
+  "logs/cpu_hours.tsv": "cdfd3daac9c20852e9d89e1eba69d5963e13d2d6c8c406f23afcd3f7d1ecbbcc",
   "manuscript/CHECKLIST.md": "905da36610cc06a0400cb666aea8c22a3236d2beea5777c723ea3e51f6d1e105",
   "manuscript/OUTLINE.md": "bceb841253f1e3be4726b929f9b84aecbfe19c385ffb6dcec53ad0e5d0b4fb23",
   "manuscript/REFEREE-sim.md": "c5df292c25841257eaf841e305658a11cdc18d070ddf014116f82681b93a70e4",
@@ -391,6 +392,7 @@
   "research/spikes/sp08_lock_upgrade/run.out": "4af013f95a9a4af57eec8878eefc752807b463f142c19c59286d59bb9dc12e59",
   "results/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "results/counts.json": "1a2de9905b24247bacde1ef5c4ef0e9997c63a299aecdfea4740ff9893a7f6a5",
+  "results/edgeflip_k1_20.json": "836344b779581da8b87e7f187a4537d84966428bc66571f358a6af4bf3054fbe",
   "results/explore_x001.json": "0d72d2fa4dfa142e780976cb0afc89bf4b01b96a0917c2fa8dc3e6829295d0a5",
   "results/lattice_staircase.json": "5cb6d23a4408ec05d7455041a06a5211b5fabba9a2a8c1c2537a961bdc3f4fe3",
   "results/lattice_tents.json": "c594dd4cb3f245dd69b424aa91c9cc01dbb4a52a9becf2865a3c6b9f63bfb87d",
@@ -469,9 +471,9 @@
  },
  "tier_substitutions": [],
  "open_items": [],
- "updated_at": "2026-11-25T16:38:14Z",
+ "updated_at": "2026-11-25T16:52:55Z",
  "sequence": 13,
- "active_step_id": "S-107",
+ "active_step_id": "S-106",
  "environment": {
   "class": "stable",
   "evidence": "Claude cloud session; protocol 0.1 observed class for Claude cloud/remote = stable; files and installed packages persisted across every turn of this session (apt, pip installs, /home/user clones).",
@@ -565,5 +567,6 @@
  "ci_available": true,
  "m004_class": "numerically-supported",
  "m008_class": "numerically-supported",
- "m011_class": "numerically-supported"
+ "m011_class": "numerically-supported",
+ "cpu_hours": 0.243
 }

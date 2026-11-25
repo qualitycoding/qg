@@ -1,0 +1,894 @@
+{
+ "provenance": {
+  "git_commit": "699cdb5cdd7ffac7cece1862a67685b2bb0f61b1",
+  "env_lock_sha256": "5f03d3e1b3f80a8394cf978b74239eca03c1d9adcc2ff105b687b08845a7177c",
+  "env_matches_lock": true,
+  "seeds": [],
+  "params": {
+   "task": "edgeflip",
+   "k": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "tv_k_max": 13
+  },
+  "utc_timestamp": "2026-11-25T16:52:42Z",
+  "hardware": {
+   "machine": "x86_64",
+   "processor": "x86_64",
+   "cpu_count": 4,
+   "omp_num_threads": "1",
+   "openblas_num_threads": "1"
+  },
+  "tvtorus_version": "0.2.0",
+  "software": {
+   "python": "3.11.18",
+   "numpy": "2.4.4",
+   "scipy": "1.17.1",
+   "mpmath": "1.3.0",
+   "blas": "scipy-openblas"
+  }
+ },
+ "payload": {
+  "records": [
+   {
+    "k": 1,
+    "N": 4,
+    "sym_err": 0.0,
+    "involution_err": 4.440892098500626e-16,
+    "projector_err": 2.0,
+    "ker_dim": 1,
+    "ker_dim_from_H": 1,
+    "separation": Infinity,
+    "largest_zero_sv": 0.0,
+    "smallest_nonzero_sv": 3.464101615137754,
+    "gap": 6.0,
+    "gap_mult": 3,
+    "lambda_min": 0.0,
+    "lambda_max": 6.0,
+    "tv": {
+     "k": 1,
+     "ker_dim": 1,
+     "tv_rank": 4,
+     "max_kernel_residual": 2.220446049250313e-16,
+     "dim_kernel_in_tv": 1,
+     "max_commutator_F_P": 0.0,
+     "max_commutator_F_F": 0.0,
+     "commutator_F_P": {
+      "a": 0.0,
+      "b": 0.0,
+      "c": 0.0
+     },
+     "commutator_F_F": {
+      "ab": 0.0,
+      "ac": 0.0,
+      "bc": 0.0
+     },
+     "gauge": "legacy"
+    },
+    "tv_dc": {
+     "k": 1,
+     "ker_dim": 1,
+     "tv_rank": 4,
+     "max_kernel_residual": 2.220446049250313e-16,
+     "dim_kernel_in_tv": 1,
+     "max_commutator_F_P": 0.0,
+     "max_commutator_F_F": 0.0,
+     "commutator_F_P": {
+      "a": 0.0,
+      "b": 0.0,
+      "c": 0.0
+     },
+     "commutator_F_F": {
+      "ab": 0.0,
+      "ac": 0.0,
+      "bc": 0.0
+     },
+     "gauge": "dc"
+    }
+   },
+   {
+    "k": 2,
+    "N": 10,
+    "sym_err": 0.0,
+    "involution_err": 8.881784197001252e-16,
+    "projector_err": 2.0,
+    "ker_dim": 4,
+    "ker_dim_from_H": 4,
+    "separation": 2863009857140772.0,
+    "largest_zero_sv": 2.220446049250313e-16,
+    "smallest_nonzero_sv": 0.635715892625293,
+    "gap": 0.2020673480681878,
+    "gap_mult": 3,
+    "lambda_min": 0.0,
+    "lambda_max": 5.797932651931813,
+    "tv": {
+     "k": 2,
+     "ker_dim": 4,
+     "tv_rank": 9,
+     "max_kernel_residual": 0.9999999999999993,
+     "dim_kernel_in_tv": 3,
+     "max_commutator_F_P": 5.551115123125783e-16,
+     "max_commutator_F_F": 1.4142135623730945,
+     "commutator_F_P": {
+      "a": 5.551115123125783e-16,
+      "b": 4.440892098500626e-16,
+      "c": 1.1102230246251565e-16
+     },
+     "commutator_F_F": {
+      "ab": 1.4142135623730945,
+      "ac": 1.4142135623730945,
+      "bc": 1.4142135623730945
+     },
+     "gauge": "legacy"
+    },
+    "tv_dc": {
+     "k": 2,
+     "ker_dim": 4,
+     "tv_rank": 9,
+     "max_kernel_residual": 0.9999999999999993,
+     "dim_kernel_in_tv": 3,
+     "max_commutator_F_P": 5.551115123125783e-16,
+     "max_commutator_F_F": 1.4142135623730945,
+     "commutator_F_P": {
+      "a": 5.551115123125783e-16,
+      "b": 4.440892098500626e-16,
+      "c": 2.220446049250313e-16
+     },
+     "commutator_F_F": {
+      "ab": 1.4142135623730945,
+      "ac": 1.4142135623730945,
+      "bc": 1.4142135623730945
+     },
+     "gauge": "dc"
+    }
+   },
+   {
+    "k": 3,
+    "N": 20,
+    "sym_err": 1.1102230246251565e-16,
+    "involution_err": 4.440892098500626e-16,
+    "projector_err": 2.000000000000001,
+    "ker_dim": 2,
+    "ker_dim_from_H": 2,
+    "separation": 6103577994138505.0,
+    "largest_zero_sv": 1.431999475941829e-16,
+    "smallest_nonzero_sv": 0.8740320488976419,
+    "gap": 0.38196601125010365,
+    "gap_mult": 2,
+    "lambda_min": -2.6645352591003757e-15,
+    "lambda_max": 6.0,
+    "tv": {
+     "k": 3,
+     "ker_dim": 2,
+     "tv_rank": 16,
+     "max_kernel_residual": 0.7265425280053608,
+     "dim_kernel_in_tv": 1,
+     "max_commutator_F_P": 0.4345737935032807,
+     "max_commutator_F_F": 1.2720196495140697,
+     "commutator_F_P": {
+      "a": 8.881784197001252e-16,
+      "b": 8.881784197001252e-16,
+      "c": 0.4345737935032807
+     },
+     "commutator_F_F": {
+      "ab": 1.2720196495140697,
+      "ac": 1.2720196495140697,
+      "bc": 1.2720196495140697
+     },
+     "gauge": "legacy"
+    },
+    "tv_dc": {
+     "k": 3,
+     "ker_dim": 2,
+     "tv_rank": 16,
+     "max_kernel_residual": 1.0000000000000002,
+     "dim_kernel_in_tv": 1,
+     "max_commutator_F_P": 8.881784197001252e-16,
+     "max_commutator_F_F": 1.2720196495140697,
+     "commutator_F_P": {
+      "a": 8.881784197001252e-16,
+      "b": 8.881784197001252e-16,
+      "c": 5.551115123125783e-16
+     },
+     "commutator_F_F": {
+      "ab": 1.2720196495140697,
+      "ac": 1.2720196495140697,
+      "bc": 1.2720196495140697
+     },
+     "gauge": "dc"
+    }
+   },
+   {
+    "k": 4,
+    "N": 35,
+    "sym_err": 1.1102230246251565e-16,
+    "involution_err": 2.6645352591003757e-15,
+    "projector_err": 2.0,
+    "ker_dim": 8,
+    "ker_dim_from_H": 8,
+    "separation": 227701753414371.3,
+    "largest_zero_sv": 1.8703434077334205e-15,
+    "smallest_nonzero_sv": 0.42588047342791024,
+    "gap": 0.09068708882359089,
+    "gap_mult": 3,
+    "lambda_min": 0.0,
+    "lambda_max": 5.90931291117641,
+    "tv": {
+     "k": 4,
+     "ker_dim": 8,
+     "tv_rank": 25,
+     "max_kernel_residual": 1.0000000000000004,
+     "dim_kernel_in_tv": 4,
+     "max_commutator_F_P": 0.3535533905932743,
+     "max_commutator_F_F": 1.2247448713915892,
+     "commutator_F_P": {
+      "a": 1.4432899320127035e-15,
+      "b": 1.4432899320127035e-15,
+      "c": 0.3535533905932743
+     },
+     "commutator_F_F": {
+      "ab": 1.2247448713915892,
+      "ac": 1.2247448713915892,
+      "bc": 1.2247448713915892
+     },
+     "gauge": "legacy"
+    },
+    "tv_dc": {
+     "k": 4,
+     "ker_dim": 8,
+     "tv_rank": 25,
+     "max_kernel_residual": 0.9999999999999999,
+     "dim_kernel_in_tv": 4,
+     "max_commutator_F_P": 1.4432899320127035e-15,
+     "max_commutator_F_F": 1.2247448713915892,
+     "commutator_F_P": {
+      "a": 1.4432899320127035e-15,
+      "b": 1.4432899320127035e-15,
+      "c": 1.2212453270876722e-15
+     },
+     "commutator_F_F": {
+      "ab": 1.2247448713915892,
+      "ac": 1.2247448713915892,
+      "bc": 1.2247448713915892
+     },
+     "gauge": "dc"
+    }
+   },
+   {
+    "k": 5,
+    "N": 56,
+    "sym_err": 1.1102230246251565e-16,
+    "involution_err": 1.1102230246251565e-15,
+    "projector_err": 2.0,
+    "ker_dim": 3,
+    "ker_dim_from_H": 3,
+    "separation": 912797777027799.6,
+    "largest_zero_sv": 6.895111505149149e-16,
+    "smallest_nonzero_sv": 0.6293842454258949,
+    "gap": 0.19806226419516018,
+    "gap_mult": 2,
+    "lambda_min": -1.5072360819840303e-15,
+    "lambda_max": 6.000000000000004,
+    "tv": {
+     "k": 5,
+     "ker_dim": 3,
+     "tv_rank": 36,
+     "max_kernel_residual": 0.8626858053505795,
+     "dim_kernel_in_tv": 1,
+     "max_commutator_F_P": 0.36922274117368453,
+     "max_commutator_F_F": 1.202098942646831,
+     "commutator_F_P": {
+      "a": 5.551115123125783e-16,
+      "b": 5.551115123125783e-16,
+      "c": 0.36922274117368453
+     },
+     "commutator_F_F": {
+      "ab": 1.202098942646831,
+      "ac": 1.202098942646831,
+      "bc": 1.202098942646831
+     },
+     "gauge": "legacy"
+    },
+    "tv_dc": {
+     "k": 5,
+     "ker_dim": 3,
+     "tv_rank": 36,
+     "max_kernel_residual": 1.0000000000000002,
+     "dim_kernel_in_tv": 1,
+     "max_commutator_F_P": 5.551115123125783e-16,
+     "max_commutator_F_F": 1.202098942646831,
+     "commutator_F_P": {
+      "a": 5.551115123125783e-16,
+      "b": 5.551115123125783e-16,
+      "c": 4.440892098500626e-16
+     },
+     "commutator_F_F": {
+      "ab": 1.202098942646831,
+      "ac": 1.202098942646831,
+      "bc": 1.202098942646831
+     },
+     "gauge": "dc"
+    }
+   },
+   {
+    "k": 6,
+    "N": 84,
+    "sym_err": 3.3306690738754696e-16,
+    "involution_err": 1.9984014443252818e-15,
+    "projector_err": 2.0,
+    "ker_dim": 12,
+    "ker_dim_from_H": 12,
+    "separation": 216710486762977.5,
+    "largest_zero_sv": 1.4763880005576975e-15,
+    "smallest_nonzero_sv": 0.31994876225187774,
+    "gap": 0.05118360523325402,
+    "gap_mult": 3,
+    "lambda_min": -7.551625452580002e-16,
+    "lambda_max": 5.948816394766749,
+    "tv": {
+     "k": 6,
+     "ker_dim": 12,
+     "tv_rank": 49,
+     "max_kernel_residual": 1.0,
+     "dim_kernel_in_tv": 3,
+     "max_commutator_F_P": 0.3446665440943892,
+     "max_commutator_F_F": 1.3065629648763766,
+     "commutator_F_P": {
+      "a": 6.661338147750939e-16,
+      "b": 7.771561172376096e-16,
+      "c": 0.3446665440943892
+     },
+     "commutator_F_F": {
+      "ab": 1.3065629648763766,
+      "ac": 1.3065629648763766,
+      "bc": 1.3065629648763766
+     },
+     "gauge": "legacy"
+    },
+    "tv_dc": {
+     "k": 6,
+     "ker_dim": 12,
+     "tv_rank": 49,
+     "max_kernel_residual": 1.0000000000000002,
+     "dim_kernel_in_tv": 4,
+     "max_commutator_F_P": 7.771561172376096e-16,
+     "max_commutator_F_F": 1.3065629648763766,
+     "commutator_F_P": {
+      "a": 6.661338147750939e-16,
+      "b": 7.771561172376096e-16,
+      "c": 5.551115123125783e-16
+     },
+     "commutator_F_F": {
+      "ab": 1.3065629648763766,
+      "ac": 1.3065629648763766,
+      "bc": 1.3065629648763766
+     },
+     "gauge": "dc"
+    }
+   },
+   {
+    "k": 7,
+    "N": 120,
+    "sym_err": 2.220446049250313e-16,
+    "involution_err": 1.9984014443252818e-15,
+    "projector_err": 2.000000000000001,
+    "ker_dim": 4,
+    "ker_dim_from_H": 4,
+    "separation": 603495279837165.0,
+    "largest_zero_sv": 8.138443369572232e-16,
+    "smallest_nonzero_sv": 0.49115121587589144,
+    "gap": 0.12061475842818398,
+    "gap_mult": 2,
+    "lambda_min": -4.448742090345084e-15,
+    "lambda_max": 6.000000000000007,
+    "tv": {
+     "k": 7,
+     "ker_dim": 4,
+     "tv_rank": 64,
+     "max_kernel_residual": 0.9175945002196153,
+     "dim_kernel_in_tv": 1,
+     "max_commutator_F_P": 0.3464034243057026,
+     "max_commutator_F_F": 1.1810719045150042,
+     "commutator_F_P": {
+      "a": 9.992007221626409e-16,
+      "b": 1.1102230246251565e-15,
+      "c": 0.3464034243057026
+     },
+     "commutator_F_F": {
+      "ab": 1.1810719045150042,
+      "ac": 1.1810719045150042,
+      "bc": 1.1810719045150042
+     },
+     "gauge": "legacy"
+    },
+    "tv_dc": {
+     "k": 7,
+     "ker_dim": 4,
+     "tv_rank": 64,
+     "max_kernel_residual": 1.0000000000000002,
+     "dim_kernel_in_tv": 1,
+     "max_commutator_F_P": 1.1102230246251565e-15,
+     "max_commutator_F_F": 1.1810719045150042,
+     "commutator_F_P": {
+      "a": 9.992007221626409e-16,
+      "b": 1.1102230246251565e-15,
+      "c": 9.992007221626409e-16
+     },
+     "commutator_F_F": {
+      "ab": 1.1810719045150042,
+      "ac": 1.1810719045150042,
+      "bc": 1.1810719045150042
+     },
+     "gauge": "dc"
+    }
+   },
+   {
+    "k": 8,
+    "N": 165,
+    "sym_err": 2.220446049250313e-16,
+    "involution_err": 1.4432899320127035e-15,
+    "projector_err": 2.000000000000001,
+    "ker_dim": 16,
+    "ker_dim_from_H": 16,
+    "separation": 165338684113816.5,
+    "largest_zero_sv": 1.5492908785072947e-15,
+    "smallest_nonzero_sv": 0.25615771516193486,
+    "gap": 0.032808387518487934,
+    "gap_mult": 3,
+    "lambda_min": -2.1255966936630116e-15,
+    "lambda_max": 5.967191612481515,
+    "tv": {
+     "k": 8,
+     "ker_dim": 16,
+     "tv_rank": 81,
+     "max_kernel_residual": 1.0000000000000004,
+     "dim_kernel_in_tv": 3,
+     "max_commutator_F_P": 0.3082458890238049,
+     "max_commutator_F_F": 1.1755705045849467,
+     "commutator_F_P": {
+      "a": 7.771561172376096e-16,
+      "b": 7.771561172376096e-16,
+      "c": 0.3082458890238049
+     },
+     "commutator_F_F": {
+      "ab": 1.1755705045849467,
+      "ac": 1.1755705045849467,
+      "bc": 1.1755705045849467
+     },
+     "gauge": "legacy"
+    },
+    "tv_dc": {
+     "k": 8,
+     "ker_dim": 16,
+     "tv_rank": 81,
+     "max_kernel_residual": 1.0000000000000007,
+     "dim_kernel_in_tv": 4,
+     "max_commutator_F_P": 7.771561172376096e-16,
+     "max_commutator_F_F": 1.1755705045849467,
+     "commutator_F_P": {
+      "a": 7.771561172376096e-16,
+      "b": 7.771561172376096e-16,
+      "c": 6.661338147750939e-16
+     },
+     "commutator_F_F": {
+      "ab": 1.1755705045849467,
+      "ac": 1.1755705045849467,
+      "bc": 1.1755705045849467
+     },
+     "gauge": "dc"
+    }
+   },
+   {
+    "k": 9,
+    "N": 220,
+    "sym_err": 3.3306690738754696e-16,
+    "involution_err": 2.6645352591003757e-15,
+    "projector_err": 2.0,
+    "ker_dim": 5,
+    "ker_dim_from_H": 5,
+    "separation": 245590073293070.66,
+    "largest_zero_sv": 1.6390204352668516e-15,
+    "smallest_nonzero_sv": 0.40252714882602664,
+    "gap": 0.08101405277100399,
+    "gap_mult": 2,
+    "lambda_min": -4.456903890459911e-15,
+    "lambda_max": 6.0000000000000036,
+    "tv": {
+     "k": 9,
+     "ker_dim": 5,
+     "tv_rank": 100,
+     "max_kernel_residual": 0.9455740463875825,
+     "dim_kernel_in_tv": 1,
+     "max_commutator_F_P": 0.2949242343963177,
+     "max_commutator_F_F": 1.1716593352044748,
+     "commutator_F_P": {
+      "a": 1.1657341758564144e-15,
+      "b": 1.1102230246251565e-15,
+      "c": 0.2949242343963177
+     },
+     "commutator_F_F": {
+      "ab": 1.1716593352044748,
+      "ac": 1.1716593352044748,
+      "bc": 1.1716593352044748
+     },
+     "gauge": "legacy"
+    },
+    "tv_dc": {
+     "k": 9,
+     "ker_dim": 5,
+     "tv_rank": 100,
+     "max_kernel_residual": 1.0000000000000004,
+     "dim_kernel_in_tv": 1,
+     "max_commutator_F_P": 1.2212453270876722e-15,
+     "max_commutator_F_F": 1.1716593352044748,
+     "commutator_F_P": {
+      "a": 1.1657341758564144e-15,
+      "b": 1.1102230246251565e-15,
+      "c": 1.2212453270876722e-15
+     },
+     "commutator_F_F": {
+      "ab": 1.1716593352044748,
+      "ac": 1.1716593352044748,
+      "bc": 1.1716593352044748
+     },
+     "gauge": "dc"
+    }
+   },
+   {
+    "k": 10,
+    "N": 286,
+    "sym_err": 2.220446049250313e-16,
+    "involution_err": 4.6629367034256575e-15,
+    "projector_err": 2.0000000000000013,
+    "ker_dim": 23,
+    "ker_dim_from_H": 23,
+    "separation": 61334965768987.016,
+    "largest_zero_sv": 3.48177529822281e-15,
+    "smallest_nonzero_sv": 0.21355456873180062,
+    "gap": 0.022802776913116017,
+    "gap_mult": 3,
+    "lambda_min": -1.1064879007370065e-15,
+    "lambda_max": 5.977197223086891,
+    "tv": {
+     "k": 10,
+     "ker_dim": 23,
+     "tv_rank": 121,
+     "max_kernel_residual": 1.0000000000000002,
+     "dim_kernel_in_tv": 3,
+     "max_commutator_F_P": 0.30460010504200224,
+     "max_commutator_F_F": 1.224744871391588,
+     "commutator_F_P": {
+      "a": 1.3877787807814457e-15,
+      "b": 1.3877787807814457e-15,
+      "c": 0.30460010504200224
+     },
+     "commutator_F_F": {
+      "ab": 1.224744871391588,
+      "ac": 1.224744871391588,
+      "bc": 1.224744871391588
+     },
+     "gauge": "legacy"
+    },
+    "tv_dc": {
+     "k": 10,
+     "ker_dim": 23,
+     "tv_rank": 121,
+     "max_kernel_residual": 1.0000000000000002,
+     "dim_kernel_in_tv": 7,
+     "max_commutator_F_P": 1.3877787807814457e-15,
+     "max_commutator_F_F": 1.224744871391588,
+     "commutator_F_P": {
+      "a": 1.3877787807814457e-15,
+      "b": 1.3877787807814457e-15,
+      "c": 8.326672684688674e-16
+     },
+     "commutator_F_F": {
+      "ab": 1.224744871391588,
+      "ac": 1.224744871391588,
+      "bc": 1.224744871391588
+     },
+     "gauge": "dc"
+    }
+   },
+   {
+    "k": 11,
+    "N": 364,
+    "sym_err": 2.220446049250313e-16,
+    "involution_err": 5.773159728050814e-15,
+    "projector_err": 2.0,
+    "ker_dim": 6,
+    "ker_dim_from_H": 6,
+    "separation": 338056499296207.0,
+    "largest_zero_sv": 1.0084977412674738e-15,
+    "smallest_nonzero_sv": 0.3409292159610141,
+    "gap": 0.05811636514789504,
+    "gap_mult": 2,
+    "lambda_min": -1.091270340777838e-14,
+    "lambda_max": 6.000000000000004,
+    "tv": {
+     "k": 11,
+     "ker_dim": 6,
+     "tv_rank": 144,
+     "max_kernel_residual": 0.9616782035242833,
+     "dim_kernel_in_tv": 1,
+     "max_commutator_F_P": 0.288799430918438,
+     "max_commutator_F_F": 1.1665727593596085,
+     "commutator_F_P": {
+      "a": 1.1657341758564144e-15,
+      "b": 1.1102230246251565e-15,
+      "c": 0.288799430918438
+     },
+     "commutator_F_F": {
+      "ab": 1.1665727593596085,
+      "ac": 1.1665727593596085,
+      "bc": 1.1665727593596085
+     },
+     "gauge": "legacy"
+    },
+    "tv_dc": {
+     "k": 11,
+     "ker_dim": 6,
+     "tv_rank": 144,
+     "max_kernel_residual": 1.0000000000000002,
+     "dim_kernel_in_tv": 1,
+     "max_commutator_F_P": 1.1657341758564144e-15,
+     "max_commutator_F_F": 1.1665727593596085,
+     "commutator_F_P": {
+      "a": 1.1657341758564144e-15,
+      "b": 1.1102230246251565e-15,
+      "c": 8.326672684688674e-16
+     },
+     "commutator_F_F": {
+      "ab": 1.1665727593596085,
+      "ac": 1.1665727593596085,
+      "bc": 1.1665727593596085
+     },
+     "gauge": "dc"
+    }
+   },
+   {
+    "k": 12,
+    "N": 455,
+    "sym_err": 2.220446049250313e-16,
+    "involution_err": 2.8543937964051584e-15,
+    "projector_err": 2.0000000000000013,
+    "ker_dim": 24,
+    "ker_dim_from_H": 24,
+    "separation": 58591390458396.95,
+    "largest_zero_sv": 3.1249155383069668e-15,
+    "smallest_nonzero_sv": 0.18309314645445518,
+    "gap": 0.016761550139294985,
+    "gap_mult": 3,
+    "lambda_min": -1.4391795231452041e-15,
+    "lambda_max": 5.983238449860705,
+    "tv": {
+     "k": 12,
+     "ker_dim": 24,
+     "tv_rank": 169,
+     "max_kernel_residual": 1.0000000000000004,
+     "dim_kernel_in_tv": 3,
+     "max_commutator_F_P": 0.26907785809774054,
+     "max_commutator_F_F": 1.1648587330196785,
+     "commutator_F_P": {
+      "a": 8.881784197001252e-16,
+      "b": 8.326672684688674e-16,
+      "c": 0.26907785809774054
+     },
+     "commutator_F_F": {
+      "ab": 1.1648587330196785,
+      "ac": 1.1648587330196785,
+      "bc": 1.1648587330196785
+     },
+     "gauge": "legacy"
+    },
+    "tv_dc": {
+     "k": 12,
+     "ker_dim": 24,
+     "tv_rank": 169,
+     "max_kernel_residual": 1.0000000000000004,
+     "dim_kernel_in_tv": 4,
+     "max_commutator_F_P": 9.992007221626409e-16,
+     "max_commutator_F_F": 1.1648587330196785,
+     "commutator_F_P": {
+      "a": 8.881784197001252e-16,
+      "b": 8.326672684688674e-16,
+      "c": 9.992007221626409e-16
+     },
+     "commutator_F_F": {
+      "ab": 1.1648587330196785,
+      "ac": 1.1648587330196785,
+      "bc": 1.1648587330196785
+     },
+     "gauge": "dc"
+    }
+   },
+   {
+    "k": 13,
+    "N": 560,
+    "sym_err": 2.220446049250313e-16,
+    "involution_err": 7.771561172376096e-15,
+    "projector_err": 2.000000000000001,
+    "ker_dim": 8,
+    "ker_dim_from_H": 8,
+    "separation": 178808274806247.3,
+    "largest_zero_sv": 1.6534533490389517e-15,
+    "smallest_nonzero_sv": 0.29565114081426686,
+    "gap": 0.043704798532385285,
+    "gap_mult": 2,
+    "lambda_min": -2.5827848670278258e-15,
+    "lambda_max": 6.000000000000004,
+    "tv": {
+     "k": 13,
+     "ker_dim": 8,
+     "tv_rank": 196,
+     "max_kernel_residual": 0.9722054819799129,
+     "dim_kernel_in_tv": 1,
+     "max_commutator_F_P": 0.24417097532680054,
+     "max_commutator_F_F": 1.1634949487298745,
+     "commutator_F_P": {
+      "a": 1.1657341758564144e-15,
+      "b": 1.1657341758564144e-15,
+      "c": 0.24417097532680054
+     },
+     "commutator_F_F": {
+      "ab": 1.1634949487298745,
+      "ac": 1.1634949487298745,
+      "bc": 1.1634949487298745
+     },
+     "gauge": "legacy"
+    },
+    "tv_dc": {
+     "k": 13,
+     "ker_dim": 8,
+     "tv_rank": 196,
+     "max_kernel_residual": 1.0000000000000004,
+     "dim_kernel_in_tv": 2,
+     "max_commutator_F_P": 1.1657341758564144e-15,
+     "max_commutator_F_F": 1.1634949487298745,
+     "commutator_F_P": {
+      "a": 1.1657341758564144e-15,
+      "b": 1.1657341758564144e-15,
+      "c": 9.71445146547012e-16
+     },
+     "commutator_F_F": {
+      "ab": 1.1634949487298745,
+      "ac": 1.1634949487298745,
+      "bc": 1.1634949487298745
+     },
+     "gauge": "dc"
+    }
+   },
+   {
+    "k": 14,
+    "N": 680,
+    "sym_err": 3.3306690738754696e-16,
+    "involution_err": 5.10702591327572e-15,
+    "projector_err": 2.0000000000000013,
+    "ker_dim": 30,
+    "ker_dim_from_H": 30,
+    "separation": 39530175461475.26,
+    "largest_zero_sv": 4.0534306414410855e-15,
+    "smallest_nonzero_sv": 0.1602328244770863,
+    "gap": 0.012837279019945904,
+    "gap_mult": 3,
+    "lambda_min": -1.4722994286239907e-15,
+    "lambda_max": 5.987162720980054
+   },
+   {
+    "k": 15,
+    "N": 816,
+    "sym_err": 2.220446049250313e-16,
+    "involution_err": 5.3388760478351886e-15,
+    "projector_err": 2.0,
+    "ker_dim": 8,
+    "ker_dim_from_H": 8,
+    "separation": 148686093045925.2,
+    "largest_zero_sv": 1.7552033637821607e-15,
+    "smallest_nonzero_sv": 0.26097433066183523,
+    "gap": 0.034053800632193314,
+    "gap_mult": 2,
+    "lambda_min": -5.4487948192164535e-15,
+    "lambda_max": 6.00000000000001
+   },
+   {
+    "k": 16,
+    "N": 969,
+    "sym_err": 3.3306690738754696e-16,
+    "involution_err": 7.993605777301127e-15,
+    "projector_err": 2.000000000000001,
+    "ker_dim": 34,
+    "ker_dim_from_H": 34,
+    "separation": 22381806293506.55,
+    "largest_zero_sv": 6.364330490247485e-15,
+    "smallest_nonzero_sv": 0.1424452122205768,
+    "gap": 0.01014531924228107,
+    "gap_mult": 3,
+    "lambda_min": -1.4841207944698066e-15,
+    "lambda_max": 5.98985468075774
+   },
+   {
+    "k": 17,
+    "N": 1140,
+    "sym_err": 3.3306690738754696e-16,
+    "involution_err": 8.900748114548636e-15,
+    "projector_err": 2.0000000000000013,
+    "ker_dim": 9,
+    "ker_dim_from_H": 9,
+    "separation": 83326620463301.83,
+    "largest_zero_sv": 2.8030617272015537e-15,
+    "smallest_nonzero_sv": 0.23356966067773116,
+    "gap": 0.02727739319455423,
+    "gap_mult": 2,
+    "lambda_min": -3.158247021933075e-15,
+    "lambda_max": 6.000000000000008
+   },
+   {
+    "k": 18,
+    "N": 1330,
+    "sym_err": 3.3306690738754696e-16,
+    "involution_err": 1.1984337133785772e-14,
+    "projector_err": 2.0000000000000013,
+    "ker_dim": 39,
+    "ker_dim_from_H": 39,
+    "separation": 14496150112325.797,
+    "largest_zero_sv": 8.844486991771643e-15,
+    "smallest_nonzero_sv": 0.12821101109923455,
+    "gap": 0.008219031683534378,
+    "gap_mult": 3,
+    "lambda_min": -2.152429824904648e-15,
+    "lambda_max": 5.991780968316465
+   },
+   {
+    "k": 19,
+    "N": 1540,
+    "sym_err": 3.3306690738754696e-16,
+    "involution_err": 1.527857701466573e-14,
+    "projector_err": 2.0000000000000053,
+    "ker_dim": 11,
+    "ker_dim_from_H": 11,
+    "separation": 27175404863447.082,
+    "largest_zero_sv": 7.7779383525936e-15,
+    "smallest_nonzero_sv": 0.2113686237346637,
+    "gap": 0.02233834754974938,
+    "gap_mult": 2,
+    "lambda_min": -1.9343354212653982e-15,
+    "lambda_max": 6.0000000000000036
+   },
+   {
+    "k": 20,
+    "N": 1771,
+    "sym_err": 4.440892098500626e-16,
+    "involution_err": 2.0029984615366203e-14,
+    "projector_err": 2.0000000000000013,
+    "ker_dim": 40,
+    "ker_dim_from_H": 40,
+    "separation": 9032371339260.268,
+    "largest_zero_sv": 1.2904961558788094e-14,
+    "smallest_nonzero_sv": 0.1165624049178531,
+    "gap": 0.006793397120106911,
+    "gap_mult": 3,
+    "lambda_min": -1.3890250521300614e-15,
+    "lambda_max": 5.993206602879887
+   }
+  ]
+ }
+}
