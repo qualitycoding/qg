@@ -8,3 +8,7 @@ manuscript/build/
 dist/
 logs/*_run.log
 logs/*_pid.txt
+logs/*.log
+logs/*.pid
+results/*.partial.jsonl
+results/*.partial.json

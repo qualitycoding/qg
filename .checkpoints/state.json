@@ -13,8 +13,8 @@
   "audio": false,
   "courseware": false
  },
- "phase": "5",
- "subphase": "5.3",
+ "phase": "S",
+ "subphase": "S-000",
  "research_round": 4,
  "exploration_round": 0,
  "proof_review_round": 3,
@@ -51,7 +51,8 @@
   "4.7",
   "5.1",
   "5.2",
-  "5.3"
+  "5.3",
+  "S-000"
  ],
  "pending": [],
  "not_applicable": [
@@ -67,9 +68,11 @@
  ],
  "artifacts": {
   ".gitattributes": "bd98af756e1c13863660dd8c9508e94d381a34fae9f7fce8ad2e9e973db15913",
-  ".gitignore": "0206daa86a6aea765d8b5a057807f269fd5b8c58e147920199b7364d8da33b31",
+  ".gitignore": "37c104743b8f09c44d91306da94cd4ed92f52f300cc4353d51f7ecfaebb9fe04",
   "CHANGELOG.md": "c1102d4db4d04ab0e6aa9a0d2449738ec7b62da5f94961aa68a0d8f0079fd8da",
   "CITATION.cff": "d2e69cac60488b0b7a421b1b24f537eec59a9e72172e3229d1c33f5c02f8b0a2",
+  "DEVIATIONS.md": "7f77269b10d29d8438c0fe53143b93b421361747d89164548d78eb0b0ec85380",
+  "EXECUTION_LOG.md": "a770f45e86f7d075b2fde868d4271ab4176381471028d552675cf3f0fbcfb5f1",
   "HANDOFF.md": "cd8c48ce1f4e198c3c5d9a487fd318bea892ba975cce351f651263b1bc3bba43",
   "LICENSE": "95a0987757cca1ae72074426142f94d2b5d5a4791340c2552ab565fcf608f535",
   "LICENSE-text": "c84a226560b3b724aaefdf787e431fe919bb0c01d8e10db1e20dbd5a3bdaf614",
@@ -276,7 +279,7 @@
   "release/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "release/zenodo_concept_doi.txt": "55e54715036b425bc30fc4ff4edc1be54929f2952f47f2b5eda9bd48d7d3e49e",
   "release/zenodo_metadata.json": "7a0ffdeda4e19e2f231efb8bc32fa5094671fed1950984cafda28f6ee3d6349c",
-  "requirements.full.lock": "c80431ba6dfd8a17d950f7c2b5e806508bfdc28f6ba410adf8488bcb16e0dfbb",
+  "requirements.full.lock": "5f03d3e1b3f80a8394cf978b74239eca03c1d9adcc2ff105b687b08845a7177c",
   "requirements.lock": "1c3345d4b8701d1b5b4fba788ba65a00f94cd7bbe6f9d1184ddc6841d143175f",
   "research/GAP_REGISTER.md": "87c0bc86e98e6236562e947feb744650f6eff48d87fcf3cb426629ab9bad7cdd",
   "research/NOVELTY.md": "f48f288081a6bac1e9b3956b2aaf5cc42d9aeb7c7d98f40af84b2dae7e6b4601",
@@ -455,9 +458,9 @@
  },
  "tier_substitutions": [],
  "open_items": [],
- "updated_at": "2026-11-25T15:24:41Z",
+ "updated_at": "2026-11-25T16:07:57Z",
  "sequence": 13,
- "active_step_id": "",
+ "active_step_id": "S-000",
  "environment": {
   "class": "stable",
   "evidence": "Claude cloud session; protocol 0.1 observed class for Claude cloud/remote = stable; files and installed packages persisted across every turn of this session (apt, pip installs, /home/user clones).",
