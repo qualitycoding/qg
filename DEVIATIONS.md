@@ -33,3 +33,10 @@ Why: sandbox egress policy.
 Old: M-004 → cited if pinned.
 New: D-105 branch 2 / D-111 fallback: M-004, M-008, M-011 stay `numerically-supported`; G-001 Q4 prepared. P9: the KR89 `doi` field was removed from refs.bib (title not verifiable); P5 per D-113 (text change in S-112 action 5).
 Rule: D-105, D-111, D-113.
+
+## S-108-D1: lattice_staircase config
+What: added `"assume_symmetric": false` to configs/lattice_staircase.json.
+Why: referee P10 — the staircase symmetry error must be measured, not enforced by mirroring.
+Old: {... "max_dense_dim": 20000}
+New: {... "max_dense_dim": 20000, "assume_symmetric": false}
+Rule: plan S-108 action 1 (the only config change).

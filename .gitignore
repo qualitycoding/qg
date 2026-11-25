@@ -12,3 +12,4 @@ logs/*.log
 logs/*.pid
 results/*.partial.jsonl
 results/*.partial.json
+results.before/
