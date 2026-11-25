@@ -8,3 +8,4 @@
 | 2026-11-25T16:37:52Z | S-105 | 1 | done | a51b049 | T-131 pass; result commit a51b049 clean+locked; only k=16 row reproduced |
 | 2026-11-25T16:38:14Z | S-107 | 1 | done | 388b5a8 | T-138 pass; tool run on two copies of results/ exits 0 |
 | 2026-11-25T16:52:55Z | S-106 | 1 | done | 699cdb5 | T-130 pass; 20 records; cpu 871.6 s (0.242 CPU-h) |
+| 2026-11-25T18:04:57Z | S-108 | 1 | done | 0fcc8b8 | compare OK (9 files, ignore ker_dim_from_H, stdout_head); all results at 32dbdb77; make test 338 pass / 16 fail all expected-red; total cpu 1.09 h |
