@@ -19,7 +19,7 @@ from tvtorus.projectors import cylinder_projector, hamiltonian_local, vertex_pro
 from tvtorus.provenance import _repo_root, read_result, write_result
 from tvtorus.spectrum import check_projector, commutator_err, gap, levels
 
-VALID_TASKS = ("minimal", "lattice", "legacy", "counts", "explore")
+VALID_TASKS = ("minimal", "lattice", "legacy", "counts", "explore", "edgeflip", "legacy_edgeflip")
 
 
 def _sparse_max_abs(X) -> float:
@@ -51,6 +51,24 @@ def _load_config(path: str) -> dict:
     task = cfg.get("task")
     if task not in VALID_TASKS:
         _fail(f"'task' must be one of {list(VALID_TASKS)}, got {task!r}")
+
+    if task in ("edgeflip", "legacy_edgeflip"):
+        k = cfg.get("k")
+        if (not isinstance(k, list) or not k or not all(_is_plain_int(x) and 1 <= x <= 40 for x in k)
+                or any(b <= a for a, b in zip(k, k[1:]))):
+            _fail(f"'k' must be a non-empty ascending list of distinct ints in 1..40 for task {task!r}")
+        if task == "legacy_edgeflip":
+            if not all(x <= 20 for x in k):
+                _fail("'k' must be within 1..20 for task 'legacy_edgeflip'")
+            ld = cfg.get("legacy_dir")
+            if not isinstance(ld, str) or not (Path(ld) / "calc-for-k-16.py").is_file():
+                _fail("'legacy_dir' must be an existing directory containing calc-for-k-16.py")
+        else:
+            tkm = cfg.get("tv_k_max", 13)
+            if not (_is_plain_int(tkm) and 0 <= tkm <= 20):
+                _fail("'tv_k_max' must be an int in 0..20")
+        if cfg.get("precision", "float64") not in ("float64", "mp50"):
+            _fail("'precision' must be 'float64' or 'mp50'")
 
     if task in ("minimal", "legacy"):
         k = cfg.get("k")
@@ -114,12 +132,13 @@ def _record_minimal(k, max_dense_dim, tau_deg):
         "sym_err": float(c["sym_err"]),
         "rank": int(c["rank"]),
         "ker_dim": int(c["rank"]),
+        "ker_dim_from_H": int((np.linalg.eigvalsh(H) < tau_deg).sum()),
         "levels": [[float(v), int(m)] for v, m in lv],
         "gap": g,
     }
 
 
-def _record_lattice(k, Lx, Ly, construction, max_dense_dim, sparse_only, tau_deg):
+def _record_lattice(k, Lx, Ly, construction, max_dense_dim, sparse_only, tau_deg, assume_symmetric=True):
     T = _triangulation_for(k, Lx, Ly)
     basis = admissible_basis(T, k)
     N = len(basis)
@@ -140,7 +159,7 @@ def _record_lattice(k, Lx, Ly, construction, max_dense_dim, sparse_only, tau_deg
         ker_dim = float(Q.diagonal().sum())
         return {
             "case": case, "construction": construction, "N": N,
-            "levels": None, "ker_dim": ker_dim, "gap": None,
+            "levels": None, "ker_dim": ker_dim, "ker_dim_from_H": None, "gap": None,
             "idem_err": idem_err, "sym_err": sym_err, "comm_err": comm_err,
             "trace": None, "computed": True, "note": "",
         }
@@ -149,7 +168,7 @@ def _record_lattice(k, Lx, Ly, construction, max_dense_dim, sparse_only, tau_deg
         raise ResourceLimitError(f"basis size {N} exceeds max_dense_dim={max_dense_dim}")
 
     if construction == "cylinder":
-        P = np.asarray(cylinder_projector(T, k, basis=basis, max_dense_dim=max_dense_dim))
+        P = np.asarray(cylinder_projector(T, k, basis=basis, max_dense_dim=max_dense_dim, assume_symmetric=assume_symmetric))
         c = check_projector(P)
         H = np.eye(N) - P
         comm_err = None
@@ -168,7 +187,7 @@ def _record_lattice(k, Lx, Ly, construction, max_dense_dim, sparse_only, tau_deg
     return {
         "case": case, "construction": construction, "N": N,
         "levels": [[float(v), int(m)] for v, m in lv],
-        "ker_dim": int(c["rank"]), "gap": g,
+        "ker_dim": int(c["rank"]), "ker_dim_from_H": int((np.linalg.eigvalsh(H) < tau_deg).sum()), "gap": g,
         "idem_err": float(c["idem_err"]), "sym_err": float(c["sym_err"]),
         "comm_err": comm_err, "trace": float(c["trace"]),
         "computed": True, "note": "",
@@ -259,6 +278,91 @@ def _record_explore(k, Lx, Ly, construction, max_dense_dim, tau_deg):
     }
 
 
+def _edgeflip_record(k, tv_k_max, precision):
+    from tvtorus.edgeflip import flip_operators, gap_tn, hamiltonian_tn, kernel_dimension, tv_overlap
+
+    F = [np.asarray(f) for f in flip_operators(k, precision)]
+    N = F[0].shape[0]
+    I = np.eye(N)
+    kd = kernel_dimension(k, precision=precision)
+    gp = gap_tn(k, precision=precision)
+    H = 3.0 * I - F[0] - F[1] - F[2]
+    rec = {
+        "k": k, "N": N,
+        "sym_err": max(float(np.abs(f - f.T).max()) for f in F),
+        "involution_err": max(float(np.abs(f @ f - I).max()) for f in F),
+        "projector_err": min(float(np.abs(f @ f - f).max()) for f in F),
+        "ker_dim": kd["dim"],
+        "ker_dim_from_H": int((np.linalg.eigvalsh(H) < 1e-8).sum()),
+        "separation": kd["separation"],
+        "largest_zero_sv": kd["largest_zero_sv"],
+        "smallest_nonzero_sv": kd["smallest_nonzero_sv"],
+        "gap": gp["gap"], "gap_mult": gp["multiplicity"],
+        "lambda_min": gp["lambda_min"], "lambda_max": gp["lambda_max"],
+    }
+    if k <= tv_k_max:
+        rec["tv"] = tv_overlap(k, precision=precision, gauge="legacy")
+        rec["tv_dc"] = tv_overlap(k, precision=precision, gauge="dc")
+    return rec
+
+
+def _write_partial_line(path, rec):
+    with open(path, "a") as f:
+        f.write(json.dumps(rec) + "\n")
+        f.flush()
+
+
+def _run_edgeflip(cfg, args) -> int:
+    out_path = Path(args.out)
+    partial = Path(str(out_path) + ".partial.jsonl")
+    precision = cfg.get("precision", "float64")
+    tv_k_max = cfg.get("tv_k_max", 13)
+    done = {}
+    if args.resume and partial.exists():
+        for line in partial.read_text().splitlines():
+            if line.strip():
+                r = json.loads(line)
+                done[r["k"]] = r
+    elif partial.exists():
+        partial.unlink()
+    for k in cfg["k"]:
+        if k in done:
+            continue
+        rec = _edgeflip_record(k, tv_k_max, precision)
+        done[k] = rec
+        _write_partial_line(partial, rec)
+    write_result(str(out_path), {"records": [done[k] for k in cfg["k"]]}, params=cfg)
+    if partial.exists():
+        partial.unlink()
+    return 0
+
+
+def _run_legacy_edgeflip(cfg, args) -> int:
+    from tvtorus.edgeflip import gap_tn, run_legacy_edgeflip
+
+    fx = json.loads((_repo_root() / "tests" / "fixtures" / "tn_published.json").read_text())
+    printed = {r["k"]: r for r in fx["table_1"]}
+    records, cmp_rows = [], []
+    for k in cfg["k"]:
+        r = run_legacy_edgeflip(k, cfg["legacy_dir"])
+        ev = np.asarray(r["evals"])
+        stdout = r.pop("stdout")
+        r["stdout_head"] = stdout[:2000]
+        records.append(r)
+        if k in printed:
+            z = int((ev < 1e-7).sum())
+            above = ev[ev > 1e-5]
+            g = float(above[0] - ev[0]) if above.size else None
+            p = printed[k]
+            cmp_rows.append({
+                "k": k, "printed_zero_modes": p["zero_modes"], "printed_gap": p["gap"],
+                "script_zero_modes_1e-7": z, "script_gap_first_above_1e-5": g,
+                "reproduced": bool(z == p["zero_modes"] and g is not None and round(g, 6) == p["gap"]),
+            })
+    write_result(str(Path(args.out)), {"records": records, "table_1_comparison": cmp_rows}, params=cfg)
+    return 0
+
+
 def _compute_step(task, step, cfg):
     tau_deg = cfg.get("tau_deg", 1e-8)
     max_dense_dim = cfg.get("max_dense_dim")
@@ -268,7 +372,7 @@ def _compute_step(task, step, cfg):
         return _record_legacy(step)
     if task == "lattice":
         k, Lx, Ly = step
-        return _record_lattice(k, Lx, Ly, cfg.get("construction"), max_dense_dim, cfg.get("sparse_only", False), tau_deg)
+        return _record_lattice(k, Lx, Ly, cfg.get("construction"), max_dense_dim, cfg.get("sparse_only", False), tau_deg, cfg.get("assume_symmetric", True))
     if task == "counts":
         k, Lx, Ly = step
         return _record_counts(k, Lx, Ly, cfg.get("enumerate_max", 400000))
@@ -305,6 +409,10 @@ def main(argv=None) -> int:
         return 2
 
     task = cfg["task"]
+    if task == "edgeflip":
+        return _run_edgeflip(cfg, args)
+    if task == "legacy_edgeflip":
+        return _run_legacy_edgeflip(cfg, args)
     steps = _steps_for(task, cfg)
     out_path = Path(args.out)
     partial_path = Path(str(out_path) + ".partial.json")
