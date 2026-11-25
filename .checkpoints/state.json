@@ -14,7 +14,7 @@
   "courseware": false
  },
  "phase": "S",
- "subphase": "S-105",
+ "subphase": "S-107",
  "research_round": 4,
  "exploration_round": 0,
  "proof_review_round": 3,
@@ -57,7 +57,8 @@
   "S-102",
   "S-103",
   "S-104",
-  "S-105"
+  "S-105",
+  "S-107"
  ],
  "pending": [],
  "not_applicable": [
@@ -78,7 +79,7 @@
   "CHANGELOG.md": "c1102d4db4d04ab0e6aa9a0d2449738ec7b62da5f94961aa68a0d8f0079fd8da",
   "CITATION.cff": "d2e69cac60488b0b7a421b1b24f537eec59a9e72172e3229d1c33f5c02f8b0a2",
   "DEVIATIONS.md": "5e16c48efc167fc7e42eee0a20a22684daedaaf7bdb1584efefbf044d5409fdf",
-  "EXECUTION_LOG.md": "f68027e5be619bdd31239c7c182fb81870260a505a06c764c560679522ec7874",
+  "EXECUTION_LOG.md": "1e92b12b323932db557c4634eafc0840b1f253903a2f9fa8b9a0302168b3f989",
   "HANDOFF.md": "cd8c48ce1f4e198c3c5d9a487fd318bea892ba975cce351f651263b1bc3bba43",
   "LICENSE": "95a0987757cca1ae72074426142f94d2b5d5a4791340c2552ab565fcf608f535",
   "LICENSE-text": "c84a226560b3b724aaefdf787e431fe919bb0c01d8e10db1e20dbd5a3bdaf614",
@@ -457,7 +458,7 @@
   "tools/check_statements_dag.py": "f6996f59e1d6c1512fe2bcad93615001044dd4daf3cfef16a3cb3568504343d2",
   "tools/checkpoint.py": "d4bbc75a53a00e55d11739c4c250ca813a3b36153917b6fe1b482125a22bd678",
   "tools/claims_to_knowledge.py": "eac7d992a6a0e7a8e91d88b796cc731c8c4823af64d4a40136325a0d0d925a27",
-  "tools/compare_results.py": "f53b7edc10d922b970879bec960f78da510378a25c02d6e7b59f0b894aef17aa",
+  "tools/compare_results.py": "ecdadca44d202c880e61db04dbc5a089c38ad82c5c67f65d66c6f25788e492d4",
   "tools/final_check.py": "6652d0c8749a31e063d5bc093631acee12e73efc7fe7c53bf6b79567373ef373",
   "tools/freeze.sh": "bc722fc0f8f99fd307ccf6a8052232f3619aee625dc1b45706fb080ddbf6bec8",
   "tools/gap_counts.py": "11fb218dfc77b8c089af80f7c85cbe066b2d21fb1d184107803d4308ecd7e9e1",
@@ -468,9 +469,9 @@
  },
  "tier_substitutions": [],
  "open_items": [],
- "updated_at": "2026-11-25T16:37:52Z",
+ "updated_at": "2026-11-25T16:38:14Z",
  "sequence": 13,
- "active_step_id": "S-105",
+ "active_step_id": "S-107",
  "environment": {
   "class": "stable",
   "evidence": "Claude cloud session; protocol 0.1 observed class for Claude cloud/remote = stable; files and installed packages persisted across every turn of this session (apt, pip installs, /home/user clones).",

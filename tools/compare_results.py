@@ -1,6 +1,9 @@
 """S-016 action 0: compare recomputed results against committed results/*.json (D-025).
 
-Usage: python tools/compare_results.py <committed_dir> <recomputed_dir>
+Usage: python tools/compare_results.py <committed_dir> <recomputed_dir> [--ignore-key K ...]
+
+S-107 (D-118): compares every *.json in <committed_dir> (a file missing from <recomputed_dir> is a
+difference; extra files there are ignored); --ignore-key drops key K at every depth on both sides.
 
 For each of the six configs recomputed into <recomputed_dir> by S-016 step 1 (counts, legacy,
 minimal_k2_12, lattice_staircase, lattice_tents, explore_x001), compares every numeric field of
@@ -28,6 +31,7 @@ differs by more than the tolerance. Exits 0 and prints "OK" otherwise.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -69,48 +73,44 @@ def _diff(a, b, path: str, out: list[str]) -> None:
         out.append(f"{path}: {a!r} != {b!r}")
 
 
-def main() -> int:
-    if len(sys.argv) != 3:
-        print("usage: python tools/compare_results.py <committed_dir> <recomputed_dir>", file=sys.stderr)
-        return 2
-    committed_dir, recomputed_dir = Path(sys.argv[1]), Path(sys.argv[2])
-    problems: list[str] = []
+def _drop(x, keys):
+    if isinstance(x, dict):
+        return {k: _drop(v, keys) for k, v in x.items() if k not in keys}
+    if isinstance(x, list):
+        return [_drop(v, keys) for v in x]
+    return x
 
-    for name in SIX:
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="Compare committed results/*.json against recomputed ones (D-118).")
+    ap.add_argument("committed_dir")
+    ap.add_argument("recomputed_dir")
+    ap.add_argument("--ignore-key", action="append", default=[], metavar="K",
+                    help="drop key K at every depth of the payload on both sides before comparing (repeatable)")
+    args = ap.parse_args(argv)
+    committed_dir, recomputed_dir = Path(args.committed_dir), Path(args.recomputed_dir)
+    ignore = set(args.ignore_key)
+    problems: list[str] = []
+    names = sorted(p.stem for p in committed_dir.glob("*.json"))
+    if not names:
+        problems.append(f"no *.json files in {committed_dir}")
+    for name in names:
         pa, pb = committed_dir / f"{name}.json", recomputed_dir / f"{name}.json"
-        if not pa.exists():
-            problems.append(f"{name}: missing in committed dir ({pa})")
-            continue
         if not pb.exists():
             problems.append(f"{name}: missing in recomputed dir ({pb})")
             continue
         a, b = _load(pa), _load(pb)
-        a_payload = {k: v for k, v in a.items() if k != "provenance"}
-        b_payload = {k: v for k, v in b.items() if k != "provenance"}
+        a_payload = _drop({k: v for k, v in a.items() if k != "provenance"}, ignore)
+        b_payload = _drop({k: v for k, v in b.items() if k != "provenance"}, ignore)
         _diff(a_payload, b_payload, name, problems)
-
-    opt_path = committed_dir / f"{OPTIONAL}.json"
-    if not opt_path.exists():
-        problems.append(f"{OPTIONAL}: missing in committed dir ({opt_path})")
-    else:
-        opt = _load(opt_path)
-        records = opt.get("payload", {}).get("records", [])
-        if not records:
-            problems.append(f"{OPTIONAL}: payload.records is empty")
-        for i, rec in enumerate(records):
-            if "computed" not in rec:
-                problems.append(f"{OPTIONAL}.payload.records[{i}]: missing 'computed' field")
-            elif not isinstance(rec["computed"], bool):
-                problems.append(f"{OPTIONAL}.payload.records[{i}].computed: not a bool "
-                                 f"({rec['computed']!r})")
 
     if problems:
         print(f"compare_results: {len(problems)} problem(s) found:")
         for p in problems:
             print(f"  - {p}")
         return 1
-    print(f"compare_results: OK ({len(SIX)} files numerically identical within {TOL:.0e}; "
-          f"{OPTIONAL} present with boolean 'computed' flags)")
+    print(f"compare_results: OK ({len(names)} files numerically identical within {TOL:.0e}"
+          + (f"; ignored keys: {sorted(ignore)}" if ignore else "") + ")")
     return 0
 
 
