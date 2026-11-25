@@ -5,3 +5,4 @@
 | 2026-11-25T16:08:28Z | S-102 | 1 | done | 7459e6b | workflow pushed; trigger branch is ccr-e10ac766-jko6y1 (S-000-D2); run polled below |
 | 2026-11-25T16:09:03Z | S-103 | 1 | done | 2bee1c5 | sources unreachable; register rows 47-49; D-105 branch 2; m004/m008/m011 unchanged |
 | 2026-11-25T16:36:54Z | S-104 | 1 | done | 1876efd | fast 160 pass, slow 8 pass; make test: 321 pass, 33 fail all in expected-red set (figures_v2, manuscript_v2, results_v2) |
+| 2026-11-25T16:37:52Z | S-105 | 1 | done | a51b049 | T-131 pass; result commit a51b049 clean+locked; only k=16 row reproduced |
