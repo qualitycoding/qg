@@ -1,0 +1,13 @@
+{
+ "src/tvtorus/__init__.py": "0b9b64f8e498dfe573d3e997f7f22e6b1f5a4df0de21f9f70994fd98675a6659",
+ "src/tvtorus/__main__.py": "f35124e530c67e144b61bdfca212301084982fc1408a2315f382617faa6e920f",
+ "src/tvtorus/cli.py": "481d8e4d343b489142c78dc0fcc9dc887761d00b855ca1755f1870ea09d084fc",
+ "src/tvtorus/edgeflip.py": "1994c312332f2906475c8b2e0b72bbc01e2a0466efe4d974829503d0b4d6d2f3",
+ "src/tvtorus/errors.py": "bd264ab32b366028cbfa20f0a0fd9e838fdc75339e501be6be3015f4eccd35c2",
+ "src/tvtorus/lattice.py": "c5d8f2c72a8e7b1529c6c9a77b0181cb09b588494cfc473b26dab1f5fa30ec15",
+ "src/tvtorus/legacy.py": "36eaa47f3a8ca80cacb9a3b9c6e07c78e0bbefede2ae828b3ed4eb6a7d8995a6",
+ "src/tvtorus/projectors.py": "7e1a34bfa9401e865f99dea7e7263101f3164cf90f643cfc17cc1508736ad426",
+ "src/tvtorus/provenance.py": "de4c83126e0580d402eec5b8a7e9154c1254787d1c798dfa881645a9418aed29",
+ "src/tvtorus/qgroup.py": "25658f8c3a423c3f9d23a8448b88d10ed08c41ca81bcc0f882ec60b3d6ffa446",
+ "src/tvtorus/spectrum.py": "2ec6c155795a4f92de8cb99760f63fda069cd3a071c693031b0270e7d384072d"
+}

@@ -1,6 +1,6 @@
 {
  "provenance": {
-  "git_commit": "a51b049ea72a95b34954dbeb692b3fcf2ed868e7",
+  "git_commit": "32dbdb77ec8b07db79e7b879e0aaf8180511a712",
   "env_lock_sha256": "5f03d3e1b3f80a8394cf978b74239eca03c1d9adcc2ff105b687b08845a7177c",
   "env_matches_lock": true,
   "seeds": [],
@@ -15,7 +15,7 @@
    ],
    "legacy_dir": "legacy"
   },
-  "utc_timestamp": "2026-11-25T16:37:48Z",
+  "utc_timestamp": "2026-11-25T17:07:20Z",
   "hardware": {
    "machine": "x86_64",
    "processor": "x86_64",
@@ -662,7 +662,7 @@
     ],
     "script_sha256": "f401b284e7c2879fc96b3065835264067c7f6157821146f6bb55307853c3550e",
     "H_max_abs_diff_vs_tvtorus": 1.199040866595169e-14,
-    "stdout_head": "Starting for k=12 (N=969)...\n\n=============================================\nRESULTS FOR k=12\nBasis size N: 455\nZero-energy modes: 24 (Expected torus degeneracy: 17)\nGround State Energy: -1.795851e-15\nNumerical Spectral Gap: 0.0000000000\nPhysical Gap (1/k scaling): 0.0000000000\nCalculation Time: 0.36s\n=============================================\n"
+    "stdout_head": "Starting for k=12 (N=969)...\n\n=============================================\nRESULTS FOR k=12\nBasis size N: 455\nZero-energy modes: 24 (Expected torus degeneracy: 17)\nGround State Energy: -1.795851e-15\nNumerical Spectral Gap: 0.0000000000\nPhysical Gap (1/k scaling): 0.0000000000\nCalculation Time: 0.32s\n=============================================\n"
    },
    {
     "k": 16,
@@ -1640,7 +1640,7 @@
     ],
     "script_sha256": "f401b284e7c2879fc96b3065835264067c7f6157821146f6bb55307853c3550e",
     "H_max_abs_diff_vs_tvtorus": 3.375077994860476e-14,
-    "stdout_head": "Starting for k=16 (N=969)...\n\n=============================================\nRESULTS FOR k=16\nBasis size N: 969\nZero-energy modes: 34 (Expected torus degeneracy: 17)\nGround State Energy: -2.344423e-15\nNumerical Spectral Gap: 0.0000000000\nPhysical Gap (1/k scaling): 0.0000000000\nCalculation Time: 0.94s\n=============================================\n"
+    "stdout_head": "Starting for k=16 (N=969)...\n\n=============================================\nRESULTS FOR k=16\nBasis size N: 969\nZero-energy modes: 34 (Expected torus degeneracy: 17)\nGround State Energy: -2.344423e-15\nNumerical Spectral Gap: 0.0000000000\nPhysical Gap (1/k scaling): 0.0000000000\nCalculation Time: 0.97s\n=============================================\n"
    }
   ],
   "table_1_comparison": [

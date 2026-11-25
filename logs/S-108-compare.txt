@@ -1,0 +1,1 @@
+compare_results: OK (9 files numerically identical within 1e-09; ignored keys: ['ker_dim_from_H', 'stdout_head'])

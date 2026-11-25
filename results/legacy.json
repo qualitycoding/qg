@@ -1,8 +1,8 @@
 {
  "provenance": {
-  "git_commit": "88bb74df72e4000b63e19a35281de2c4f77d4d0f",
-  "env_lock_sha256": "c80431ba6dfd8a17d950f7c2b5e806508bfdc28f6ba410adf8488bcb16e0dfbb",
-  "env_matches_lock": false,
+  "git_commit": "32dbdb77ec8b07db79e7b879e0aaf8180511a712",
+  "env_lock_sha256": "5f03d3e1b3f80a8394cf978b74239eca03c1d9adcc2ff105b687b08845a7177c",
+  "env_matches_lock": true,
   "seeds": [],
   "params": {
    "task": "legacy",
@@ -19,17 +19,17 @@
     12
    ]
   },
-  "utc_timestamp": "2026-09-21T23:34:15Z",
+  "utc_timestamp": "2026-11-25T16:53:34Z",
   "hardware": {
    "machine": "x86_64",
    "processor": "x86_64",
-   "cpu_count": 2,
+   "cpu_count": 4,
    "omp_num_threads": "1",
    "openblas_num_threads": "1"
   },
-  "tvtorus_version": "0.1.0",
+  "tvtorus_version": "0.2.0",
   "software": {
-   "python": "3.11.15",
+   "python": "3.11.18",
    "numpy": "2.4.4",
    "scipy": "1.17.1",
    "mpmath": "1.3.0",

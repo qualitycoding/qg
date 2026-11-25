@@ -3,13 +3,13 @@
  "sources": [
   {
    "path": "results/minimal_k2_12.json",
-   "sha256": "01bf9369c3ed898461a4278cb2362c9af692e2b9dc13a8828b1e656439206d3c"
+   "sha256": "c5cce7182580db0d9550bdef2130c2a86fff5cf36e40b5c6a675d603334c0c31"
   },
   {
    "path": "results/legacy.json",
-   "sha256": "7c3447a7fba102c1de9120e34ab8d5d49dfc9ce16110c94b46a72cdde4a340de"
+   "sha256": "d0f2502c922befb7982e9b679079ccc9a9d8d988600013587fce2cb8bfdbdde3"
   }
  ],
  "script": "scripts/make_figures.py",
- "git_commit": "88bb74df72e4000b63e19a35281de2c4f77d4d0f"
+ "git_commit": "32dbdb77ec8b07db79e7b879e0aaf8180511a712"
 }
