@@ -4,7 +4,7 @@
 
 \title{Correction to `Spectral gap of the Hamiltonian constraint in 2+1D quantum gravity with
 positive cosmological constant' and its Edge-Flip technical note: neither published operator's kernel
-is the Turaev--Viro state space, whose dimension is \texorpdfstring{${(k+1)}^2$}{(k+1)²} at every computed level}
+is the Turaev--Viro state space, whose projector has rank \texorpdfstring{${(k+1)}^2$}{(k+1)²} at every computed level}
 \author{G. H. S. C. Research}
 \date{}
 
@@ -20,8 +20,9 @@ A correctly normalised Turaev--Viro projector Hamiltonian
 \texorpdfstring{$H_{\min} = I - P_{T_{\min}}$}{Hmin = I − P(Tmin)} on the one-vertex torus has kernel
 dimension \texorpdfstring{${(k+1)}^2$}{(k+1)²} at each computed level, consistent with the Turaev--Viro
 state space, and its spectrum consists of 0 and 1 only. The note's operator is instead a sum of three
-non-commuting involutions: its zero-mode count equals \texorpdfstring{$2(k+1)$}{2(k+1)} only at the levels
-\valEfTwoKplusTwoKs, and its kernel is neither contained in nor equal to the Turaev--Viro space. Only
+non-commuting involutions: among \texorpdfstring{$k \le 20$}{k ≤ 20} its zero-mode count equals
+\texorpdfstring{$2(k+1)$}{2(k+1)} only at the levels \valEfTwoKplusTwoKs, and for
+\texorpdfstring{$2 \le k \le 13$}{2 ≤ k ≤ 13} its kernel is not contained in the Turaev--Viro space. Only
 \valTNrowsReproduced{} of \valTNrowsTotal{} rows of its Table 1 are reproduced by its published script,
 and its exponent carries no independent information. We also correct v1's continuum interpolation,
 verification claims and conditioning premise, give proofs and reproducible code, and claim no novelty.
@@ -51,16 +52,17 @@ We show in \S\ref{sec:erratum} that this operator is not the Turaev--Viro cylind
 even a projector, and that none of the quoted claims survive: the canonical commuting-projector
 Hamiltonian instead has an exactly integer spectrum, with no continuously $k$-dependent gap, at every
 case we computed ($k=2,\dots,12$ for $\Hmin$; the six $(k,L_x,L_y)$ cases of Table~\ref{tab:explore}
-in \S 3 for $\Hloc$). This is a statement about the constraint operator's chosen normalisation, not a
+for $\Hloc$). This is a statement about the constraint operator's chosen normalisation, not a
 claim that ``the gap'' is itself a physical energy scale -- see the caveats of
 \S\ref{sec:setup-caveats}. We do not claim
 novelty for this correction; the underlying fact that commuting-projector Hamiltonians have integer
 spectra is a cited consequence of the literature (Lemma~\ref{lem:commuting},~\cite{LW05,KKR10}), and
 the observed ground-space dimension ${(k+1)}^2$ is consistent with the Turaev--Viro state-space
 dimension of the torus (see~\cite{TV92,Rob95,BK10}); a targeted search found no prior instance of the
-specific error corrected here (see Data availability). The Turaev--Viro/gravity correspondence itself
-is a semiclassical, large-$k$ statement; every computation reported here is at $k \le 12$ on
-triangulations with at most $9$ vertices, so these results bear only on the withdrawn v1 inference,
+specific error corrected here. The Turaev--Viro/gravity correspondence itself
+is a semiclassical, large-$k$ statement; every computation reported here is at $k \le 12$ on the
+Turaev--Viro side (on triangulations with at most $9$ vertices) and at $k \le 20$ for the technical note's operator
+(with comparisons to the Turaev--Viro projector up to $k \le 13$), so these results bear only on the withdrawn v1 inference,
 not on the existence or absence of a gap in any semiclassical or gravitational regime.
 
 \section{Setup}
@@ -102,7 +104,7 @@ local TV-normalised vertex (``tent'') projector at a lattice vertex $v$, built w
 $w_j^2 = {(-1)}^{2j}d_j$ (the sign is the Frobenius--Schur indicator of spin $j$) and the Turaev--Viro
 tetrahedron phase $i^{-2\sum_e j_e}$, which together make every matrix element real; a construction
 with the same $6j$ data but positive weights and no TV phase is \emph{not} a projector (verified
-numerically, not used as $P_v$ here, though see \S\ref{sec:setup-caveats}(i) for where a
+numerically in the test suite, not used as $P_v$ here, though see \S\ref{sec:setup-caveats}(i) for where a
 positive-weight gauge is used and checked for $P_T$). We define
 \[
 \Hmin = I - P_{T_{\min}} \quad\text{on } \mathcal{H}_{T_{\min}}, \qquad
@@ -117,9 +119,9 @@ energy, and rescaling by any positive function $f$ with $f(0)=0$, $f>0$ elsewher
 lexicographic order, the single-edge flip $F_a$ has matrix elements
 ${(F_a)}_{(a,b,c),(a',b,c)} = \sqrt{d_a d_{a'}}\,\{b\,c\,a;\,b\,c\,a'\}$ (zero unless both triples are admissible);
 $F_b$ and $F_c$ are defined likewise with the kept pair $(a,c)$ and $(a,b)$ in that order. The note's operator is
-$\HTN = 3I - F_a - F_b - F_c$ and $Q_x = (I-F_x)/2$. We never call $\HTN$ a Hamiltonian constraint. $D_c$ is the
+$\HTN = 3I - F_a - F_b - F_c$ and $Q_x = (I-F_x)/2$. We write $P_{\min} = P_{T_{\min}}$, and we never call $\HTN$ a Hamiltonian constraint. $D_c$ is the
 diagonal sign matrix with entry ${(-1)}^{\lfloor c\rfloor}$ on the triple $(a,b,c)$ ($c$ the spin of the third
-edge), and the ``$D_c$ convention'' replaces every $F_x$ by $D_c F_x D_c$. We write $z(k) = \dim\ker\HTN$,
+edge), and the ``$D_c$ convention'' replaces every $F_x$ by $D_c F_x D_c$ (which changes only $F_c$, since $D_c$ commutes with $F_a$ and $F_b$). We write $z(k) = \dim\ker\HTN$,
 computed as the number of singular values of the stacked matrix $[I-F_a;I-F_b;I-F_c]$ below $\valTolNearZero$,
 accepted only if the smallest singular value above that threshold exceeds the largest one below it by a factor
 of at least $10^{6}$ (otherwise the run stops with an error); and $\mathrm{gap}_{\mathrm{TN}}(k)$ for
@@ -145,8 +147,8 @@ the lowest one is a positive integer at most $V$.
 \noindent Proof: Supplemental S2. Commutation is essential: two non-commuting projectors generically give a non-integer spectrum, so pairwise commutation of the $P_v$ is checked numerically before this lemma is invoked (Table~\ref{tab:lattice}).
 
 \begin{observation}\label{obs:idempotent}
-For $\Hmin$ at each computed $k = 2,\dots,12$, and for $\Hloc$ (or $I-P_T$) on every lattice we
-computed, the corresponding operator $P$ is a symmetric idempotent of rank ${(k+1)}^2$ to within
+For $\Hmin$ at each computed $k = 2,\dots,12$, and for $\Hloc$ (or $I-P_T$) on every case of
+Table~\ref{tab:lattice}, the corresponding operator $P$ is a symmetric idempotent of rank ${(k+1)}^2$ to within
 $\max(\mathrm{idem\_err}, \mathrm{sym\_err}) \le \valMaxIdemErrAll$, well inside the tolerance
 $\valTolProj$ (Tables~\ref{tab:minimal},~\ref{tab:lattice}). On $T_{2\times2}$, $k=1$, the staircase
 projector and the product of TV-normalised tent projectors agree up to a diagonal $\pm1$ change of
@@ -197,16 +199,15 @@ reported $k+1$, only that the two numbers agree.
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.7\textwidth]{../figures/F-002.pdf}
-\caption{$\dim\ker H$ against $k$: ${(k+1)}^2$ (solid line: the Turaev--Viro state-space dimension,
-see~\cite{TV92,Rob95,BK10}) against the
+\caption{$\dim\ker H$ against $k$: ${(k+1)}^2$ (solid line: the formula for the Turaev--Viro state-space dimension, see~\cite{TV92,Rob95,BK10}; the projector rank was computed up to $k = 12$ here) against the
 v1 claim $k+1$ (dashed line), with computed $\Hmin$ and $\Hloc$ values. Source:
 \texttt{results/minimal\_k2\_12.json}, \texttt{results/lattice\_staircase.json},
 \texttt{results/lattice\_tents.json}.}
 \label{fig:F-002}
 \end{figure}
 
-\paragraph{Lattice cases.} On every lattice triangulation we computed, the tents rows of
-Table~\ref{tab:lattice} confirm pairwise commutation of the $P_v$ to the precision quoted there, so
+\paragraph{Lattice cases.} On the tents cases of Table~\ref{tab:lattice} (the further cases of Table~\ref{tab:explore} record idempotence and
+commutation errors only), the recorded values confirm pairwise commutation of the $P_v$ to the precision quoted there, so
 Lemma~\ref{lem:commuting} applies and $\Hloc$ has an integer spectrum. The observed gaps on the six
 cases surveyed for a possible $k$-dependent quantity (Table~\ref{tab:explore}) are $\valGapKone$ for
 $k=1$ and $\valGapKtwoThree$ for $k \in \{2,3\}$, on every case computed, with no contradicting case found:
@@ -214,19 +215,17 @@ $k=1$ and $\valGapKtwoThree$ for $k \in \{2,3\}$, on every case computed, with n
 \begin{conjecture}[the six computed cases]\label{conj:x001}
 For $(k,L_x,L_y) \in \{(1,2,2),(1,3,2),(1,3,3)\}$, $\operatorname{gap}(\Hloc) = \valGapKone$; for
 $(k,L_x,L_y) \in \{(2,2,2),(3,2,2),(2,3,2)\}$, $\operatorname{gap}(\Hloc) = \valGapKtwoThree$ (the six
-cases of Table~\ref{tab:explore}; $(4,2,2)$ and $(3,3,2)$ were attempted and ran out of memory before
-completion; other $(k,L_x,L_y)$ on $T_{2\times2}$, $T_{3\times2}$, $T_{3\times3}$ were not attempted).
+cases of Table~\ref{tab:explore}; $(4,2,2)$ and $(3,3,2)$ were not computed within the computational budget; other $(k,L_x,L_y)$ on $T_{2\times2}$, $T_{3\times2}$, $T_{3\times3}$ were not attempted).
 \end{conjecture}
 \noindent This is stated as a conjecture, supported numerically on the stated cases only and never claimed
 as a general theorem. A back-of-envelope anyon-counting argument (a single violated tent carries a pure
 flux $(a,a)$ in $Z(\mathrm{SU}{(2)}_k) \cong \mathrm{SU}{(2)}_k \boxtimes \overline{\mathrm{SU}{(2)}_k}$;
 this flux is admissible on the torus only if $\sum_b N_{ab}^b \ne 0$, which vanishes for every $a\ne0$
 at $k=1$ -- giving gap $2$ -- and holds for $a=1$ at $k\ge2$ -- giving gap $1$) plausibly extends
-beyond the six computed cases, and independently predicts the first-excited-level multiplicities;
-we checked these predictions against \texttt{results/explore\_x001.json} and \texttt{results/lattice\_tents.json}
-and all six match ($\valMultKtwoTtwotwo$, $\valMultKtwoTthreetwo$, $\valMultKthreeTtwotwo$ states at
+beyond the six computed cases, and suggests the first-excited-level multiplicities;
+the multiplicities recorded in \texttt{results/explore\_x001.json} are ($\valMultKtwoTtwotwo$, $\valMultKtwoTthreetwo$, $\valMultKthreeTtwotwo$ states at
 $k=2,2,3$ on $T_{2\times2},T_{3\times2},T_{2\times2}$, and $\valMultKoneTtwotwo,\valMultKoneTthreetwo,\valMultKoneTthreethree$
-at $k=1$ on $T_{2\times2},T_{3\times2},T_{3\times3}$). This is reported as a heuristic
+at $k=1$ on $T_{2\times2},T_{3\times2},T_{3\times3}$), without a derivation of their expected values here. This is reported as a heuristic
 explanation, not a proof: we have not verified that a single tent violation in this specific
 construction carries a pure flux of type $(a,a)$. We are not
 aware of a prior published statement of the pattern itself for this specific construction.
@@ -264,7 +263,7 @@ $\operatorname{spec}(\Hmin) \subset \{0,1\}$ does not depend on the numerically 
 $P_T$; symmetry (needed for $P_T = P_T^\top$, hence for $H_{\min} \succeq 0$ and orthogonal
 eigenspaces) is checked, not assumed: the staircase rows of Table~\ref{tab:lattice} were recomputed with
 every matrix entry evaluated (\texttt{assume\_symmetric=False}), and the measured maximum asymmetry is
-$\valMaxSymErrAll$. The gauge comparison beyond $k=1$ was not computed within this run's budget;
+$\valMaxSymErrAll$. The gauge comparison beyond $k=1$ was not computed within the computational budget;
 the identification of $P_T$ with the TV cylinder at $k \ge 2$ rests on the rank and idempotence checks
 (Supplemental S1).
 (ii) Only the kernel of a constraint operator such as $\Hmin$ or $\Hloc$ is physical; their nonzero
@@ -289,8 +288,9 @@ P_{\mathrm{leg}}[(abc),(a'b'c')] = \sqrt{d_a d_b d_c d_{a'} d_{b'} d_{c'}} \cdot
 \]
 on the $\binom{k+3}{3}$-dimensional span of admissible triples -- the same Hilbert space as $\Hmin$,
 which is what makes the comparison in Figure~\ref{fig:F-001}(b) meaningful -- and evaluates only the
-upper triangle $(abc) \le (a'b'c')$, mirroring it to build $H_{\mathrm{leg}} = I-P_{\mathrm{leg}}$. The
-matrix this formula itself defines is far from symmetric ($\max|P_{\mathrm{leg}}-P_{\mathrm{leg}}^\top|$
+upper triangle $(abc) \le (a'b'c')$, mirroring it to build $H_{\mathrm{leg}} = I-P_{\mathrm{leg}}$. Here the braces denote the value returned by the legacy $6j$ routine, which omits the integer-sum admissibility
+check and therefore differs from the Racah--Wigner symbol on arguments with an inadmissible triad (E6); the numbers
+below describe the matrix the code builds. That matrix is far from symmetric ($\max|P_{\mathrm{leg}}-P_{\mathrm{leg}}^\top|$
 ranges from $\valLegacyAsymRawMin$ to $\valLegacyAsymRawMax$ over $k=3,\dots,12$), so the negative
 eigenvalues and ``no zero modes'' finding below refer to the code's mirrored matrix specifically. That
 mirrored matrix is also far from idempotent ($\|P_{\mathrm{leg}}^2-P_{\mathrm{leg}}\|_{\max}$ ranges
@@ -303,7 +303,7 @@ $\valLegacyMinEigMax$, and the smallest $|E|$ reached at any $k$ is $\valLegacyM
 operator does not have the properties Lemma~\ref{lem:idempotent-gap} would need. A plausible
 explanation: the normalisation used is $D^{-1}$ rather than a sum over an interior label with weight
 $d_s/D^2$, and a single $6j$ symbol is used where the prism amplitude of the projectors used in this
-note needs a product of three; $\min\operatorname{eig}(H_{\mathrm{leg}})$ growing roughly as $k^2$
+note needs a product of three; the minimum eigenvalue of $H_{\mathrm{leg}}$ becoming more negative with $k$
 (from $\valLegacyMinEigMax$ near $k=3$ to far more negative at $k=12$, Table~\ref{tab:legacy}) is
 consistent with this normalisation mismatch.
 
@@ -387,10 +387,21 @@ eigenvalues where the script's own comment expects $17$ (details:
 \texttt{history/run-tvrem-20260921T161309Z/research/addendum\_k16.md} in the reproducibility archive).
 
 \paragraph{E5: the technical note's operator is a sum of non-commuting involutions, not a constraint.}\label{err:E5}
-The technical note studies $\HTN = 3I - F_a - F_b - F_c$ on $\mathcal{H}_{T_{\min}}$, where $F_x$ changes the
-label of one edge of the theta graph by a $6j$ symbol (Setup). Its code is the $k=16$ script of the legacy
-repository, which the numerical checks below show to build exactly this matrix (up to the precision stated in
-\S\ref{sec:setup-caveats}); the note's own claims are therefore within the scope of this correction.
+The technical note claims
+\begin{legacyquote}
+exactly $\valEfZeroKsixteen$ zero modes at $k=16$, equal to $2(k+1)$, ``confirming the parity-doubled torus
+vacuum''; a ``3-fold degenerate excited triplet reflecting $S_3$ symmetry''; that a ground state at about
+$10^{-15}$ ``ensures the operator is exactly positive semi-definite''; a gap exponent
+$\beta = \valTNprintedBeta \pm \valTNprintedBetaErr$ with $R^2 = \valTNprintedRsq$ and
+$\gamma \approx \valTNprintedGamma \pm \valTNprintedGammaErr$; that the difference from the exponent
+$\valTNprintedParent$ of the parent model reflects the ``stiffness'' of global against local constraints; and
+that both models can be refined ``toward $N_{\mathrm{lat}} \to \infty$''.
+\end{legacyquote}
+It studies $\HTN = 3I - F_a - F_b - F_c$ on $\mathcal{H}_{T_{\min}}$, where $F_x$ changes the label of one edge of
+the theta graph by a $6j$ symbol (Setup). Its code is the $k=16$ script of the legacy repository. Run with only $k$
+changed, the script's matrix agrees entrywise, in the same basis order, with this paper's construction to within
+$\valEfMaxLegacyHDiff$ at every level at which it was run (\texttt{results/legacy\_edgeflip.json}), so the note's
+claims are within the scope of this correction.
 
 \begin{observation}[the $F_x$ are involutions]\label{obs:involution}
 For each $k = 1,\dots,20$ and $x \in \{a,b,c\}$, $F_x$ is real symmetric with $F_x^2 = I$ to within
@@ -405,18 +416,22 @@ Let $F_1,F_2,F_3$ be real symmetric involutions and $H = 3I - F_1 - F_2 - F_3$. 
 orthogonal projectors, $H = 2(Q_1+Q_2+Q_3) \succeq 0$, $\operatorname{spec}(H) \subset [0,6]$, and $\ker H$
 is the common $+1$ eigenspace of the $F_i$.
 \end{lemma}
-\noindent Hence $\HTN$ is exactly positive semidefinite, but Lemma~\ref{lem:commuting} does not apply to it
+\noindent Hence $\HTN$ is exactly positive semidefinite (this replaces the note's argument from a numerical floor of the
+lowest eigenvalue), but Lemma~\ref{lem:commuting} does not apply to it
 because the $Q_x$ do not commute:
 
 \begin{observation}[non-commutation]\label{obs:noncommute}
 For each $k = 2,\dots,20$ and each pair $x \ne y$, $[F_x,F_y]$ has a matrix entry of modulus at least $1$; at
-$k=1$ all three $F_x$ commute.
+$k=1$ all three $F_x$ commute (checked in the test suite for each $k \le 20$; stored values cover $k \le 13$).
 \end{observation}
 
 \begin{observation}[relation to the Turaev--Viro projector]\label{obs:dc}
-For $k \le 13$: As built, $F_a$ and $F_b$ commute with $P_{\min}$ to within $\valEfMaxCommDc$ and, for every
-$3 \le k \le 13$, $F_c$ has a commutator entry of at least $\valEfMinCommFcLegacy$; after the sign change $D_c$
-all three commute to within $\valEfMaxCommDc$. The spectrum of $\HTN$ is unchanged by $D_c$.
+As built, $F_a$ and $F_b$ commute with $P_{\min}$ to within $\valEfMaxCommDc$ and, for every
+$3 \le k \le 13$, $F_c$ has a commutator entry of at least $\valEfMinCommFcLegacy$ (at $k=1$ and $k=2$, $F_c$
+also commutes with $P_{\min}$ as built); after the sign change $D_c$ all three commute with $P_{\min}$ to within
+$\valEfMaxCommDc$. Since $D_c$ is orthogonal, $D_c\HTN D_c$ has the same spectrum as $\HTN$, but the kernel
+\emph{subspace} is conjugated by $D_c$, which is why $\dim(\ker\HTN\cap\operatorname{im}P_{\min})$ depends on the
+convention (Observation~\ref{obs:intersect}).
 \end{observation}
 
 \begin{observation}[kernel dimension]\label{obs:kernel}
@@ -427,20 +442,20 @@ z(k) = \valEfKernelList .
 \]
 In particular $z(k) = 2(k+1)$ only at $k = \valEfTwoKplusTwoKs$ among $k \le 20$, and $z(k) \ne {(k+1)}^2$
 for each $k \ge 2$. At $k = 16$ ($N = \valEfNKsixteen$) one finds $z = \valEfZeroKsixteen$ against the
-Turaev--Viro dimension $\valTVdimKsixteen$. At every $k$ the smallest nonzero singular value exceeds the
+value $\valTVdimKsixteen$ of the formula ${(k+1)}^2$ (the projector itself was computed only up to $k = 13$). At every $k$ the smallest nonzero singular value exceeds the
 largest ``zero'' one by a factor of at least $\valEfMinSeparation$ (so the count does not depend on the
-threshold), and the counts are unchanged when the $6j$ symbols are evaluated at fifty digits for $k \le 8$.
+threshold), and the counts are unchanged when the $6j$ symbols are evaluated at fifty digits for $2 \le k \le 6$ (test suite).
 \end{observation}
 
 \begin{observation}[the zero modes are not all Turaev--Viro states]\label{obs:intersect}
 For $2 \le k \le 13$, $\ker\HTN \not\subset \operatorname{im}P_{\min}$: the largest singular value of
-$(I-P_{\min})K$ for an orthonormal kernel basis $K$ is bounded away from zero (generated values in
+$(I-P_{\min})K$ for an orthonormal kernel basis $K$ is at least $\valEfMinKernelResidual$ in either convention (generated from
 \texttt{results/edgeflip\_k1\_20.json}), and in the $D_c$ convention
 $\dim(\ker\HTN\cap\operatorname{im}P_{\min})$ for $k=1,\dots,13$ is $\valEfKerTVDcList$, smaller than $z(k)$ for
 each $k \ge 2$. (The values in the convention in which the $F_x$ are used as built are in
 Supplemental S3.)
 \end{observation}
-\noindent The numbers refer to the sign conventions checked here; in the conventions examined during planning
+\noindent The numbers refer to the sign conventions checked here; in the conventions examined in preliminary checks
 (all diagonal $\pm1$ conventions at $k = 2,3$ and restricted families up to $k = 10$) the $D_c$ values did not
 change, and no claim is made beyond the checked range. Figure~\ref{fig:F-004} shows $z(k)$.
 
@@ -448,7 +463,9 @@ change, and no claim is made beyond the checked range. Figure~\ref{fig:F-004} sh
 The note applies $F$-moves as operators on one label space without stating the identification of
 triangulations or the sign convention. In the convention in which the flips commute with $P_{\min}$ they act
 within the Turaev--Viro space, but $\HTN = 2\sum_x Q_x$ is still not a Turaev--Viro constraint operator: its
-kernel is neither contained in nor equal to that space (Observations~\ref{obs:kernel},~\ref{obs:intersect}).
+kernel is neither contained in nor equal to that space (Observations~\ref{obs:kernel},~\ref{obs:intersect}) for $2 \le k \le 13$. The construction is defined only on the
+one-vertex torus (theta graph); no refinement to larger lattices is specified, so the note's refinement
+statement has no object here.
 \end{remark}
 
 \begin{figure}[h]
@@ -463,16 +480,23 @@ $D_c$ convention. Numerical result; source: \texttt{results/edgeflip\_k1\_20.jso
 \paragraph{E6: the note's numbers and statistics.}\label{err:E6}
 The note's Table 1 (printed zero-mode counts and gaps at five levels) is not reproduced by its own published
 script: running the script with only $k$ changed reproduces \valTNrowsReproduced{} of \valTNrowsTotal{} rows,
-namely $k = 16$ (zero modes $\valEfZeroKsixteen$, gap $\valEfGapKsixteen$); the remaining rows differ in both
-zero-mode count and gap (generated comparison in \texttt{results/legacy\_edgeflip.json}; Supplemental
-Table~\ref{tab:edgeflip}). The printed zero-mode column equals $2(k+1)$ at every printed level, which
+namely $k = 16$ (zero modes $\valEfZeroKsixteen$, gap $\valEfGapKsixteen$). A row counts as reproduced if the number of
+eigenvalues of the script's matrix below $10^{-7}$ equals the printed zero-mode count and the first eigenvalue above
+$10^{-5}$, minus the lowest, rounds to the printed gap to six places (the gap rule of the note's eigenvalue-listing
+script; the construction script's own printout reads the eigenvalue at index $k+1$ instead, which gives gap zero at
+$k=16$, E4). The remaining rows differ in both zero-mode count and gap (generated comparison in \texttt{results/legacy\_edgeflip.json};
+Table~\ref{tab:edgeflip} in Supplemental S3). The printed zero-mode column equals $2(k+1)$ at every printed level, which
 Observation~\ref{obs:kernel} shows to hold only at $k = \valEfTwoKplusTwoKs$. The two output files for $k=16$
 disagree with each other (E4). An ordinary-least-squares fit of $\ln\mathrm{gap}$ against $\ln k$ on the note's own
-printed table gives $\beta = \valTNbetaOwn \pm \valTNbetaOwnSE$ with $R^2 = \valTNrsqOwn$; the uncertainty printed for $\beta$
-equals the standard error $\valTNgammaSE$ of $\gamma$ from the same data, not that of $\beta$. The same fit to the gaps
+printed table gives $\beta = \valTNbetaOwn \pm \valTNbetaOwnSE$ with $R^2 = \valTNrsqOwn$; the printed uncertainty on $\beta$ equals the
+standard error $\valTNgammaSE$ of $\gamma$ from the same data, which is half that of $\beta$ because
+$\gamma = (1+\beta)/2$, and the printed $R^2$ does not follow from the table. These standard errors are
+residual-scatter diagnostics (E3), not measurement uncertainties. The same fit to the gaps
 this operator actually produces at the same levels gives $\beta = \valTNbetaRep \pm \valTNbetaRepSE$,
 $R^2 = \valTNrsqRep$. By Lemma~\ref{lem:scaling}, $\gamma = (1+\beta)/2$ is an algebraic image of $\beta$ (for
-the note's data $\gamma = \valTNgammaOwn$), so it is not an independent exponent.
+the note's data $\gamma = \valTNgammaOwn$), so it is not an independent exponent. The note's attribution of the difference between its exponent and that of the
+parent model to a ``reconciliation'' compares two numbers for operators neither of which is a Turaev--Viro
+constraint operator (E1, E5); the comparison has no object.
 
 \begin{observation}[gap structure]\label{obs:gap}
 For $k = 1,\dots,20$, $\mathrm{gap}_{\mathrm{TN}}(k)$ has multiplicity $3$ for even $k$ and for $k=1$, and $2$ for odd
@@ -481,7 +505,8 @@ branches (Figure~\ref{fig:F-003}, Table~\ref{tab:edgeflip} (Supplemental S3)).
 \end{observation}
 \noindent The note's claim of high-precision arithmetic applies only to the evaluation of the $6j$ symbols; the
 matrix and its spectrum are computed in double precision. The legacy function \texttt{get\_6j} omits the
-integer-sum admissibility check.\footnote{For example it returns a nonzero value for a symbol with two
+integer-sum admissibility check, which does not affect $\HTN$ (the entrywise agreement of E5) and the note's basis
+dimensions $N$ are correct.\footnote{For example it returns a nonzero value for a symbol with two
 half-integer-sum triads, where the symbol used here returns $0$; on admissible arguments the two agree to
 machine precision.}
 
@@ -497,9 +522,10 @@ note's printed Table 1 gaps (open squares, an input under test). Only the printe
 
 \paragraph{E7: further gaps in v1.}\label{err:E7}
 \begin{lemma}[three-point continuum model]\label{lem:threepoint}
-Let $D_1 > D_2 > D_3 > 0$ be given at sizes $V_1 < V_2 < V_3$ and consider $D(V) = D_\infty + cV^{-\alpha}$. For
-$\alpha > 0$ the ratio $(D_1-D_2)/(D_1-D_3)$ lies in $\bigl(\ln(V_2/V_1)/\ln(V_3/V_1), 1\bigr)$ if and only if an
-exact solution exists, which is then unique; the model has no residual degrees of freedom.
+Let $D_1 > D_2 > D_3 > 0$ be given at sizes $V_1 < V_2 < V_3$ and consider $D(V) = D_\infty + cV^{-\alpha}$. An exact
+solution with $\alpha > 0$ exists if and only if the data ratio $(D_1-D_2)/(D_1-D_3)$ lies in
+$\bigl(\ln(V_2/V_1)/\ln(V_3/V_1), 1\bigr)$; it is then unique, and the model has no residual degrees of freedom.
+For $\alpha < 0$ the ratio takes each value in $(0, \ln(V_2/V_1)/\ln(V_3/V_1))$ for exactly one $\alpha$.
 \end{lemma}
 \noindent For v1's Table II at $k=3$ read with $V$ equal to the vertex counts (or the edge counts) the ratio is
 $\valVoneRatio$, below the lower bound $\valVoneRatioBound$: no solution with $\alpha>0$ exists, and the only exact
@@ -536,7 +562,7 @@ value $1$ above is a property of this normalisation, not an invariant of the und
 The technical note's claims are withdrawn on the same footing: its operator is a sum of three non-commuting
 involutions (Lemma~\ref{lem:sumproj}, Observation~\ref{obs:noncommute}), its kernel dimension equals $2(k+1)$ only at
 $k = \valEfTwoKplusTwoKs$ among $k\le 20$ (Observation~\ref{obs:kernel}), the kernel is not contained in the
-Turaev--Viro space (Observation~\ref{obs:intersect}), its Table 1 is reproduced in only \valTNrowsReproduced{} of
+Turaev--Viro space for $2 \le k \le 13$ (Observation~\ref{obs:intersect}), its Table 1 is reproduced in only \valTNrowsReproduced{} of
 \valTNrowsTotal{} rows, and its fitted exponent carries no independent information (E6). None of this bears on the
 existence of a gap in any semiclassical regime.
 
@@ -545,11 +571,11 @@ existence of a gap in any semiclassical regime.
 \section*{Supplemental Material}
 
 \subsection*{S1: matrix elements}\label{sm:matrix-elements}
-All labels are twice-spins in the code and spins here; $w(x) = \prod_e d_{x_e}$, $V$ and $E$ are the numbers of
+All labels are twice-spins in the code and spins here; $\omega(x) = \prod_e d_{x_e}$, $V$ and $E$ are the numbers of
 vertices and edges, and the sums run over interior vertex labels $t$ and interior edge labels $\delta$. For a
 triangulation $T$ the cylinder projector is
 \begin{equation}
-{(P_T)}_{xy} = \frac{\sqrt{w(x)\,w(y)}}{D^{2V}}
+{(P_T)}_{xy} = \frac{\sqrt{\omega(x)\,\omega(y)}}{D^{2V}}
 \sum_{t,\delta}\ \prod_v d_{t_v}\prod_e d_{\delta_e}\ \prod_{\triangle}
 \begin{Bmatrix} x_{pq} & x_{qr} & x_{pr}\\ t_r & \delta_{pr} & \delta_{qr}\end{Bmatrix}
 \begin{Bmatrix} x_{pq} & t_q & \delta_{pq}\\ y_{qr} & \delta_{pr} & \delta_{qr}\end{Bmatrix}
@@ -558,28 +584,28 @@ triangulation $T$ the cylinder projector is
 \end{equation}
 where each triangle has vertices $(p,q,r)$, with three $6j$ symbols per triangle (the staircase decomposition of a prism). The local vertex projector at $v$ is
 \begin{equation}
-{(P_v)}_{xy} = \frac{\prod_{e\ni v} w_{x_e} w_{y_e}}{D^{2}}
+{(P_v)}_{xy} = \prod_{e\notin\mathrm{star}(v)}\delta_{x_e y_e}\ \frac{\prod_{e\ni v} w_{x_e} w_{y_e}}{D^{2}}
 \sum_t {(-1)}^{2t} d_t \prod_{(e_1,e_2,e_l)\in\mathrm{star}(v)}
 i^{-2\sum j}\begin{Bmatrix} t & y_{e_1} & x_{e_1}\\ x_{e_l} & x_{e_2} & y_{e_2}\end{Bmatrix},
 \label{eq:Pv}
 \end{equation}
 with the edge weights $w_j$ and the tetrahedron phase of Setup; all matrix elements are real. The legacy operator
-is, with the upper triangle mirrored,
+is, with the upper triangle mirrored and the braces read as the value returned by the legacy $6j$ routine (E1),
 \begin{equation}
 {(P_{\mathrm{leg}})}_{(abc),(a'b'c')} = \frac{\sqrt{d_a d_b d_c d_{a'} d_{b'} d_{c'}}}{D}
 \begin{Bmatrix} a & b & c\\ a' & b' & c'\end{Bmatrix}.
 \label{eq:Pleg}
 \end{equation}
 The technical note's flips are
-\begin{equation}
-{(F_a)}_{(abc),(a'bc)} = \sqrt{d_a d_{a'}}\begin{Bmatrix} b & c & a\\ b & c & a'\end{Bmatrix},\quad
-{(F_b)}_{(abc),(ab'c)} = \sqrt{d_b d_{b'}}\begin{Bmatrix} a & c & b\\ a & c & b'\end{Bmatrix},\quad
-{(F_c)}_{(abc),(abc')} = \sqrt{d_c d_{c'}}\begin{Bmatrix} a & b & c\\ a & b & c'\end{Bmatrix}.
+\begin{align}
+{(F_a)}_{(abc),(a'bc)} &= \sqrt{d_a d_{a'}}\begin{Bmatrix} b & c & a\\ b & c & a'\end{Bmatrix},\\
+{(F_b)}_{(abc),(ab'c)} &= \sqrt{d_b d_{b'}}\begin{Bmatrix} a & c & b\\ a & c & b'\end{Bmatrix},\\
+{(F_c)}_{(abc),(abc')} &= \sqrt{d_c d_{c'}}\begin{Bmatrix} a & b & c\\ a & b & c'\end{Bmatrix}.
 \label{eq:Fx}
-\end{equation}
+\end{align}
 The gauge comparison of the staircase projector with the product of the tent projectors on $T_{2\times2}$ was
-carried out at $k=1$ (agreement up to a diagonal sign matrix, in every one of the connected components of the
-support graph); beyond $k=1$ it was not computed within this run's budget, and the identification of $P_T$ with
+carried out at $k=1$ (agreement up to a diagonal sign matrix, with maximum residual $\valGaugeKoneResidual$, over
+\valGaugeKoneComponents{} connected components of the support graph); beyond $k=1$ it was not computed within the computational budget, and the identification of $P_T$ with
 the Turaev--Viro cylinder at $k \ge 2$ rests on the rank and idempotence checks.
 
 \subsection*{S2: proofs}\label{sm:proofs}
@@ -628,7 +654,11 @@ $r(\alpha)$ equal to the data ratio reproduces all three points exactly. Writing
 $\frac{d}{d\alpha}\ln r = \frac{\ln C}{C^\alpha-1}-\frac{\ln C'}{C'^\alpha-1}$ and noting that
 $u\mapsto u/(e^u-1)$ is strictly decreasing, $r$ is strictly increasing, with $r(0^+) = \ln C/\ln C'$ and
 $r(\infty)=1$; this gives existence if and only if the ratio lies in the stated interval, and uniqueness. For
-$\alpha<0$ the ratio decreases strictly from $\ln C/\ln C'$ towards $0$ (\texttt{math/proofs/M-017.md}).
+$\alpha<0$ the ratio is strictly monotone: with $\beta' = -\alpha$ its logarithmic derivative in $\beta'$ is
+$\frac{1}{\beta'}[g(\beta'\ln C)-g(\beta'\ln C')]<0$, where $g(u) = u/(1-e^{-u})$ is increasing, so it decreases from
+$\ln C/\ln C'$ towards $0$; $\alpha=0$ cannot fit three distinct values, and $c<0$ with $\alpha>0$ contradicts
+$D_1>D_2$. The conclusion for v1's data is unchanged when each printed value is moved by half a unit in its last
+digit, because the data ratio then stays below the lower bound (\texttt{math/proofs/M-017.md}).
 \end{proof}
 \begin{proof}[Proof of Lemma~\ref{lem:scaling}]
 With $u_i = \log k_i$ and $z_i = \log\Delta_i$, the covariance and variance algebra gives
@@ -657,12 +687,12 @@ including \texttt{results/edgeflip\_k1\_20.json} and \texttt{results/legacy\_edg
 reproducibility archive deposited with this record, which also contains a
 \texttt{legacy.bundle} snapshot of the original (v1) repository -- at the time of v1's publication
 hosted on Codeberg at \texttt{codeberg.org/ghsc-research/hamil-3-qg-pos-cosmo} -- pinned at commit
-\texttt{3d5890d0be619a4ccccbb0b7a00733a7fdd3cf28} and used throughout this
+\texttt{3d5890d0be619a4ccccbb0b7a00733a7fdd3cf28}, which post-dates v1's publication, and used throughout this
 note. The reproduction environment is \texttt{Python 3.11} with pinned dependencies in
 \texttt{requirements.full.lock} (exact versions recorded in the archive's provenance metadata for every result
 file). All figures and tables in this document are generated programmatically from
-\texttt{results/*.json} by \texttt{scripts/make\_figures.py} and \texttt{scripts/make\_values.py}; no
-figure uses generative-AI imagery.
+\texttt{results/*.json} (and, for the note's printed values, \texttt{tests/fixtures/*.json}) by
+\texttt{scripts/make\_figures.py} and \texttt{scripts/make\_values.py}; no figure uses generative-AI imagery.
 
 \section*{Use of AI Tools}
 An AI coding assistant (Claude, by Anthropic) was used throughout the preparation of this correction, covering

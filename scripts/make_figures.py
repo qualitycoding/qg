@@ -151,7 +151,7 @@ def make_f002() -> None:
     lattice_ker = sorted(set(lattice_ker))
     ax.semilogy([k for k, _ in lattice_ker], [d for _, d in lattice_ker], marker="s",
                 linestyle="None", markerfacecolor=COLOR_2, markeredgecolor=COLOR_2,
-                label=r"$\dim\ker H_{\mathrm{loc}}$ (refined lattices)", zorder=2)
+                label=r"$\dim\ker H_{\mathrm{loc}}$ (lattices)", zorder=2)
 
     ax.set_xlabel(r"$k$")
     ax.set_ylabel(r"$\dim\ker H$")
@@ -201,7 +201,7 @@ def make_f004() -> None:
     ks = list(range(1, 21))
     fig, ax = plt.subplots(1, 1, figsize=(PAGE_W_IN, PAGE_H_IN))
     ax.semilogy(ks, [(k + 1) ** 2 for k in ks], linestyle="-", color="0.5", linewidth=1.2,
-                label="Turaev\u2013Viro torus dimension $(k+1)^2$", zorder=1)
+                label="formula $(k+1)^2$ (TV projector rank, $k \leq 13$)", zorder=1)
     ax.semilogy(ks, [2 * (k + 1) for k in ks], linestyle="--", color="0.6", linewidth=1.2,
                 label=r"technical note's formula $2(k+1)$", zorder=1)
     ax.semilogy([r["k"] for r in recs], [r["ker_dim"] for r in recs], marker="o", linestyle="None",

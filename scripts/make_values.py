@@ -432,6 +432,16 @@ def _edgeflip_macros() -> list:
         ("valEfMinCommFcLegacy", _floor_sig(min(legacy_c), 2)),
         ("valEfMaxCommDc", _sci(max(bounded), 1, round_up=True)),
         ("valGaugeMaxResidual", gauge),
+        ("valGaugeKoneResidual", _sci(g["k1_check"]["max_residual"], 1, round_up=True)),
+        ("valGaugeKoneComponents", str(g["k1_check"]["components"])),
+        ("valEfMaxLegacyHDiff", _sci(max(r["H_max_abs_diff_vs_tvtorus"] for r in le["payload"]["records"]), 1, round_up=True)),
+        ("valEfMinKernelResidual", _floor_sig(min(recs[k][b]["max_kernel_residual"] for k in range(2, 14) for b in ("tv", "tv_dc")), 2)),
+        ("valTNprintedBeta", f"{fx['claimed_beta']:.2f}"),
+        ("valTNprintedBetaErr", f"{fx['claimed_beta_err']:.2f}"),
+        ("valTNprintedRsq", f"{fx['claimed_r2']:.3f}"),
+        ("valTNprintedGamma", f"{fx['claimed_gamma']:.2f}"),
+        ("valTNprintedGammaErr", f"{fx['claimed_gamma_err']:.2f}"),
+        ("valTNprintedParent", f"{fx['claimed_parent_gamma']:.2f}"),
     ]
 
 
