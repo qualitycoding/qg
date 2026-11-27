@@ -7,11 +7,11 @@
 \usepackage{amsthm}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{hyperref}
+\usepackage[unicode]{hyperref}
 
 \hypersetup{
   pdfauthor={G. H. S. C. Research},
-  pdftitle={Correction to `Spectral gap of the Hamiltonian constraint in 2+1D quantum gravity with positive cosmological constant': Turaev--Viro projector Hamiltonians on the torus have integer spectra},
+  pdftitle={Correction to ‘Spectral gap of the Hamiltonian constraint in 2+1D quantum gravity with positive cosmological constant’ and its Edge-Flip technical note: neither published operator’s kernel is the Turaev–Viro state space, whose dimension is (k+1)² at every computed level},
   colorlinks=true,
   linkcolor=black,
   citecolor=black,
@@ -23,6 +23,7 @@
 \newcommand{\Dtot}{D}
 \newcommand{\Hmin}{H_{\min}}
 \newcommand{\Hloc}{H_{\mathrm{loc}}}
+\newcommand{\HTN}{H_{\mathrm{TN}}}
 
 % Theorem-like environments, one per evidence class (Rule 7): proved statements are Lemma/Proposition;
 % numerically-supported statements are Observation; X-001 is a Conjecture (G-001 Q2 ruling).
@@ -30,6 +31,8 @@
 \newtheorem{proposition}{Proposition}
 \newtheorem{observation}{Observation}
 \newtheorem{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
 
 % D-023 (plan/DECISIONS.md): withdrawn v1 phrases ("0.895", "IR-regulated", "curvature-induced gap",
 % "breathing mode", "topological condensate", "(k+1)-fold") may appear in main.tex ONLY inside this

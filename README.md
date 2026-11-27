@@ -14,7 +14,8 @@ diagonalises has no zero modes and a negative eigenvalue at every computed `k = 
 repository instead builds the actual Turaev–Viro projector Hamiltonian on triangulated tori and
 shows numerically that its spectrum is exactly `{0, 1}` (gap exactly `1`, not merely close to it)
 at every computed `k`, with ground-space dimension `(k+1)²`. Full details, the root-cause erratum,
-and every caveat on scope are in `manuscript/main.pdf` (built from `manuscript/main.tex`). This is
+and every caveat on scope are in `manuscript/main.pdf` (built from `manuscript/main.tex`). The technical note's Edge-Flip operator is treated in Erratum paragraphs E5-E6 (a sum of three non-commuting
+involutions whose kernel is not the Turaev–Viro space). This is
 a correction to a physics claim, not a rebuttal of the legacy code as engineering: the erratum
 section explains precisely what the v1 operator actually computes.
 

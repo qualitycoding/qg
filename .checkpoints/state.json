@@ -14,7 +14,7 @@
   "courseware": false
  },
  "phase": "S",
- "subphase": "S-111",
+ "subphase": "S-112",
  "research_round": 4,
  "exploration_round": 0,
  "proof_review_round": 3,
@@ -62,7 +62,8 @@
   "S-106",
   "S-108",
   "S-109",
-  "S-111"
+  "S-111",
+  "S-112"
  ],
  "pending": [],
  "not_applicable": [
@@ -80,16 +81,16 @@
   ".gitattributes": "ab66df0b4b3469acbcec6339224faf09bfdc904e9ced4a8ff9af37d6cf29841e",
   ".github/workflows/ci.yml": "4fd919e02336219e8eaf723e2f666fb92f114c4f3007e379d35a3ad0861202b8",
   ".gitignore": "00564b8bba9289849e7b884bac485a5046044482063cc1a0a806ce46fcb893d8",
-  "CHANGELOG.md": "c1102d4db4d04ab0e6aa9a0d2449738ec7b62da5f94961aa68a0d8f0079fd8da",
+  "CHANGELOG.md": "a602410aec41c34995c31c2b1a457975c87fccfd441aef2cbbb7d230ca4a7fbf",
   "CITATION.cff": "d2e69cac60488b0b7a421b1b24f537eec59a9e72172e3229d1c33f5c02f8b0a2",
   "DEVIATIONS.md": "d0e5b63a1a0637aef18aa2ee8d131751c1cd181591a7364fd50116f63bb40321",
-  "EXECUTION_LOG.md": "004e4690444a50b0e3aec50af518cfe68de3efb22efff17d057890ce8215dcbf",
+  "EXECUTION_LOG.md": "297d1b89ae0c046ff82b6b0eba8b0dba091a4672c0abe4fa3f8a0bf77b9b5d0c",
   "GATE-G-001.md": "0706c5a8c79f311e6e51b6a666dcaf2812861d3b641b71be8c3389b62377cef4",
   "HANDOFF.md": "cd8c48ce1f4e198c3c5d9a487fd318bea892ba975cce351f651263b1bc3bba43",
   "LICENSE": "95a0987757cca1ae72074426142f94d2b5d5a4791340c2552ab565fcf608f535",
   "LICENSE-text": "c84a226560b3b724aaefdf787e431fe919bb0c01d8e10db1e20dbd5a3bdaf614",
   "Makefile": "5006a635b994a344ad0f192593028decbe8b39f4cd499e73366bd50e103a7bc4",
-  "README.md": "2882bdea18467db295779f6f9e6700a4be5ef3fd0c4280c6779c70cf5e06c8e6",
+  "README.md": "80d1f50bdc495dae145f33cf8f9c73a92217d4bf6eb3b5ac17326b8d0b1e6340",
   "configs/counts.json": "66c596ab039cfebb6f34debca87d6fd5110f92c11e6a435328af263471cf605f",
   "configs/edgeflip_k1_20.json": "87d3a184987f32b0d127af393a7071f1e680f9895121f7919e4c72405876f488",
   "configs/explore_x001.json": "d2b76852cf55e25e150cf1296b9cd1391fcb310b1cc698f2974f22b13744b23b",
@@ -228,9 +229,9 @@
   "manuscript/generated/table_legacy.tex": "939df4c78533b44e1821f4d3e940a2e3756f637737b4e3edf0c25e4c378acb2d",
   "manuscript/generated/table_minimal.tex": "858506f8cb0414cdf241d97ae714c36e0497d3bce27cc87dd33164cfab04235a",
   "manuscript/generated/values.tex": "121633dce7017e98fbfd55bc93c6c181bdf2675725557fb847528f29fc7c0bd9",
-  "manuscript/main.pdf": "84f2830c0940483a713d6b76d24f3fb1b641196ab410b1d41ef12772e1ca4210",
-  "manuscript/main.tex": "90b7a9a307773f154c9bfd67c0c2dcd527e85e2462ed906f80d8decc7b7006d9",
-  "manuscript/preamble.tex": "363b49924ece77e2aa939fc2d6f36aaff2e032f07534c884da3bc8e35d002c34",
+  "manuscript/main.pdf": "502978d92444033a07c8f897ebfe95ec1101763f7b0f27c3bafcc50c26c164e6",
+  "manuscript/main.tex": "70de51b53f32e3086c6aeb51792cdf1f892c6e6e5becee8c527a601b83a3b6b9",
+  "manuscript/preamble.tex": "6f159479059507927deed1c5c657e7a32ec266317dc2d5ef890b984505c92980",
   "manuscript/refs.bib": "20e19b48eff2633bdc7a947caaebe93c3d54ef1304c737c64b9829b56f0ae7f6",
   "manuscript/template/README.md": "b70da56983ccef50e3075783c32fe8a22d8bb5117ddc12dbf8d9028670d4401e",
   "math/EVIDENCE_LOG.md": "97295ec7935bede1693e0e07ff46ed15cac40f3844a650d49d5b3ff37d3caf07",
@@ -484,9 +485,9 @@
  },
  "tier_substitutions": [],
  "open_items": [],
- "updated_at": "2026-11-27T14:29:25Z",
+ "updated_at": "2026-11-27T14:34:13Z",
  "sequence": 13,
- "active_step_id": "S-111",
+ "active_step_id": "S-112",
  "environment": {
   "class": "stable",
   "evidence": "Claude cloud session; protocol 0.1 observed class for Claude cloud/remote = stable; files and installed packages persisted across every turn of this session (apt, pip installs, /home/user clones).",
@@ -584,5 +585,6 @@
  "cpu_hours": 0.243,
  "outcome": "not computed (budget)",
  "gate": "G-001",
- "status": "waiting"
+ "status": "waiting",
+ "page_count": 15
 }
