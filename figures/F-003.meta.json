@@ -1,0 +1,21 @@
+{
+ "figure": "F-003",
+ "sources": [
+  {
+   "path": "results/edgeflip_k1_20.json",
+   "sha256": "8b6c833a38d245687192212ba3605c4d593b22650d7d3e8ab3fd9ef31699edf8"
+  },
+  {
+   "path": "results/legacy_edgeflip.json",
+   "sha256": "06f15025e7927cd9274be9a82f07222b863feecb33ad8ba51e6b13a4ed6fbb69"
+  }
+ ],
+ "script": "scripts/make_figures.py",
+ "git_commit": "32dbdb77ec8b07db79e7b879e0aaf8180511a712",
+ "inputs": [
+  {
+   "path": "tests/fixtures/tn_published.json",
+   "sha256": "77e34b470692129c6ca3ab38f922ab7fb72f7cd4e79d3e81e42881efe75424ba"
+  }
+ ]
+}

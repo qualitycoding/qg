@@ -54,7 +54,7 @@ def _load(name: str):
     return data, path
 
 
-def _write_meta(figure: str, sources: list[tuple[str, Path]]) -> None:
+def _write_meta(figure: str, sources: list[tuple[str, Path]], inputs: list[Path] | None = None) -> None:
     commits = set()
     src_entries = []
     for name, path in sources:
@@ -68,6 +68,8 @@ def _write_meta(figure: str, sources: list[tuple[str, Path]]) -> None:
         "script": "scripts/make_figures.py",
         "git_commit": commits.pop(),
     }
+    if inputs:
+        meta["inputs"] = [{"path": str(p.relative_to(ROOT)), "sha256": _sha256(p)} for p in inputs]
     (FIGURES / f"{figure}.meta.json").write_text(json.dumps(meta, indent=1) + "\n")
 
 
@@ -164,11 +166,67 @@ def make_f002() -> None:
                            ("lattice_tents", tents_path)])
 
 
+def make_f003() -> None:
+    """F-003: gap_TN(k) by parity of k, with the technical note's printed Table 1 (input under test)."""
+    ef, ef_path = _load("edgeflip_k1_20")
+    le, le_path = _load("legacy_edgeflip")
+    fixture = ROOT / "tests" / "fixtures" / "tn_published.json"
+    printed = json.loads(fixture.read_text())["table_1"]
+    recs = sorted(ef["payload"]["records"], key=lambda r: r["k"])
+    fig, ax = plt.subplots(1, 1, figsize=(PAGE_W_IN, PAGE_H_IN))
+    even = [r for r in recs if r["k"] % 2 == 0]
+    odd = [r for r in recs if r["k"] % 2 == 1]
+    ax.loglog([r["k"] for r in even], [r["gap"] for r in even], marker="o", linestyle="None",
+              markerfacecolor=COLOR_1, markeredgecolor=COLOR_1, label=r"$\mathrm{gap}_{\mathrm{TN}}(k)$, even $k$")
+    ax.loglog([r["k"] for r in odd], [r["gap"] for r in odd], marker="^", linestyle="None",
+              markerfacecolor=COLOR_2, markeredgecolor=COLOR_2, label=r"$\mathrm{gap}_{\mathrm{TN}}(k)$, odd $k$")
+    ax.loglog([r["k"] for r in printed], [r["gap"] for r in printed], marker="s", linestyle="None",
+              markerfacecolor="none", markeredgecolor="black", label="technical note, Table 1 (as printed)")
+    ax.set_xlabel(r"$k$")
+    ax.set_ylabel(r"$\mathrm{gap}_{\mathrm{TN}}(k)$")
+    ax.set_xticks([1, 2, 3, 4, 6, 8, 12, 16, 20])
+    ax.set_xticklabels(["1", "2", "3", "4", "6", "8", "12", "16", "20"])
+    ax.minorticks_off()
+    ax.legend(loc="best", frameon=False, fontsize=8)
+    fig.tight_layout()
+    fig.savefig(FIGURES / "F-003.pdf", metadata={"CreationDate": None, "ModDate": None})
+    plt.close(fig)
+    _write_meta("F-003", [("edgeflip_k1_20", ef_path), ("legacy_edgeflip", le_path)], inputs=[fixture])
+
+
+def make_f004() -> None:
+    """F-004: kernel dimension z(k) of H_TN vs k, with 2(k+1), (k+1)^2 and the in-TV dimension (D_c convention)."""
+    ef, ef_path = _load("edgeflip_k1_20")
+    recs = sorted(ef["payload"]["records"], key=lambda r: r["k"])
+    ks = list(range(1, 21))
+    fig, ax = plt.subplots(1, 1, figsize=(PAGE_W_IN, PAGE_H_IN))
+    ax.semilogy(ks, [(k + 1) ** 2 for k in ks], linestyle="-", color="0.5", linewidth=1.2,
+                label="Turaev\u2013Viro torus dimension $(k+1)^2$", zorder=1)
+    ax.semilogy(ks, [2 * (k + 1) for k in ks], linestyle="--", color="0.6", linewidth=1.2,
+                label=r"technical note's formula $2(k+1)$", zorder=1)
+    ax.semilogy([r["k"] for r in recs], [r["ker_dim"] for r in recs], marker="o", linestyle="None",
+                markerfacecolor=COLOR_1, markeredgecolor=COLOR_1, label=r"$z(k)=\dim\ker H_{\mathrm{TN}}$", zorder=2)
+    tv = [r for r in recs if "tv_dc" in r]
+    ax.semilogy([r["k"] for r in tv], [r["tv_dc"]["dim_kernel_in_tv"] for r in tv], marker="D",
+                linestyle="None", markerfacecolor="none", markeredgecolor=COLOR_2,
+                label=r"in TV space ($D_c$ convention)", zorder=2)
+    ax.set_xlabel(r"$k$")
+    ax.set_ylabel(r"$\dim\ker$")
+    ax.set_xticks(ks)
+    ax.legend(loc="best", frameon=False, fontsize=8)
+    fig.tight_layout()
+    fig.savefig(FIGURES / "F-004.pdf", metadata={"CreationDate": None, "ModDate": None})
+    plt.close(fig)
+    _write_meta("F-004", [("edgeflip_k1_20", ef_path)])
+
+
 def main() -> int:
     FIGURES.mkdir(parents=True, exist_ok=True)
     make_f001()
     make_f002()
-    print("wrote figures/F-001.pdf, figures/F-002.pdf (+ .meta.json)")
+    make_f003()
+    make_f004()
+    print("wrote figures/F-001.pdf .. F-004.pdf (+ .meta.json)")
     return 0
 
 

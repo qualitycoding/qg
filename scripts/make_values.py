@@ -330,6 +330,134 @@ def _read_release_text(name: str, fallback: str) -> str:
     return _tex_escape(text)
 
 
+def _floor_sig(x: float, sig: int = 2) -> str:
+    """Plain decimal of x rounded DOWN to `sig` significant figures (a lower bound that is never above x)."""
+    if x <= 0:
+        return "0"
+    exp = math.floor(math.log10(x))
+    factor = 10.0 ** (sig - 1 - exp)
+    v = math.floor(x * factor + 1e-9) / factor
+    return f"{v:.{max(0, sig - 1 - exp)}f}"
+
+
+def _sci_floor(x: float, sig: int = 1) -> str:
+    """LaTeX scientific notation rounded DOWN (for a printed lower bound, e.g. a minimum separation)."""
+    exp = math.floor(math.log10(x))
+    m = math.floor(x / 10.0**exp * 10 ** (sig - 1) + 1e-9) / 10 ** (sig - 1)
+    return f"{m:.{sig - 1}f}\\times 10^{{{exp}}}"
+
+
+def _edgeflip_macros() -> list:
+    """D-121 macros for the Edge-Flip / technical-note / v1 three-point parts (S-111)."""
+    import json as _json
+    from tvtorus.edgeflip import ols_loglog, three_point_continuum
+    from tvtorus.legacy import legacy_scaling_fits
+
+    ef, err = _try_read("edgeflip_k1_20")
+    if err:
+        raise SystemExit(f"make_values.py: cannot compute macros: {err}")
+    le, err = _try_read("legacy_edgeflip")
+    if err:
+        raise SystemExit(f"make_values.py: cannot compute macros: {err}")
+    leg, err = _try_read("legacy")
+    if err:
+        raise SystemExit(f"make_values.py: cannot compute macros: {err}")
+    cnt, err = _try_read("counts")
+    if err:
+        raise SystemExit(f"make_values.py: cannot compute macros: {err}")
+    gg, err = _try_read("gauge_t2x2_k2")
+    if err:
+        raise SystemExit(f"make_values.py: cannot compute macros: {err}")
+    fx = _json.loads((ROOT / "tests" / "fixtures" / "tn_published.json").read_text())
+    pub = _json.loads((ROOT / "tests" / "fixtures" / "legacy_published.json").read_text())
+
+    recs = {r["k"]: r for r in ef["payload"]["records"]}
+    z = [recs[k]["ker_dim"] for k in sorted(recs)]
+    two = [k for k in sorted(recs) if recs[k]["ker_dim"] == 2 * (k + 1)]
+    r16 = recs[16]
+    t1 = fx["table_1"]
+    cmp_rows = le["payload"]["table_1_comparison"]
+    ks = [r["k"] for r in t1]
+    own = ols_loglog(ks, [r["gap"] for r in t1])
+    rep = ols_loglog(ks, [recs[k]["gap"] for k in ks])
+    fits = legacy_scaling_fits(ks, [r["gap"] for r in t1])
+    finite_sep = [r["separation"] for r in recs.values() if math.isfinite(r["separation"])]
+    k3 = next(r for r in leg["payload"]["records"] if r["k"] == 3)
+    t2 = pub["table_II"]
+    D = [r["delta_num"] for r in t2]
+
+    def dinf(V, positive=True):
+        sols = three_point_continuum(V, D)["solutions"]
+        sel = [x for x in sols if (x["alpha"] > 0) == positive]
+        assert len(sel) == 1, (V, sols)
+        return sel[0]
+    cf = {(r["case"]["Lx"], r["case"]["Ly"]): r["formula"] for r in cnt["payload"]["records"] if r["case"]["k"] == 3}
+    vcorrect = [cf[(1, 1)], cf[(2, 2)], cf[(3, 2)]]
+    pv = three_point_continuum([1, 4, 6], D)
+    neg = [x for x in pv["solutions"] if x["alpha"] < 0]
+    assert len(neg) == 1
+    legacy_c = [recs[k]["tv"]["commutator_F_P"]["c"] for k in range(3, 14)]
+    bounded = [recs[k]["tv_dc"]["commutator_F_P"][x] for k in range(1, 14) for x in "abc"]
+    bounded += [recs[k]["tv"]["commutator_F_P"][x] for k in range(1, 14) for x in "ab"]
+    g = gg["payload"]
+    gauge = _sci(g["max_residual"], 1, round_up=True) if g.get("computed") else "not computed"
+    return [
+        ("valEfKernelList", ", ".join(str(v) for v in z)),
+        ("valEfTwoKplusTwoKs", " and ".join(str(k) for k in two)),
+        ("valEfZeroKsixteen", str(r16["ker_dim"])),
+        ("valEfNKsixteen", str(r16["N"])),
+        ("valTVdimKsixteen", str((16 + 1) ** 2)),
+        ("valEfGapKsixteen", f"{r16['gap']:.6f}"),
+        ("valEfMaxInvolutionErr", _sci(max(r["involution_err"] for r in recs.values()), 1, round_up=True)),
+        ("valEfMinSeparation", _sci_floor(min(finite_sep), 1)),
+        ("valTNrowsReproduced", str(sum(1 for r in cmp_rows if r["reproduced"]))),
+        ("valTNrowsTotal", str(len(cmp_rows))),
+        ("valTNbetaOwn", f"{own['beta']:.3f}"),
+        ("valTNbetaOwnSE", f"{own['beta_se']:.3f}"),
+        ("valTNrsqOwn", f"{own['r2']:.3f}"),
+        ("valTNbetaRep", f"{rep['beta']:.3f}"),
+        ("valTNbetaRepSE", f"{rep['beta_se']:.3f}"),
+        ("valTNrsqRep", f"{rep['r2']:.3f}"),
+        ("valTNgammaSE", f"{fits['gamma_se']:.3f}"),
+        ("valTNgammaOwn", f"{fits['gamma']:.3f}"),
+        ("valVonePlegTraceKthree", f"{k3['N'] - sum(k3['eigenvalues_sym']):.4f}" if 'N' in k3 else f"{len(k3['eigenvalues_sym']) - sum(k3['eigenvalues_sym']):.4f}"),
+        ("valVoneRatio", f"{pv['ratio']:.4f}"),
+        ("valVoneRatioBound", f"{pv['ratio_bounds'][0]:.4f}"),
+        ("valVoneDinfCorrect", f"{dinf(vcorrect)['D_inf']:.4f}"),
+        ("valVoneDinfPrinted", f"{dinf([r['N'] for r in t2])['D_inf']:.4f}"),
+        ("valVoneDinfLinear", f"{dinf([1, 2, 3])['D_inf']:.3f}"),
+        ("valVoneNegAlpha", f"{neg[0]['alpha']:.4f}"),
+        ("valEfKerTVLegacyList", ", ".join(str(recs[k]["tv"]["dim_kernel_in_tv"]) for k in range(1, 14))),
+        ("valEfKerTVDcList", ", ".join(str(recs[k]["tv_dc"]["dim_kernel_in_tv"]) for k in range(1, 14))),
+        ("valEfMinCommFcLegacy", _floor_sig(min(legacy_c), 2)),
+        ("valEfMaxCommDc", _sci(max(bounded), 1, round_up=True)),
+        ("valGaugeMaxResidual", gauge),
+    ]
+
+
+def table_edgeflip_tex() -> str:
+    import json as _json
+    data, err = _try_read("edgeflip_k1_20")
+    if err:
+        raise SystemExit(f"table_edgeflip: {err}")
+    fx = _json.loads((ROOT / "tests" / "fixtures" / "tn_published.json").read_text())
+    printed = {r["k"]: r for r in fx["table_1"]}
+    lines = [
+        "% Auto-generated by scripts/make_values.py -- DO NOT EDIT BY HAND (D-015). Source: results/edgeflip_k1_20.json; printed values: tests/fixtures/tn_published.json.",
+        "{\\small",
+        "\\begin{tabular}{rrrrrrr}",
+        "\\toprule",
+        "$k$ & $N$ & $z(k)$ & $\\mathrm{gap}_{\\mathrm{TN}}(k)$ & mult. & note: zero modes & note: gap \\\\",
+        "\\midrule",
+    ]
+    for r in sorted(data["payload"]["records"], key=lambda r: r["k"]):
+        p = printed.get(r["k"])
+        note = f"{p['zero_modes']} & {p['gap']:.6f}" if p else "--- & ---"
+        lines.append(f"{r['k']} & {r['N']} & {r['ker_dim']} & {r['gap']:.6f} & {r['gap_mult']} & {note} \\\\")
+    lines += ["\\bottomrule", "\\end{tabular}", "}"]
+    return "\n".join(lines) + "\n"
+
+
 def compute_macros() -> list[tuple[str, str]]:
     """Return [(macro_name, latex_value), ...] sorted by macro_name (D-015 macro list).
     Every value is derived only from results/*.json (via read_result) and release/*.txt -- never hand-typed."""
@@ -474,6 +602,7 @@ def compute_macros() -> list[tuple[str, str]]:
         ("valZenodoDOI", _read_release_text("zenodo_doi.txt", "(version DOI not assigned: Zenodo v2 not yet published)")),
         ("valZenodoConceptDOI", _read_release_text("zenodo_concept_doi.txt", "(concept DOI unavailable)")),
     ]
+    macros += _edgeflip_macros()
     return sorted(macros, key=lambda kv: kv[0])
 
 
@@ -617,6 +746,7 @@ TABLES = {
     "table_legacy.tex": table_legacy_tex,
     "table_counts.tex": table_counts_tex,
     "table_explore.tex": table_explore_tex,
+    "table_edgeflip.tex": table_edgeflip_tex,
 }
 
 
