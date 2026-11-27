@@ -40,3 +40,10 @@ Why: referee P10 — the staircase symmetry error must be measured, not enforced
 Old: {... "max_dense_dim": 20000}
 New: {... "max_dense_dim": 20000, "assume_symmetric": false}
 Rule: plan S-108 action 1 (the only config change).
+
+## S-113-D1: wrong DOI in refs.bib entry KKR10
+What: removed the `doi` field of KKR10 (Koenig, Kuperberg, Reichardt, "Quantum computation with Turaev-Viro codes", Ann. Phys. 325 (2010) 2707).
+Why: CI network job, frozen T-083: DOI 10.1016/j.aop.2010.07.002 is registered to "Nonconcentration of energy for a semilinear Skyrme model", not to the cited paper. The correct DOI could not be verified from the sandbox (crossref and datacite unreachable), and no DOI is entered unverified (Rule 9).
+Old: doi = {10.1016/j.aop.2010.07.002}
+New: no doi field (the entry keeps journal, volume, pages, year); to be restored if a verified DOI is supplied.
+Rule: D-125 default rule; same treatment as P9 (KR89, S-103-D1).
