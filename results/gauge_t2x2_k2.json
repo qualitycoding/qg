@@ -1,6 +1,6 @@
 {
  "provenance": {
-  "git_commit": "5a766f78537a1ccd3862edfbc24c30f0cc2625a7",
+  "git_commit": "b0227a71056475ca728697904bc7a203b9358350",
   "env_lock_sha256": "5f03d3e1b3f80a8394cf978b74239eca03c1d9adcc2ff105b687b08845a7177c",
   "env_matches_lock": true,
   "seeds": [],
@@ -12,7 +12,7 @@
    "N2": 528,
    "budget_cpu_s": 7200.0
   },
-  "utc_timestamp": "2026-11-25T18:05:16Z",
+  "utc_timestamp": "2026-11-27T15:58:42Z",
   "hardware": {
    "machine": "x86_64",
    "processor": "x86_64",
@@ -33,8 +33,8 @@
   "computed": false,
   "reason": "budget",
   "estimate": {
-   "cpu_s": 95651879.58677787,
-   "k1_cpu_s": 16.208825070000003
+   "cpu_s": 113786060.65288466,
+   "k1_cpu_s": 19.281778471
   },
   "k1_check": {
    "max_residual": 4.579669976578771e-16,

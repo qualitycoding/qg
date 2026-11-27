@@ -57,8 +57,8 @@ dependency ranges are for general use on newer Python, tried informationally in 
 not used to produce the published numbers).
 
 ```bash
-git clone https://github.com/qualitycoding/qg.git
-cd qg
+# unpack the deposited reproducibility archive (tvtorus-repro-v0.2.0.zip), then:
+cd tvtorus-repro-v0.2.0   # the directory the archive was unpacked into
 make venv   # creates .venv/ in the repo and installs the exact pinned dependencies
 source .venv/bin/activate
 make all    # results (skips configs already computed) -> figures -> values -> PDF -> tests

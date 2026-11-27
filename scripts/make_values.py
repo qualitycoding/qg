@@ -753,6 +753,68 @@ def table_explore_tex() -> str:
     return "\n".join(lines) + "\n"
 
 
+# ---------------------------------------------------------------------------
+# S-114: deposit text (title and description) from main.tex, converter fails closed (R-155, R-160, R-167).
+# ---------------------------------------------------------------------------
+
+
+def _texorpdfstring(t: str) -> str:
+    """Replace every \\texorpdfstring{A}{B} by B (balanced-brace parse)."""
+    key = "\\texorpdfstring"
+    while key in t:
+        i = t.index(key)
+        j = i + len(key)
+        groups = []
+        for _ in range(2):
+            if t[j] != "{":
+                raise SystemExit("make_values.py --deposit-text: malformed \\texorpdfstring")
+            depth, k = 0, j
+            while True:
+                depth += (t[k] == "{") - (t[k] == "}")
+                k += 1
+                if depth == 0:
+                    break
+            groups.append(t[j + 1:k - 1])
+            j = k
+        t = t[:i] + groups[1] + t[j:]
+    return t
+
+
+def _tex_to_text(fragment: str, values: dict) -> str:
+    import re
+
+    t = re.sub(r"(?<!\\)%.*", "", fragment)
+    t = _texorpdfstring(t)
+    t = t.replace("${(k+1)}^2$", "(k+1)\u00b2")
+    t = re.sub(r"\\val([A-Za-z]+)\{\}", lambda m: values["val" + m.group(1)], t)
+    t = re.sub(r"\\val([A-Za-z]+)", lambda m: values["val" + m.group(1)], t)
+    t = re.sub(r"\\texttt\{([^{}]*)\}", r"\1", t)
+    t = t.replace("--", "\u2013").replace("~", " ").replace("``", "\u201c").replace("''", "\u201d")
+    t = t.replace("`", "\u2018").replace("'", "\u2019")
+    t = t.replace("$", "")
+    t = re.sub(r"\\@", "", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    bad = [c for c in "\\{}^_" if c in t]
+    if bad:
+        raise SystemExit(f"make_values.py --deposit-text: unconverted LaTeX {bad} remains in: {t[:200]!r}")
+    return t
+
+
+def deposit_text() -> tuple[str, str]:
+    import html
+    import re
+
+    tex = (ROOT / "manuscript" / "main.tex").read_text()
+    values = dict(re.findall(r"\\newcommand\{\\(val[A-Za-z]+)\}\{([^}]*)\}", (GENERATED / "values.tex").read_text()))
+    title = re.search(r"\\title\{(.*?)\}\s*\\author", tex, flags=re.S).group(1)
+    abstract = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", tex, flags=re.S).group(1)
+    ai = re.search(r"\\section\*\{Use of AI Tools\}(.*?)\\section", tex, flags=re.S).group(1)
+    title_t, abs_t, ai_t = (_tex_to_text(x, values) for x in (title, abstract, ai))
+    desc = (f"<p>{html.escape(abs_t)}</p><p><strong>Use of AI tools:</strong> {html.escape(ai_t)} "
+            f"Code in the archive is MIT-licensed; text and figures are CC BY 4.0.</p>")
+    return title_t, desc
+
+
 TABLES = {
     "table_minimal.tex": table_minimal_tex,
     "table_lattice.tex": table_lattice_tex,
@@ -767,10 +829,18 @@ def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     parser = argparse.ArgumentParser()
     parser.add_argument("--gate-table", action="store_true", help="print G-001 Markdown tables to stdout")
+    parser.add_argument("--deposit-text", action="store_true", help="write release/deposit_title.txt and release/deposit_description.html")
     parser.add_argument("--stdout", action="store_true", help="print values.tex content to stdout; write no files")
     args = parser.parse_args(argv)
     if args.gate_table:
         print(gate_table())
+        return 0
+    if args.deposit_text:
+        title, desc = deposit_text()
+        RELEASE.mkdir(exist_ok=True)
+        (RELEASE / "deposit_title.txt").write_text(title + "\n")
+        (RELEASE / "deposit_description.html").write_text(desc + "\n")
+        print(f"wrote {RELEASE / 'deposit_title.txt'} and deposit_description.html")
         return 0
     macros = compute_macros()
     values_tex = render_values_tex(macros)

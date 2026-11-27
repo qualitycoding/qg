@@ -1,24 +1,30 @@
 {
-  "_comment": "CK-17 metadata for the Zenodo v2 deposition. scripts/zenodo_publish.py --upload-and-publish reads only the \"metadata\" object below (everything else in this file is documentation and is ignored by the script). Generated in S-017; the two fields under _open_items must be confirmed/filled before this is used for real at S-019 -- see BLOCKED.md.",
-  "_open_items": {
-    "metadata.license": "Placeholder value below (\"TBD-CONFIRM-FROM-V1-RECORD\") is NOT a real Zenodo license id and must be replaced with v1's actual license before use. zenodo.org has been unreachable from this sandbox all session (DEVIATIONS.md S-001-D1/S-017-D1), so v1's license field was never confirmed by API or page fetch; GATE-G-001.md records only that v1's existence/date were confirmed via a one-time fetchable HTML page, not its license. Confirm at zenodo.org/records/20395773 (License section) before S-019, or during the G-002 bundle assembly.",
-    "related_identifiers.isSupplementedBy": "Placeholder identifier below is the GitHub repo URL, not a release URL, because the v0.1.0 release does not exist yet (created in S-019 step 4, after this deposition's DOI is reserved and inserted -- D-020's ordering: reserve DOI -> insert & commit -> GitHub release -> upload+publish on Zenodo). S-019 step 5 must overwrite this field with the actual release URL (e.g. https://github.com/qualitycoding/qg/releases/tag/v0.1.0) before calling --upload-and-publish, and must omit this relation entirely if G-002 did not approve the GitHub release (D-020)."
-  },
+  "_comment": "CK-17 metadata for the Zenodo v2 deposition (D-115). Only the \"metadata\" object is used by scripts/zenodo_publish.py; the deposit is performed by the human at G-002. title and description come from release/deposit_title.txt and release/deposit_description.html (make_values.py --deposit-text).",
   "metadata": {
-    "title": "Correction to “Spectral gap of the Hamiltonian constraint in 2+1D quantum gravity with positive cosmological constant”: Turaev–Viro projector Hamiltonians on the torus have integer spectra",
+    "title": "Correction to ‘Spectral gap of the Hamiltonian constraint in 2+1D quantum gravity with positive cosmological constant’ and its Edge-Flip technical note: neither published operator’s kernel is the Turaev–Viro state space, whose projector has rank (k+1)² at every computed level",
     "upload_type": "publication",
-    "publication_type": "article",
+    "publication_type": "preprint",
     "creators": [
-      {"name": "G. H. S. C. Research"}
+      {
+        "name": "G.H.S.C. Research"
+      }
     ],
     "version": "v2",
     "language": "eng",
-    "license": "mit",
+    "license": "cc-by-4.0",
     "related_identifiers": [
-      {"relation": "isNewVersionOf", "identifier": "10.5281/zenodo.20395773", "scheme": "doi"},
-      {"relation": "isSupplementedBy", "identifier": "https://github.com/qualitycoding/qg", "scheme": "url"}
+      {
+        "relation": "isNewVersionOf",
+        "identifier": "10.5281/zenodo.20395773",
+        "scheme": "doi"
+      },
+      {
+        "relation": "references",
+        "identifier": "10.5281/zenodo.20524252",
+        "scheme": "doi"
+      }
     ],
-    "description": "<p>We withdraw the headline claim of the record cited above (Zenodo 10.5281/zenodo.20395773 v1), which reported a spectral gap that grows in proportion to a fractional power of the cosmological constant. We show instead that the operator the v1 code actually computes is not a projector, has no zero modes, and has negative eigenvalues for each k = 3,...,12; and that a canonical, correctly normalised Turaev–Viro projector Hamiltonian H_min = I - P_{T_min} on the minimal one-vertex torus triangulation has kernel dimension (k+1)^2 (not v1's k+1), matching the Turaev–Viro state-space dimension of the torus, at each computed k = 2,...,12. Only this kernel is physical for a constraint operator; for the stated commuting-projector normalisation, P_{T_min} is, to within numerical error, an exact idempotent, so H_min's nonzero spectrum is exactly {1} -- an integer, not the fractional power law claimed in v1, though this normalisation-dependent value is itself not an observable. We give proofs of the underlying linear-algebra and counting facts, a legacy-faithful reference implementation of the withdrawn calculation, and a verified implementation of the correct one, reproducing every numerical claim made here. This note does not claim novelty: the results are direct consequences of the Turaev–Viro/Levin–Wen commuting-projector construction.</p><p><strong>Use of AI Tools:</strong> An AI coding assistant was used throughout the preparation of this correction: to write and test the reference implementation, to draft the mathematical proofs, each of which was then independently re-derived and checked (by the same class of AI coding assistant, in a fresh context, against the numerical results and against a from-scratch derivation) rather than accepted from a single derivation, to run the numerical experiments cited, and to draft this manuscript text. Referee-style reviews performed during development were AI-simulated and do not constitute peer review. No AI tool is listed as an author; the named authors take full responsibility for the content of this note, and the results reported are fully reproducible from the released code and are the basis for every claim made.</p>",
-    "notes": "Companion software and full reproduction package: https://github.com/qualitycoding/qg (release v0.1.0). Frozen test suite, all production configurations and results with provenance, figure/value generation scripts, written mathematical proofs, and manuscript sources are included there."
+    "description": "<p>We withdraw the headline claim of Zenodo record 10.5281/zenodo.20395773 (v1), a spectral gap growing as a fractional power of the cosmological constant, and the zero-mode count and fitted exponent of its technical note (10.5281/zenodo.20524252). The operator the v1 code computes is not a projector, has no zero modes, and has negative eigenvalues for each k = 3, …, 12. A correctly normalised Turaev–Viro projector Hamiltonian Hmin = I − P(Tmin) on the one-vertex torus has kernel dimension (k+1)² at each computed level, consistent with the Turaev–Viro state space, and its spectrum consists of 0 and 1 only. The note’s operator is instead a sum of three non-commuting involutions: among k ≤ 20 its zero-mode count equals 2(k+1) only at the levels 14 and 16, and for 2 ≤ k ≤ 13 its kernel is not contained in the Turaev–Viro space. Its Table 1 is reproduced by its published script in 1 of 5 rows, and its exponent carries no independent information. We also correct v1’s continuum interpolation, verification claims and conditioning premise, give proofs and reproducible code, and claim no novelty.</p><p><strong>Use of AI tools:</strong> An AI coding assistant (Claude, by Anthropic) was used throughout the preparation of this correction, covering both the correction of the v1 record and the analysis of its technical note: to write and test the reference implementation, to draft the mathematical proofs given in this paper, each of which was then independently re-derived and checked (by the same class of AI assistant, in a fresh context, against the numerical results and a from-scratch derivation) rather than accepted from a single derivation, to run the numerical experiments cited, and to draft this manuscript text. The referee-style reports and the code reviews produced during development were AI-generated and are not peer review. No AI tool is listed as an author; the named authors take full responsibility for the content of this note, and the results reported are reproducible from the released code and are the basis for every claim made. Code in the archive is MIT-licensed; text and figures are CC BY 4.0.</p>",
+    "notes": "The deposited reproducibility archive (tvtorus-repro-v0.2.0.zip) contains the frozen test suite, all production configurations and results with provenance, figure and value generation scripts, written mathematical proofs, the manuscript sources and a snapshot of the original v1 repository (legacy.bundle)."
   }
 }

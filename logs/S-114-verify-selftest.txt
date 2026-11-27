@@ -1,0 +1,2 @@
+offline self-test of tools/verify_zenodo_record.py (zenodo.org unreachable from this sandbox, S-000-D3); live self-test to be run at action 8:
+ok case: exit 0; one byte appended: exit 1; only one --files given: exit 1; extra --files missing.pdf: exit 1

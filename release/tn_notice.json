@@ -1,0 +1,29 @@
+{
+  "_comment": "Optional notice for version 2 of Zenodo 10.5281/zenodo.20524252 (D-116); deposited only after the paper's DOI exists and only if the human answers deposit-notice at G-002.",
+  "metadata": {
+    "title": "Notice: the claims of this technical note are corrected",
+    "upload_type": "publication",
+    "publication_type": "other",
+    "creators": [
+      {
+        "name": "G.H.S.C. Research"
+      }
+    ],
+    "version": "v2",
+    "language": "eng",
+    "license": "cc-by-4.0",
+    "related_identifiers": [
+      {
+        "relation": "isNewVersionOf",
+        "identifier": "10.5281/zenodo.20524252",
+        "scheme": "doi"
+      },
+      {
+        "relation": "isReferencedBy",
+        "identifier": "<combined paper version DOI>",
+        "scheme": "doi"
+      }
+    ],
+    "description": "<p>The claims of this technical note are corrected in the combined correction paper (see the related identifier). The zero-mode formula 2(k+1) holds only at k = 14 and k = 16 among k up to 20; the printed Table 1 rows below k = 16 are not reproduced by the published script; and the fitted exponent and the derived gamma carry no independent information, since gamma = (1+beta)/2 by construction. The note's operator is a sum of three non-commuting involutions and is not a Turaev-Viro constraint operator.</p>"
+  }
+}

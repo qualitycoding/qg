@@ -2,3 +2,6 @@ src/tvtorus/_commit.txt export-subst
 manuscript/REFEREE-sim.md export-ignore
 manuscript/RESPONSE-sim.md export-ignore
 tests/** text eol=lf
+research/prior-lessons export-ignore
+research/PRIOR_KNOWLEDGE.md export-ignore
+knowledge export-ignore

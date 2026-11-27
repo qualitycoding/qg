@@ -16,3 +16,4 @@
 | 2026-11-27T14:48:18Z | S-REFEREE | 1 | done | d391e05 | opus fresh-context referee: major revision, all findings addressed in manuscript (RESPONSE-sim-v2.md); manuscript tests pass; paper 16 pages |
 | 2026-11-27T14:58:09Z | S-REVIEW | 1 | done | bcc2222 | opus fresh-context review: 0 Critical/High, 2 Medium, 14 Low; Medium and cheap Lows fixed; results to be regenerated after S-ADVERSARIAL (D-125) |
 | 2026-11-27T15:11:52Z | S-ADVERSARIAL | 1 | done | bcd513a | opus fresh-context adversarial review: 1 High, 2 Medium, 10 Low; High/Medium and cheap Lows fixed; test additions requested in TEST_CHALLENGE.md; results regenerated next (src changed after S-108, D-125) |
+| 2026-11-27T16:20:15Z | S-105/S-106/S-108 re-run | 2 | done | b0227a7 | results regenerated after the S-REVIEW/S-ADVERSARIAL src fixes (D-125); all results and gauge at b0227a7; compare OK; make test 354 pass; src/tvtorus unchanged since |
