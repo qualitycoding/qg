@@ -371,7 +371,10 @@ def _edgeflip_macros() -> list:
     fx = _json.loads((ROOT / "tests" / "fixtures" / "tn_published.json").read_text())
     pub = _json.loads((ROOT / "tests" / "fixtures" / "legacy_published.json").read_text())
 
-    recs = {r["k"]: r for r in ef["payload"]["records"]}
+    ef_list = ef["payload"]["records"]
+    if len({r["k"] for r in ef_list}) != len(ef_list):
+        raise SystemExit("make_values.py: duplicate k in results/edgeflip_k1_20.json")
+    recs = {r["k"]: r for r in ef_list}
     z = [recs[k]["ker_dim"] for k in sorted(recs)]
     two = [k for k in sorted(recs) if recs[k]["ker_dim"] == 2 * (k + 1)]
     r16 = recs[16]

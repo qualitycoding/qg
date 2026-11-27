@@ -36,6 +36,12 @@ def _is_plain_int(x) -> bool:
     return isinstance(x, int) and not isinstance(x, bool)
 
 
+def _resolve_dir(ld: str) -> Path:
+    """A relative legacy_dir is looked up from the current directory, then from the repository root."""
+    p = Path(ld)
+    return p if p.is_absolute() or p.exists() else _repo_root() / p
+
+
 def _load_config(path: str) -> dict:
     try:
         text = Path(path).read_text()
@@ -61,13 +67,17 @@ def _load_config(path: str) -> dict:
             if not all(x <= 20 for x in k):
                 _fail("'k' must be within 1..20 for task 'legacy_edgeflip'")
             ld = cfg.get("legacy_dir")
-            if not isinstance(ld, str) or not (Path(ld) / "calc-for-k-16.py").is_file():
+            if not isinstance(ld, str) or not (_resolve_dir(ld) / "calc-for-k-16.py").is_file():
                 _fail("'legacy_dir' must be an existing directory containing calc-for-k-16.py")
         else:
             tkm = cfg.get("tv_k_max", 13)
             if not (_is_plain_int(tkm) and 0 <= tkm <= 20):
                 _fail("'tv_k_max' must be an int in 0..20")
-        if cfg.get("precision", "float64") not in ("float64", "mp50"):
+        allowed = {"task", "k", "legacy_dir"} if task == "legacy_edgeflip" else {"task", "k", "tv_k_max", "precision"}
+        unknown = sorted(set(cfg) - allowed)
+        if unknown:
+            _fail(f"unknown key(s) for task {task!r}: {unknown}")
+        if task == "edgeflip" and cfg.get("precision", "float64") not in ("float64", "mp50"):
             _fail("'precision' must be 'float64' or 'mp50'")
 
     if task in ("minimal", "legacy"):
@@ -309,7 +319,18 @@ def _edgeflip_record(k, tv_k_max, precision):
 def _fingerprint(precision, tv_k_max) -> str:
     """Identifies the settings a per-k record depends on (R-REVIEW M-1): a resumed record is reused only if the
     precision and tv_k_max it was computed with equal the current ones."""
-    return json.dumps({"precision": precision, "tv_k_max": tv_k_max, "tvtorus": _tvtorus_version()}, sort_keys=True)
+    return json.dumps({"precision": precision, "tv_k_max": tv_k_max, "tvtorus": _tvtorus_version(),
+                       "src_sha256": _src_sha256()}, sort_keys=True)
+
+
+def _src_sha256() -> str:
+    """Hash of every src/tvtorus/*.py: a resumed record is reused only if the code that made it is unchanged (A-2)."""
+    import hashlib
+
+    h = hashlib.sha256()
+    for f in sorted(Path(__file__).resolve().parent.glob("*.py")):
+        h.update(f.name.encode() + b"\0" + f.read_bytes())
+    return h.hexdigest()
 
 
 def _tvtorus_version() -> str:
@@ -324,6 +345,17 @@ def _write_partial_line(path, rec, fingerprint):
         f.flush()
 
 
+_EF_KEYS = {"k", "N", "sym_err", "involution_err", "projector_err", "ker_dim", "ker_dim_from_H", "separation",
+            "largest_zero_sv", "smallest_nonzero_sv", "gap", "gap_mult", "lambda_min", "lambda_max"}
+
+
+def _valid_record(rec, tv_k_max) -> bool:
+    if not isinstance(rec, dict) or type(rec.get("k")) is not int:
+        return False
+    expected = set(_EF_KEYS) | ({"tv", "tv_dc"} if rec["k"] <= tv_k_max else set())
+    return set(rec) == expected
+
+
 def _read_partial(path, fingerprint) -> dict:
     """Records of a previous run with the same fingerprint; a truncated last line or a stale record is ignored."""
     done = {}
@@ -332,8 +364,9 @@ def _read_partial(path, fingerprint) -> dict:
             continue
         try:
             entry = json.loads(line)
-            if entry["fingerprint"] == fingerprint:
-                done[entry["record"]["k"]] = entry["record"]
+            rec = entry["record"]
+            if entry["fingerprint"] == fingerprint and _valid_record(rec, json.loads(fingerprint)["tv_k_max"]):
+                done[rec["k"]] = rec
         except (json.JSONDecodeError, KeyError, TypeError):
             continue
     return done
@@ -369,7 +402,7 @@ def _run_legacy_edgeflip(cfg, args) -> int:
     printed = {r["k"]: r for r in fx["table_1"]}
     records, cmp_rows = [], []
     for k in cfg["k"]:
-        r = run_legacy_edgeflip(k, cfg["legacy_dir"])
+        r = run_legacy_edgeflip(k, str(_resolve_dir(cfg["legacy_dir"])))
         ev = np.asarray(r["evals"])
         stdout = r.pop("stdout")
         r["stdout_head"] = stdout[:2000]
@@ -433,6 +466,9 @@ def main(argv=None) -> int:
         print(f"config error: {exc}", file=sys.stderr)
         return 2
 
+    if Path(args.out).resolve() == Path(args.config).resolve():
+        print("config error: --out must differ from --config", file=sys.stderr)
+        return 2
     task = cfg["task"]
     if task in ("edgeflip", "legacy_edgeflip"):
         if args.max_steps is not None or args.mark_not_computed:
@@ -440,6 +476,9 @@ def main(argv=None) -> int:
             return 2
         try:
             return _run_edgeflip(cfg, args) if task == "edgeflip" else _run_legacy_edgeflip(cfg, args)
+        except MemoryError as exc:
+            print(f"resource limit (MemoryError): {exc}", file=sys.stderr)
+            return 3
         except (TVTorusError, RuntimeError, FileNotFoundError, ValueError) as exc:
             print(f"error: {type(exc).__name__}: {exc}", file=sys.stderr)
             return 1
@@ -450,7 +489,12 @@ def main(argv=None) -> int:
     completed_records = []
     if args.resume or args.mark_not_computed:
         if partial_path.exists():
-            completed_records = read_result(str(partial_path))["payload"]["records"]
+            partial = read_result(str(partial_path))
+            if partial["provenance"].get("params") != cfg:
+                print(f"config error: {partial_path} was produced with a different config; delete it to start afresh",
+                      file=sys.stderr)
+                return 2
+            completed_records = partial["payload"]["records"]
 
     done_keys = {json.dumps(_step_key(task, _record_step_value(task, r)), sort_keys=True) for r in completed_records}
 

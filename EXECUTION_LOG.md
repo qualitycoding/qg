@@ -15,3 +15,4 @@
 | 2026-11-27T14:34:13Z | S-112 | 1 | done | cdd0fe2 | paper 15 pages; T-080..T-090, T-140..T-157, T-163, T-231 pass; Q3=Conjecture, Q4 keep-fallback, Q5 keep-caveat applied |
 | 2026-11-27T14:48:18Z | S-REFEREE | 1 | done | d391e05 | opus fresh-context referee: major revision, all findings addressed in manuscript (RESPONSE-sim-v2.md); manuscript tests pass; paper 16 pages |
 | 2026-11-27T14:58:09Z | S-REVIEW | 1 | done | bcc2222 | opus fresh-context review: 0 Critical/High, 2 Medium, 14 Low; Medium and cheap Lows fixed; results to be regenerated after S-ADVERSARIAL (D-125) |
+| 2026-11-27T15:11:52Z | S-ADVERSARIAL | 1 | done | bcd513a | opus fresh-context adversarial review: 1 High, 2 Medium, 10 Low; High/Medium and cheap Lows fixed; test additions requested in TEST_CHALLENGE.md; results regenerated next (src changed after S-108, D-125) |

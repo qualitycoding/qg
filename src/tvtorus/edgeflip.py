@@ -9,6 +9,7 @@ import hashlib
 import math
 import os
 import pickle
+import signal
 import subprocess
 import sys
 import tempfile
@@ -25,6 +26,7 @@ class NumericalSeparationError(TVTorusError):
 
 
 _PMIN_CACHE: dict = {}
+_LEGACY_TIMEOUT_S = 600
 _K_MAX = 40
 
 
@@ -78,6 +80,10 @@ def count_kernel(singular_values, tol: float = 1e-8, min_separation: float = 1e6
     largest_zero_sv None, separation inf; with no value >= tol: smallest_nonzero_sv None, separation inf.
     Raises ValueError on an empty input, a negative value or a non-finite value, and NumericalSeparationError when dim > 0, some value is >= tol, and
     smallest_nonzero_sv / largest_zero_sv < min_separation (largest_zero_sv == 0 counts as infinite separation)."""
+    if not (math.isfinite(tol) and tol > 0):
+        raise ValueError("tol must be finite and positive")
+    if math.isnan(min_separation) or min_separation <= 0:
+        raise ValueError("min_separation must be positive")
     arr = np.asarray(singular_values, dtype=float).ravel()
     if arr.size == 0:
         raise ValueError("singular_values is empty")
@@ -224,18 +230,28 @@ def run_legacy_edgeflip(k: int, legacy_dir: str) -> dict:
         (tmpd / "patched.py").write_text(patched, encoding="utf-8")
         (tmpd / "wrapper.py").write_text(_WRAPPER, encoding="utf-8")
         out = tmpd / "out.pkl"
+        child = subprocess.Popen(
+            [sys.executable, str(tmpd / "wrapper.py"), str(tmpd / "patched.py"), str(out)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace",
+            env=env, cwd=tmp, start_new_session=True,
+        )
         try:
-            proc = subprocess.run(
-                [sys.executable, str(tmpd / "wrapper.py"), str(tmpd / "patched.py"), str(out)],
-                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600, env=env, cwd=tmp,
-            )
+            stdout, stderr = child.communicate(timeout=_LEGACY_TIMEOUT_S)
         except subprocess.TimeoutExpired as exc:
-            raise RuntimeError(f"legacy script timed out after 600 s at k={k}") from exc
-        if proc.returncode != 0 or not out.is_file():
-            raise RuntimeError(f"legacy script failed at k={k} (exit {proc.returncode}): {proc.stderr[-2000:]}")
+            try:
+                os.killpg(child.pid, signal.SIGKILL)  # the script and any process it started
+            except ProcessLookupError:
+                pass
+            child.communicate()
+            raise RuntimeError(f"legacy script timed out after {_LEGACY_TIMEOUT_S} s at k={k}") from exc
+        if child.returncode != 0 or not out.is_file():
+            raise RuntimeError(f"legacy script failed at k={k} (exit {child.returncode}): {stderr[-2000:]}")
         with open(out, "rb") as f:  # written by our own wrapper in a private temporary directory
             data = pickle.load(f)
     H = np.asarray(data["H"], dtype=float)
+    ev = np.asarray(data["evals"], dtype=float)
+    if ev.shape != (H.shape[0],) or not np.all(np.isfinite(ev)):
+        raise RuntimeError(f"legacy eigenvalues at k={k} have the wrong length or are not finite")
     if np.any(np.diff(np.asarray(data["evals"], dtype=float)) < 0):
         raise RuntimeError(f"legacy eigenvalues are not ascending at k={k}")
     ref = hamiltonian_tn(k)
@@ -245,7 +261,7 @@ def run_legacy_edgeflip(k: int, legacy_dir: str) -> dict:
         "k": k,
         "N": int(H.shape[0]),
         "evals": [float(x) for x in data["evals"]],
-        "stdout": proc.stdout,
+        "stdout": stdout,
         "script_sha256": hashlib.sha256(raw).hexdigest(),
         "H_max_abs_diff_vs_tvtorus": float(np.abs(H - ref).max()),
     }
@@ -254,15 +270,18 @@ def run_legacy_edgeflip(k: int, legacy_dir: str) -> dict:
 def ols_loglog(ks, gaps) -> dict:
     """OLS of ln(gap) on ln(k) with intercept: return {'beta' (= -slope), 'beta_se', 'r2', 'n'}.
     Raises ValueError for fewer than 3 points, non-positive or non-finite values, or all-equal k."""
-    k = np.asarray(ks, dtype=float).ravel()
-    g = np.asarray(gaps, dtype=float).ravel()
+    ka, ga = np.asarray(ks), np.asarray(gaps)
+    if ka.ndim != 1 or ga.ndim != 1 or ka.dtype.kind not in "iuf" or ga.dtype.kind not in "iuf":
+        raise ValueError("ks and gaps must be one-dimensional real numeric sequences")
+    k = ka.astype(float)
+    g = ga.astype(float)
     if k.size != g.size:
         raise ValueError("ks and gaps differ in length")
     if k.size < 3:
         raise ValueError("need at least 3 points")
     if not (np.all(np.isfinite(k)) and np.all(np.isfinite(g))) or np.any(k <= 0) or np.any(g <= 0):
         raise ValueError("ks and gaps must be finite and positive")
-    if np.all(k == k[0]):
+    if np.all(k == k[0]) or np.ptp(np.log(k)) < 1e-9:
         raise ValueError("all k equal")
     x, y = np.log(k), np.log(g)
     n = x.size
@@ -293,9 +312,14 @@ def three_point_continuum(V, D) -> dict:
         raise ValueError("V must be distinct, positive and finite; D finite")
     order = np.argsort(v)
     v, d = v[order], d[order]
-    V1, V2, V3 = (float(x) for x in v)
+    V1, V2, V3 = (np.float64(x) for x in v)
     D1, D2, D3 = (float(x) for x in d)
-    bounds = (math.log(V2 / V1) / math.log(V3 / V1), 1.0)
+    l12, l13 = math.log(float(V2)) - math.log(float(V1)), math.log(float(V3)) - math.log(float(V1))
+    if not (l12 > 1e-9 and l13 > l12):
+        raise ValueError("V values must be distinct and not nearly equal")
+    if not all(math.isfinite(x) for x in (D1 - D2, D1 - D3)):
+        raise ValueError("D differences overflow")
+    bounds = (l12 / l13, 1.0)
     out = {"ratio": float("nan"), "ratio_bounds": bounds, "solutions": [], "residual_dof": 0}
     if D1 == D3:
         return out
@@ -324,7 +348,10 @@ def three_point_continuum(V, D) -> dict:
             roots.append(float(pts[-1]))
     sols = []
     for a in sorted(set(roots)):
-        c = (D1 - D2) / (V1 ** -a - V2 ** -a)
-        sols.append({"alpha": float(a), "c": float(c), "D_inf": float(D1 - c * V1 ** -a)})
+        with np.errstate(all="ignore"):
+            c = (D1 - D2) / (V1 ** -a - V2 ** -a)
+            dinf = D1 - c * V1 ** -a
+        if np.isfinite(c) and np.isfinite(dinf):
+            sols.append({"alpha": float(a), "c": float(c), "D_inf": float(dinf)})
     out["solutions"] = sols
     return out
