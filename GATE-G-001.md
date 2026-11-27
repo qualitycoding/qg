@@ -1,6 +1,6 @@
 # GATE G-001 — Headline results
 
-Status: **waiting for the human response.** Run `v1tn-20261108T210247Z`, steps S-000..S-109 done. Tested commit (results, make test): `bc96e24fd7798a57055d36327b94035a3a745563`; results commit `32dbdb77ec8b07db79e7b879e0aaf8180511a712`.
+Status: **answered (proceed).** Run `v1tn-20261108T210247Z`, steps S-000..S-109 done. Tested commit (results, make test): `bc96e24fd7798a57055d36327b94035a3a745563`; results commit `32dbdb77ec8b07db79e7b879e0aaf8180511a712`.
 Working branch: `ccr-e10ac766-jko6y1` (DEVIATIONS S-000-D2).
 
 ## Evidence bundle
@@ -77,4 +77,5 @@ See `DEVIATIONS.md`: S-000-D1 (lock upgrade), S-000-D2 (branch name), S-000-D3 (
 Additional item (not part of the plan's questions): the repository linked from the published paper is to be hosted on Codeberg; the plan assumes a private GitHub repository with archive-only linking (D-115, R-123, Q7 of G-002). Tell us how S-112 actions 10 and 13 and G-002 Q7 should treat the Codeberg URL.
 
 ## Response
-(none yet)
+Human response (2026-11-27): Q1 yes; Q2 yes; Q3 = Conjecture; Q4 = keep-fallback ("consistent with"); Q5 = asked for a recommendation, then "Proceed" — applied as Q5 = keep-caveat (D-128 not-computed sentence; no follow-up implementation in this run; recommended by the implementer). Intake: unanswered → default confirmed. Codeberg question unanswered → plan default (archive-only, no repository URL in the paper) stays until told otherwise.
+Applied in: S-112 (Q3 wording in main.tex, CHANGELOG.md, math/EVIDENCE_LOG.md; Q5 sentence in Supplemental S1).
