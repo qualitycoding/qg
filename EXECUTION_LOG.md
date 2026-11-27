@@ -21,3 +21,4 @@
 | 2026-11-27T16:59:07Z | S-113 | 2 | done | f62fe06 | run 46035544619 (commit f62fe06): test and network jobs success; artifact main-pdf; T-120/T-121 passed on the runner (zenodo.org and codeberg.org reachable there); pip-audit clean |
 | 2026-11-27T16:59:55Z | S-114 | 1 | in progress | e8491b2 | T-153 caught a stale pdftitle (fixed in preamble); T-153 and T-155 pass; notice built |
 | 2026-11-27T17:21:00Z | S-114 | 1 | archive self-test | 200162e | predoi archive sha256 867568783cd0…a80, 371 files; make venv, make legacy, make test in the unpacked archive: 354 passed, EXIT=0 (logs/S-114-archive-check.txt) |
+| 2026-11-27T17:40:34Z | S-114 | 1 | halted at G-002 | d6432cd | GATE-G-002.md written; waiting for human; release candidate d6432cd CI green |
