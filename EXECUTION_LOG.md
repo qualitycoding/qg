@@ -19,3 +19,4 @@
 | 2026-11-27T16:20:15Z | S-105/S-106/S-108 re-run | 2 | done | b0227a7 | results regenerated after the S-REVIEW/S-ADVERSARIAL src fixes (D-125); all results and gauge at b0227a7; compare OK; make test 354 pass; src/tvtorus unchanged since |
 | 2026-11-27T16:40:06Z | S-113 | 1 | test job green; network job red | 0ea8334 | run 46032746969: test success (make test 16 min, artifact main-pdf uploaded); network: T-083 failed on KKR10 DOI mismatch (S-113-D1), T-120/T-121 and the other DOIs not failing; fix pushed, CI re-run follows |
 | 2026-11-27T16:59:07Z | S-113 | 2 | done | f62fe06 | run 46035544619 (commit f62fe06): test and network jobs success; artifact main-pdf; T-120/T-121 passed on the runner (zenodo.org and codeberg.org reachable there); pip-audit clean |
+| 2026-11-27T16:59:55Z | S-114 | 1 | in progress | e8491b2 | T-153 caught a stale pdftitle (fixed in preamble); T-153 and T-155 pass; notice built |

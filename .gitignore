@@ -13,3 +13,8 @@ logs/*.pid
 results/*.partial.jsonl
 results/*.partial.json
 results.before/
+release/tn_notice/*.aux
+release/tn_notice/*.log
+release/tn_notice/*.out
+release/tn_notice/*.fls
+release/tn_notice/*.fdb_latexmk
