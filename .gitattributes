@@ -5,3 +5,4 @@ tests/** text eol=lf
 research/prior-lessons export-ignore
 research/PRIOR_KNOWLEDGE.md export-ignore
 knowledge export-ignore
+lessons export-ignore
