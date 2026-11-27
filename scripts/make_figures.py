@@ -201,7 +201,7 @@ def make_f004() -> None:
     ks = list(range(1, 21))
     fig, ax = plt.subplots(1, 1, figsize=(PAGE_W_IN, PAGE_H_IN))
     ax.semilogy(ks, [(k + 1) ** 2 for k in ks], linestyle="-", color="0.5", linewidth=1.2,
-                label="formula $(k+1)^2$ (TV projector rank, $k \leq 13$)", zorder=1)
+                label=r"formula $(k+1)^2$ (TV projector rank, $k \leq 13$)", zorder=1)
     ax.semilogy(ks, [2 * (k + 1) for k in ks], linestyle="--", color="0.6", linewidth=1.2,
                 label=r"technical note's formula $2(k+1)$", zorder=1)
     ax.semilogy([r["k"] for r in recs], [r["ker_dim"] for r in recs], marker="o", linestyle="None",

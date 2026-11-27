@@ -336,14 +336,14 @@ def _floor_sig(x: float, sig: int = 2) -> str:
         return "0"
     exp = math.floor(math.log10(x))
     factor = 10.0 ** (sig - 1 - exp)
-    v = math.floor(x * factor + 1e-9) / factor
+    v = math.floor(x * factor) / factor
     return f"{v:.{max(0, sig - 1 - exp)}f}"
 
 
 def _sci_floor(x: float, sig: int = 1) -> str:
     """LaTeX scientific notation rounded DOWN (for a printed lower bound, e.g. a minimum separation)."""
     exp = math.floor(math.log10(x))
-    m = math.floor(x / 10.0**exp * 10 ** (sig - 1) + 1e-9) / 10 ** (sig - 1)
+    m = math.floor(x / 10.0**exp * 10 ** (sig - 1)) / 10 ** (sig - 1)
     return f"{m:.{sig - 1}f}\\times 10^{{{exp}}}"
 
 

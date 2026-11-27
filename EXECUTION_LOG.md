@@ -14,3 +14,4 @@
 | 2026-11-27T14:29:25Z | S-111 | 1 | done | 0504635 | F-003, F-004, D-121 macros, table_edgeflip; T-070..72, T-160..162 pass; G-001 answered: proceed, Q3=Conjecture, Q4=keep-fallback, Q5=keep-caveat (recommended) |
 | 2026-11-27T14:34:13Z | S-112 | 1 | done | cdd0fe2 | paper 15 pages; T-080..T-090, T-140..T-157, T-163, T-231 pass; Q3=Conjecture, Q4 keep-fallback, Q5 keep-caveat applied |
 | 2026-11-27T14:48:18Z | S-REFEREE | 1 | done | d391e05 | opus fresh-context referee: major revision, all findings addressed in manuscript (RESPONSE-sim-v2.md); manuscript tests pass; paper 16 pages |
+| 2026-11-27T14:58:09Z | S-REVIEW | 1 | done | bcc2222 | opus fresh-context review: 0 Critical/High, 2 Medium, 14 Low; Medium and cheap Lows fixed; results to be regenerated after S-ADVERSARIAL (D-125) |

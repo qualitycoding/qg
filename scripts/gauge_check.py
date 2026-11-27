@@ -49,7 +49,8 @@ def gauge_residual(Pst, Q, support_tol=1e-9):
                     sg = np.sign(Q[i, j] / Pst[i, j])
                     S[j] = S[i] * sg
                     stack.append(j)
-    assert np.all(S != 0), "gauge propagation left a state unvisited"
+    if not np.all(S != 0):
+        raise RuntimeError("gauge propagation left a state unvisited")
     return float(np.abs(S[:, None] * Pst * S[None, :] - Q).max()), comps
 
 

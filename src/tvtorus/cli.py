@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-from tvtorus.errors import ConfigError, ResourceLimitError
+from tvtorus.errors import ConfigError, ResourceLimitError, TVTorusError
 from tvtorus.lattice import admissible_basis, count_formula, minimal_torus, torus_lattice
 from tvtorus.legacy import legacy_hamiltonian, legacy_scaling_fits, legacy_table_iii
 from tvtorus.projectors import cylinder_projector, hamiltonian_local, vertex_projectors
@@ -159,7 +159,7 @@ def _record_lattice(k, Lx, Ly, construction, max_dense_dim, sparse_only, tau_deg
         ker_dim = float(Q.diagonal().sum())
         return {
             "case": case, "construction": construction, "N": N,
-            "levels": None, "ker_dim": ker_dim, "ker_dim_from_H": None, "gap": None,
+            "levels": None, "ker_dim": ker_dim, "gap": None,
             "idem_err": idem_err, "sym_err": sym_err, "comm_err": comm_err,
             "trace": None, "computed": True, "note": "",
         }
@@ -306,10 +306,37 @@ def _edgeflip_record(k, tv_k_max, precision):
     return rec
 
 
-def _write_partial_line(path, rec):
+def _fingerprint(precision, tv_k_max) -> str:
+    """Identifies the settings a per-k record depends on (R-REVIEW M-1): a resumed record is reused only if the
+    precision and tv_k_max it was computed with equal the current ones."""
+    return json.dumps({"precision": precision, "tv_k_max": tv_k_max, "tvtorus": _tvtorus_version()}, sort_keys=True)
+
+
+def _tvtorus_version() -> str:
+    import tvtorus
+
+    return tvtorus.__version__
+
+
+def _write_partial_line(path, rec, fingerprint):
     with open(path, "a") as f:
-        f.write(json.dumps(rec) + "\n")
+        f.write(json.dumps({"fingerprint": fingerprint, "record": rec}) + "\n")
         f.flush()
+
+
+def _read_partial(path, fingerprint) -> dict:
+    """Records of a previous run with the same fingerprint; a truncated last line or a stale record is ignored."""
+    done = {}
+    for line in Path(path).read_text().splitlines():
+        if not line.strip():
+            continue
+        try:
+            entry = json.loads(line)
+            if entry["fingerprint"] == fingerprint:
+                done[entry["record"]["k"]] = entry["record"]
+        except (json.JSONDecodeError, KeyError, TypeError):
+            continue
+    return done
 
 
 def _run_edgeflip(cfg, args) -> int:
@@ -317,12 +344,10 @@ def _run_edgeflip(cfg, args) -> int:
     partial = Path(str(out_path) + ".partial.jsonl")
     precision = cfg.get("precision", "float64")
     tv_k_max = cfg.get("tv_k_max", 13)
+    fp = _fingerprint(precision, tv_k_max)
     done = {}
     if args.resume and partial.exists():
-        for line in partial.read_text().splitlines():
-            if line.strip():
-                r = json.loads(line)
-                done[r["k"]] = r
+        done = _read_partial(partial, fp)
     elif partial.exists():
         partial.unlink()
     for k in cfg["k"]:
@@ -330,7 +355,7 @@ def _run_edgeflip(cfg, args) -> int:
             continue
         rec = _edgeflip_record(k, tv_k_max, precision)
         done[k] = rec
-        _write_partial_line(partial, rec)
+        _write_partial_line(partial, rec, fp)
     write_result(str(out_path), {"records": [done[k] for k in cfg["k"]]}, params=cfg)
     if partial.exists():
         partial.unlink()
@@ -409,10 +434,15 @@ def main(argv=None) -> int:
         return 2
 
     task = cfg["task"]
-    if task == "edgeflip":
-        return _run_edgeflip(cfg, args)
-    if task == "legacy_edgeflip":
-        return _run_legacy_edgeflip(cfg, args)
+    if task in ("edgeflip", "legacy_edgeflip"):
+        if args.max_steps is not None or args.mark_not_computed:
+            print(f"config error: --max-steps and --mark-not-computed are not supported for task {task!r}", file=sys.stderr)
+            return 2
+        try:
+            return _run_edgeflip(cfg, args) if task == "edgeflip" else _run_legacy_edgeflip(cfg, args)
+        except (TVTorusError, RuntimeError, FileNotFoundError, ValueError) as exc:
+            print(f"error: {type(exc).__name__}: {exc}", file=sys.stderr)
+            return 1
     steps = _steps_for(task, cfg)
     out_path = Path(args.out)
     partial_path = Path(str(out_path) + ".partial.json")

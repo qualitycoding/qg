@@ -196,7 +196,7 @@ def tv_overlap(k: int, tol: float = 1e-8, precision: str = "float64", gauge: str
 
 _WRAPPER = """
 import pickle, sys
-src = open(sys.argv[1]).read()
+src = open(sys.argv[1], encoding="utf-8").read()
 g = {"__name__": "__main__"}
 exec(compile(src, sys.argv[1], "exec"), g)
 with open(sys.argv[2], "wb") as f:
@@ -227,7 +227,7 @@ def run_legacy_edgeflip(k: int, legacy_dir: str) -> dict:
         try:
             proc = subprocess.run(
                 [sys.executable, str(tmpd / "wrapper.py"), str(tmpd / "patched.py"), str(out)],
-                capture_output=True, text=True, timeout=600, env=env, cwd=tmp,
+                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600, env=env, cwd=tmp,
             )
         except subprocess.TimeoutExpired as exc:
             raise RuntimeError(f"legacy script timed out after 600 s at k={k}") from exc
@@ -236,6 +236,8 @@ def run_legacy_edgeflip(k: int, legacy_dir: str) -> dict:
         with open(out, "rb") as f:  # written by our own wrapper in a private temporary directory
             data = pickle.load(f)
     H = np.asarray(data["H"], dtype=float)
+    if np.any(np.diff(np.asarray(data["evals"], dtype=float)) < 0):
+        raise RuntimeError(f"legacy eigenvalues are not ascending at k={k}")
     ref = hamiltonian_tn(k)
     if H.shape != ref.shape:
         raise RuntimeError(f"legacy H has shape {H.shape}, expected {ref.shape}")

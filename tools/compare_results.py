@@ -37,8 +37,6 @@ import sys
 from pathlib import Path
 
 TOL = 1e-9
-SIX = ["counts", "legacy", "minimal_k2_12", "lattice_staircase", "lattice_tents", "explore_x001"]
-OPTIONAL = "lattice_tents_optional"
 
 
 def _load(path: Path) -> dict:
@@ -51,7 +49,7 @@ def _diff(a, b, path: str, out: list[str]) -> None:
             out.append(f"{path}: bool mismatch {a!r} != {b!r}")
         return
     if isinstance(a, (int, float)) and isinstance(b, (int, float)):
-        if abs(float(a) - float(b)) > TOL:
+        if (float(a) != float(a)) != (float(b) != float(b)) or abs(float(a) - float(b)) > TOL:
             out.append(f"{path}: {a!r} != {b!r} (|diff|={abs(float(a) - float(b)):.3e} > {TOL:.0e})")
         return
     if isinstance(a, dict) and isinstance(b, dict):
