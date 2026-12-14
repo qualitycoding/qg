@@ -42,5 +42,15 @@ jobs:
           echo "✅ No 'sorry' found - all proofs complete!"
         fi
 
+    - name: Cache .lake
+      uses: actions/cache@v4
+      with:
+        path: |
+          .lake
+          lake-packages
+        key: ${{ runner.os }}-lake-${{ hashFiles('lean-toolchain', 'lakefile.lean') }}
+        restore-keys: |
+          ${{ runner.os }}-lake-
+          
     - name: Run tests
       run: lake build Math.Test
