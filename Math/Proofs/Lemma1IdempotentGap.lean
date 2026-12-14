@@ -4,18 +4,54 @@ import Mathlib.Data.Matrix.Basic
 
 open Matrix
 
-variable {N : ℕ} (P : Matrix (Fin N) (Fin N) ℝ)
+/-- Helper: If `M * v = c • v` for some `v ≠ 0`, then `c ∈ spectrum ℝ M`. -/
+private lemma mem_spectrum_of_mulVec_eq {N : ℕ} (M : Matrix (Fin N) (Fin N) ℝ)
+    {c : ℝ} {v : Fin N → ℝ} (hv : v ≠ 0) (hMv : M.mulVec v = c • v) :
+    c ∈ spectrum ℝ M := by
+  rw [spectrum.mem_iff]
+  rintro ⟨u, hu⟩
+  have h0 : (algebraMap ℝ (Matrix (Fin N) (Fin N) ℝ) c - M).mulVec v = 0 := by
+    rw [sub_mulVec, Algebra.algebraMap_eq_smul_one, smul_mulVec, one_mulVec, hMv, sub_self]
+  rw [← hu] at h0
+  have hv0 : v = 0 := by
+    calc v = (↑u⁻¹ * (u : Matrix (Fin N) (Fin N) ℝ)).mulVec v := by simp
+      _ = (↑u⁻¹ : Matrix (Fin N) (Fin N) ℝ).mulVec ((u : Matrix (Fin N) (Fin N) ℝ).mulVec v) := by
+          rw [mulVec_mulVec]
+      _ = 0 := by rw [h0, mulVec_zero]
+  exact hv hv0
+
+/-- Helper: Any idempotent matrix `E` (`E * E = E`) has `spectrum ℝ E ⊆ {0, 1}`. -/
+private lemma spectrum_subset_zero_one_of_idem {N : ℕ} (E : Matrix (Fin N) (Fin N) ℝ)
+    (hE : E * E = E) :
+    spectrum ℝ E ⊆ ({0, 1} : Set ℝ) := by
+  intro x hx
+  by_contra! h
+  obtain ⟨hx0, hx1⟩ := h
+  rw [spectrum.mem_iff, not_not] at hx
+  apply hx
+  -- Explicit inverse of (x • 1 - E) is (x * (x - 1))⁻¹ • ((x - 1) • 1 + E)
+  refine isUnit_of_mul_eq_one _ ((x * (x - 1))⁻¹ • ((x - 1) • 1 + E)) ?_
+  have hx1' : x - 1 ≠ 0 := sub_ne_zero.mpr hx1
+  rw [Algebra.algebraMap_eq_smul_one, mul_smul_comm, sub_mul, mul_add,
+    smul_mul_assoc, one_mul, mul_smul_comm, mul_one, mul_smul_comm, smul_mul_assoc,
+    one_mul, hE]
+  have h_alg :
+      (x • ((x - 1) • (1 : Matrix (Fin N) (Fin N) ℝ)) + x • E) -
+        ((x - 1) • E + E) = (x * (x - 1)) • (1 : Matrix (Fin N) (Fin N) ℝ) := by
+    rw [smul_smul, sub_smul, one_smul]
+    abel
+  rw [h_alg, smul_smul, inv_mul_cancel₀ (mul_ne_zero hx0 hx1'), one_smul]
 
 /-- Lemma 1: Idempotent gap.
-Let `P` be an `N × N` real symmetric idempotent matrix with `0 < rank P < N`.
+Let `P` be an `N × N` real idempotent matrix with `0 < rank P < N`.
 Then:
 1. The spectrum of `P` is a subset of `{0, 1}`.
 2. The spectrum of `H = 1 - P` is a subset of `{0, 1}`.
 3. `0` is an eigenvalue of `H` (ground state exists).
 4. `1` is an eigenvalue of `H` (gap exists).
 -/
-theorem lemma1_idempotent_gap
-    (h_symm : P.IsSymm)
+theorem lemma1_idempotent_gap {N : ℕ} (P : Matrix (Fin N) (Fin N) ℝ)
+    (_h_symm : P.IsSymm)
     (h_idem : P * P = P)
     (h_rank_pos : 0 < P.rank)
     (h_rank_lt : P.rank < N) :
@@ -23,101 +59,49 @@ theorem lemma1_idempotent_gap
     spectrum ℝ (1 - P) ⊆ ({0, 1} : Set ℝ) ∧
     (0 : ℝ) ∈ spectrum ℝ (1 - P) ∧
     (1 : ℝ) ∈ spectrum ℝ (1 - P) := by
+  -- 1. spectrum ℝ P ⊆ {0, 1}
+  have h_spec_P : spectrum ℝ P ⊆ ({0, 1} : Set ℝ) :=
+    spectrum_subset_zero_one_of_idem P h_idem
 
-  -- Goal 1: The spectrum of P is a subset of {0, 1}
-  have h_spec_P : spectrum ℝ P ⊆ ({0, 1} : Set ℝ) := by
-    intro x hx
-    by_contra! h
-    have h_ne_0 : x ≠ 0 := h.1
-    have h_ne_1 : x ≠ 1 := h.2
-    let f := P.toLin'
-    have h_idem_f : f.comp f = f := by rw [← toLin'_mul, h_idem, toLin'_one]
-    have h_f_inv : IsUnit (f - x • (1 : End ℝ (Fin N → ℝ))) := by
-      use (1 / (x * (1 - x))) • (f - (1 - x) • (1 : End ℝ (Fin N → ℝ)))
-      ext v
-      simp [comp_apply, smul_apply, sub_apply, one_apply, id_apply, h_idem_f]
-      ring_nf <;> field_simp [h_ne_0, h_ne_1] <;> ring_nf
-    have h_not_inv : ¬ IsUnit (f - x • (1 : End ℝ (Fin N → ℝ))) := by
-      simpa [spectrum, toLin'] using hx
-    exact h_not_inv h_f_inv
+  -- 2. spectrum ℝ (1 - P) ⊆ {0, 1}
+  have h_idem_H : (1 - P) * (1 - P) = 1 - P := by
+    rw [sub_mul, mul_sub, mul_sub, one_mul, mul_one, h_idem, sub_sub_self]
+  have h_spec_H : spectrum ℝ (1 - P) ⊆ ({0, 1} : Set ℝ) :=
+    spectrum_subset_zero_one_of_idem (1 - P) h_idem_H
 
-  -- Goal 2: The spectrum of H = 1 - P is a subset of {0, 1}
-  have h_spec_H : spectrum ℝ (1 - P) ⊆ ({0, 1} : Set ℝ) := by
-    intro x hx
-    have h_idem_1_P : (1 - P) * (1 - P) = 1 - P := by
-      rw [Matrix.mul_sub, Matrix.mul_sub, h_idem, Matrix.one_mul, Matrix.sub_mul, Matrix.one_mul]
-      simp [Matrix.sub_sub]
-    let g := (1 - P).toLin'
-    have h_idem_g : g.comp g = g := by rw [← toLin'_mul, h_idem_1_P, toLin'_one]
-    by_contra! h
-    have h_ne_0 : x ≠ 0 := h.1
-    have h_ne_1 : x ≠ 1 := h.2
-    have h_g_inv : IsUnit (g - x • (1 : End ℝ (Fin N → ℝ))) := by
-      use (1 / (x * (1 - x))) • (g - (1 - x) • (1 : End ℝ (Fin N → ℝ)))
-      ext v
-      simp [comp_apply, smul_apply, sub_apply, one_apply, id_apply, h_idem_g]
-      ring_nf <;> field_simp [h_ne_0, h_ne_1] <;> ring_nf
-    have h_not_inv : ¬ IsUnit (g - x • (1 : End ℝ (Fin N → ℝ))) := by
-      simpa [spectrum, toLin'] using hx
-    exact h_not_inv h_g_inv
-
-  -- Goal 3: 0 ∈ spectrum ℝ (1 - P)
+  -- 3. 0 ∈ spectrum ℝ (1 - P): pick a nonzero column of P as eigenvector
   have h_zero_in_spec_H : (0 : ℝ) ∈ spectrum ℝ (1 - P) := by
-    have h_P_ne_zero : P ≠ 0 := by
-      intro h; rw [h] at h_rank_pos; norm_num at h_rank_pos
-    have h_exists_nonzero : ∃ i j, P i j ≠ 0 := by simpa [Matrix.ext_iff] using h_P_ne_zero
-    obtain ⟨i, j, h_ne_zero⟩ := h_exists_nonzero
-    let v : Fin N → ℝ := fun k => if k = j then 1 else 0
-    have h_Pv_ne_zero : P.mulVec v ≠ 0 := by
-      intro h
-      have h1 : (P.mulVec v) i = 0 := by rw [h]; simp
-      have h2 : (P.mulVec v) i = P i j := by
-        simp [Matrix.mulVec, v, Finset.sum_ite_eq', ite_eq_right_iff] <;> aesop
-      rw [h2] at h1; exact h_ne_zero h1
-    let u := P.mulVec v
-    have h_Pu_eq_u : P.mulVec u = u := by rw [← Matrix.mulVec_mulVec, h_idem]
-    have h_u_ne_zero : u ≠ 0 := by intro h; rw [h] at h_Pv_ne_zero; exact h_Pv_ne_zero rfl
-    have h_eigen_H : ∃ (w : Fin N → ℝ), w ≠ 0 ∧ (1 - P).mulVec w = (0 : ℝ) • w := by
-      use u; constructor
-      · exact h_u_ne_zero
-      · ext k; simp [Matrix.mulVec, Matrix.sub_mulVec, h_Pu_eq_u] <;> ring_nf
-    simpa [spectrum, toLin'] using h_eigen_H
+    have hP0 : P ≠ 0 := by
+      rintro rfl
+      simp at h_rank_pos
+    obtain ⟨i, j, hij⟩ : ∃ i j, P i j ≠ 0 := by
+      by_contra! h
+      exact hP0 (Matrix.ext fun i j => h i j)
+    let e : Fin N → ℝ := Pi.single j 1
+    let u := P.mulVec e
+    have hu_ne : u ≠ 0 := by
+      intro hu
+      have hi : u i = 0 := congr_fun hu i
+      simp [u, e, mulVec_single] at hi
+      exact hij hi
+    have hHu : (1 - P).mulVec u = (0 : ℝ) • u := by
+      rw [sub_mulVec, one_mulVec, zero_smul, sub_eq_zero]
+      dsimp [u]
+      rw [mulVec_mulVec, h_idem]
+    exact mem_spectrum_of_mulVec_eq (1 - P) hu_ne hHu
 
-  -- Goal 4: 1 ∈ spectrum ℝ (1 - P)
+  -- 4. 1 ∈ spectrum ℝ (1 - P): P cannot be injective since rank P < N
   have h_one_in_spec_H : (1 : ℝ) ∈ spectrum ℝ (1 - P) := by
-    have h_P_ne_one : P ≠ 1 := by
-      intro h
-      rw [h] at h_rank_lt
-      have : (1 : Matrix (Fin N) (Fin N) ℝ).rank = N := by simp [Matrix.rank_one]
+    have h_not_inj : ¬ Function.Injective P.mulVecLin := by
+      intro hinj
+      have h_eq : P.rank = N := by
+        rw [Matrix.rank, LinearMap.finrank_range_of_inj hinj, Module.finrank_pi, Fintype.card_fin]
       linarith
-    have h_P_not_inv : ¬ IsUnit P := by
-      intro h
-      have h_P_eq_one : P = 1 := by
-        calc
-          P = P * 1 := by simp
-          _ = P * (P * P⁻¹) := by rw [Matrix.mul_inv_of_isUnit h]
-          _ = (P * P) * P⁻¹ := by rw [Matrix.mul_assoc]
-          _ = P * P⁻¹ := by rw [h_idem]
-          _ = 1 := by rw [Matrix.mul_inv_of_isUnit h]
-      exact h_P_ne_one h_P_eq_one
-    have h0_in_spec_P : (0 : ℝ) ∈ spectrum ℝ P := by
-      rw [mem_spectrum_zero_iff_not_isUnit]; exact h_P_not_inv
-    have h_exists_eigenvector_0 : ∃ (u : Fin N → ℝ), u ≠ 0 ∧ P.mulVec u = 0 := by
-      have h_not_inj : ¬ Function.Injective P.toLin' := by
-        intro h_inj
-        have h_unit : IsUnit P.toLin' := by exact FiniteDimensional.injective_iff_isUnit.mp h_inj
-        have h_unit_P : IsUnit P := by simpa [toLin'] using h_unit
-        contradiction
-      have h_ker : ∃ u, u ≠ 0 ∧ P.toLin' u = 0 := by simpa [Function.Injective] using h_not_inj
-      obtain ⟨u, hu_ne_zero, hu_ker⟩ := h_ker
-      use u; constructor
-      · exact hu_ne_zero
-      · simpa [toLin'_apply] using hu_ker
-    obtain ⟨u, hu_ne_zero, hu_ker⟩ := h_exists_eigenvector_0
-    have h_eigen_H : ∃ (w : Fin N → ℝ), w ≠ 0 ∧ (1 - P).mulVec w = (1 : ℝ) • w := by
-      use u; constructor
-      · exact hu_ne_zero
-      · ext k; simp [Matrix.mulVec, Matrix.sub_mulVec, hu_ker] <;> ring_nf
-    simpa [spectrum, toLin'] using h_eigen_H
+    rw [← LinearMap.ker_eq_bot, Submodule.ne_bot_iff] at h_not_inj
+    obtain ⟨u, hu_ker, hu_ne⟩ := h_not_inj
+    rw [LinearMap.mem_ker, mulVecLin_apply] at hu_ker
+    have hHu : (1 - P).mulVec u = (1 : ℝ) • u := by
+      rw [sub_mulVec, one_mulVec, one_smul, hu_ker, sub_zero]
+    exact mem_spectrum_of_mulVec_eq (1 - P) hu_ne hHu
 
   exact ⟨h_spec_P, h_spec_H, h_zero_in_spec_H, h_one_in_spec_H⟩
