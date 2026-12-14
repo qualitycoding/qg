@@ -41,3 +41,6 @@ jobs:
         else
           echo "✅ No 'sorry' found - all proofs complete!"
         fi
+
+    - name: Run tests
+      run: lake build Math.Test
