@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Data.Matrix.Rank
-import Mathlib.LinearAlgebra.Matrix.Basic
+import Mathlib.Data.Matrix.Basic
 
 open Matrix
 
