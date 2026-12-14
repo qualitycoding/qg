@@ -28,7 +28,7 @@ jobs:
       run: lake update
       
     - name: Get Mathlib cache
-      run: lake exe cache get
+      run: lake exe cache get!
       
     - name: Build project
       run: lake build
