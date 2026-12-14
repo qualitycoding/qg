@@ -1,5 +1,5 @@
-import Mathlib.LinearAlgebra.Matrix.Spectrum
-import Mathlib.LinearAlgebra.Matrix.Rank
+import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Data.Matrix.Rank
 import Mathlib.LinearAlgebra.Matrix.Basic
 
 open Matrix
