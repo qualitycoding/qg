@@ -14,7 +14,7 @@ private lemma mem_spectrum_of_mulVec_eq {N : ℕ} (M : Matrix (Fin N) (Fin N) �
   rintro ⟨u, hu⟩
   have h0 : (algebraMap ℝ (Matrix (Fin N) (Fin N) ℝ) c - M).mulVec v = 0 := by
     ext i
-    simp [sub_mulVec, Algebra.algebraMap_eq_smul_one, hMv]
+    simp [sub_mulVec, Algebra.algebraMap_eq_smul_one, Matrix.smul_mul, hMv]
   rw [← hu] at h0
   have hv0 : v = 0 := by
     calc v = (↑(u⁻¹ * u) : Matrix (Fin N) (Fin N) ℝ).mulVec v := by simp
@@ -37,8 +37,8 @@ private lemma spectrum_subset_zero_one_of_idem {N : ℕ} (E : Matrix (Fin N) (Fi
   apply hx
   refine isUnit_of_mul_eq_one _ ((x * (x - 1))⁻¹ • ((x - 1) • 1 + E)) ?_
   have hx1' : x - 1 ≠ 0 := sub_ne_zero.mpr hx1
-  rw [Algebra.algebraMap_eq_smul_one, mul_smul_comm, sub_mul, mul_add,
-    smul_mul_assoc, one_mul, mul_smul_comm, mul_one, mul_smul_comm, smul_mul_assoc,
+  rw [Algebra.algebraMap_eq_smul_one, mul_smul_assoc, sub_mul, mul_add,
+    smul_mul_assoc, one_mul, mul_smul_assoc, mul_one, mul_smul_assoc, smul_mul_assoc,
     one_mul, hE]
   have h_alg :
       (x • ((x - 1) • (1 : Matrix (Fin N) (Fin N) ℝ)) + x • E) -
