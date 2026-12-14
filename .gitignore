@@ -8,3 +8,23 @@ manuscript/build/
 dist/
 logs/*_run.log
 logs/*_pid.txt
+
+# Lean build artifacts
+/.lake/
+/build/
+/lake-packages/
+
+# Lean compilation
+*.olean
+*.ilean
+*.trace
+
+# Editor files
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
