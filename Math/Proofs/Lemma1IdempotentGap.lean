@@ -42,17 +42,18 @@ private lemma spectrum_subset_zero_one_of_idem {N : ℕ} (E : Matrix (Fin N) (Fi
   obtain ⟨hx0, hx1⟩ := h
   rw [spectrum.mem_iff] at hx
   apply hx
-  refine isUnit_of_mul_eq_one _ ((x * (x - 1))⁻¹ • ((x - 1) • 1 + E)) ?_
+  refine isUnit_of_mul_eq_one ((x * (x - 1))⁻¹ • ((x - 1) • 1 + E)) _ ?_
   have hx1' : x - 1 ≠ 0 := sub_ne_zero.mpr hx1
   have h_alg :
-      (algebraMap ℝ (Matrix (Fin N) (Fin N) ℝ) x - E) * ((x - 1) • 1 + E) =
+      ((x - 1) • (1 : Matrix (Fin N) (Fin N) ℝ) + E) *
+        (algebraMap ℝ (Matrix (Fin N) (Fin N) ℝ) x - E) =
         (x * (x - 1)) • (1 : Matrix (Fin N) (Fin N) ℝ) := by
-    rw [Algebra.algebraMap_eq_smul_one, sub_mul, mul_add, mul_add,
-      smul_mul_assoc, one_mul, Algebra.mul_smul_comm, mul_one,
-      Algebra.mul_smul_comm, smul_mul_assoc, one_mul, hE,
-      smul_smul, sub_smul, one_smul]
-    abel
-  rw [Algebra.mul_smul_comm, h_alg, smul_smul, inv_mul_cancel₀ (mul_ne_zero hx0 hx1'), one_smul]
+    rw [Algebra.algebraMap_eq_smul_one, add_mul, mul_sub, mul_sub,
+      smul_mul_assoc, one_mul, smul_mul_assoc, one_mul, mul_one, hE]
+    ext i j
+    simp [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply]
+    ring
+  rw [smul_mul_assoc, h_alg, smul_smul, inv_mul_cancel₀ (mul_ne_zero hx0 hx1'), one_smul]
 
 /-- Lemma 1: Idempotent gap.
 Let `P` be an `N × N` real symmetric idempotent matrix with `0 < rank P < N`.
