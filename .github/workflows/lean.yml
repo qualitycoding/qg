@@ -40,7 +40,7 @@ jobs:
           exit 1
         else
           echo "✅ No 'sorry' found - all proofs complete!"
-        fi
+        fi   
 
     - name: Cache .lake
       uses: actions/cache@v4
