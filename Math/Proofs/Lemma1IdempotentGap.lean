@@ -2,6 +2,7 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.Algebra.Spectrum
 import Mathlib.Data.Matrix.Rank
 import Mathlib.Data.Matrix.Basic
+import Mathlib.LinearAlgebra.Matrix.Symmetric
 
 open Matrix
 
@@ -12,10 +13,12 @@ private lemma mem_spectrum_of_mulVec_eq {N : ℕ} (M : Matrix (Fin N) (Fin N) �
   rw [spectrum.mem_iff]
   rintro ⟨u, hu⟩
   have h0 : (algebraMap ℝ (Matrix (Fin N) (Fin N) ℝ) c - M).mulVec v = 0 := by
-    rw [sub_mulVec, Algebra.algebraMap_eq_smul_one, smul_mulVec, one_mulVec, hMv, sub_self]
+    simp [sub_mulVec, Algebra.algebraMap_eq_smul_one, Matrix.smul_mulVec, hMv]
   rw [← hu] at h0
   have hv0 : v = 0 := by
-    calc v = (↑u⁻¹ * (u : Matrix (Fin N) (Fin N) ℝ)).mulVec v := by simp
+    calc v = (↑(u⁻¹ * u) : Matrix (Fin N) (Fin N) ℝ).mulVec v := by simp
+      _ = ((↑u⁻¹ : Matrix (Fin N) (Fin N) ℝ) * (u : Matrix (Fin N) (Fin N) ℝ)).mulVec v := by
+          rw [Units.val_mul]
       _ = (↑u⁻¹ : Matrix (Fin N) (Fin N) ℝ).mulVec ((u : Matrix (Fin N) (Fin N) ℝ).mulVec v) := by
           rw [mulVec_mulVec]
       _ = 0 := by rw [h0, mulVec_zero]
@@ -26,11 +29,11 @@ private lemma spectrum_subset_zero_one_of_idem {N : ℕ} (E : Matrix (Fin N) (Fi
     (hE : E * E = E) :
     spectrum ℝ E ⊆ ({0, 1} : Set ℝ) := by
   intro x hx
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
   by_contra! h
   obtain ⟨hx0, hx1⟩ := h
   rw [spectrum.mem_iff, not_not] at hx
   apply hx
-  -- Explicit inverse of (x • 1 - E) is (x * (x - 1))⁻¹ • ((x - 1) • 1 + E)
   refine isUnit_of_mul_eq_one _ ((x * (x - 1))⁻¹ • ((x - 1) • 1 + E)) ?_
   have hx1' : x - 1 ≠ 0 := sub_ne_zero.mpr hx1
   rw [Algebra.algebraMap_eq_smul_one, mul_smul_comm, sub_mul, mul_add,
@@ -44,7 +47,7 @@ private lemma spectrum_subset_zero_one_of_idem {N : ℕ} (E : Matrix (Fin N) (Fi
   rw [h_alg, smul_smul, inv_mul_cancel₀ (mul_ne_zero hx0 hx1'), one_smul]
 
 /-- Lemma 1: Idempotent gap.
-Let `P` be an `N × N` real idempotent matrix with `0 < rank P < N`.
+Let `P` be an `N × N` real symmetric idempotent matrix with `0 < rank P < N`.
 Then:
 1. The spectrum of `P` is a subset of `{0, 1}`.
 2. The spectrum of `H = 1 - P` is a subset of `{0, 1}`.
@@ -66,7 +69,8 @@ theorem lemma1_idempotent_gap {N : ℕ} (P : Matrix (Fin N) (Fin N) ℝ)
 
   -- 2. spectrum ℝ (1 - P) ⊆ {0, 1}
   have h_idem_H : (1 - P) * (1 - P) = 1 - P := by
-    rw [sub_mul, mul_sub, mul_sub, one_mul, mul_one, h_idem, sub_sub_self]
+    calc (1 - P) * (1 - P) = 1 - P - P + P * P := by noncomm_ring
+      _ = 1 - P := by rw [h_idem]; abel
   have h_spec_H : spectrum ℝ (1 - P) ⊆ ({0, 1} : Set ℝ) :=
     spectrum_subset_zero_one_of_idem (1 - P) h_idem_H
 
@@ -98,7 +102,7 @@ theorem lemma1_idempotent_gap {N : ℕ} (P : Matrix (Fin N) (Fin N) ℝ)
       have h_eq : P.rank = N := by
         rw [Matrix.rank, LinearMap.finrank_range_of_inj hinj, Module.finrank_pi, Fintype.card_fin]
       linarith
-    rw [← LinearMap.ker_eq_bot, Submodule.ne_bot_iff] at h_not_inj
+    rw [← LinearMap.ker_eq_bot, ← ne_eq, Submodule.ne_bot_iff] at h_not_inj
     obtain ⟨u, hu_ker, hu_ne⟩ := h_not_inj
     rw [LinearMap.mem_ker, mulVecLin_apply] at hu_ker
     have hHu : (1 - P).mulVec u = (1 : ℝ) • u := by
