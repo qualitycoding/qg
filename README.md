@@ -78,3 +78,9 @@ Code is MIT (`LICENSE`). The manuscript text and figures are CC BY 4.0 (`LICENSE
 ## Citing this work
 
 See `CITATION.cff`.
+
+# QG Lean Formalization
+
+[![Lean Build](https://github.com/qualitycoding/qg/actions/workflows/lean.yml/badge.svg)](https://github.com/qualitycoding/qg/actions/workflows/lean.yml)
+
+Formal verification of mathematical lemmas from the Turaev-Viro projector Hamiltonian erratum.
