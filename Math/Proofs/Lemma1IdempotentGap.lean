@@ -1,4 +1,4 @@
-import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Algebra.Algebra.Spectrum
 import Mathlib.Data.Matrix.Rank
 import Mathlib.Data.Matrix.Basic
 
