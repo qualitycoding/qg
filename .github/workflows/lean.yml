@@ -1,0 +1,43 @@
+name: Lean Build
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    - name: Install Elan (Lean version manager)
+      run: |
+        curl -O https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh
+        bash elan-init.sh -y
+        echo "$HOME/.elan/bin" >> $GITHUB_PATH
+        
+    - name: Lean version
+      run: lean --version
+      
+    - name: Update dependencies
+      run: lake update
+      
+    - name: Get Mathlib cache
+      run: lake exe cache get
+      
+    - name: Build project
+      run: lake build
+      
+    - name: Check for sorry
+      run: |
+        if grep -r "sorry" Math/ --include="*.lean"; then
+          echo "❌ Found 'sorry' in proof files!"
+          exit 1
+        else
+          echo "✅ No 'sorry' found - all proofs complete!"
+        fi
