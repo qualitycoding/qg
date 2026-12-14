@@ -1,3 +1,3 @@
 -- math/Math.lean
-import Math.proofs.Lemma1_idempotentGap
-import Math.proofs.Lemma3_LegacyScalingIdentity
+import math.proofs.Lemma1_idempotentGap
+import math.proofs.Lemma3_LegacyScalingIdentity
