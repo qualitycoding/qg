@@ -41,9 +41,6 @@ private lemma spectrum_subset_zero_one_of_idem {N : ℕ} (E : Matrix (Fin N) (Fi
   by_contra! h
   obtain ⟨hx0, hx1⟩ := h
   rw [spectrum.mem_iff] at hx
-  apply hx
-  refine isUnit_of_mul_eq_one ((x * (x - 1))⁻¹ • ((x - 1) • 1 + E)) _ ?_
-  have hx1' : x - 1 ≠ 0 := sub_ne_zero.mpr hx1
   have h_alg :
       ((x - 1) • (1 : Matrix (Fin N) (Fin N) ℝ) + E) *
         (algebraMap ℝ (Matrix (Fin N) (Fin N) ℝ) x - E) =
@@ -53,7 +50,15 @@ private lemma spectrum_subset_zero_one_of_idem {N : ℕ} (E : Matrix (Fin N) (Fi
     ext i j
     simp [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply]
     ring
-  rw [smul_mul_assoc, h_alg, smul_smul, inv_mul_cancel₀ (mul_ne_zero hx0 hx1'), one_smul]
+  have h_c_ne_zero : x * (x - 1) ≠ 0 := mul_ne_zero hx0 (sub_ne_zero.mpr hx1)
+  have h_c_unit : IsUnit ((x * (x - 1)) • (1 : Matrix (Fin N) (Fin N) ℝ)) := by
+    rw [isUnit_smul_one]
+    exact isUnit_iff_ne_zero.mpr h_c_ne_zero
+  -- Use of_mul_right instead of isUnit_of_mul_eq_one to avoid CommMonoid synthesis failure
+  have h_right_unit : IsUnit (algebraMap ℝ (Matrix (Fin N) (Fin N) ℝ) x - E) := by
+    apply IsUnit.of_mul_right _ h_c_unit
+    exact h_alg
+  exact hx h_right_unit
 
 /-- Lemma 1: Idempotent gap.
 Let `P` be an `N × N` real symmetric idempotent matrix with `0 < rank P < N`.
