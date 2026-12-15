@@ -41,24 +41,37 @@ private lemma spectrum_subset_zero_one_of_idem {N : ℕ} (E : Matrix (Fin N) (Fi
   by_contra! h
   obtain ⟨hx0, hx1⟩ := h
   rw [spectrum.mem_iff] at hx
+  
+  -- Algebraic identity: ((x-1)•1 + E) * (x•1 - E) = (x*(x-1))•1
   have h_alg :
       ((x - 1) • (1 : Matrix (Fin N) (Fin N) ℝ) + E) *
-        (algebraMap ℝ (Matrix (Fin N) (Fin N) ℝ) x - E) =
+        (x • (1 : Matrix (Fin N) (Fin N) ℝ) - E) =
         (x * (x - 1)) • (1 : Matrix (Fin N) (Fin N) ℝ) := by
-    rw [Algebra.algebraMap_eq_smul_one, add_mul, mul_sub, mul_sub,
-      smul_mul_assoc, one_mul, smul_mul_assoc, one_mul, mul_one, hE]
+    rw [add_mul, mul_sub, mul_sub, smul_mul_assoc, one_mul, smul_mul_assoc, one_mul, mul_one, hE]
     ext i j
     simp [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply]
     ring
+    
+  -- Since x ≠ 0 and x ≠ 1, the scalar x*(x-1) is non-zero, hence a unit in ℝ
   have h_c_ne_zero : x * (x - 1) ≠ 0 := mul_ne_zero hx0 (sub_ne_zero.mpr hx1)
+  
+  -- Map this unit through the algebraMap to show the RHS is a unit in the matrix algebra
   have h_c_unit : IsUnit ((x * (x - 1)) • (1 : Matrix (Fin N) (Fin N) ℝ)) := by
-    rw [isUnit_smul_one]
+    rw [← Algebra.algebraMap_eq_smul_one]
+    apply IsUnit.map (algebraMap ℝ (Matrix (Fin N) (Fin N) ℝ))
     exact isUnit_iff_ne_zero.mpr h_c_ne_zero
-  -- Use of_mul_right instead of isUnit_of_mul_eq_one to avoid CommMonoid synthesis failure
-  have h_right_unit : IsUnit (algebraMap ℝ (Matrix (Fin N) (Fin N) ℝ) x - E) := by
-    apply IsUnit.of_mul_right _ h_c_unit
-    exact h_alg
-  exact hx h_right_unit
+    
+  -- Therefore, the right factor (x•1 - E) must also be a unit
+  have h_right_unit : IsUnit (x • (1 : Matrix (Fin N) (Fin N) ℝ) - E) := by
+    rw [← h_alg]
+    exact h_c_unit
+    
+  -- Rewrite back to algebraMap to match the goal
+  have h_right_unit' : IsUnit (algebraMap ℝ (Matrix (Fin N) (Fin N) ℝ) x - E) := by
+    rw [Algebra.algebraMap_eq_smul_one] at h_right_unit
+    exact h_right_unit
+    
+  exact hx h_right_unit'
 
 /-- Lemma 1: Idempotent gap.
 Let `P` be an `N × N` real symmetric idempotent matrix with `0 < rank P < N`.
