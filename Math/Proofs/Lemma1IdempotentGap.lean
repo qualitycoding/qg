@@ -15,7 +15,7 @@ private lemma mem_spectrum_of_mulVec_eq {N : ℕ} (M : Matrix (Fin N) (Fin N) �
   have h0 : (algebraMap ℝ (Matrix (Fin N) (Fin N) ℝ) c - M).mulVec v = 0 := by
     calc (algebraMap ℝ (Matrix (Fin N) (Fin N) ℝ) c - M).mulVec v
         = (c • (1 : Matrix (Fin N) (Fin N) ℝ) - M).mulVec v := by
-            rw [Algebra.algebraMap_eq_smul_one]
+            simp only [Algebra.algebraMap_eq_smul_one]
       _ = (c • (1 : Matrix (Fin N) (Fin N) ℝ)).mulVec v - M.mulVec v := by
             rw [sub_mulVec]
       _ = c • ((1 : Matrix (Fin N) (Fin N) ℝ).mulVec v) - M.mulVec v := by
@@ -47,9 +47,8 @@ private lemma spectrum_subset_zero_one_of_idem {N : ℕ} (E : Matrix (Fin N) (Fi
       ((x - 1) • (1 : Matrix (Fin N) (Fin N) ℝ) + E) *
         (x • (1 : Matrix (Fin N) (Fin N) ℝ) - E) =
         (x * (x - 1)) • (1 : Matrix (Fin N) (Fin N) ℝ) := by
-    rw [add_mul, mul_sub, mul_sub, smul_mul_assoc, one_mul, smul_mul_assoc, one_mul, mul_one, hE]
     ext i j
-    simp [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply]
+    simp [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, Matrix.mul_apply, hE]
     ring
     
   -- Since x ≠ 0 and x ≠ 1, the scalar x*(x-1) is non-zero, hence a unit in ℝ
@@ -96,8 +95,9 @@ theorem lemma1_idempotent_gap {N : ℕ} (P : Matrix (Fin N) (Fin N) ℝ)
 
   -- 2. spectrum ℝ (1 - P) ⊆ {0, 1}
   have h_idem_H : (1 - P) * (1 - P) = 1 - P := by
-    calc (1 - P) * (1 - P) = 1 - P - P + P * P := by noncomm_ring
-      _ = 1 - P := by rw [h_idem]; abel
+    ext i j
+    simp [Matrix.sub_apply, Matrix.mul_apply, h_idem]
+    ring
   have h_spec_H : spectrum ℝ (1 - P) ⊆ ({0, 1} : Set ℝ) :=
     spectrum_subset_zero_one_of_idem (1 - P) h_idem_H
 
