@@ -47,28 +47,26 @@ private lemma spectrum_subset_zero_one_of_idem {N : ℕ} (E : Matrix (Fin N) (Fi
       ((x - 1) • (1 : Matrix (Fin N) (Fin N) ℝ) + E) *
         (x • (1 : Matrix (Fin N) (Fin N) ℝ) - E) =
         (x * (x - 1)) • (1 : Matrix (Fin N) (Fin N) ℝ) := by
-    ext i j
-    simp [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, Matrix.mul_apply, hE]
-    ring
+    noncomm_ring [hE]
     
   -- Since x ≠ 0 and x ≠ 1, the scalar x*(x-1) is non-zero, hence a unit in ℝ
   have h_c_ne_zero : x * (x - 1) ≠ 0 := mul_ne_zero hx0 (sub_ne_zero.mpr hx1)
   
   -- Map this unit through the algebraMap to show the RHS is a unit in the matrix algebra
   have h_c_unit : IsUnit ((x * (x - 1)) • (1 : Matrix (Fin N) (Fin N) ℝ)) := by
-    rw [← Algebra.algebraMap_eq_smul_one]
-    apply IsUnit.map (algebraMap ℝ (Matrix (Fin N) (Fin N) ℝ))
-    exact isUnit_iff_ne_zero.mpr h_c_ne_zero
+    convert (IsUnit.map (algebraMap ℝ (Matrix (Fin N) (Fin N) ℝ)) 
+              (isUnit_iff_ne_zero.mpr h_c_ne_zero)) using 1
+    simp only [Algebra.algebraMap_eq_smul_one]
     
   -- Therefore, the right factor (x•1 - E) must also be a unit
   have h_right_unit : IsUnit (x • (1 : Matrix (Fin N) (Fin N) ℝ) - E) := by
+    convert h_c_unit using 1
     rw [← h_alg]
-    exact h_c_unit
     
   -- Rewrite back to algebraMap to match the goal
   have h_right_unit' : IsUnit (algebraMap ℝ (Matrix (Fin N) (Fin N) ℝ) x - E) := by
-    rw [Algebra.algebraMap_eq_smul_one] at h_right_unit
-    exact h_right_unit
+    convert h_right_unit using 1
+    simp only [Algebra.algebraMap_eq_smul_one]
     
   exact hx h_right_unit'
 
@@ -95,9 +93,7 @@ theorem lemma1_idempotent_gap {N : ℕ} (P : Matrix (Fin N) (Fin N) ℝ)
 
   -- 2. spectrum ℝ (1 - P) ⊆ {0, 1}
   have h_idem_H : (1 - P) * (1 - P) = 1 - P := by
-    ext i j
-    simp [Matrix.sub_apply, Matrix.mul_apply, h_idem]
-    ring
+    noncomm_ring [h_idem]
   have h_spec_H : spectrum ℝ (1 - P) ⊆ ({0, 1} : Set ℝ) :=
     spectrum_subset_zero_one_of_idem (1 - P) h_idem_H
 
