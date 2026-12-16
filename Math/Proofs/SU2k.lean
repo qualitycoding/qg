@@ -311,4 +311,47 @@ theorem S_ortho (m n : Fin (k + 1)) :
           field_simp
         · rw [if_neg h, if_neg h, mul_zero]
 
+
+/-- Admissibility of a label triple for SU(2)_k fusion: with labels as doubled
+spins (a = 2j), the triple (a,b,c) is admissible iff a+b+c is even (integrality
+of j_1+j_2+j_3), the three triangle inequalities hold, and a+b+c ≤ 2k (the
+level-k truncation). Equivalently: the spins j_i = a_i/2 satisfy the triangle
+inequalities, j_1+j_2+j_3 ∈ ℤ, and j_1+j_2+j_3 ≤ k. -/
+def Admissible (a b c : Fin (k + 1)) : Prop :=
+  (a.val + b.val + c.val) % 2 = 0 ∧
+  a.val ≤ b.val + c.val ∧
+  b.val ≤ a.val + c.val ∧
+  c.val ≤ a.val + b.val ∧
+  a.val + b.val + c.val ≤ 2 * k
+
+instance : Decidable (Admissible k a b c) := by
+  unfold Admissible; infer_instance
+
+/-- The SU(2)_k fusion multiplicity: 1 on admissible triples, 0 otherwise
+(FusionData hypothesis H1: {0,1}-valued). -/
+def N (a b c : Fin (k + 1)) : ℝ :=
+  if Admissible k a b c then 1 else 0
+
+/-- N is {0,1}-valued (FusionData hypothesis N_bool). -/
+theorem N_bool (a b c : Fin (k + 1)) : N k a b c = 0 ∨ N k a b c = 1 := by
+  unfold N
+  split_ifs <;> simp
+
+/-- Admissibility is symmetric in the first two arguments. -/
+private theorem admissible_swap (a b c : Fin (k + 1)) :
+    Admissible k a b c ↔ Admissible k b a c := by
+  unfold Admissible
+  omega
+
+/-- N is symmetric in its first two arguments (FusionData hypothesis N_symm). -/
+theorem N_symm (a b c : Fin (k + 1)) : N k a b c = N k b a c := by
+  unfold N
+  rw [if_congr (admissible_swap k a b c) rfl rfl]
+
+/-- Admissibility is totally symmetric (full hypothesis H2). -/
+theorem admissible_permute (a b c : Fin (k + 1)) :
+    Admissible k a b c ↔ Admissible k a c b := by
+  unfold Admissible
+  omega
+
 end SU2k
