@@ -1,0 +1,126 @@
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Data.Finset.NatAntidiagonal
+
+open Finset Nat
+
+/-- Counting for the minimal torus (manuscript Proposition prop:counting, T_min case).
+
+The number of admissible SU(2)_k labellings of the one-vertex torus triangulation
+T_min (two triangles, three edges) is N_{T_min} = C(k+3,3). Via the change of
+variables (x,y,z) = (j_1 + j_2 - j_3, j_1 - j_2 + j_3, -j_1 + j_2 + j_3) of
+math/proofs/M-003.md, admissible label triples (j_1,j_2,j_3) are in bijection with
+ordered triples of naturals (x,y,z) with x + y + z ≤ k (inverse j_1 = (x+z)/2,
+j_2 = (x+y)/2, j_3 = (y+z)/2; x+z ≤ x+y+z ≤ k keeps the labels in L_k, and
+j_1 + j_2 + j_3 = x + y + z ≤ k is the level truncation). This file proves the
+counting core #{(x,y,z) ∈ ℕ³ | x+y+z ≤ k} = C(k+3,3). The general Verlinde
+formula N_T = Σ_j S_{0j}^{-F} is not formalised here. -/
+
+namespace CountingMin
+
+/-- Ordered triples of naturals with sum at most k. -/
+def triplesLE (k : ℕ) : Finset (ℕ × ℕ × ℕ) :=
+  (Finset.range (k + 1) ×ˢ Finset.range (k + 1) ×ˢ Finset.range (k + 1)).filter
+    (fun t => t.1 + t.2.1 + t.2.2 ≤ k)
+
+/-- Ordered triples of naturals with sum exactly n. -/
+def triplesEQ (n : ℕ) : Finset (ℕ × ℕ × ℕ) :=
+  (Finset.range (n + 1) ×ˢ Finset.range (n + 1) ×ˢ Finset.range (n + 1)).filter
+    (fun t => t.1 + t.2.1 + t.2.2 = n)
+
+/-- Sum of (i + 1) over `range (n + 1)` is `C (n + 2) 2`. -/
+private theorem sum_range_succ_eq_choose_two (n : ℕ) :
+    (∑ i ∈ Finset.range (n + 1), (i + 1)) = Nat.choose (n + 2) 2 := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [Finset.sum_range_succ, ih, Nat.choose_succ_succ, Nat.choose_one_right]
+
+/-- Reversed sum: ∑ x ∈ range (n+1), (n - x + 1) = ∑ i ∈ range (n+1), (i + 1). -/
+private theorem sum_range_sub_add_one (n : ℕ) :
+    (∑ x ∈ Finset.range (n + 1), (n - x + 1)) = ∑ i ∈ Finset.range (n + 1), (i + 1) := by
+  rw [Finset.sum_range_reflect (fun j => j + 1) (n + 1)]
+
+/-- The fiber of `triplesEQ n` over a first component `x` is the antidiagonal of `n - x`. -/
+private theorem fiber_eq_antidiagonal (n x : ℕ) (hx : x ≤ n) :
+    ((Finset.range (n + 1) ×ˢ (Finset.range (n + 1) ×ˢ Finset.range (n + 1))).filter
+      (fun t => t.1 + t.2.1 + t.2.2 = n ∧ t.1 = x))
+    = {x} ×ˢ Finset.Nat.antidiagonal (n - x) := by
+  ext ⟨a, b, c⟩
+  simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_range, Finset.mem_singleton,
+    Finset.Nat.mem_antidiagonal, Finset.mem_product, Prod.mk.injEq]
+  constructor
+  · rintro ⟨⟨_, _, _⟩, hsum, rfl⟩
+    have hb : b ≤ n - x := by omega
+    have hc : c ≤ n - x := by omega
+    exact ⟨rfl, by omega⟩
+  · rintro ⟨rfl, h⟩
+    have hb : b ≤ n := by omega
+    have hc : c ≤ n := by omega
+    exact ⟨⟨by omega, hb, hc⟩, by omega, rfl⟩
+
+/-- Number of ordered triples with sum exactly n is C(n+2,2). -/
+private theorem card_triplesEQ (n : ℕ) :
+    (triplesEQ n).card = Nat.choose (n + 2) 2 := by
+  classical
+  unfold triplesEQ
+  rw [Finset.product_assoc,
+    Finset.card_eq_sum_card_fiberwise (s := Finset.range (n + 1) ×ˢ (Finset.range (n + 1) ×ˢ Finset.range (n + 1)))
+      (t := Finset.range (n + 1)) (f := Prod.fst) (fun t => t.1 + t.2.1 + t.2.2 = n)
+      (fun t ht => by
+        simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_range] at ht
+        exact Finset.mem_range.2 (by omega))]
+  rw [Finset.sum_congr rfl (fun x hx => by
+    have hxf : x ≤ n := Finset.mem_range.1 hx
+    rw [fiber_eq_antidiagonal n x hxf, Finset.card_product, Finset.card_singleton,
+      Finset.Nat.card_antidiagonal])]
+  rw [sum_range_sub_add_one, sum_range_succ_eq_choose_two]
+
+/-- Redundancy of the range bound: in a triple summing to at most k, every component
+is at most k, so widening the range leaves the filtered set unchanged. -/
+private theorem filter_le_congr (k : ℕ) :
+    ((Finset.range (k + 2) ×ˢ Finset.range (k + 2) ×ˢ Finset.range (k + 2)).filter
+      (fun t => t.1 + t.2.1 + t.2.2 ≤ k))
+    = ((Finset.range (k + 1) ×ˢ Finset.range (k + 1) ×ˢ Finset.range (k + 1)).filter
+      (fun t => t.1 + t.2.1 + t.2.2 ≤ k)) := by
+  ext ⟨a, b, c⟩
+  simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_range]
+  constructor
+  · rintro ⟨⟨ha, hb, hc⟩, hsum⟩
+    exact ⟨⟨by omega, by omega, by omega⟩, hsum⟩
+  · rintro ⟨⟨ha, hb, hc⟩, hsum⟩
+    exact ⟨⟨by omega, by omega, by omega⟩, hsum⟩
+
+/-- The `≤ k` part of `triplesLE (k+1)` is `triplesLE k`: the range bound is redundant. -/
+private theorem triplesLE_succ_eq_union (k : ℕ) :
+    triplesLE (k + 1) = triplesLE k ∪ triplesEQ (k + 1) := by
+  classical
+  unfold triplesLE triplesEQ
+  rw [← Finset.filter_or, filter_le_congr]
+  refine Finset.filter_congr fun t _ => ?_
+  constructor
+  · intro h
+    rcases eq_or_lt_of_le h with heq | hlt
+    · exact Or.inr heq
+    · exact Or.inl (Nat.lt_succ_iff.1 hlt)
+  · intro h
+    rcases h with h | h
+    · exact Nat.le.step h
+    · rw [h]
+
+/-- The two parts of `triplesLE (k+1)` are disjoint. -/
+private theorem triplesLE_disjoint (k : ℕ) : Disjoint (triplesLE k) (triplesEQ (k + 1)) := by
+  rw [Finset.disjoint_left]
+  rintro ⟨a, b, c⟩ h1 h2
+  simp only [triplesLE, triplesEQ, Finset.mem_filter, Finset.mem_product, Finset.mem_range] at h1 h2
+  omega
+
+/-- Counting core: #{(x,y,z) ∈ ℕ³ | x+y+z ≤ k} = C(k+3,3). -/
+theorem card_triplesLE (k : ℕ) :
+    (triplesLE k).card = Nat.choose (k + 3) 3 := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [triplesLE_succ_eq_union, Finset.card_union_of_disjoint (triplesLE_disjoint k),
+      ih, card_triplesEQ, Nat.choose_succ_succ]
+
+end CountingMin
