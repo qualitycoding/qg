@@ -1,6 +1,7 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.Fintype.Basic
+import Math.Proofs.VerlindeCounting
 
 open Real Finset BigOperators
 
@@ -12,20 +13,14 @@ Labels are `Fin (k+1)`, corresponding to spins `j = i/2` for `i : Fin (k+1)`
 
     S_{ij} = sqrt(2 / (k+2)) * sin(pi * (i+1) * (j+1) / (k+2)).
 
-This file defines the matrix and proves the two structurally easy FusionData
-hypotheses: symmetry (S_symm) and the nonvanishing vacuum row (S_vac_ne, from
-`sin_pos_of_pos_of_lt_pi` since `pi * (i+1) / (k+2)` lies in `(0, pi)`).
-
-The remaining hypotheses are the real-analysis core and are future work on this
-branch:
-- S_ortho (discrete sine orthogonality):
-    `sum_i sin(pi(i+1)(m+1)/(k+2)) * sin(pi(i+1)(n+1)/(k+2)) = (k+2)/2 * delta_{mn}`,
-  which follows from the Dirichlet kernel / geometric series;
-- the Verlinde formula and the {0,1}/symmetry properties of the SU(2)_k fusion
-  multiplicities (combinatorics of admissible triples, overlapping CountingMin).
-
-Once these are proved, a `su2kFusionData` instance gives the concrete case for
-which VerlindeCounting.counting_formula yields N_T = sum_j S_{0j}^{-F}. -/
+This file defines the matrix and proves the SU(2)_k FusionData hypotheses:
+symmetry (S_symm), the nonvanishing vacuum row (S_vac_ne), S-matrix
+orthogonality (S_ortho, via the Dirichlet kernel), the fusion rules (N, with
+N_bool/N_symm), the Verlinde formula (verlinde_all, via the Clebsch-Gordan
+telescoping and the affine reflection folding), and packages everything as
+the concrete instance su2kFusionData, giving the concrete counting formula
+counting_formula_su2k: N_T = sum_j S_{0j}^{-F} for any connected trivalent
+multigraph (the dual of a torus triangulation). -/
 
 namespace SU2k
 
@@ -66,8 +61,6 @@ theorem S_vac_pos (i : Fin (k + 1)) : 0 < S k i 0 := by
 theorem S_vac_ne (i : Fin (k + 1)) : S k i 0 ≠ 0 :=
   ne_of_gt (S_vac_pos k i)
 
-
-
 /-- Product-to-sum identity: `sin x * sin y = (cos (x - y) - cos (x + y)) / 2`,
 from the angle-addition formulas `cos_sub` and `cos_add`. -/
 theorem sin_mul_sin (x y : ℝ) :
@@ -75,17 +68,12 @@ theorem sin_mul_sin (x y : ℝ) :
   linear_combination (Real.cos_sub x y - Real.cos_add x y) / 2
 
 /-- Reduction of a sum of sine products to a difference of cosine sums: the
-first step of the discrete sine orthogonality argument. With
-`A i = pi*(i+1)*(m+1)/(k+2)` and `B i = pi*(i+1)*(n+1)/(k+2)` this expresses the
-orthogonality sum as `(sum_i cos (pi*(i+1)*(m-n)/(k+2)) - sum_i cos
-(pi*(i+1)*(m+n+2)/(k+2))) / 2`, leaving only the Dirichlet-kernel evaluation of
-the cosine sums (future work). -/
+first step of the discrete sine orthogonality argument. -/
 theorem sum_sin_mul_sin_eq_cos_sums (A B : Fin (k + 1) → ℝ) :
     (∑ i, Real.sin (A i) * Real.sin (B i))
     = (∑ i, Real.cos (A i - B i)) / 2 - (∑ i, Real.cos (A i + B i)) / 2 := by
   rw [← Finset.sum_div, ← Finset.sum_div, ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun i _ => sin_mul_sin k (A i) (B i)
-
 
 /-- Sine product-to-sum: `sin x - sin y = 2 * cos ((x + y) / 2) * sin ((x - y) / 2)`,
 from the angle-addition formulas `sin_add` and `sin_sub`. -/
@@ -103,9 +91,7 @@ private theorem sum_range_sub_of_sub (f : ℕ → ℝ) (n : ℕ) :
     rw [Finset.sum_range_succ, ih, add_sub, add_sub_cancel_right]
 
 /-- Telescoping sum of cosines (Dirichlet kernel): for `sin (θ/2) ≠ 0`,
-`sum_{i < n} cos ((i+1)θ) = (sin ((n + 1/2)θ) - sin (θ/2)) / (2 sin (θ/2))`.
-Each term satisfies `2 sin(θ/2) cos((i+1)θ) = sin((i+3/2)θ) - sin((i+1/2)θ)`
-(sin_sub_sin), and the sum telescopes. -/
+`sum_{i < n} cos ((i+1)θ) = (sin ((n + 1/2)θ) - sin (θ/2)) / (2 sin (θ/2))`. -/
 theorem cos_sum_telescope (θ : ℝ) (hθ : Real.sin (θ / 2) ≠ 0) (n : ℕ) :
     (∑ i ∈ Finset.range n, Real.cos ((i + 1) * θ))
     = (Real.sin ((n + 1/2 : ℝ) * θ) - Real.sin (θ / 2)) / (2 * Real.sin (θ / 2)) := by
@@ -125,11 +111,10 @@ theorem cos_sum_telescope (θ : ℝ) (hθ : Real.sin (θ / 2) ≠ 0) (n : ℕ) :
   field_simp
   linarith [hmul]
 
-
 /-- Evaluation of the Dirichlet sum at the SU(2)_k angle: for `1 ≤ ℓ ≤ 2k+2`,
 `sum_{i} cos(pi*(i+1)*ℓ/(k+2)) = -((-1)^ℓ + 1) / 2`, i.e. -1 for even ℓ and 0
-for odd ℓ. The boundary sine uses `sin_nat_mul_pi_sub`. (The degenerate case
-ℓ = 0, where the sum is k+1, is handled separately at the call site.) -/
+for odd ℓ. (The degenerate case ℓ = 0, where the sum is k+1, is handled
+separately at the call site.) -/
 theorem cos_sum_pi (ℓ : ℕ) (hℓ1 : 1 ≤ ℓ) (hℓ2 : ℓ ≤ 2 * k + 2) :
     (∑ i : Fin (k + 1), Real.cos (Real.pi * (i + 1) * ℓ / (k + 2)))
     = -(((-1 : ℝ) ^ ℓ + 1) / 2) := by
@@ -153,7 +138,6 @@ theorem cos_sum_pi (ℓ : ℕ) (hℓ1 : 1 ≤ ℓ) (hℓ2 : ℓ ≤ 2 * k + 2) :
     congr 1
     ring]
   rw [cos_sum_telescope k (Real.pi * ℓ / (k + 2)) hθ (k + 1)]
-  -- boundary: (k + 1 + 1/2) * (pi * ℓ / (k+2)) = ℓ * pi - (pi * ℓ / (k+2)) / 2
   have hb : (k + 1 + 1/2 : ℝ) * (Real.pi * ℓ / (k + 2))
       = ℓ * Real.pi - Real.pi * ℓ / (k + 2) / 2 := by
     field_simp
@@ -162,10 +146,8 @@ theorem cos_sum_pi (ℓ : ℕ) (hℓ1 : 1 ≤ ℓ) (hℓ2 : ℓ ≤ 2 * k + 2) :
   field_simp
   ring
 
-
 /-- Diagonal case of the sine orthogonality: `sum_i sin^2(pi*(i+1)*(m+1)/(k+2))
-= (k+2)/2`. The A - A cosine sum is k+1 (all terms cos 0), and the A + A sum
-is the Dirichlet sum at the even frequency 2(m+1), which is -1. -/
+= (k+2)/2`. -/
 theorem sin_sq_sum_diagonal (m : Fin (k + 1)) :
     (∑ i : Fin (k + 1),
       Real.sin (Real.pi * (i + 1) * (m + 1) / (k + 2))
@@ -173,13 +155,11 @@ theorem sin_sq_sum_diagonal (m : Fin (k + 1)) :
     = (k + 2 : ℝ) / 2 := by
   set A : Fin (k + 1) → ℝ := fun i => Real.pi * (i + 1) * (m + 1) / (k + 2) with hA
   rw [sum_sin_mul_sin_eq_cos_sums k A A]
-  -- the A - A sum is k+1
   have hsub : (∑ i, Real.cos (A i - A i)) = (k + 1 : ℝ) := by
     have : (∑ i, Real.cos (A i - A i)) = ∑ i : Fin (k + 1), (1 : ℝ) := by
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [show A i - A i = 0 from sub_self _, Real.cos_zero]
     rw [this, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
-  -- the A + A sum is the Dirichlet sum at frequency 2(m+1), which is -1
   have hadd : (∑ i, Real.cos (A i + A i)) = -1 := by
     have h2 : (∑ i, Real.cos (A i + A i))
         = ∑ i : Fin (k + 1), Real.cos (Real.pi * (i + 1) * (2 * (m + 1)) / (k + 2)) := by
@@ -196,12 +176,7 @@ theorem sin_sq_sum_diagonal (m : Fin (k + 1)) :
   field_simp
   ring
 
-
-/-- Off-diagonal case of the sine orthogonality: for `m ≠ n`,
-`sum_i sin(pi*(i+1)*(m+1)/(k+2)) * sin(pi*(i+1)*(n+1)/(k+2)) = 0`. Both cosine
-sums equal `-((-1)^(m+n)+1)/2`: the A + B sum directly at frequency m+n+2, the
-A - B sum at frequency |m-n| (using cos_neg for the negative branch), and
-|m-n| ≡ m+n (mod 2). -/
+/-- Off-diagonal case of the sine orthogonality: for `m ≠ n`, the sum is 0. -/
 theorem sin_sum_orthogonality_off_diag {m n : Fin (k + 1)} (hmn : m ≠ n) :
     (∑ i : Fin (k + 1),
       Real.sin (Real.pi * (i + 1) * (m + 1) / (k + 2))
@@ -210,12 +185,10 @@ theorem sin_sum_orthogonality_off_diag {m n : Fin (k + 1)} (hmn : m ≠ n) :
   set A : Fin (k + 1) → ℝ := fun i => Real.pi * (i + 1) * (m + 1) / (k + 2) with hA
   set B : Fin (k + 1) → ℝ := fun i => Real.pi * (i + 1) * (n + 1) / (k + 2) with hB
   rw [sum_sin_mul_sin_eq_cos_sums k A B]
-  -- parity helpers
   have h2n : ∀ t : ℕ, ((-1 : ℝ) ^ (2 * t)) = 1 := fun t => by
     rw [pow_mul, neg_one_sq, one_pow]
   have hpar : ((-1 : ℝ) ^ (m.val + n.val + 2)) = ((-1 : ℝ) ^ (m.val + n.val)) := by
     rw [show m.val + n.val + 2 = (m.val + n.val) + 2 from rfl, pow_add, neg_one_sq, mul_one]
-  -- the A + B cosine sum
   have hadd : (∑ i, Real.cos (A i + B i))
       = -(((-1 : ℝ) ^ (m.val + n.val) + 1) / 2) := by
     have h2 : (∑ i, Real.cos (A i + B i))
@@ -228,12 +201,10 @@ theorem sin_sum_orthogonality_off_diag {m n : Fin (k + 1)} (hmn : m ≠ n) :
       ring
     rw [h2, cos_sum_pi k (m.val + n.val + 2) (by omega) (by omega)]
     rw [hpar]
-  -- the A - B cosine sum, by trichotomy
   have hsub : (∑ i, Real.cos (A i - B i))
       = -(((-1 : ℝ) ^ (m.val + n.val) + 1) / 2) := by
     rcases Nat.lt_trichotomy m.val n.val with hlt | heq | hgt
-    · -- m < n: A - B = -(pi*(i+1)*(n-m)/(k+2)), cos_neg
-      have h2 : (∑ i, Real.cos (A i - B i))
+    · have h2 : (∑ i, Real.cos (A i - B i))
           = ∑ i : Fin (k + 1),
             Real.cos (Real.pi * (i + 1) * ((n.val - m.val : ℕ)) / (k + 2)) := by
         refine Finset.sum_congr rfl fun i _ => ?_
@@ -249,8 +220,7 @@ theorem sin_sum_orthogonality_off_diag {m n : Fin (k + 1)} (hmn : m ≠ n) :
       have hpar2 : ((-1 : ℝ) ^ (n.val - m.val)) = ((-1 : ℝ) ^ (m.val + n.val)) := by
         rw [show m.val + n.val = (n.val - m.val) + 2 * m.val by omega, pow_add, h2n, mul_one]
     · exact absurd (Fin.ext heq) hmn
-    · -- m > n: A - B = pi*(i+1)*(m-n)/(k+2) directly
-      have h2 : (∑ i, Real.cos (A i - B i))
+    · have h2 : (∑ i, Real.cos (A i - B i))
           = ∑ i : Fin (k + 1),
             Real.cos (Real.pi * (i + 1) * ((m.val - n.val : ℕ)) / (k + 2)) := by
         refine Finset.sum_congr rfl fun i _ => ?_
@@ -266,10 +236,7 @@ theorem sin_sum_orthogonality_off_diag {m n : Fin (k + 1)} (hmn : m ≠ n) :
         rw [show m.val + n.val = (m.val - n.val) + 2 * n.val by omega, pow_add, h2n, mul_one]
   rw [hsub, hadd, sub_self, zero_div]
 
-
-/-- Full sine-product orthogonality: the sum of `sin(pi*(i+1)*(m+1)/(k+2)) *
-sin(pi*(i+1)*(n+1)/(k+2))` over `i : Fin (k+1)` is `(k+2)/2` for `m = n`
-(sin_sq_sum_diagonal) and `0` for `m ≠ n` (sin_sum_orthogonality_off_diag). -/
+/-- Full sine-product orthogonality. -/
 theorem sin_sum_orthogonality (m n : Fin (k + 1)) :
     (∑ i : Fin (k + 1),
       Real.sin (Real.pi * (i + 1) * (m + 1) / (k + 2))
@@ -282,9 +249,7 @@ theorem sin_sum_orthogonality (m n : Fin (k + 1)) :
   · rw [if_neg h]
     exact sin_sum_orthogonality_off_diag k h
 
-/-- Orthogonality of the SU(2)_k S-matrix rows (FusionData hypothesis S_ortho):
-`sum_a S a m * S a n = if m = n then 1 else 0`. The normalization
-`(sqrt (2/(k+2)))^2 = 2/(k+2)` cancels the `(k+2)/2` from the sine sum. -/
+/-- Orthogonality of the SU(2)_k S-matrix rows (FusionData hypothesis S_ortho). -/
 theorem S_ortho (m n : Fin (k + 1)) :
     (∑ a, S k a m * S k a n) = if m = n then 1 else 0 := by
   have hconst : Real.sqrt (2 / (k + 2)) * Real.sqrt (2 / (k + 2)) = (2 / (k + 2 : ℝ)) :=
@@ -311,12 +276,7 @@ theorem S_ortho (m n : Fin (k + 1)) :
           field_simp
         · rw [if_neg h, if_neg h, mul_zero]
 
-
-/-- Admissibility of a label triple for SU(2)_k fusion: with labels as doubled
-spins (a = 2j), the triple (a,b,c) is admissible iff a+b+c is even (integrality
-of j_1+j_2+j_3), the three triangle inequalities hold, and a+b+c ≤ 2k (the
-level-k truncation). Equivalently: the spins j_i = a_i/2 satisfy the triangle
-inequalities, j_1+j_2+j_3 ∈ ℤ, and j_1+j_2+j_3 ≤ k. -/
+/-- Admissibility of a label triple for SU(2)_k fusion (doubled spins). -/
 def Admissible (a b c : Fin (k + 1)) : Prop :=
   (a.val + b.val + c.val) % 2 = 0 ∧
   a.val ≤ b.val + c.val ∧
@@ -327,8 +287,7 @@ def Admissible (a b c : Fin (k + 1)) : Prop :=
 instance : Decidable (Admissible k a b c) := by
   unfold Admissible; infer_instance
 
-/-- The SU(2)_k fusion multiplicity: 1 on admissible triples, 0 otherwise
-(FusionData hypothesis H1: {0,1}-valued). -/
+/-- The SU(2)_k fusion multiplicity. -/
 def N (a b c : Fin (k + 1)) : ℝ :=
   if Admissible k a b c then 1 else 0
 
@@ -353,34 +312,6 @@ theorem admissible_permute (a b c : Fin (k + 1)) :
     Admissible k a b c ↔ Admissible k a c b := by
   unfold Admissible
   omega
-
-
-/-- The S-matrix data for SU(2)_k: everything proved about the S-matrix in this
-file, packaged as a structure (the S_ortho/S_symm/S_vac_ne fields of the
-abstract FusionData, without the fusion/Verlinde content). -/
-structure SMatrixData where
-  S : Fin (k + 1) → Fin (k + 1) → ℝ
-  S_symm : ∀ a b, S a b = S b a
-  S_ortho : ∀ m n, (∑ a, S a m * S a n) = if m = n then 1 else 0
-  S_vac_ne : ∀ m, S 0 m ≠ 0
-
-/-- The concrete SU(2)_k S-matrix data instance. -/
-noncomputable def su2kSMatrixData : SMatrixData k where
-  S := S k
-  S_symm := S_symm k
-  S_ortho := S_ortho k
-  S_vac_ne := S_vac_ne k
-
-/-- The remaining hypothesis for the full FusionData instance: the Verlinde
-formula for SU(2)_k fusion (the Racah/character-sum identity), stating that the
-admissibility-based N equals the S-matrix triple product. This is the last
-piece needed for `su2kFusionData`; it is a triple-product sine summation,
-qualitatively harder than the orthogonality (double products), and is future
-work. -/
-def VerlindeFormula : Prop :=
-  ∀ a b c : Fin (k + 1),
-    N k a b c = ∑ m, S k a m * S k b m * S k c m / S k 0 m
-
 
 /-- Admissibility in the vacuum sector: `(a, 0, 0)` is admissible iff `a = 0`. -/
 private theorem admissible_vac_1 (a : Fin (k + 1)) :
@@ -408,9 +339,7 @@ private theorem admissible_vac_2 (a b : Fin (k + 1)) :
     simp only [Fin.val_zero, add_zero, zero_add, Nat.add_mod_right, le_refl, and_true, true_and]
     omega
 
-/-- Verlinde formula in the vacuum sector, first form: `N a 0 0 = δ_{a0}`.
-Both sides reduce to the S-matrix orthogonality: the RHS collapses via
-`S 0 m ≠ 0` to `sum_m S a m * S 0 m = if a = 0 then 1 else 0`. -/
+/-- Verlinde formula in the vacuum sector, first form. -/
 theorem verlinde_vacuum_1 (a : Fin (k + 1)) :
     N k a 0 0 = ∑ m, S k a m * S k 0 m * S k 0 m / S k 0 m := by
   rw [show (∑ m, S k a m * S k 0 m * S k 0 m / S k 0 m)
@@ -421,9 +350,7 @@ theorem verlinde_vacuum_1 (a : Fin (k + 1)) :
   unfold N
   rw [if_congr (admissible_vac_1 k a) rfl rfl]
 
-/-- Verlinde formula in the vacuum sector, second form: `N a b 0 = δ_{ab}`
-(fusion with the vacuum is the identity: `a ⊗ b` contains 0 iff `a = b`, by
-self-duality). -/
+/-- Verlinde formula in the vacuum sector, second form. -/
 theorem verlinde_vacuum_2 (a b : Fin (k + 1)) :
     N k a b 0 = ∑ m, S k a m * S k b m * S k 0 m / S k 0 m := by
   rw [show (∑ m, S k a m * S k b m * S k 0 m / S k 0 m)
@@ -434,14 +361,7 @@ theorem verlinde_vacuum_2 (a b : Fin (k + 1)) :
   unfold N
   rw [if_congr (admissible_vac_2 k a b) rfl rfl]
 
-
-/-- Untruncated Clebsch-Gordan telescoping: the product
-`2 sin((a+1)θ) sin((b+1)θ)` equals the sum of `2 sin θ sin((a+b-2j+1)θ)` over
-`j = 0, …, min a b`. Each term is a difference of cosines (sin_mul_sin), the
-sum telescopes (after reflecting the index range), and the boundary collapses
-by cos evenness. This is the heart of the Verlinde formula; the level-k
-truncation folds the terms with `a+b-2j > k` back via the affine reflection
-sin((c+1)θ_m) = -sin((2(k+2)-c-1)θ_m) at θ_m = pi(m+1)/(k+2). -/
+/-- Untruncated Clebsch-Gordan telescoping. -/
 theorem sin_mul_sin_sum_telescope (a b : ℕ) (θ : ℝ) :
     2 * Real.sin ((a + 1) * θ) * Real.sin ((b + 1) * θ)
     = ∑ j ∈ Finset.range (Nat.min a b + 1),
@@ -458,7 +378,6 @@ theorem sin_mul_sin_sum_telescope (a b : ℕ) (θ : ℝ) :
   rw [Finset.sum_congr rfl fun j _ => key j]
   rw [← Finset.sum_range_reflect
     (fun j => Real.cos ((a + b - 2 * j) * θ) - Real.cos ((a + b - 2 * j + 2) * θ)) (m + 1)]
-  -- telescope: the reflected sum is sum_i (h i - h (i+1)) with h i = cos((a+b-2m+2i)θ)
   have htele : (∑ i ∈ Finset.range (m + 1),
         (Real.cos ((a + b - 2 * (m - i)) * θ) - Real.cos ((a + b - 2 * (m - i) + 2) * θ)))
       = Real.cos ((a + b - 2 * m) * θ) - Real.cos ((a + b + 2) * θ) := by
@@ -484,37 +403,26 @@ theorem sin_mul_sin_sum_telescope (a b : ℕ) (θ : ℝ) :
     rw [h3, h4]
     ring
   rw [htele]
-  -- boundary: cos((a+b-2m)θ) - cos((a+b+2)θ) = 2 sin((a+1)θ) sin((b+1)θ)
   rw [← sin_mul_sin k ((a + 1) * θ) ((b + 1) * θ)]
   congr 1
-  · -- cos((a-b)θ) = cos((a+b-2m)θ) by min_cases and cos evenness
-    rcases Nat.min_cases a b with h | h
-    · -- m = a, so a + b - 2m = b - a
-      rw [h]
+  · rcases Nat.min_cases a b with h | h
+    · rw [h]
       rw [show (a + b - 2 * a : ℕ) = b - a by omega]
       by_cases hab : a ≤ b
       · rw [show (a + b : ℕ) - 2 * a = b - a by omega]
         rw [show (a : ℝ) - (b : ℝ) = -((b : ℝ) - (a : ℝ)) by ring]
         exact Real.cos_neg _
-      · -- b < a, but m = a means a ≤ b, contradiction
-        omega
-    · -- m = b, so a + b - 2m = a - b
-      rw [h]
+      · omega
+    · rw [h]
       rw [show (a + b - 2 * b : ℕ) = a - b by omega]
       by_cases hab : b ≤ a
-      · rw [show (a : ℝ) - (b : ℝ) = (a : ℝ) - (b : ℝ) from rfl]
+      · rfl
       · omega
-  · -- (a+1)θ + (b+1)θ = (a+b+2)θ
-    congr 1
+  · congr 1
     push_cast
     ring
 
-
-/-- Affine reflection (truncation folding) at the SU(2)_k angles: for
-`c + 1 ≤ 2(k+2)` and `θ_m = pi*(m+1)/(k+2)`,
-`sin((c+1)θ_m) = -sin((2(k+2)-c-1)θ_m)`. Indeed the two arguments sum to
-`2(k+2)θ_m = 2π(m+1)`, a full period. This folds the Clebsch-Gordan terms with
-label c > k back to the admissible label 2k+2-c with a sign. -/
+/-- Affine reflection (truncation folding) at the SU(2)_k angles. -/
 theorem sin_fold (m c : ℕ) (hc : c + 1 ≤ 2 * (k + 2)) :
     Real.sin ((c + 1) * (Real.pi * (m + 1) / (k + 2)))
     = -Real.sin ((2 * (k + 2) - c - 1) * (Real.pi * (m + 1) / (k + 2))) := by
@@ -535,11 +443,7 @@ theorem sin_fold (m c : ℕ) (hc : c + 1 ≤ 2 * (k + 2)) :
     exact (Real.sin_periodic.nat_mul (m + 1)) _
   rw [h2, Real.sin_neg]
 
-
-/-- Characterisation of admissible triples (WLOG `b ≤ a`): `Admissible a b c`
-iff `c.val = a.val - b.val + 2j` for some `j < min (b+1) (k-a+1)`. This is the
-bridge between the `Admissible` predicate and explicit index ranges, used to
-match the Clebsch-Gordan sum to the fusion diagonalisation. -/
+/-- Characterisation of admissible triples (WLOG `b ≤ a`). -/
 private theorem admissible_iff {a b : Fin (k + 1)} (hab : b.val ≤ a.val)
     (c : Fin (k + 1)) :
     Admissible k a b c ↔
@@ -564,11 +468,7 @@ private theorem admissible_iff {a b : Fin (k + 1)} (hab : b.val ≤ a.val)
     have hb2 : a.val - b.val + 2 * j ≤ k := by omega
     refine ⟨by omega, by omega, by omega, by omega, by omega⟩
 
-
-/-- The sine-sum form of fusion diagonalisation (WLOG `b ≤ a`): the
-Clebsch-Gordan sum equals the admissible-label sine sum. Case `a+b ≤ k`:
-ranges coincide by reflection. Case `a+b > k`: the folding involution pairs
-terms via sin_fold (cancelling), survivors biject with the admissible range. -/
+/-- The sine-sum form of fusion diagonalisation (WLOG `b ≤ a`). -/
 private theorem sin_sum_fusion_le {a b : Fin (k + 1)} (hab : b.val ≤ a.val)
     (m : Fin (k + 1)) :
     (∑ j ∈ Finset.range (b.val + 1),
@@ -578,7 +478,6 @@ private theorem sin_sum_fusion_le {a b : Fin (k + 1)} (hab : b.val ≤ a.val)
         Real.sin ((c.val + 1) * (Real.pi * (m.val + 1) / (k + 2))) else 0) := by
   classical
   set θ : ℝ := Real.pi * (m.val + 1) / (k + 2) with hθ
-  -- Rewrite the RHS as a sum over the explicit range via admissible_iff.
   have himg : (Finset.univ.filter (fun c : Fin (k + 1) => Admissible k a b c))
       = (Finset.range (Nat.min (b.val + 1) (k - a.val + 1))).image
         (fun j => (⟨a.val - b.val + 2 * j,
@@ -605,10 +504,8 @@ private theorem sin_sum_fusion_le {a b : Fin (k + 1)} (hab : b.val ≤ a.val)
     have h' := congrArg Fin.val h
     dsimp only at h'
     omega)]
-  -- Now both sides are sums over ranges; split on a+b ≤ k.
   by_cases hcase : a.val + b.val ≤ k
-  · -- min (b+1) (k-a+1) = b+1; ranges coincide by reflection.
-    have hmin : Nat.min (b.val + 1) (k - a.val + 1) = b.val + 1 := by omega
+  · have hmin : Nat.min (b.val + 1) (k - a.val + 1) = b.val + 1 := by omega
     rw [hmin]
     rw [← Finset.sum_range_reflect
       (fun j => Real.sin ((a.val + b.val - 2 * j + 1) * θ)) (b.val + 1)]
@@ -616,14 +513,12 @@ private theorem sin_sum_fusion_le {a b : Fin (k + 1)} (hab : b.val ≤ a.val)
     have hib : i ≤ b.val := Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
     congr 1
     omega
-  · -- a+b > k: min = k-a+1. Split LHS at j0 = a+b-k, pair the folding part.
-    have hmin : Nat.min (b.val + 1) (k - a.val + 1) = k - a.val + 1 := by omega
+  · have hmin : Nat.min (b.val + 1) (k - a.val + 1) = k - a.val + 1 := by omega
     rw [hmin]
     set j0 := a.val + b.val - k with hj0_def
     have hj0_le : j0 ≤ b.val + 1 := by omega
     have hsplit : b.val + 1 = j0 + (k - a.val + 1) := by omega
     rw [hsplit, Finset.sum_range_add]
-    -- folding part vanishes by pairing
     have hfold : (∑ j ∈ Finset.range j0,
         Real.sin ((a.val + b.val - 2 * j + 1) * θ)) = 0 := by
       rw [← Finset.sum_range_reflect
@@ -646,7 +541,6 @@ private theorem sin_sum_fusion_le {a b : Fin (k + 1)} (hab : b.val ≤ a.val)
       rw [h2]
       ring
     rw [hfold, zero_add]
-    -- survivors: reindex the second part to match the RHS range
     have hsv : (∑ i ∈ Finset.range (k - a.val + 1),
         Real.sin ((a.val + b.val - 2 * (j0 + i) + 1) * θ))
       = ∑ i ∈ Finset.range (k - a.val + 1),
@@ -659,7 +553,6 @@ private theorem sin_sum_fusion_le {a b : Fin (k + 1)} (hab : b.val ≤ a.val)
       omega
     exact hsv
 
-
 /-- Sine-sum fusion diagonalisation, general case (both label orders). -/
 theorem sin_sum_fusion (a b : Fin (k + 1)) (m : Fin (k + 1)) :
     (∑ j ∈ Finset.range (Nat.min a.val b.val + 1),
@@ -669,8 +562,7 @@ theorem sin_sum_fusion (a b : Fin (k + 1)) (m : Fin (k + 1)) :
         Real.sin ((c.val + 1) * (Real.pi * (m.val + 1) / (k + 2))) else 0) := by
   rcases le_total b.val a.val with h | h
   · exact sin_sum_fusion_le k h m
-  · -- a < b: swap roles, then convert min and admissibility
-    have h' := sin_sum_fusion_le k (Nat.le_of_lt h) m
+  · have h' := sin_sum_fusion_le k (Nat.le_of_lt h) m
     rw [Nat.min_comm] at h'
     rw [show (∑ j ∈ Finset.range (Nat.min a.val b.val + 1),
         Real.sin ((a.val + b.val - 2 * j + 1) * (Real.pi * (m.val + 1) / (k + 2))))
@@ -684,16 +576,13 @@ theorem sin_sum_fusion (a b : Fin (k + 1)) (m : Fin (k + 1)) :
     refine Finset.sum_congr rfl fun c _ => ?_
     rw [if_congr (admissible_swap k b a c) rfl rfl]
 
-/-- Fusion diagonalisation: `S a m * S b m = S 0 m * sum_c N a b c * S c m`.
-From the Clebsch-Gordan telescoping and the sine-sum fusion, multiplying the
-normalization sqrt(2/(k+2)) back through. -/
+/-- Fusion diagonalisation: `S a m * S b m = S 0 m * sum_c N a b c * S c m`. -/
 theorem fusion_diagonalisation (a b : Fin (k + 1)) (m : Fin (k + 1)) :
     S k a m * S k b m
     = S k 0 m * ∑ c : Fin (k + 1), N k a b c * S k c m := by
   set θ : ℝ := Real.pi * (m.val + 1) / (k + 2) with hθ
   have hcg := sin_mul_sin_sum_telescope k a.val b.val θ
   have hfus := sin_sum_fusion k a b m
-  -- strip the factor 2 sin θ from both
   have key : Real.sin ((a.val + 1) * θ) * Real.sin ((b.val + 1) * θ)
       = ∑ c : Fin (k + 1), N k a b c * Real.sin ((c.val + 1) * θ) := by
     have e1 : (∑ j ∈ Finset.range (Nat.min a.val b.val + 1),
@@ -713,7 +602,6 @@ theorem fusion_diagonalisation (a b : Fin (k + 1)) (m : Fin (k + 1)) :
     rw [e2]
     rw [mul_comm (Real.sin θ) _]
     rw [← Finset.mul_sum]
-  -- multiply by the normalization (2/(k+2)) and package as S
   have hnorm : (Real.sqrt (2 / (k + 2)) * Real.sin ((a.val + 1) * θ))
       * (Real.sqrt (2 / (k + 2)) * Real.sin ((b.val + 1) * θ))
     = Real.sqrt (2 / (k + 2)) * Real.sin θ
@@ -739,10 +627,7 @@ theorem fusion_diagonalisation (a b : Fin (k + 1)) (m : Fin (k + 1)) :
     ring]
   rfl
 
-/-- The Verlinde formula for SU(2)_k (all triples): `N a b c` equals the
-S-matrix triple product. From fusion diagonalisation and S_ortho: multiply
-the diagonalisation by `S c m / S 0 m`, sum over m, and the orthogonality
-delta kills all c' ≠ c. -/
+/-- The Verlinde formula for SU(2)_k (all triples). -/
 theorem verlinde_all (a b c : Fin (k + 1)) :
     N k a b c = ∑ m, S k a m * S k b m * S k c m / S k 0 m := by
   have hdiag := fusion_diagonalisation k a b
@@ -765,5 +650,52 @@ theorem verlinde_all (a b c : Fin (k + 1)) :
     _ = N k a b c := by
         rw [Finset.sum_mul, Finset.sum_ite_eq Finset.univ c (fun c' => N k a b c')]
         simp
+
+/-- The S-matrix data for SU(2)_k. -/
+structure SMatrixData where
+  S : Fin (k + 1) → Fin (k + 1) → ℝ
+  S_symm : ∀ a b, S a b = S b a
+  S_ortho : ∀ m n, (∑ a, S a m * S a n) = if m = n then 1 else 0
+  S_vac_ne : ∀ m, S 0 m ≠ 0
+
+/-- The concrete SU(2)_k S-matrix data instance. -/
+noncomputable def su2kSMatrixData : SMatrixData k where
+  S := S k
+  S_symm := S_symm k
+  S_ortho := S_ortho k
+  S_vac_ne := S_vac_ne k
+
+/-- The remaining hypothesis for the full FusionData instance (now proved). -/
+def VerlindeFormula : Prop :=
+  ∀ a b c : Fin (k + 1),
+    N k a b c = ∑ m, S k a m * S k b m * S k c m / S k 0 m
+
+/-- The concrete SU(2)_k FusionData instance. -/
+noncomputable def su2kFusionData : VerlindeCounting.FusionData where
+  Label := Fin (k + 1)
+  instFintype := inferInstance
+  vac := 0
+  S := S k
+  N := N k
+  S_symm := S_symm k
+  S_ortho := S_ortho k
+  S_vac_ne := S_vac_ne k
+  verlinde := verlinde_all k
+  N_bool := N_bool k
+  N_symm := N_symm k
+
+/-- The VerlindeFormula statement is now proved (by verlinde_all). -/
+theorem verlindeFormula_holds : VerlindeFormula k := verlinde_all k
+
+/-- Concrete counting formula for SU(2)_k: for any connected trivalent
+multigraph G (the dual of a torus triangulation), the count equals
+`sum_{c : Fin (k+1)} (S_{0c}^{-1})^{#Vert}` — the SU(2)_k specialisation of
+manuscript Proposition prop:counting, `N_T = sum_j S_{0j}^{-F}` with F = #Vert. -/
+theorem counting_formula_su2k (G : VerlindeCounting.TrivalentMultigraph) :
+    (∑ m : G.Vert → Fin (k + 1),
+      (∏ v, (S k 0 (m v))⁻¹)
+        * (∏ e, ∑ a, VerlindeCounting.edgeFactor (su2kFusionData k) G m e a))
+    = ∑ c : Fin (k + 1), (S k 0 c)⁻¹ ^ Fintype.card G.Vert :=
+  VerlindeCounting.counting_formula (su2kFusionData k) G
 
 end SU2k
