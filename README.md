@@ -83,4 +83,34 @@ See `CITATION.cff`.
 
 [![Lean Build](https://github.com/qualitycoding/qg/actions/workflows/lean.yml/badge.svg)](https://github.com/qualitycoding/qg/actions/workflows/lean.yml)
 
-Formal verification of mathematical lemmas from the Turaev-Viro projector Hamiltonian erratum.
+Formal verification of the mathematical content of the Turaev-Viro projector
+Hamiltonian erratum, in Lean 4 against Mathlib 4.15.0 (pinned by
+`lake-manifest.json`). The formalisation covers:
+
+- `Math/Proofs/Lemma1IdempotentGap.lean` — Lemma 1: the spectral gap of an
+  idempotent projector is exactly 1, with multiplicities
+  (`dim ker(1-P) = rank P`, `dim ker P = N - rank P`). The spectral inclusion
+  uses only idempotence, not symmetry.
+- `Math/Proofs/Lemma2Commuting.lean` — Lemma 2: for pairwise commuting
+  idempotents (no symmetry assumed), the sum `H = sum_v (I - P_v)` has
+  spectrum in `{0,...,V}`, kernel `im (prod P_v)`, and integer gap bounded by
+  `V`.
+- `Math/Proofs/Lemma3LegacyScalingIdentity.lean` — Lemma 3: the weighted
+  least-squares slope identity relating the scaling exponents.
+- `Math/Proofs/CountingMin.lean` — the counting core for the minimal torus:
+  `#{(x,y,z) in N^3 | x+y+z <= k} = C(k+3,3)`, the bijective image of
+  admissible SU(2)_k label triples.
+- `Math/Proofs/VerlindeCounting.lean` — the general counting formula
+  (manuscript Proposition prop:counting) from abstract fusion-rule and
+  S-matrix hypotheses: for any connected trivalent multigraph (the dual of a
+  torus triangulation), the number of admissible labellings equals
+  `sum_m S_{0m}^{-F}` with `F` the number of triangles.
+- `Math/Proofs/SU2k.lean` — the concrete SU(2)_k modular data: the S-matrix
+  `S_{ij} = sqrt(2/(k+2)) sin(pi (i+1)(j+1)/(k+2))`, row orthogonality (via
+  the Dirichlet kernel), the fusion rules, and the Verlinde formula (via the
+  Clebsch-Gordan telescoping identity and the affine reflection at level k).
+  Instantiated as `su2kFusionData`, this gives the concrete
+  `N_T = sum_j S_{0j}^{-F}` for SU(2)_k via `counting_formula_su2k`.
+
+Build: `lake build` (Lean toolchain `leanprover/lean4:v4.15.0`, Mathlib
+pinned to the same version).
