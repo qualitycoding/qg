@@ -354,4 +354,31 @@ theorem admissible_permute (a b c : Fin (k + 1)) :
   unfold Admissible
   omega
 
+
+/-- The S-matrix data for SU(2)_k: everything proved about the S-matrix in this
+file, packaged as a structure (the S_ortho/S_symm/S_vac_ne fields of the
+abstract FusionData, without the fusion/Verlinde content). -/
+structure SMatrixData where
+  S : Fin (k + 1) → Fin (k + 1) → ℝ
+  S_symm : ∀ a b, S a b = S b a
+  S_ortho : ∀ m n, (∑ a, S a m * S a n) = if m = n then 1 else 0
+  S_vac_ne : ∀ m, S 0 m ≠ 0
+
+/-- The concrete SU(2)_k S-matrix data instance. -/
+noncomputable def su2kSMatrixData : SMatrixData k where
+  S := S k
+  S_symm := S_symm k
+  S_ortho := S_ortho k
+  S_vac_ne := S_vac_ne k
+
+/-- The remaining hypothesis for the full FusionData instance: the Verlinde
+formula for SU(2)_k fusion (the Racah/character-sum identity), stating that the
+admissibility-based N equals the S-matrix triple product. This is the last
+piece needed for `su2kFusionData`; it is a triple-product sine summation,
+qualitatively harder than the orthogonality (double products), and is future
+work. -/
+def VerlindeFormula : Prop :=
+  ∀ a b c : Fin (k + 1),
+    N k a b c = ∑ m, S k a m * S k b m * S k c m / S k 0 m
+
 end SU2k
