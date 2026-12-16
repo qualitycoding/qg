@@ -381,4 +381,57 @@ def VerlindeFormula : Prop :=
   ∀ a b c : Fin (k + 1),
     N k a b c = ∑ m, S k a m * S k b m * S k c m / S k 0 m
 
+
+/-- Admissibility in the vacuum sector: `(a, 0, 0)` is admissible iff `a = 0`. -/
+private theorem admissible_vac_1 (a : Fin (k + 1)) :
+    Admissible k a 0 0 ↔ a = 0 := by
+  unfold Admissible
+  constructor
+  · intro h
+    have : a.val = 0 := by omega
+    exact Fin.ext this
+  · intro h
+    subst h
+    simp only [Fin.val_zero, add_zero, zero_add, Nat.zero_mod, le_refl, and_true, true_and]
+    omega
+
+/-- Admissibility with one vacuum label: `(a, b, 0)` is admissible iff `a = b`. -/
+private theorem admissible_vac_2 (a b : Fin (k + 1)) :
+    Admissible k a b 0 ↔ a = b := by
+  unfold Admissible
+  constructor
+  · intro h
+    have : a.val = b.val := by omega
+    exact Fin.ext this
+  · intro h
+    subst h
+    simp only [Fin.val_zero, add_zero, zero_add, Nat.add_mod_right, le_refl, and_true, true_and]
+    omega
+
+/-- Verlinde formula in the vacuum sector, first form: `N a 0 0 = δ_{a0}`.
+Both sides reduce to the S-matrix orthogonality: the RHS collapses via
+`S 0 m ≠ 0` to `sum_m S a m * S 0 m = if a = 0 then 1 else 0`. -/
+theorem verlinde_vacuum_1 (a : Fin (k + 1)) :
+    N k a 0 0 = ∑ m, S k a m * S k 0 m * S k 0 m / S k 0 m := by
+  rw [show (∑ m, S k a m * S k 0 m * S k 0 m / S k 0 m)
+      = ∑ m, S k a m * S k 0 m from by
+    refine Finset.sum_congr rfl fun m _ => ?_
+    rw [mul_assoc, mul_div_cancel_right₀ _ (S_vac_ne k m)]]
+  rw [S_ortho k a 0]
+  unfold N
+  rw [if_congr (admissible_vac_1 k a) rfl rfl]
+
+/-- Verlinde formula in the vacuum sector, second form: `N a b 0 = δ_{ab}`
+(fusion with the vacuum is the identity: `a ⊗ b` contains 0 iff `a = b`, by
+self-duality). -/
+theorem verlinde_vacuum_2 (a b : Fin (k + 1)) :
+    N k a b 0 = ∑ m, S k a m * S k b m * S k 0 m / S k 0 m := by
+  rw [show (∑ m, S k a m * S k b m * S k 0 m / S k 0 m)
+      = ∑ m, S k a m * S k b m from by
+    refine Finset.sum_congr rfl fun m _ => ?_
+    rw [mul_assoc, mul_div_cancel_right₀ _ (S_vac_ne k m)]]
+  rw [S_ortho k a b]
+  unfold N
+  rw [if_congr (admissible_vac_2 k a b) rfl rfl]
+
 end SU2k
