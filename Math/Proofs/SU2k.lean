@@ -434,4 +434,336 @@ theorem verlinde_vacuum_2 (a b : Fin (k + 1)) :
   unfold N
   rw [if_congr (admissible_vac_2 k a b) rfl rfl]
 
+
+/-- Untruncated Clebsch-Gordan telescoping: the product
+`2 sin((a+1)θ) sin((b+1)θ)` equals the sum of `2 sin θ sin((a+b-2j+1)θ)` over
+`j = 0, …, min a b`. Each term is a difference of cosines (sin_mul_sin), the
+sum telescopes (after reflecting the index range), and the boundary collapses
+by cos evenness. This is the heart of the Verlinde formula; the level-k
+truncation folds the terms with `a+b-2j > k` back via the affine reflection
+sin((c+1)θ_m) = -sin((2(k+2)-c-1)θ_m) at θ_m = pi(m+1)/(k+2). -/
+theorem sin_mul_sin_sum_telescope (a b : ℕ) (θ : ℝ) :
+    2 * Real.sin ((a + 1) * θ) * Real.sin ((b + 1) * θ)
+    = ∑ j ∈ Finset.range (Nat.min a b + 1),
+      2 * Real.sin θ * Real.sin ((a + b - 2 * j + 1) * θ) := by
+  set m := Nat.min a b with hm
+  have key : ∀ j : ℕ, 2 * Real.sin θ * Real.sin ((a + b - 2 * j + 1) * θ)
+      = Real.cos ((a + b - 2 * j) * θ) - Real.cos ((a + b - 2 * j + 2) * θ) := by
+    intro j
+    rw [← sin_mul_sin k θ ((a + b - 2 * j + 1) * θ), mul_comm (Real.sin θ) _]
+    congr 1
+    · rw [show θ - (a + b - 2 * j + 1) * θ = -((a + b - 2 * j) * θ) by ring]
+      exact Real.cos_neg _
+    · rw [show θ + (a + b - 2 * j + 1) * θ = (a + b - 2 * j + 2) * θ by ring]
+  rw [Finset.sum_congr rfl fun j _ => key j]
+  rw [← Finset.sum_range_reflect
+    (fun j => Real.cos ((a + b - 2 * j) * θ) - Real.cos ((a + b - 2 * j + 2) * θ)) (m + 1)]
+  -- telescope: the reflected sum is sum_i (h i - h (i+1)) with h i = cos((a+b-2m+2i)θ)
+  have htele : (∑ i ∈ Finset.range (m + 1),
+        (Real.cos ((a + b - 2 * (m - i)) * θ) - Real.cos ((a + b - 2 * (m - i) + 2) * θ)))
+      = Real.cos ((a + b - 2 * m) * θ) - Real.cos ((a + b + 2) * θ) := by
+    have h1 : (∑ i ∈ Finset.range (m + 1),
+        (Real.cos ((a + b - 2 * (m - i)) * θ) - Real.cos ((a + b - 2 * (m - i) + 2) * θ)))
+      = ∑ i ∈ Finset.range (m + 1),
+        (Real.cos ((a + b - 2 * m + 2 * i) * θ) - Real.cos ((a + b - 2 * m + 2 * (i + 1)) * θ)) := by
+      refine Finset.sum_congr rfl fun i hi => ?_
+      have him : i ≤ m := Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
+      congr 1
+      · congr 1
+        omega
+      · congr 1
+        omega
+    rw [h1, ← Finset.sum_neg_distrib]
+    have h2 : (∑ i ∈ Finset.range (m + 1),
+        -((Real.cos ((a + b - 2 * m + 2 * (i + 1)) * θ) - Real.cos ((a + b - 2 * m + 2 * i) * θ))))
+      = -(Real.cos ((a + b - 2 * m + 2 * (m + 1)) * θ) - Real.cos ((a + b - 2 * m + 2 * 0) * θ)) := by
+      rw [Finset.sum_range_sub (fun i => Real.cos ((a + b - 2 * m + 2 * i) * θ)) (m + 1)]
+    rw [h2]
+    have h3 : (a + b - 2 * m + 2 * (m + 1)) = a + b + 2 := by omega
+    have h4 : (a + b - 2 * m + 2 * 0) = a + b - 2 * m := by omega
+    rw [h3, h4]
+    ring
+  rw [htele]
+  -- boundary: cos((a+b-2m)θ) - cos((a+b+2)θ) = 2 sin((a+1)θ) sin((b+1)θ)
+  rw [← sin_mul_sin k ((a + 1) * θ) ((b + 1) * θ)]
+  congr 1
+  · -- cos((a-b)θ) = cos((a+b-2m)θ) by min_cases and cos evenness
+    rcases Nat.min_cases a b with h | h
+    · -- m = a, so a + b - 2m = b - a
+      rw [h]
+      rw [show (a + b - 2 * a : ℕ) = b - a by omega]
+      by_cases hab : a ≤ b
+      · rw [show (a + b : ℕ) - 2 * a = b - a by omega]
+        rw [show (a : ℝ) - (b : ℝ) = -((b : ℝ) - (a : ℝ)) by ring]
+        exact Real.cos_neg _
+      · -- b < a, but m = a means a ≤ b, contradiction
+        omega
+    · -- m = b, so a + b - 2m = a - b
+      rw [h]
+      rw [show (a + b - 2 * b : ℕ) = a - b by omega]
+      by_cases hab : b ≤ a
+      · rw [show (a : ℝ) - (b : ℝ) = (a : ℝ) - (b : ℝ) from rfl]
+      · omega
+  · -- (a+1)θ + (b+1)θ = (a+b+2)θ
+    congr 1
+    push_cast
+    ring
+
+
+/-- Affine reflection (truncation folding) at the SU(2)_k angles: for
+`c + 1 ≤ 2(k+2)` and `θ_m = pi*(m+1)/(k+2)`,
+`sin((c+1)θ_m) = -sin((2(k+2)-c-1)θ_m)`. Indeed the two arguments sum to
+`2(k+2)θ_m = 2π(m+1)`, a full period. This folds the Clebsch-Gordan terms with
+label c > k back to the admissible label 2k+2-c with a sign. -/
+theorem sin_fold (m c : ℕ) (hc : c + 1 ≤ 2 * (k + 2)) :
+    Real.sin ((c + 1) * (Real.pi * (m + 1) / (k + 2)))
+    = -Real.sin ((2 * (k + 2) - c - 1) * (Real.pi * (m + 1) / (k + 2))) := by
+  have hcast : ((2 * (k + 2) - c - 1 : ℕ) : ℝ) = 2 * (k + 2) - (c + 1 : ℝ) := by
+    have h1 : (2 * (k + 2) - c - 1 : ℕ) = 2 * (k + 2) - (c + 1) := by omega
+    rw [h1]
+    exact Nat.cast_sub hc
+  have h1 : (2 * (k + 2) - c - 1 : ℕ) * (Real.pi * (m + 1) / (k + 2))
+      = 2 * Real.pi * (m + 1) - (c + 1) * (Real.pi * (m + 1) / (k + 2)) := by
+    rw [hcast]
+    field_simp
+    ring
+  rw [h1]
+  have h2 : Real.sin (2 * Real.pi * (m + 1) - (c + 1) * (Real.pi * (m + 1) / (k + 2)))
+      = Real.sin (-((c + 1) * (Real.pi * (m + 1) / (k + 2)))) := by
+    rw [show 2 * Real.pi * (m + 1) - (c + 1) * (Real.pi * (m + 1) / (k + 2))
+        = -((c + 1) * (Real.pi * (m + 1) / (k + 2))) + (m + 1) * (2 * Real.pi) by ring]
+    exact (Real.sin_periodic.nat_mul (m + 1)) _
+  rw [h2, Real.sin_neg]
+
+
+/-- Characterisation of admissible triples (WLOG `b ≤ a`): `Admissible a b c`
+iff `c.val = a.val - b.val + 2j` for some `j < min (b+1) (k-a+1)`. This is the
+bridge between the `Admissible` predicate and explicit index ranges, used to
+match the Clebsch-Gordan sum to the fusion diagonalisation. -/
+private theorem admissible_iff {a b : Fin (k + 1)} (hab : b.val ≤ a.val)
+    (c : Fin (k + 1)) :
+    Admissible k a b c ↔
+      ∃ j ∈ Finset.range (Nat.min (b.val + 1) (k - a.val + 1)),
+        c.val = a.val - b.val + 2 * j := by
+  unfold Admissible
+  constructor
+  · rintro ⟨hpar, h1, h2, h3, h4⟩
+    have hc1 : a.val - b.val ≤ c.val := by omega
+    have hdvd : 2 ∣ (c.val - (a.val - b.val)) := by omega
+    obtain ⟨j, hj⟩ := hdvd
+    have hjb : j < b.val + 1 := by omega
+    have hjk : j < k - a.val + 1 := by omega
+    exact ⟨j, Finset.mem_range.2 (by omega), by omega⟩
+  · rintro ⟨j, hj, rfl⟩
+    have hj1 : j < b.val + 1 := by
+      have h : j < Nat.min (b.val + 1) (k - a.val + 1) := Finset.mem_range.1 hj
+      exact Nat.lt_of_lt_of_le h (Nat.min_le_left _ _)
+    have hj2 : j < k - a.val + 1 := by
+      have h : j < Nat.min (b.val + 1) (k - a.val + 1) := Finset.mem_range.1 hj
+      exact Nat.lt_of_lt_of_le h (Nat.min_le_right _ _)
+    have hb2 : a.val - b.val + 2 * j ≤ k := by omega
+    refine ⟨by omega, by omega, by omega, by omega, by omega⟩
+
+
+/-- The sine-sum form of fusion diagonalisation (WLOG `b ≤ a`): the
+Clebsch-Gordan sum equals the admissible-label sine sum. Case `a+b ≤ k`:
+ranges coincide by reflection. Case `a+b > k`: the folding involution pairs
+terms via sin_fold (cancelling), survivors biject with the admissible range. -/
+private theorem sin_sum_fusion_le {a b : Fin (k + 1)} (hab : b.val ≤ a.val)
+    (m : Fin (k + 1)) :
+    (∑ j ∈ Finset.range (b.val + 1),
+      Real.sin ((a.val + b.val - 2 * j + 1) * (Real.pi * (m.val + 1) / (k + 2))))
+    = ∑ c : Fin (k + 1),
+      (if Admissible k a b c then
+        Real.sin ((c.val + 1) * (Real.pi * (m.val + 1) / (k + 2))) else 0) := by
+  classical
+  set θ : ℝ := Real.pi * (m.val + 1) / (k + 2) with hθ
+  -- Rewrite the RHS as a sum over the explicit range via admissible_iff.
+  have himg : (Finset.univ.filter (fun c : Fin (k + 1) => Admissible k a b c))
+      = (Finset.range (Nat.min (b.val + 1) (k - a.val + 1))).image
+        (fun j => (⟨a.val - b.val + 2 * j,
+          by
+            have hj1 : j < b.val + 1 := by
+              have h : j < Nat.min (b.val + 1) (k - a.val + 1) :=
+                Finset.mem_range.1 (by assumption)
+              exact Nat.lt_of_lt_of_le h (Nat.min_le_left _ _)
+            have hj2 : j < k - a.val + 1 := by
+              have h : j < Nat.min (b.val + 1) (k - a.val + 1) :=
+                Finset.mem_range.1 (by assumption)
+              exact Nat.lt_of_lt_of_le h (Nat.min_le_right _ _)
+            omega⟩ : Fin (k + 1))) := by
+    ext c
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image,
+      Finset.mem_range, true_exists]
+    constructor
+    · intro h
+      obtain ⟨j, hj, hjc⟩ := (admissible_iff k hab c).1 h
+      exact ⟨j, hj, by rw [← hjc]; exact Fin.ext rfl⟩
+    · rintro ⟨j, hj, rfl⟩
+      exact (admissible_iff k hab _).2 ⟨j, hj, rfl⟩
+  rw [Finset.sum_filter, himg, Finset.sum_image (fun i _ j _ h => by
+    have h' := congrArg Fin.val h
+    dsimp only at h'
+    omega)]
+  -- Now both sides are sums over ranges; split on a+b ≤ k.
+  by_cases hcase : a.val + b.val ≤ k
+  · -- min (b+1) (k-a+1) = b+1; ranges coincide by reflection.
+    have hmin : Nat.min (b.val + 1) (k - a.val + 1) = b.val + 1 := by omega
+    rw [hmin]
+    rw [← Finset.sum_range_reflect
+      (fun j => Real.sin ((a.val + b.val - 2 * j + 1) * θ)) (b.val + 1)]
+    refine Finset.sum_congr rfl fun i hi => ?_
+    have hib : i ≤ b.val := Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
+    congr 1
+    omega
+  · -- a+b > k: min = k-a+1. Split LHS at j0 = a+b-k, pair the folding part.
+    have hmin : Nat.min (b.val + 1) (k - a.val + 1) = k - a.val + 1 := by omega
+    rw [hmin]
+    set j0 := a.val + b.val - k with hj0_def
+    have hj0_le : j0 ≤ b.val + 1 := by omega
+    have hsplit : b.val + 1 = j0 + (k - a.val + 1) := by omega
+    rw [hsplit, Finset.sum_range_add]
+    -- folding part vanishes by pairing
+    have hfold : (∑ j ∈ Finset.range j0,
+        Real.sin ((a.val + b.val - 2 * j + 1) * θ)) = 0 := by
+      rw [← Finset.sum_range_reflect
+        (fun j => Real.sin ((a.val + b.val - 2 * j + 1) * θ)) j0]
+      have h2 : (∑ i ∈ Finset.range j0,
+          Real.sin ((a.val + b.val - 2 * (j0 - 1 - i) + 1) * θ))
+        = ∑ i ∈ Finset.range j0,
+          Real.sin ((a.val + b.val - 2 * i + 1) * θ) := by
+        refine Finset.sum_congr rfl fun i hi => ?_
+        have hij : i < j0 := Finset.mem_range.1 hi
+        congr 1
+        omega
+      rw [h2, ← Finset.sum_add_distrib]
+      refine Finset.sum_eq_zero fun i hi => ?_
+      have hij : i < j0 := Finset.mem_range.1 hi
+      have hc1 : a.val + b.val - 2 * i + 1 ≤ 2 * (k + 2) := by omega
+      rw [← sin_fold k m (a.val + b.val - 2 * i) hc1]
+      have h2 : 2 * (k + 2) - (a.val + b.val - 2 * i) - 1
+          = a.val + b.val - 2 * (j0 - 1 - i) + 1 := by omega
+      rw [h2]
+      ring
+    rw [hfold, zero_add]
+    -- survivors: reindex the second part to match the RHS range
+    have hsv : (∑ i ∈ Finset.range (k - a.val + 1),
+        Real.sin ((a.val + b.val - 2 * (j0 + i) + 1) * θ))
+      = ∑ i ∈ Finset.range (k - a.val + 1),
+        Real.sin ((a.val - b.val + 2 * i + 1) * θ) := by
+      rw [← Finset.sum_range_reflect
+        (fun i => Real.sin ((a.val + b.val - 2 * (j0 + i) + 1) * θ)) (k - a.val + 1)]
+      refine Finset.sum_congr rfl fun i hi => ?_
+      have hik : i ≤ k - a.val := Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
+      congr 1
+      omega
+    exact hsv
+
+
+/-- Sine-sum fusion diagonalisation, general case (both label orders). -/
+theorem sin_sum_fusion (a b : Fin (k + 1)) (m : Fin (k + 1)) :
+    (∑ j ∈ Finset.range (Nat.min a.val b.val + 1),
+      Real.sin ((a.val + b.val - 2 * j + 1) * (Real.pi * (m.val + 1) / (k + 2))))
+    = ∑ c : Fin (k + 1),
+      (if Admissible k a b c then
+        Real.sin ((c.val + 1) * (Real.pi * (m.val + 1) / (k + 2))) else 0) := by
+  rcases le_total b.val a.val with h | h
+  · exact sin_sum_fusion_le k h m
+  · -- a < b: swap roles, then convert min and admissibility
+    have h' := sin_sum_fusion_le k (Nat.le_of_lt h) m
+    rw [Nat.min_comm] at h'
+    rw [show (∑ j ∈ Finset.range (Nat.min a.val b.val + 1),
+        Real.sin ((a.val + b.val - 2 * j + 1) * (Real.pi * (m.val + 1) / (k + 2))))
+      = ∑ j ∈ Finset.range (Nat.min b.val a.val + 1),
+        Real.sin ((b.val + a.val - 2 * j + 1) * (Real.pi * (m.val + 1) / (k + 2))) from by
+      rw [Nat.min_comm]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      congr 1
+      omega]
+    rw [h']
+    refine Finset.sum_congr rfl fun c _ => ?_
+    rw [if_congr (admissible_swap k b a c) rfl rfl]
+
+/-- Fusion diagonalisation: `S a m * S b m = S 0 m * sum_c N a b c * S c m`.
+From the Clebsch-Gordan telescoping and the sine-sum fusion, multiplying the
+normalization sqrt(2/(k+2)) back through. -/
+theorem fusion_diagonalisation (a b : Fin (k + 1)) (m : Fin (k + 1)) :
+    S k a m * S k b m
+    = S k 0 m * ∑ c : Fin (k + 1), N k a b c * S k c m := by
+  set θ : ℝ := Real.pi * (m.val + 1) / (k + 2) with hθ
+  have hcg := sin_mul_sin_sum_telescope k a.val b.val θ
+  have hfus := sin_sum_fusion k a b m
+  -- strip the factor 2 sin θ from both
+  have key : Real.sin ((a.val + 1) * θ) * Real.sin ((b.val + 1) * θ)
+      = ∑ c : Fin (k + 1), N k a b c * Real.sin ((c.val + 1) * θ) := by
+    have e1 : (∑ j ∈ Finset.range (Nat.min a.val b.val + 1),
+        2 * Real.sin θ * Real.sin ((a.val + b.val - 2 * j + 1) * θ))
+      = 2 * Real.sin θ * (∑ j ∈ Finset.range (Nat.min a.val b.val + 1),
+        Real.sin ((a.val + b.val - 2 * j + 1) * θ)) := by
+      rw [Finset.mul_sum]
+    rw [hcg, e1, hfus]
+    have e2 : (∑ c : Fin (k + 1),
+        (if Admissible k a b c then Real.sin ((c.val + 1) * θ) else 0))
+      = ∑ c : Fin (k + 1), N k a b c * Real.sin ((c.val + 1) * θ) := by
+      refine Finset.sum_congr rfl fun c _ => ?_
+      unfold N
+      split_ifs with h
+      · rw [mul_one]
+      · rw [mul_zero]
+    rw [e2]
+    rw [mul_comm (Real.sin θ) _]
+    rw [← Finset.mul_sum]
+  -- multiply by the normalization (2/(k+2)) and package as S
+  have hnorm : (Real.sqrt (2 / (k + 2)) * Real.sin ((a.val + 1) * θ))
+      * (Real.sqrt (2 / (k + 2)) * Real.sin ((b.val + 1) * θ))
+    = Real.sqrt (2 / (k + 2)) * Real.sin θ
+      * (Real.sqrt (2 / (k + 2))
+        * ∑ c : Fin (k + 1), N k a b c * Real.sin ((c.val + 1) * θ)) := by
+    rw [show (Real.sqrt (2 / (k + 2)) * Real.sin ((a.val + 1) * θ))
+        * (Real.sqrt (2 / (k + 2)) * Real.sin ((b.val + 1) * θ))
+      = (Real.sqrt (2 / (k + 2)) * Real.sqrt (2 / (k + 2)))
+        * (Real.sin ((a.val + 1) * θ) * Real.sin ((b.val + 1) * θ)) by ring,
+      Real.mul_self_sqrt (by positivity), key]
+    ring
+  rw [show S k a m * S k b m
+      = (Real.sqrt (2 / (k + 2)) * Real.sin ((a.val + 1) * θ))
+        * (Real.sqrt (2 / (k + 2)) * Real.sin ((b.val + 1) * θ)) from rfl,
+    hnorm]
+  rw [show S k 0 m * ∑ c : Fin (k + 1), N k a b c * S k c m
+      = Real.sqrt (2 / (k + 2)) * Real.sin θ
+        * (Real.sqrt (2 / (k + 2))
+          * ∑ c : Fin (k + 1), N k a b c * Real.sin ((c.val + 1) * θ)) from by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun c _ => ?_
+    unfold S
+    ring]
+  rfl
+
+/-- The Verlinde formula for SU(2)_k (all triples): `N a b c` equals the
+S-matrix triple product. From fusion diagonalisation and S_ortho: multiply
+the diagonalisation by `S c m / S 0 m`, sum over m, and the orthogonality
+delta kills all c' ≠ c. -/
+theorem verlinde_all (a b c : Fin (k + 1)) :
+    N k a b c = ∑ m, S k a m * S k b m * S k c m / S k 0 m := by
+  have hdiag := fusion_diagonalisation k a b
+  calc N k a b c
+      = ∑ m, (S k 0 m * (∑ c' : Fin (k + 1), N k a b c' * S k c' m)) * S k c m
+        / S k 0 m := by
+        rw [← Finset.sum_div, Finset.sum_congr rfl fun m _ => by
+          rw [hdiag m]
+          field_simp [S_vac_ne k m]]
+    _ = ∑ m, ∑ c' : Fin (k + 1), N k a b c' * (S k c' m * S k c m) := by
+        refine Finset.sum_congr rfl fun m _ => ?_
+        rw [Finset.mul_sum, Finset.sum_mul]
+        refine Finset.sum_congr rfl fun c' _ => ?_
+        field_simp [S_vac_ne k m]
+        ring
+    _ = ∑ c' : Fin (k + 1), N k a b c' * (∑ m, S k c' m * S k c m) := by
+        rw [Finset.sum_comm]
+    _ = ∑ c' : Fin (k + 1), N k a b c' * (if c' = c then 1 else 0) := by
+        rw [Finset.sum_congr rfl fun c' _ => congrArg _ (S_ortho k c' c)]
+    _ = N k a b c := by
+        rw [Finset.sum_mul, Finset.sum_ite_eq Finset.univ c (fun c' => N k a b c')]
+        simp
+
 end SU2k
