@@ -196,4 +196,74 @@ theorem sin_sq_sum_diagonal (m : Fin (k + 1)) :
   field_simp
   ring
 
+
+/-- Off-diagonal case of the sine orthogonality: for `m ≠ n`,
+`sum_i sin(pi*(i+1)*(m+1)/(k+2)) * sin(pi*(i+1)*(n+1)/(k+2)) = 0`. Both cosine
+sums equal `-((-1)^(m+n)+1)/2`: the A + B sum directly at frequency m+n+2, the
+A - B sum at frequency |m-n| (using cos_neg for the negative branch), and
+|m-n| ≡ m+n (mod 2). -/
+theorem sin_sum_orthogonality_off_diag {m n : Fin (k + 1)} (hmn : m ≠ n) :
+    (∑ i : Fin (k + 1),
+      Real.sin (Real.pi * (i + 1) * (m + 1) / (k + 2))
+        * Real.sin (Real.pi * (i + 1) * (n + 1) / (k + 2)))
+    = 0 := by
+  set A : Fin (k + 1) → ℝ := fun i => Real.pi * (i + 1) * (m + 1) / (k + 2) with hA
+  set B : Fin (k + 1) → ℝ := fun i => Real.pi * (i + 1) * (n + 1) / (k + 2) with hB
+  rw [sum_sin_mul_sin_eq_cos_sums k A B]
+  -- parity helpers
+  have h2n : ∀ t : ℕ, ((-1 : ℝ) ^ (2 * t)) = 1 := fun t => by
+    rw [pow_mul, neg_one_sq, one_pow]
+  have hpar : ((-1 : ℝ) ^ (m.val + n.val + 2)) = ((-1 : ℝ) ^ (m.val + n.val)) := by
+    rw [show m.val + n.val + 2 = (m.val + n.val) + 2 from rfl, pow_add, neg_one_sq, mul_one]
+  -- the A + B cosine sum
+  have hadd : (∑ i, Real.cos (A i + B i))
+      = -(((-1 : ℝ) ^ (m.val + n.val) + 1) / 2) := by
+    have h2 : (∑ i, Real.cos (A i + B i))
+        = ∑ i : Fin (k + 1),
+          Real.cos (Real.pi * (i + 1) * ((m.val + n.val + 2 : ℕ)) / (k + 2)) := by
+      refine Finset.sum_congr rfl fun i _ => ?_
+      congr 1
+      simp only [hA, hB]
+      push_cast
+      ring
+    rw [h2, cos_sum_pi k (m.val + n.val + 2) (by omega) (by omega)]
+    rw [hpar]
+  -- the A - B cosine sum, by trichotomy
+  have hsub : (∑ i, Real.cos (A i - B i))
+      = -(((-1 : ℝ) ^ (m.val + n.val) + 1) / 2) := by
+    rcases Nat.lt_trichotomy m.val n.val with hlt | heq | hgt
+    · -- m < n: A - B = -(pi*(i+1)*(n-m)/(k+2)), cos_neg
+      have h2 : (∑ i, Real.cos (A i - B i))
+          = ∑ i : Fin (k + 1),
+            Real.cos (Real.pi * (i + 1) * ((n.val - m.val : ℕ)) / (k + 2)) := by
+        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [show A i - B i = -(Real.pi * (i + 1) * ((n.val - m.val : ℕ)) / (k + 2)) from by
+          simp only [hA, hB]
+          have hnm : ((n.val - m.val : ℕ) : ℝ) = (n : ℝ) - (m : ℝ) := by
+            exact Nat.cast_sub (Nat.le_of_lt hlt)
+          rw [hnm]
+          field_simp
+          ring]
+        exact Real.cos_neg _
+      rw [h2, cos_sum_pi k (n.val - m.val) (by omega) (by omega)]
+      have hpar2 : ((-1 : ℝ) ^ (n.val - m.val)) = ((-1 : ℝ) ^ (m.val + n.val)) := by
+        rw [show m.val + n.val = (n.val - m.val) + 2 * m.val by omega, pow_add, h2n, mul_one]
+    · exact absurd (Fin.ext heq) hmn
+    · -- m > n: A - B = pi*(i+1)*(m-n)/(k+2) directly
+      have h2 : (∑ i, Real.cos (A i - B i))
+          = ∑ i : Fin (k + 1),
+            Real.cos (Real.pi * (i + 1) * ((m.val - n.val : ℕ)) / (k + 2)) := by
+        refine Finset.sum_congr rfl fun i _ => ?_
+        congr 1
+        simp only [hA, hB]
+        have hmn' : ((m.val - n.val : ℕ) : ℝ) = (m : ℝ) - (n : ℝ) := by
+          exact Nat.cast_sub (Nat.le_of_lt hgt)
+        rw [hmn']
+        field_simp
+        ring
+      rw [h2, cos_sum_pi k (m.val - n.val) (by omega) (by omega)]
+      have hpar2 : ((-1 : ℝ) ^ (m.val - n.val)) = ((-1 : ℝ) ^ (m.val + n.val)) := by
+        rw [show m.val + n.val = (m.val - n.val) + 2 * n.val by omega, pow_add, h2n, mul_one]
+  rw [hsub, hadd, sub_self, zero_div]
+
 end SU2k
