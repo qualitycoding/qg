@@ -242,4 +242,104 @@ theorem counting_as_edge_sum (m : G.Vert → D.Label) :
       rw [hd] ]
   exact edge_factorisation D G (fun e a => edgeFactor D G m e a)
 
+
+/-- Per-edge collapse: the label sum over an edge of the per-edge S-product is
+the Kronecker delta of the two endpoint vertex colours. Stated by induction on
+the edge as a quotient: for the edge containing dart d, the sum is
+`if m (endpt d) = m (endpt (tau d)) then 1 else 0`. The condition is independent
+of the representative d (choosing tau d swaps the two endpoints). -/
+theorem edgeFactor_sum_collapse (m : G.Vert → D.Label) (d : G.Dart) :
+    (∑ a, edgeFactor D G m (Quotient.mk' d) a)
+    = if m (endpt G d) = m (endpt G (G.tau d)) then 1 else 0 := by
+  calc (∑ a, edgeFactor D G m (Quotient.mk' d) a)
+      = ∑ a, ∏ d' ∈ ({d, G.tau d} : Finset G.Dart), S D a (m (endpt G d')) := by
+        refine Finset.sum_congr rfl fun a _ => ?_
+        rw [edgeFactor, orbit_eq_pair G d]
+    _ = ∑ a, S D a (m (endpt G d)) * S D a (m (endpt G (G.tau d))) := by
+        refine Finset.sum_congr rfl fun a _ =>
+          orbit_pair_prod G (fun d' => S D a (m (endpt G d'))) d
+    _ = if m (endpt G d) = m (endpt G (G.tau d)) then 1 else 0 :=
+        edge_collapse D (m (endpt G d)) (m (endpt G (G.tau d)))
+
+/-- Constant vertex colourings are exactly the constant functions. -/
+private def IsConstantColouring (m : G.Vert → D.Label) : Prop :=
+  ∃ c : D.Label, m = Function.const G.Vert c
+
+/-- A colouring that is not constant has some edge whose endpoints it
+distinguishes (contrapositive of connectedness, via the Boolean colouring
+`fun x => if m x = m v then true else false`). -/
+private theorem exists_edge_ne_of_not_constant {m : G.Vert → D.Label}
+    (hnc : ¬ IsConstantColouring D G m) :
+    ∃ d : G.Dart, m (endpt G d) ≠ m (endpt G (G.tau d)) := by
+  classical
+  have hvv : ∃ v w : G.Vert, m v ≠ m w := by
+    by_contra hall
+    push_neg at hall
+    exact hnc ⟨m (Classical.arbitrary G.Vert), funext fun v => hall v (Classical.arbitrary G.Vert)⟩
+  obtain ⟨v, w, hvw⟩ := hvv
+  by_contra hall
+  push_neg at hall
+  have hc := G.connected (fun x => if m x = m v then true else false) (fun d => by
+    rw [hall d]) v w
+  rw [if_pos rfl, if_neg hvw.symm] at hc
+  exact Bool.noConfusion hc
+
+/-- The per-edge delta product vanishes on non-constant colourings. -/
+private theorem edgeDelta_prod_zero_of_not_constant {m : G.Vert → D.Label}
+    (hnc : ¬ IsConstantColouring D G m) :
+    (∏ e, ∑ a, edgeFactor D G m e a) = 0 := by
+  obtain ⟨d, hd⟩ := exists_edge_ne_of_not_constant D G hnc
+  refine Finset.prod_eq_zero (Finset.mem_univ (Quotient.mk' d)) ?_
+  rw [edgeFactor_sum_collapse D G m d, if_neg hd]
+
+/-- The per-edge delta product is 1 on constant colourings. -/
+private theorem edgeDelta_prod_one_of_constant {m : G.Vert → D.Label}
+    (hc : IsConstantColouring D G m) :
+    (∏ e, ∑ a, edgeFactor D G m e a) = 1 := by
+  obtain ⟨c, rfl⟩ := hc
+  refine Finset.prod_congr rfl fun e _ => ?_
+  obtain ⟨d, rfl⟩ := Quotient.exists_rep e
+  rw [edgeFactor_sum_collapse D G (Function.const G.Vert c) d, if_pos rfl]
+
+/-- The vacuum-row product over vertices for a constant colouring. -/
+private theorem vacProd_const (c : D.Label) :
+    (∏ v, (S D (vac D) (Function.const G.Vert c v))⁻¹)
+    = (S D (vac D) c)⁻¹ ^ Fintype.card G.Vert := by
+  rw [Finset.prod_const, Finset.card_univ]
+
+/-- The general Verlinde counting formula (abstract form of manuscript
+Proposition prop:counting): summing the vertex-inserted, edge-factorised count
+over all vertex colourings collapses, by edge orthogonality and connectedness,
+to the sum over constant colourings of `(S_{0c}^{-1})^{#Vert}`. -/
+theorem counting_formula :
+    (∑ m : G.Vert → D.Label,
+      (∏ v, (S D (vac D) (m v))⁻¹) * (∏ e, ∑ a, edgeFactor D G m e a))
+    = ∑ c : D.Label, (S D (vac D) c)⁻¹ ^ Fintype.card G.Vert := by
+  classical
+  rw [← Finset.sum_filter_add_sum_filter_not (s := Finset.univ)
+    (p := IsConstantColouring D G) (f := fun m =>
+      (∏ v, (S D (vac D) (m v))⁻¹) * (∏ e, ∑ a, edgeFactor D G m e a))]
+  have hzero : ∑ m ∈ Finset.univ.filter (¬ IsConstantColouring D G ·),
+      (∏ v, (S D (vac D) (m v))⁻¹) * (∏ e, ∑ a, edgeFactor D G m e a) = 0 := by
+    refine Finset.sum_eq_zero fun m hm => ?_
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hm
+    rw [edgeDelta_prod_zero_of_not_constant D G hm, mul_zero]
+  rw [hzero, add_zero]
+  have himg : (Finset.univ.filter (IsConstantColouring D G) :
+      Finset (G.Vert → D.Label))
+    = Finset.univ.image (Function.const G.Vert) := by
+    ext m
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image,
+      Finset.mem_univ, true_exists]
+    constructor
+    · rintro ⟨c, rfl⟩
+      exact ⟨c, rfl⟩
+    · rintro ⟨c, rfl⟩
+      exact ⟨c, rfl⟩
+  rw [himg, Finset.sum_image (fun c _ d _ h => by
+    have h' := congrFun h (Classical.arbitrary G.Vert)
+    simpa using h')]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  rw [edgeDelta_prod_one_of_constant D G ⟨c, rfl⟩, mul_one, vacProd_const D G c]
+
 end VerlindeCounting
