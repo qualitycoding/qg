@@ -93,4 +93,54 @@ theorem theta_collapse :
   · rw [if_neg hm]
     exact absurd (Finset.mem_univ m) hm
 
+
+/-- A connected trivalent multigraph in half-edge (dart) form: the model for the
+dual graph of a torus triangulation (M-003, H5). Darts `D` are paired into edges
+by a fixed-point-free involution `tau`; `endpt` assigns each dart to its vertex. -/
+structure TrivalentMultigraph where
+  /-- Vertices (finite). -/
+  Vert : Type
+  /-- Darts / half-edges (finite). -/
+  Dart : Type
+  instVertFintype : Fintype Vert
+  instDartFintype : Fintype Dart
+  /-- Edge pairing: a fixed-point-free involution on darts. -/
+  tau : Dart → Dart
+  tau_involutive : Function.Involutive tau
+  tau_no_fixed : ∀ d, tau d ≠ d
+  /-- Vertex incidence. -/
+  endpt : Dart → Vert
+  /-- Trivalence: exactly three darts at each vertex. -/
+  trivalent : ∀ v, Fintype.card {d : Dart // endpt d = v} = 3
+  /-- Connectedness: the quotient by the edge pairing is a connected graph; here
+      formulated as: the only labellings of vertices by a two-element type that
+      are constant on edge-pair endpoints are the constant labellings. (This is
+      the form used in the counting argument, where the "colours" are the
+      Kronecker deltas forced by edge collapse.) -/
+  connected : ∀ c : Vert → Bool,
+    (∀ d, c (endpt d) = c (endpt (tau d))) → ∀ v w, c v = c w
+
+attribute [instance] TrivalentMultigraph.instVertFintype TrivalentMultigraph.instDartFintype
+
+open TrivalentMultigraph
+
+variable (G : TrivalentMultigraph)
+
+/-- Sum over all dart labellings of a product of per-dart factors factorises into
+a product of per-dart sums (the engine of the M-003 factorisation over edges,
+before the tau-invariance restriction on labellings). -/
+theorem dart_factorisation (g : G.Dart → D.Label → ℝ) :
+    ∑ ℓ : G.Dart → D.Label, ∏ d, g d (ℓ d) = ∏ d, ∑ a, g d a := by
+  rw [← Finset.prod_univ_sum]
+
+/-- Grouping the dart product by vertex: the product over all darts of per-dart
+factors equals the product over vertices of the products over the darts at that
+vertex. This is the regrouping `prod_v prod_{d at v}` used when inserting the
+Verlinde formula at each vertex. -/
+theorem dart_prod_by_vertex (f : G.Dart → ℝ) :
+    ∏ d, f d = ∏ v, ∏ d ∈ (Finset.univ : Finset G.Dart).filter (fun d => endpt G d = v), f d := by
+  rw [← Finset.prod_fiberwise_eq_prod_filter (s := Finset.univ) (t := Finset.univ)
+    (g := fun d => endpt G d) (f := f)]
+  simp
+
 end VerlindeCounting
