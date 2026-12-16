@@ -535,4 +535,33 @@ theorem sin_fold (m c : ℕ) (hc : c + 1 ≤ 2 * (k + 2)) :
     exact (Real.sin_periodic.nat_mul (m + 1)) _
   rw [h2, Real.sin_neg]
 
+
+/-- Characterisation of admissible triples (WLOG `b ≤ a`): `Admissible a b c`
+iff `c.val = a.val - b.val + 2j` for some `j < min (b+1) (k-a+1)`. This is the
+bridge between the `Admissible` predicate and explicit index ranges, used to
+match the Clebsch-Gordan sum to the fusion diagonalisation. -/
+private theorem admissible_iff {a b : Fin (k + 1)} (hab : b.val ≤ a.val)
+    (c : Fin (k + 1)) :
+    Admissible k a b c ↔
+      ∃ j ∈ Finset.range (Nat.min (b.val + 1) (k - a.val + 1)),
+        c.val = a.val - b.val + 2 * j := by
+  unfold Admissible
+  constructor
+  · rintro ⟨hpar, h1, h2, h3, h4⟩
+    have hc1 : a.val - b.val ≤ c.val := by omega
+    have hdvd : 2 ∣ (c.val - (a.val - b.val)) := by omega
+    obtain ⟨j, hj⟩ := hdvd
+    have hjb : j < b.val + 1 := by omega
+    have hjk : j < k - a.val + 1 := by omega
+    exact ⟨j, Finset.mem_range.2 (by omega), by omega⟩
+  · rintro ⟨j, hj, rfl⟩
+    have hj1 : j < b.val + 1 := by
+      have h : j < Nat.min (b.val + 1) (k - a.val + 1) := Finset.mem_range.1 hj
+      exact Nat.lt_of_lt_of_le h (Nat.min_le_left _ _)
+    have hj2 : j < k - a.val + 1 := by
+      have h : j < Nat.min (b.val + 1) (k - a.val + 1) := Finset.mem_range.1 hj
+      exact Nat.lt_of_lt_of_le h (Nat.min_le_right _ _)
+    have hb2 : a.val - b.val + 2 * j ≤ k := by omega
+    refine ⟨by omega, by omega, by omega, by omega, by omega⟩
+
 end SU2k
