@@ -434,4 +434,79 @@ theorem verlinde_vacuum_2 (a b : Fin (k + 1)) :
   unfold N
   rw [if_congr (admissible_vac_2 k a b) rfl rfl]
 
+
+/-- Untruncated Clebsch-Gordan telescoping: the product
+`2 sin((a+1)θ) sin((b+1)θ)` equals the sum of `2 sin θ sin((a+b-2j+1)θ)` over
+`j = 0, …, min a b`. Each term is a difference of cosines (sin_mul_sin), the
+sum telescopes (after reflecting the index range), and the boundary collapses
+by cos evenness. This is the heart of the Verlinde formula; the level-k
+truncation folds the terms with `a+b-2j > k` back via the affine reflection
+sin((c+1)θ_m) = -sin((2(k+2)-c-1)θ_m) at θ_m = pi(m+1)/(k+2). -/
+theorem sin_mul_sin_sum_telescope (a b : ℕ) (θ : ℝ) :
+    2 * Real.sin ((a + 1) * θ) * Real.sin ((b + 1) * θ)
+    = ∑ j ∈ Finset.range (Nat.min a b + 1),
+      2 * Real.sin θ * Real.sin ((a + b - 2 * j + 1) * θ) := by
+  set m := Nat.min a b with hm
+  have key : ∀ j : ℕ, 2 * Real.sin θ * Real.sin ((a + b - 2 * j + 1) * θ)
+      = Real.cos ((a + b - 2 * j) * θ) - Real.cos ((a + b - 2 * j + 2) * θ) := by
+    intro j
+    rw [← sin_mul_sin k θ ((a + b - 2 * j + 1) * θ), mul_comm (Real.sin θ) _]
+    congr 1
+    · rw [show θ - (a + b - 2 * j + 1) * θ = -((a + b - 2 * j) * θ) by ring]
+      exact Real.cos_neg _
+    · rw [show θ + (a + b - 2 * j + 1) * θ = (a + b - 2 * j + 2) * θ by ring]
+  rw [Finset.sum_congr rfl fun j _ => key j]
+  rw [← Finset.sum_range_reflect
+    (fun j => Real.cos ((a + b - 2 * j) * θ) - Real.cos ((a + b - 2 * j + 2) * θ)) (m + 1)]
+  -- telescope: the reflected sum is sum_i (h i - h (i+1)) with h i = cos((a+b-2m+2i)θ)
+  have htele : (∑ i ∈ Finset.range (m + 1),
+        (Real.cos ((a + b - 2 * (m - i)) * θ) - Real.cos ((a + b - 2 * (m - i) + 2) * θ)))
+      = Real.cos ((a + b - 2 * m) * θ) - Real.cos ((a + b + 2) * θ) := by
+    have h1 : (∑ i ∈ Finset.range (m + 1),
+        (Real.cos ((a + b - 2 * (m - i)) * θ) - Real.cos ((a + b - 2 * (m - i) + 2) * θ)))
+      = ∑ i ∈ Finset.range (m + 1),
+        (Real.cos ((a + b - 2 * m + 2 * i) * θ) - Real.cos ((a + b - 2 * m + 2 * (i + 1)) * θ)) := by
+      refine Finset.sum_congr rfl fun i hi => ?_
+      have him : i ≤ m := Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
+      congr 1
+      · congr 1
+        omega
+      · congr 1
+        omega
+    rw [h1, ← Finset.sum_neg_distrib]
+    have h2 : (∑ i ∈ Finset.range (m + 1),
+        -((Real.cos ((a + b - 2 * m + 2 * (i + 1)) * θ) - Real.cos ((a + b - 2 * m + 2 * i) * θ))))
+      = -(Real.cos ((a + b - 2 * m + 2 * (m + 1)) * θ) - Real.cos ((a + b - 2 * m + 2 * 0) * θ)) := by
+      rw [Finset.sum_range_sub (fun i => Real.cos ((a + b - 2 * m + 2 * i) * θ)) (m + 1)]
+    rw [h2]
+    have h3 : (a + b - 2 * m + 2 * (m + 1)) = a + b + 2 := by omega
+    have h4 : (a + b - 2 * m + 2 * 0) = a + b - 2 * m := by omega
+    rw [h3, h4]
+    ring
+  rw [htele]
+  -- boundary: cos((a+b-2m)θ) - cos((a+b+2)θ) = 2 sin((a+1)θ) sin((b+1)θ)
+  rw [← sin_mul_sin k ((a + 1) * θ) ((b + 1) * θ)]
+  congr 1
+  · -- cos((a-b)θ) = cos((a+b-2m)θ) by min_cases and cos evenness
+    rcases Nat.min_cases a b with h | h
+    · -- m = a, so a + b - 2m = b - a
+      rw [h]
+      rw [show (a + b - 2 * a : ℕ) = b - a by omega]
+      by_cases hab : a ≤ b
+      · rw [show (a + b : ℕ) - 2 * a = b - a by omega]
+        rw [show (a : ℝ) - (b : ℝ) = -((b : ℝ) - (a : ℝ)) by ring]
+        exact Real.cos_neg _
+      · -- b < a, but m = a means a ≤ b, contradiction
+        omega
+    · -- m = b, so a + b - 2m = a - b
+      rw [h]
+      rw [show (a + b - 2 * b : ℕ) = a - b by omega]
+      by_cases hab : b ≤ a
+      · rw [show (a : ℝ) - (b : ℝ) = (a : ℝ) - (b : ℝ) from rfl]
+      · omega
+  · -- (a+1)θ + (b+1)θ = (a+b+2)θ
+    congr 1
+    push_cast
+    ring
+
 end SU2k
