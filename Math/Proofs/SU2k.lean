@@ -1,0 +1,314 @@
+import Mathlib.Data.Real.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Data.Fintype.Basic
+
+open Real Finset BigOperators
+
+/-- The SU(2)_k modular S-matrix (manuscript Proposition prop:counting /
+math/proofs/M-003.md, hypothesis H4).
+
+Labels are `Fin (k+1)`, corresponding to spins `j = i/2` for `i : Fin (k+1)`
+(so `L_k = {0, 1/2, 1, ..., k/2}`). The S-matrix is
+
+    S_{ij} = sqrt(2 / (k+2)) * sin(pi * (i+1) * (j+1) / (k+2)).
+
+This file defines the matrix and proves the two structurally easy FusionData
+hypotheses: symmetry (S_symm) and the nonvanishing vacuum row (S_vac_ne, from
+`sin_pos_of_pos_of_lt_pi` since `pi * (i+1) / (k+2)` lies in `(0, pi)`).
+
+The remaining hypotheses are the real-analysis core and are future work on this
+branch:
+- S_ortho (discrete sine orthogonality):
+    `sum_i sin(pi(i+1)(m+1)/(k+2)) * sin(pi(i+1)(n+1)/(k+2)) = (k+2)/2 * delta_{mn}`,
+  which follows from the Dirichlet kernel / geometric series;
+- the Verlinde formula and the {0,1}/symmetry properties of the SU(2)_k fusion
+  multiplicities (combinatorics of admissible triples, overlapping CountingMin).
+
+Once these are proved, a `su2kFusionData` instance gives the concrete case for
+which VerlindeCounting.counting_formula yields N_T = sum_j S_{0j}^{-F}. -/
+
+namespace SU2k
+
+variable (k : ℕ)
+
+/-- The SU(2)_k S-matrix entry. -/
+noncomputable def S (i j : Fin (k + 1)) : ℝ :=
+  Real.sqrt (2 / (k + 2)) * Real.sin (Real.pi * (i + 1) * (j + 1) / (k + 2))
+
+/-- S is symmetric: the sine argument is symmetric in the two labels. -/
+theorem S_symm (i j : Fin (k + 1)) : S k i j = S k j i := by
+  unfold S
+  rw [mul_comm (i + 1 : ℝ) (j + 1 : ℝ)]
+
+/-- The vacuum row is positive: `S_{i0} = sqrt(2/(k+2)) * sin(pi*(i+1)/(k+2))`
+and the sine argument lies in `(0, pi)` for `i : Fin (k+1)`. -/
+theorem S_vac_pos (i : Fin (k + 1)) : 0 < S k i 0 := by
+  have h1 : (0 : ℝ) < Real.pi * (i + 1) / (k + 2) := by
+    have hpi : (0 : ℝ) < Real.pi := Real.pi_pos
+    have hi : (0 : ℝ) < (i : ℝ) + 1 := by
+      have : (0 : ℕ) < i + 1 := Nat.succ_pos i
+      exact_mod_cast this
+    positivity
+  have h2 : Real.pi * (i + 1) / (k + 2) < Real.pi := by
+    have hpi : (0 : ℝ) < Real.pi := Real.pi_pos
+    have hik : ((i : ℝ) + 1) < (k + 2 : ℝ) := by
+      have : (i : ℕ) + 1 < k + 2 := Nat.add_lt_add_right i.is_lt 1
+      exact_mod_cast this
+    rw [div_lt_iff (by positivity)]
+    rw [mul_comm]
+    exact (mul_lt_mul_left hpi).2 hik
+  unfold S
+  have hsin := Real.sin_pos_of_pos_of_lt_pi h1 h2
+  have hsqrt : (0 : ℝ) < Real.sqrt (2 / (k + 2)) := Real.sqrt_pos.2 (by positivity)
+  exact mul_pos hsqrt hsin
+
+/-- The vacuum row is nonvanishing (FusionData hypothesis S_vac_ne). -/
+theorem S_vac_ne (i : Fin (k + 1)) : S k i 0 ≠ 0 :=
+  ne_of_gt (S_vac_pos k i)
+
+
+
+/-- Product-to-sum identity: `sin x * sin y = (cos (x - y) - cos (x + y)) / 2`,
+from the angle-addition formulas `cos_sub` and `cos_add`. -/
+theorem sin_mul_sin (x y : ℝ) :
+    Real.sin x * Real.sin y = (Real.cos (x - y) - Real.cos (x + y)) / 2 := by
+  linear_combination (Real.cos_sub x y - Real.cos_add x y) / 2
+
+/-- Reduction of a sum of sine products to a difference of cosine sums: the
+first step of the discrete sine orthogonality argument. With
+`A i = pi*(i+1)*(m+1)/(k+2)` and `B i = pi*(i+1)*(n+1)/(k+2)` this expresses the
+orthogonality sum as `(sum_i cos (pi*(i+1)*(m-n)/(k+2)) - sum_i cos
+(pi*(i+1)*(m+n+2)/(k+2))) / 2`, leaving only the Dirichlet-kernel evaluation of
+the cosine sums (future work). -/
+theorem sum_sin_mul_sin_eq_cos_sums (A B : Fin (k + 1) → ℝ) :
+    (∑ i, Real.sin (A i) * Real.sin (B i))
+    = (∑ i, Real.cos (A i - B i)) / 2 - (∑ i, Real.cos (A i + B i)) / 2 := by
+  rw [← Finset.sum_div, ← Finset.sum_div, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun i _ => sin_mul_sin k (A i) (B i)
+
+
+/-- Sine product-to-sum: `sin x - sin y = 2 * cos ((x + y) / 2) * sin ((x - y) / 2)`,
+from the angle-addition formulas `sin_add` and `sin_sub`. -/
+theorem sin_sub_sin (x y : ℝ) :
+    Real.sin x - Real.sin y = 2 * Real.cos ((x + y) / 2) * Real.sin ((x - y) / 2) := by
+  linear_combination (Real.sin_add ((x + y) / 2) ((x - y) / 2)
+    - Real.sin_sub ((x + y) / 2) ((x - y) / 2))
+
+/-- Telescoping sum: `sum_{i < n} (f (i+1) - f i) = f n - f 0` (by induction). -/
+private theorem sum_range_sub_of_sub (f : ℕ → ℝ) (n : ℕ) :
+    (∑ i ∈ Finset.range n, (f (i + 1) - f i)) = f n - f 0 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ, ih, add_sub, add_sub_cancel_right]
+
+/-- Telescoping sum of cosines (Dirichlet kernel): for `sin (θ/2) ≠ 0`,
+`sum_{i < n} cos ((i+1)θ) = (sin ((n + 1/2)θ) - sin (θ/2)) / (2 sin (θ/2))`.
+Each term satisfies `2 sin(θ/2) cos((i+1)θ) = sin((i+3/2)θ) - sin((i+1/2)θ)`
+(sin_sub_sin), and the sum telescopes. -/
+theorem cos_sum_telescope (θ : ℝ) (hθ : Real.sin (θ / 2) ≠ 0) (n : ℕ) :
+    (∑ i ∈ Finset.range n, Real.cos ((i + 1) * θ))
+    = (Real.sin ((n + 1/2 : ℝ) * θ) - Real.sin (θ / 2)) / (2 * Real.sin (θ / 2)) := by
+  have key : ∀ i : ℕ,
+      2 * Real.sin (θ / 2) * Real.cos ((i + 1) * θ)
+      = Real.sin ((i + 3/2 : ℝ) * θ) - Real.sin ((i + 1/2 : ℝ) * θ) := by
+    intro i
+    rw [← sin_sub_sin k ((i + 3/2 : ℝ) * θ) ((i + 1/2 : ℝ) * θ), mul_comm]
+    congr 1
+    ring
+  have hmul : 2 * Real.sin (θ / 2) * (∑ i ∈ Finset.range n, Real.cos ((i + 1) * θ))
+      = Real.sin ((n + 1/2 : ℝ) * θ) - Real.sin ((0 + 1/2 : ℝ) * θ) := by
+    rw [Finset.mul_sum, sum_range_sub_of_sub k (fun i => Real.sin ((i + 1/2 : ℝ) * θ)) n]
+    refine Finset.sum_congr rfl fun i _ => key i
+  have h0 : (0 + 1/2 : ℝ) * θ = θ / 2 := by ring
+  rw [h0] at hmul
+  field_simp
+  linarith [hmul]
+
+
+/-- Evaluation of the Dirichlet sum at the SU(2)_k angle: for `1 ≤ ℓ ≤ 2k+2`,
+`sum_{i} cos(pi*(i+1)*ℓ/(k+2)) = -((-1)^ℓ + 1) / 2`, i.e. -1 for even ℓ and 0
+for odd ℓ. The boundary sine uses `sin_nat_mul_pi_sub`. (The degenerate case
+ℓ = 0, where the sum is k+1, is handled separately at the call site.) -/
+theorem cos_sum_pi (ℓ : ℕ) (hℓ1 : 1 ≤ ℓ) (hℓ2 : ℓ ≤ 2 * k + 2) :
+    (∑ i : Fin (k + 1), Real.cos (Real.pi * (i + 1) * ℓ / (k + 2)))
+    = -(((-1 : ℝ) ^ ℓ + 1) / 2) := by
+  have hθ : Real.sin (Real.pi * ℓ / (k + 2) / 2) ≠ 0 := by
+    have h1 : (0 : ℝ) < Real.pi * ℓ / (k + 2) / 2 := by
+      have hpi : (0 : ℝ) < Real.pi := Real.pi_pos
+      have hℓ : (0 : ℝ) < (ℓ : ℝ) := by exact_mod_cast hℓ1
+      positivity
+    have h2 : Real.pi * ℓ / (k + 2) / 2 < Real.pi := by
+      have hpi : (0 : ℝ) < Real.pi := Real.pi_pos
+      have hℓ : (ℓ : ℝ) < 2 * (k + 2 : ℝ) := by
+        have : ℓ < 2 * (k + 2) := by omega
+        exact_mod_cast this
+      rw [div_lt_iff (by positivity), div_lt_iff (by positivity), mul_comm]
+      exact (mul_lt_mul_left hpi).2 hℓ
+    exact ne_of_gt (Real.sin_pos_of_pos_of_lt_pi h1 h2)
+  rw [Fin.sum_univ_eq_sum_range]
+  rw [show (∑ i ∈ Finset.range (k + 1), Real.cos (Real.pi * (i + 1) * ℓ / (k + 2)))
+      = ∑ i ∈ Finset.range (k + 1), Real.cos ((i + 1) * (Real.pi * ℓ / (k + 2))) from by
+    refine Finset.sum_congr rfl fun i _ => ?_
+    congr 1
+    ring]
+  rw [cos_sum_telescope k (Real.pi * ℓ / (k + 2)) hθ (k + 1)]
+  -- boundary: (k + 1 + 1/2) * (pi * ℓ / (k+2)) = ℓ * pi - (pi * ℓ / (k+2)) / 2
+  have hb : (k + 1 + 1/2 : ℝ) * (Real.pi * ℓ / (k + 2))
+      = ℓ * Real.pi - Real.pi * ℓ / (k + 2) / 2 := by
+    field_simp
+    ring
+  rw [hb, Real.sin_nat_mul_pi_sub]
+  field_simp
+  ring
+
+
+/-- Diagonal case of the sine orthogonality: `sum_i sin^2(pi*(i+1)*(m+1)/(k+2))
+= (k+2)/2`. The A - A cosine sum is k+1 (all terms cos 0), and the A + A sum
+is the Dirichlet sum at the even frequency 2(m+1), which is -1. -/
+theorem sin_sq_sum_diagonal (m : Fin (k + 1)) :
+    (∑ i : Fin (k + 1),
+      Real.sin (Real.pi * (i + 1) * (m + 1) / (k + 2))
+        * Real.sin (Real.pi * (i + 1) * (m + 1) / (k + 2)))
+    = (k + 2 : ℝ) / 2 := by
+  set A : Fin (k + 1) → ℝ := fun i => Real.pi * (i + 1) * (m + 1) / (k + 2) with hA
+  rw [sum_sin_mul_sin_eq_cos_sums k A A]
+  -- the A - A sum is k+1
+  have hsub : (∑ i, Real.cos (A i - A i)) = (k + 1 : ℝ) := by
+    have : (∑ i, Real.cos (A i - A i)) = ∑ i : Fin (k + 1), (1 : ℝ) := by
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [show A i - A i = 0 from sub_self _, Real.cos_zero]
+    rw [this, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+  -- the A + A sum is the Dirichlet sum at frequency 2(m+1), which is -1
+  have hadd : (∑ i, Real.cos (A i + A i)) = -1 := by
+    have h2 : (∑ i, Real.cos (A i + A i))
+        = ∑ i : Fin (k + 1), Real.cos (Real.pi * (i + 1) * (2 * (m + 1)) / (k + 2)) := by
+      refine Finset.sum_congr rfl fun i _ => ?_
+      congr 1
+      simp only [hA]
+      ring
+    rw [h2, cos_sum_pi k (2 * (m + 1)) (by omega) (by omega)]
+    have hone : ((-1 : ℝ) ^ (2 * (m + 1))) = 1 := by
+      rw [pow_mul, neg_one_sq, one_pow]
+    rw [hone]
+    norm_num
+  rw [hsub, hadd]
+  field_simp
+  ring
+
+
+/-- Off-diagonal case of the sine orthogonality: for `m ≠ n`,
+`sum_i sin(pi*(i+1)*(m+1)/(k+2)) * sin(pi*(i+1)*(n+1)/(k+2)) = 0`. Both cosine
+sums equal `-((-1)^(m+n)+1)/2`: the A + B sum directly at frequency m+n+2, the
+A - B sum at frequency |m-n| (using cos_neg for the negative branch), and
+|m-n| ≡ m+n (mod 2). -/
+theorem sin_sum_orthogonality_off_diag {m n : Fin (k + 1)} (hmn : m ≠ n) :
+    (∑ i : Fin (k + 1),
+      Real.sin (Real.pi * (i + 1) * (m + 1) / (k + 2))
+        * Real.sin (Real.pi * (i + 1) * (n + 1) / (k + 2)))
+    = 0 := by
+  set A : Fin (k + 1) → ℝ := fun i => Real.pi * (i + 1) * (m + 1) / (k + 2) with hA
+  set B : Fin (k + 1) → ℝ := fun i => Real.pi * (i + 1) * (n + 1) / (k + 2) with hB
+  rw [sum_sin_mul_sin_eq_cos_sums k A B]
+  -- parity helpers
+  have h2n : ∀ t : ℕ, ((-1 : ℝ) ^ (2 * t)) = 1 := fun t => by
+    rw [pow_mul, neg_one_sq, one_pow]
+  have hpar : ((-1 : ℝ) ^ (m.val + n.val + 2)) = ((-1 : ℝ) ^ (m.val + n.val)) := by
+    rw [show m.val + n.val + 2 = (m.val + n.val) + 2 from rfl, pow_add, neg_one_sq, mul_one]
+  -- the A + B cosine sum
+  have hadd : (∑ i, Real.cos (A i + B i))
+      = -(((-1 : ℝ) ^ (m.val + n.val) + 1) / 2) := by
+    have h2 : (∑ i, Real.cos (A i + B i))
+        = ∑ i : Fin (k + 1),
+          Real.cos (Real.pi * (i + 1) * ((m.val + n.val + 2 : ℕ)) / (k + 2)) := by
+      refine Finset.sum_congr rfl fun i _ => ?_
+      congr 1
+      simp only [hA, hB]
+      push_cast
+      ring
+    rw [h2, cos_sum_pi k (m.val + n.val + 2) (by omega) (by omega)]
+    rw [hpar]
+  -- the A - B cosine sum, by trichotomy
+  have hsub : (∑ i, Real.cos (A i - B i))
+      = -(((-1 : ℝ) ^ (m.val + n.val) + 1) / 2) := by
+    rcases Nat.lt_trichotomy m.val n.val with hlt | heq | hgt
+    · -- m < n: A - B = -(pi*(i+1)*(n-m)/(k+2)), cos_neg
+      have h2 : (∑ i, Real.cos (A i - B i))
+          = ∑ i : Fin (k + 1),
+            Real.cos (Real.pi * (i + 1) * ((n.val - m.val : ℕ)) / (k + 2)) := by
+        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [show A i - B i = -(Real.pi * (i + 1) * ((n.val - m.val : ℕ)) / (k + 2)) from by
+          simp only [hA, hB]
+          have hnm : ((n.val - m.val : ℕ) : ℝ) = (n : ℝ) - (m : ℝ) := by
+            exact Nat.cast_sub (Nat.le_of_lt hlt)
+          rw [hnm]
+          field_simp
+          ring]
+        exact Real.cos_neg _
+      rw [h2, cos_sum_pi k (n.val - m.val) (by omega) (by omega)]
+      have hpar2 : ((-1 : ℝ) ^ (n.val - m.val)) = ((-1 : ℝ) ^ (m.val + n.val)) := by
+        rw [show m.val + n.val = (n.val - m.val) + 2 * m.val by omega, pow_add, h2n, mul_one]
+    · exact absurd (Fin.ext heq) hmn
+    · -- m > n: A - B = pi*(i+1)*(m-n)/(k+2) directly
+      have h2 : (∑ i, Real.cos (A i - B i))
+          = ∑ i : Fin (k + 1),
+            Real.cos (Real.pi * (i + 1) * ((m.val - n.val : ℕ)) / (k + 2)) := by
+        refine Finset.sum_congr rfl fun i _ => ?_
+        congr 1
+        simp only [hA, hB]
+        have hmn' : ((m.val - n.val : ℕ) : ℝ) = (m : ℝ) - (n : ℝ) := by
+          exact Nat.cast_sub (Nat.le_of_lt hgt)
+        rw [hmn']
+        field_simp
+        ring
+      rw [h2, cos_sum_pi k (m.val - n.val) (by omega) (by omega)]
+      have hpar2 : ((-1 : ℝ) ^ (m.val - n.val)) = ((-1 : ℝ) ^ (m.val + n.val)) := by
+        rw [show m.val + n.val = (m.val - n.val) + 2 * n.val by omega, pow_add, h2n, mul_one]
+  rw [hsub, hadd, sub_self, zero_div]
+
+
+/-- Full sine-product orthogonality: the sum of `sin(pi*(i+1)*(m+1)/(k+2)) *
+sin(pi*(i+1)*(n+1)/(k+2))` over `i : Fin (k+1)` is `(k+2)/2` for `m = n`
+(sin_sq_sum_diagonal) and `0` for `m ≠ n` (sin_sum_orthogonality_off_diag). -/
+theorem sin_sum_orthogonality (m n : Fin (k + 1)) :
+    (∑ i : Fin (k + 1),
+      Real.sin (Real.pi * (i + 1) * (m + 1) / (k + 2))
+        * Real.sin (Real.pi * (i + 1) * (n + 1) / (k + 2)))
+    = if m = n then (k + 2 : ℝ) / 2 else 0 := by
+  by_cases h : m = n
+  · rw [if_pos h]
+    cases h
+    exact sin_sq_sum_diagonal k m
+  · rw [if_neg h]
+    exact sin_sum_orthogonality_off_diag k h
+
+/-- Orthogonality of the SU(2)_k S-matrix rows (FusionData hypothesis S_ortho):
+`sum_a S a m * S a n = if m = n then 1 else 0`. The normalization
+`(sqrt (2/(k+2)))^2 = 2/(k+2)` cancels the `(k+2)/2` from the sine sum. -/
+theorem S_ortho (m n : Fin (k + 1)) :
+    (∑ a, S k a m * S k a n) = if m = n then 1 else 0 := by
+  have hconst : Real.sqrt (2 / (k + 2)) * Real.sqrt (2 / (k + 2)) = (2 / (k + 2 : ℝ)) :=
+    Real.mul_self_sqrt (by positivity)
+  calc (∑ a, S k a m * S k a n)
+      = ∑ a, (2 / (k + 2 : ℝ)) * (Real.sin (Real.pi * (a + 1) * (m + 1) / (k + 2))
+          * Real.sin (Real.pi * (a + 1) * (n + 1) / (k + 2))) := by
+        refine Finset.sum_congr rfl fun a _ => ?_
+        have e : Real.sqrt (2 / (k + 2)) * Real.sin (Real.pi * (a + 1) * (m + 1) / (k + 2))
+            * (Real.sqrt (2 / (k + 2)) * Real.sin (Real.pi * (a + 1) * (n + 1) / (k + 2)))
+            = (Real.sqrt (2 / (k + 2)) * Real.sqrt (2 / (k + 2)))
+              * (Real.sin (Real.pi * (a + 1) * (m + 1) / (k + 2))
+                * Real.sin (Real.pi * (a + 1) * (n + 1) / (k + 2))) := by ring
+        unfold S
+        rw [e, hconst]
+    _ = (2 / (k + 2 : ℝ)) * (∑ a, Real.sin (Real.pi * (a + 1) * (m + 1) / (k + 2))
+          * Real.sin (Real.pi * (a + 1) * (n + 1) / (k + 2))) := by rw [Finset.mul_sum]
+    _ = (2 / (k + 2 : ℝ)) * (if m = n then (k + 2 : ℝ) / 2 else 0) := by
+        rw [sin_sum_orthogonality k m n]
+    _ = if m = n then 1 else 0 := by
+        by_cases h : m = n
+        · rw [if_pos h, if_pos h]
+          have hk : (k + 2 : ℝ) ≠ 0 := by positivity
+          field_simp
+        · rw [if_neg h, if_neg h, mul_zero]
+
+end SU2k
