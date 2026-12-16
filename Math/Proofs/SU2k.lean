@@ -67,4 +67,23 @@ theorem S_vac_ne (i : Fin (k + 1)) : S k i 0 ≠ 0 :=
   ne_of_gt (S_vac_pos k i)
 
 
+
+/-- Product-to-sum identity: `sin x * sin y = (cos (x - y) - cos (x + y)) / 2`,
+from the angle-addition formulas `cos_sub` and `cos_add`. -/
+theorem sin_mul_sin (x y : ℝ) :
+    Real.sin x * Real.sin y = (Real.cos (x - y) - Real.cos (x + y)) / 2 := by
+  linear_combination (Real.cos_sub x y - Real.cos_add x y) / 2
+
+/-- Reduction of a sum of sine products to a difference of cosine sums: the
+first step of the discrete sine orthogonality argument. With
+`A i = pi*(i+1)*(m+1)/(k+2)` and `B i = pi*(i+1)*(n+1)/(k+2)` this expresses the
+orthogonality sum as `(sum_i cos (pi*(i+1)*(m-n)/(k+2)) - sum_i cos
+(pi*(i+1)*(m+n+2)/(k+2))) / 2`, leaving only the Dirichlet-kernel evaluation of
+the cosine sums (future work). -/
+theorem sum_sin_mul_sin_eq_cos_sums (A B : Fin (k + 1) → ℝ) :
+    (∑ i, Real.sin (A i) * Real.sin (B i))
+    = (∑ i, Real.cos (A i - B i)) / 2 - (∑ i, Real.cos (A i + B i)) / 2 := by
+  rw [← Finset.sum_div, ← Finset.sum_div, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun i _ => sin_mul_sin k (A i) (B i)
+
 end SU2k
