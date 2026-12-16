@@ -564,4 +564,99 @@ private theorem admissible_iff {a b : Fin (k + 1)} (hab : b.val ≤ a.val)
     have hb2 : a.val - b.val + 2 * j ≤ k := by omega
     refine ⟨by omega, by omega, by omega, by omega, by omega⟩
 
+
+/-- The sine-sum form of fusion diagonalisation (WLOG `b ≤ a`): the
+Clebsch-Gordan sum equals the admissible-label sine sum. Case `a+b ≤ k`:
+ranges coincide by reflection. Case `a+b > k`: the folding involution pairs
+terms via sin_fold (cancelling), survivors biject with the admissible range. -/
+private theorem sin_sum_fusion_le {a b : Fin (k + 1)} (hab : b.val ≤ a.val)
+    (m : Fin (k + 1)) :
+    (∑ j ∈ Finset.range (b.val + 1),
+      Real.sin ((a.val + b.val - 2 * j + 1) * (Real.pi * (m.val + 1) / (k + 2))))
+    = ∑ c : Fin (k + 1),
+      (if Admissible k a b c then
+        Real.sin ((c.val + 1) * (Real.pi * (m.val + 1) / (k + 2))) else 0) := by
+  classical
+  set θ : ℝ := Real.pi * (m.val + 1) / (k + 2) with hθ
+  -- Rewrite the RHS as a sum over the explicit range via admissible_iff.
+  have himg : (Finset.univ.filter (fun c : Fin (k + 1) => Admissible k a b c))
+      = (Finset.range (Nat.min (b.val + 1) (k - a.val + 1))).image
+        (fun j => (⟨a.val - b.val + 2 * j,
+          by
+            have hj1 : j < b.val + 1 := by
+              have h : j < Nat.min (b.val + 1) (k - a.val + 1) :=
+                Finset.mem_range.1 (by assumption)
+              exact Nat.lt_of_lt_of_le h (Nat.min_le_left _ _)
+            have hj2 : j < k - a.val + 1 := by
+              have h : j < Nat.min (b.val + 1) (k - a.val + 1) :=
+                Finset.mem_range.1 (by assumption)
+              exact Nat.lt_of_lt_of_le h (Nat.min_le_right _ _)
+            omega⟩ : Fin (k + 1))) := by
+    ext c
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image,
+      Finset.mem_range, true_exists]
+    constructor
+    · intro h
+      obtain ⟨j, hj, hjc⟩ := (admissible_iff k hab c).1 h
+      exact ⟨j, hj, by rw [← hjc]; exact Fin.ext rfl⟩
+    · rintro ⟨j, hj, rfl⟩
+      exact (admissible_iff k hab _).2 ⟨j, hj, rfl⟩
+  rw [Finset.sum_filter, himg, Finset.sum_image (fun i _ j _ h => by
+    have h' := congrArg Fin.val h
+    dsimp only at h'
+    omega)]
+  -- Now both sides are sums over ranges; split on a+b ≤ k.
+  by_cases hcase : a.val + b.val ≤ k
+  · -- min (b+1) (k-a+1) = b+1; ranges coincide by reflection.
+    have hmin : Nat.min (b.val + 1) (k - a.val + 1) = b.val + 1 := by omega
+    rw [hmin]
+    rw [← Finset.sum_range_reflect
+      (fun j => Real.sin ((a.val + b.val - 2 * j + 1) * θ)) (b.val + 1)]
+    refine Finset.sum_congr rfl fun i hi => ?_
+    have hib : i ≤ b.val := Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
+    congr 1
+    omega
+  · -- a+b > k: min = k-a+1. Split LHS at j0 = a+b-k, pair the folding part.
+    have hmin : Nat.min (b.val + 1) (k - a.val + 1) = k - a.val + 1 := by omega
+    rw [hmin]
+    set j0 := a.val + b.val - k with hj0_def
+    have hj0_le : j0 ≤ b.val + 1 := by omega
+    have hsplit : b.val + 1 = j0 + (k - a.val + 1) := by omega
+    rw [hsplit, Finset.sum_range_add]
+    -- folding part vanishes by pairing
+    have hfold : (∑ j ∈ Finset.range j0,
+        Real.sin ((a.val + b.val - 2 * j + 1) * θ)) = 0 := by
+      rw [← Finset.sum_range_reflect
+        (fun j => Real.sin ((a.val + b.val - 2 * j + 1) * θ)) j0]
+      have h2 : (∑ i ∈ Finset.range j0,
+          Real.sin ((a.val + b.val - 2 * (j0 - 1 - i) + 1) * θ))
+        = ∑ i ∈ Finset.range j0,
+          Real.sin ((a.val + b.val - 2 * i + 1) * θ) := by
+        refine Finset.sum_congr rfl fun i hi => ?_
+        have hij : i < j0 := Finset.mem_range.1 hi
+        congr 1
+        omega
+      rw [h2, ← Finset.sum_add_distrib]
+      refine Finset.sum_eq_zero fun i hi => ?_
+      have hij : i < j0 := Finset.mem_range.1 hi
+      have hc1 : a.val + b.val - 2 * i + 1 ≤ 2 * (k + 2) := by omega
+      rw [← sin_fold k m (a.val + b.val - 2 * i) hc1]
+      have h2 : 2 * (k + 2) - (a.val + b.val - 2 * i) - 1
+          = a.val + b.val - 2 * (j0 - 1 - i) + 1 := by omega
+      rw [h2]
+      ring
+    rw [hfold, zero_add]
+    -- survivors: reindex the second part to match the RHS range
+    have hsv : (∑ i ∈ Finset.range (k - a.val + 1),
+        Real.sin ((a.val + b.val - 2 * (j0 + i) + 1) * θ))
+      = ∑ i ∈ Finset.range (k - a.val + 1),
+        Real.sin ((a.val - b.val + 2 * i + 1) * θ) := by
+      rw [← Finset.sum_range_reflect
+        (fun i => Real.sin ((a.val + b.val - 2 * (j0 + i) + 1) * θ)) (k - a.val + 1)]
+      refine Finset.sum_congr rfl fun i hi => ?_
+      have hik : i ≤ k - a.val := Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
+      congr 1
+      omega
+    exact hsv
+
 end SU2k
