@@ -199,4 +199,47 @@ theorem orbit_pair_prod (g : G.Dart → ℝ) (d : G.Dart) :
     ∏ d' ∈ ({d, G.tau d} : Finset G.Dart), g d' = g d * g (G.tau d) := by
   rw [Finset.prod_pair (tau_no_fixed G d)]
 
+
+/-- The factorisation engine, edge-indexed: a sum over edge labellings of a
+product of per-edge factors factorises into a product of per-edge sums. Same
+proof as `dart_factorisation` (Finset.prod_univ_sum works for any finite index). -/
+theorem edge_factorisation (g : G.Edge → D.Label → ℝ) :
+    ∑ ℓ : G.Edge → D.Label, ∏ e, g e (ℓ e) = ∏ e, ∑ a, g e a := by
+  rw [← Finset.prod_univ_sum]
+
+/-- The per-edge factor in the counting formula: the product over the darts of
+the edge e of `S a (m_{endpt d})`, i.e. the two S-matrix entries at the two
+endpoint vertex colours. Well-defined independent of the orbit representative. -/
+def edgeFactor (m : G.Vert → D.Label) (e : G.Edge) (a : D.Label) : ℝ :=
+  ∏ d ∈ (Finset.univ : Finset G.Dart).filter (fun d => Quotient.mk' d = e),
+    S D a (m (endpt G d))
+
+/-- Regrouping a product over vertex fibres as a product over edge orbits: the
+two fibrations of the dart set (by endpoint, by edge pairing) give the same
+product. This is the structural step converting the vertex-inserted form of the
+count into the edge-factorised form. -/
+theorem vertex_orbit_regroup (h : G.Dart → ℝ) :
+    ∏ v, ∏ d ∈ (Finset.univ : Finset G.Dart).filter (fun d => endpt G d = v), h d
+    = ∏ e : G.Edge, ∏ d ∈ (Finset.univ : Finset G.Dart).filter
+        (fun d => Quotient.mk' d = e), h d := by
+  rw [← orbit_prod_regroup G h, dart_prod_by_vertex G h]
+
+/-- The counting sum in edge-factorised form: summing the vertex-inserted
+admissibility product over all edge labellings factorises into a product over
+edges of the per-edge label sums. This is the M-003 factorisation
+`sum_{labellings} prod_v ... = prod_e sum_a S_{a m_u} S_{a m_w}` with endpoint
+colours m_u, m_w. -/
+theorem counting_as_edge_sum (m : G.Vert → D.Label) :
+    (∑ ℓ : G.Edge → D.Label,
+      ∏ v, ∏ d ∈ (Finset.univ : Finset G.Dart).filter (fun d => endpt G d = v),
+        S D (ℓ (Quotient.mk' d)) (m (endpt G d)))
+    = ∏ e, ∑ a, edgeFactor D G m e a := by
+  rw [Finset.sum_congr rfl fun ℓ _ => vertex_orbit_regroup G
+    (fun d => S D (ℓ (Quotient.mk' d)) (m (endpt G d)))]
+  rw [Finset.sum_congr rfl fun ℓ _ => Finset.prod_congr rfl fun e _ =>
+    Finset.prod_congr rfl fun d hd => by
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hd
+      rw [hd] ]
+  exact edge_factorisation D G (fun e a => edgeFactor D G m e a)
+
 end VerlindeCounting
