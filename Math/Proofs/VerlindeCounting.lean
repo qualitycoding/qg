@@ -11,11 +11,11 @@ hypotheses on the SU(2)_k fusion rules and modular S-matrix: (H1) fusion
 multiplicities are {0,1}-valued with N_{ab}^c = 1 iff (a,b,c) is admissible;
 (H2) total symmetry; (H3) the Verlinde formula N_{abc} = sum_m S_{am}S_{bm}S_{cm}/S_{0m};
 (H4) S real, symmetric, orthogonal with S_{0m} > 0; (H5) the dual graph is connected
-and trivalent. This file packages those hypotheses as a Lean structure and proves
-the algebraic heart of the argument: the edge factorisation/collapse step, which
-converts the vertex-inserted sum over labellings into a product of Kronecker deltas
-over edges. The full graph assembly (connectedness forcing a single m, products over
-edge orbits) is TODO. -/
+and trivalent. This file packages those hypotheses as Lean structures and proves
+the algebraic content of the argument: the edge collapse (orthogonality), the
+dart/involution model of the dual graph, orbit regrouping, and the F = 2 (theta)
+case. The full assembly (tau-invariant labelling factorisation + connectedness
+collapse for general F) is TODO. -/
 
 namespace VerlindeCounting
 
@@ -85,14 +85,12 @@ theorem theta_collapse :
   rw [Finset.sum_congr rfl fun m _ => Finset.sum_congr rfl fun m' _ => key m m']
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun m _ => ?_
-  -- inner sum over m' of the delta ratio: only m' = m contributes
   rw [Finset.sum_ite_eq Finset.univ m (fun m' => 1 / (S D (vac D) m * S D (vac D) m'))]
   by_cases hm : m ∈ (Finset.univ : Finset D.Label)
   · rw [if_pos hm]
     field_simp
   · rw [if_neg hm]
     exact absurd (Finset.mem_univ m) hm
-
 
 /-- A connected trivalent multigraph in half-edge (dart) form: the model for the
 dual graph of a torus triangulation (M-003, H5). Darts `D` are paired into edges
@@ -112,11 +110,10 @@ structure TrivalentMultigraph where
   endpt : Dart → Vert
   /-- Trivalence: exactly three darts at each vertex. -/
   trivalent : ∀ v, Fintype.card {d : Dart // endpt d = v} = 3
-  /-- Connectedness: the quotient by the edge pairing is a connected graph; here
-      formulated as: the only labellings of vertices by a two-element type that
-      are constant on edge-pair endpoints are the constant labellings. (This is
-      the form used in the counting argument, where the "colours" are the
-      Kronecker deltas forced by edge collapse.) -/
+  /-- Connectedness: any 2-colouring of vertices that is constant across each edge
+      (equal colours at the two endpoints of every dart-pair) is globally constant.
+      This is the form used in the counting argument, where the "colours" are the
+      Kronecker deltas forced by edge collapse. -/
   connected : ∀ c : Vert → Bool,
     (∀ d, c (endpt d) = c (endpt (tau d))) → ∀ v w, c v = c w
 
@@ -142,5 +139,64 @@ theorem dart_prod_by_vertex (f : G.Dart → ℝ) :
   rw [← Finset.prod_fiberwise_eq_prod_filter (s := Finset.univ) (t := Finset.univ)
     (g := fun d => endpt G d) (f := f)]
   simp
+
+/-- The edge-pairing setoid: darts are related iff they are equal or paired by tau. -/
+def dartSetoid (G : TrivalentMultigraph) : Setoid G.Dart where
+  r a b := b = a ∨ b = G.tau a
+  iseqv := {
+    refl := fun a => Or.inl rfl
+    symm := fun {a b} h => by
+      rcases h with rfl | h
+      · exact Or.inl rfl
+      · refine Or.inr ?_
+        rw [← h, tau_involutive G a]
+    trans := fun {a b c} h1 h2 => by
+      rcases h1 with rfl | h1 <;> rcases h2 with rfl | h2
+      · exact Or.inl rfl
+      · exact Or.inr h2
+      · exact Or.inr (h2.trans h1)
+      · refine Or.inl ?_
+        exact h2.trans ((congrArg G.tau h1).trans (tau_involutive G a))
+  }
+
+/-- The quotient of darts by the edge pairing: the edge set of the multigraph. -/
+def Edge (G : TrivalentMultigraph) : Type := Quotient (dartSetoid G)
+
+instance : Fintype G.Edge := by
+  classical exact Quotient.fintype _
+
+/-- Regrouping a product over darts as a product over edge-orbits: each orbit is
+the fibre of the quotient map. This is the orbit form of the factorisation
+`prod_d F d = prod_{e} prod_{d in e} F d` used in the M-003 edge collapse. -/
+theorem orbit_prod_regroup (f : G.Dart → ℝ) :
+    ∏ d, f d = ∏ e : G.Edge, ∏ d ∈ (Finset.univ : Finset G.Dart).filter
+      (fun d => Quotient.mk' d = e), f d := by
+  rw [← Finset.prod_fiberwise_eq_prod_filter (s := Finset.univ) (t := Finset.univ)
+    (g := fun d => Quotient.mk' d) (f := f)]
+  simp
+
+/-- An edge orbit is the pair {d, tau d}: the quotient fibre of d is exactly the
+two darts paired by tau (fixed-point-freeness gives the cardinality). -/
+theorem orbit_eq_pair (d : G.Dart) :
+    (Finset.univ : Finset G.Dart).filter (fun d' => Quotient.mk' d' = Quotient.mk' d)
+    = {d, G.tau d} := by
+  ext d'
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert, Finset.mem_singleton]
+  constructor
+  · intro h
+    have hrel : dartSetoid G r d' d := Quotient.exact h
+    rcases hrel with rfl | h'
+    · exact Or.inl rfl
+    · exact Or.inr h'
+  · intro h
+    rcases h with rfl | rfl
+    · rfl
+    · exact Quotient.sound (Or.inr ((tau_involutive G d).symm))
+
+/-- The per-edge content of the counting formula: a 2-element orbit contributes
+the product of its two factors. -/
+theorem orbit_pair_prod (g : G.Dart → ℝ) (d : G.Dart) :
+    ∏ d' ∈ ({d, G.tau d} : Finset G.Dart), g d' = g d * g (G.tau d) := by
+  rw [Finset.prod_pair (tau_no_fixed G d)]
 
 end VerlindeCounting
