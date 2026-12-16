@@ -86,4 +86,43 @@ theorem sum_sin_mul_sin_eq_cos_sums (A B : Fin (k + 1) → ℝ) :
   rw [← Finset.sum_div, ← Finset.sum_div, ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun i _ => sin_mul_sin k (A i) (B i)
 
+
+/-- Sine product-to-sum: `sin x - sin y = 2 * cos ((x + y) / 2) * sin ((x - y) / 2)`,
+from the angle-addition formulas `sin_add` and `sin_sub`. -/
+theorem sin_sub_sin (x y : ℝ) :
+    Real.sin x - Real.sin y = 2 * Real.cos ((x + y) / 2) * Real.sin ((x - y) / 2) := by
+  linear_combination (Real.sin_add ((x + y) / 2) ((x - y) / 2)
+    - Real.sin_sub ((x + y) / 2) ((x - y) / 2))
+
+/-- Telescoping sum: `sum_{i < n} (f (i+1) - f i) = f n - f 0` (by induction). -/
+private theorem sum_range_sub_of_sub (f : ℕ → ℝ) (n : ℕ) :
+    (∑ i ∈ Finset.range n, (f (i + 1) - f i)) = f n - f 0 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ, ih, add_sub, add_sub_cancel_right]
+
+/-- Telescoping sum of cosines (Dirichlet kernel): for `sin (θ/2) ≠ 0`,
+`sum_{i < n} cos ((i+1)θ) = (sin ((n + 1/2)θ) - sin (θ/2)) / (2 sin (θ/2))`.
+Each term satisfies `2 sin(θ/2) cos((i+1)θ) = sin((i+3/2)θ) - sin((i+1/2)θ)`
+(sin_sub_sin), and the sum telescopes. -/
+theorem cos_sum_telescope (θ : ℝ) (hθ : Real.sin (θ / 2) ≠ 0) (n : ℕ) :
+    (∑ i ∈ Finset.range n, Real.cos ((i + 1) * θ))
+    = (Real.sin ((n + 1/2 : ℝ) * θ) - Real.sin (θ / 2)) / (2 * Real.sin (θ / 2)) := by
+  have key : ∀ i : ℕ,
+      2 * Real.sin (θ / 2) * Real.cos ((i + 1) * θ)
+      = Real.sin ((i + 3/2 : ℝ) * θ) - Real.sin ((i + 1/2 : ℝ) * θ) := by
+    intro i
+    rw [← sin_sub_sin k ((i + 3/2 : ℝ) * θ) ((i + 1/2 : ℝ) * θ), mul_comm]
+    congr 1
+    ring
+  have hmul : 2 * Real.sin (θ / 2) * (∑ i ∈ Finset.range n, Real.cos ((i + 1) * θ))
+      = Real.sin ((n + 1/2 : ℝ) * θ) - Real.sin ((0 + 1/2 : ℝ) * θ) := by
+    rw [Finset.mul_sum, sum_range_sub_of_sub k (fun i => Real.sin ((i + 1/2 : ℝ) * θ)) n]
+    refine Finset.sum_congr rfl fun i _ => key i
+  have h0 : (0 + 1/2 : ℝ) * θ = θ / 2 := by ring
+  rw [h0] at hmul
+  field_simp
+  linarith [hmul]
+
 end SU2k
