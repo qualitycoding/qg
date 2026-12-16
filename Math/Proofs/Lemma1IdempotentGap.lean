@@ -103,6 +103,28 @@ private lemma spectrum_subset_zero_one_of_idem {N : ℕ} (E : Matrix (Fin N) (Fi
 
 
 
+/-- Helper: for an idempotent matrix `E`, the kernel of `1 - E` equals the range of `E`
+(pointwise: `(1 - E) x = 0 ↔ x = E x`). -/
+private theorem ker_one_sub_idem_eq_range {N : ℕ} (E : Matrix (Fin N) (Fin N) ℝ)
+    (hE : E * E = E) :
+    LinearMap.ker ((1 - E).mulVecLin) = LinearMap.range (E.mulVecLin) := by
+  ext x
+  simp only [LinearMap.mem_ker, LinearMap.mem_range, mulVecLin_apply,
+    sub_mulVec, one_mulVec, sub_eq_zero]
+  constructor
+  · intro h
+    exact ⟨x, h.symm⟩
+  · rintro ⟨y, rfl⟩
+    rw [mulVec_mulVec, hE]
+
+/-- Helper: for an idempotent matrix `E`, `finrank ker E = N - rank E` (rank-nullity). -/
+private theorem finrank_ker_idem {N : ℕ} (E : Matrix (Fin N) (Fin N) ℝ) :
+    Module.finrank ℝ (LinearMap.ker (E.mulVecLin)) = N - E.rank := by
+  have h := LinearMap.finrank_range_add_finrank_ker E.mulVecLin
+  unfold Matrix.rank at h ⊢
+  rw [Module.finrank_pi, Fintype.card_fin] at h
+  omega
+
 /-- Lemma 1: Idempotent gap.
 Let `P` be an `N × N` real symmetric idempotent matrix with `0 < rank P < N`.
 Then:
@@ -119,7 +141,11 @@ theorem lemma1_idempotent_gap {N : ℕ} (P : Matrix (Fin N) (Fin N) ℝ)
     spectrum ℝ P ⊆ ({0, 1} : Set ℝ) ∧
     spectrum ℝ (1 - P) ⊆ ({0, 1} : Set ℝ) ∧
     (0 : ℝ) ∈ spectrum ℝ (1 - P) ∧
-    (1 : ℝ) ∈ spectrum ℝ (1 - P) := by
+    (1 : ℝ) ∈ spectrum ℝ (1 - P) ∧
+    -- multiplicities: the 0-eigenspace of H = 1 - P is im P (dimension rank P),
+    -- the 1-eigenspace is ker P (dimension N - rank P)
+    Module.finrank ℝ (LinearMap.ker ((1 - P).mulVecLin)) = P.rank ∧
+    Module.finrank ℝ (LinearMap.ker (P.mulVecLin)) = N - P.rank := by
   -- 1. spectrum ℝ P ⊆ {0, 1}
   have h_spec_P : spectrum ℝ P ⊆ ({0, 1} : Set ℝ) :=
     spectrum_subset_zero_one_of_idem P h_idem
@@ -165,4 +191,13 @@ theorem lemma1_idempotent_gap {N : ℕ} (P : Matrix (Fin N) (Fin N) ℝ)
       rw [sub_mulVec, one_mulVec, one_smul, hu_ker, sub_zero]
     exact mem_spectrum_of_mulVec_eq (1 - P) hu_ne hHu
 
-  exact ⟨h_spec_P, h_spec_H, h_zero_in_spec_H, h_one_in_spec_H⟩
+  -- 5. multiplicity of eigenvalue 0 of H = 1 - P: ker(1 - P) = im P
+  have h_mult_zero : Module.finrank ℝ (LinearMap.ker ((1 - P).mulVecLin)) = P.rank := by
+    rw [ker_one_sub_idem_eq_range P h_idem]
+    rfl
+
+  -- 6. multiplicity of eigenvalue 1 of H = 1 - P: ker(H - 1) = ker(-P) = ker P
+  have h_mult_one : Module.finrank ℝ (LinearMap.ker (P.mulVecLin)) = N - P.rank :=
+    finrank_ker_idem P
+
+  exact ⟨h_spec_P, h_spec_H, h_zero_in_spec_H, h_one_in_spec_H, h_mult_zero, h_mult_one⟩

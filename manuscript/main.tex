@@ -139,21 +139,50 @@ with exactly $\operatorname{rank}P$ ones. Then $H = Q(I-\Lambda)Q^\top$ has eige
 above the ground state ($0$) is exactly $1$.
 \end{proof}
 
+\begin{remark}\label{rem:idempotent-general}
+The spectral inclusion $\operatorname{spec}(P)\subset\{0,1\}$ uses only idempotence, not
+symmetry: for any idempotent $E$ over $\mathbb{R}$ and any $x\notin\{0,1\}$, the matrix
+$xI - E$ is invertible with explicit inverse ${(x(x-1))}^{-1}\bigl((x-1)I + E\bigr)$, as is
+easily checked from $E^2=E$. Symmetry is used only for the multiplicity counting and the
+semidefiniteness statement $H \succeq 0$ (there it could be weakened to diagonalisability
+over $\mathbb{C}$). The spectral-inclusion, existence, and multiplicity statements of this
+lemma (including $\dim\ker(1-P)=\operatorname{rank}P$ and $\dim\ker P=N-\operatorname{rank}P$)
+are formalised in \texttt{Math/Proofs/Lemma1IdempotentGap.lean} (Lean~4, against
+Mathlib~4.15.0).
+\end{remark}
+
 \begin{lemma}\label{lem:commuting}
-Let $P_1,\dots,P_V$ be pairwise commuting real symmetric idempotents on $\mathbb{R}^N$ and $H =
+Let $P_1,\dots,P_V$ be pairwise commuting idempotents on $\mathbb{R}^N$ (not necessarily
+symmetric; see Remark~\ref{rem:commuting-symmetry}) and $H =
 \sum_v (I-P_v)$. Then $\operatorname{spec}(H) \subset \{0,\dots,V\}$ and $\ker H =
-\operatorname{im}\bigl(\prod_v P_v\bigr)$; if $H$ has at least two distinct eigenvalues its gap above
-the lowest one is a positive integer at most $V$.
+\operatorname{im}\bigl(\prod_v P_v\bigr)$; if $H$ has at least two distinct
+eigenvalues its gap above the lowest one is a positive integer at most $V$.
 \end{lemma}
 \begin{proof}
-Commuting real symmetric matrices are simultaneously orthogonally diagonalisable; on each common
-eigenvector $P_v$ acts by $\lambda_{v,i} \in \{0,1\}$ (Lemma~\ref{lem:idempotent-gap}'s spectral
-argument, which does not use $0<\operatorname{rank}<N$), so $H$ acts by the integer $\sum_v
-(1-\lambda_{v,i}) \in \{0,\dots,V\}$. The kernel description and the gap bound follow directly; full
-details are in the archive (\texttt{math/proofs/M-002.md}). Commutation is essential: two
-non-commuting projectors generically give a non-integer spectrum, so pairwise commutation of the
-$P_v$ is checked numerically before this lemma is invoked (Table~\ref{tab:lattice}).
+For each $f \in \{0,1\}^V$ set $Q_f = \prod_v (f_v ? P_v : I - P_v)$. The $Q_f$ are pairwise
+orthogonal idempotents ($Q_f Q_g = 0$ for $f \neq g$, since some factor is $P_v(I-P_v)=0$) summing
+to $I$ (expand $\prod_v (P_v + (I-P_v))$), and $H = \sum_f |\{v : f_v = 0\}|\, Q_f$ because
+$(I-P_v) Q_f$ equals $Q_f$ when $f_v = 0$ and $0$ when $f_v = 1$. Hence the polynomial
+$p(t) = \prod_{j=0}^{V} (t-j)$ annihilates $H$, which forces $\operatorname{spec}(H) \subset
+\{0,\dots,V\}$: for $x \notin \{0,\dots,V\}$, $p(x) \neq 0$ and polynomial division gives an
+explicit inverse of $H - xI$. For the kernel, multiply the partition of unity $x = \sum_f Q_f x$ by
+$Q_g$: if $H x = 0$ then $|\{v : g_v = 0\}|\, Q_g x = 0$, so $Q_g x = 0$ whenever $g \neq
+(1,\dots,1)$, leaving $x = Q_{(1,\dots,1)} x = \bigl(\prod_v P_v\bigr) x$. The gap bound is
+immediate from the spectral inclusion. This argument uses only idempotence and commutation; it is
+formalised in \texttt{Math/Proofs/Lemma2Commuting.lean} (Lean~4, against Mathlib~4.15.0), and a
+write-up of the equivalent diagonalisation argument (which does use symmetry) is in the archive
+(\texttt{math/proofs/M-002.md}). Commutation is essential: two non-commuting projectors generically
+give a non-integer spectrum, so pairwise commutation of the $P_v$ is checked numerically before this
+lemma is invoked (Table~\ref{tab:lattice}).
 \end{proof}
+
+\begin{remark}\label{rem:commuting-symmetry}
+Symmetry is not needed: the Boolean-decomposition proof above never orthogonal-diagonalises, so
+Lemma~\ref{lem:commuting} holds for pairwise commuting idempotents over any field of
+characteristic $0$ (with $\{0,\dots,V\}$ interpreted in the prime subfield). The symmetric case
+is what the Turaev--Viro construction produces, and the archived proof (\texttt{math/proofs/M-002.md})
+gives the simultaneous-diagonalisation argument in that setting.
+\end{remark}
 
 \begin{observation}\label{obs:idempotent}
 For $\Hmin$ at each computed $k = 2,\dots,12$, and for $\Hloc$ (or $I-P_T$) on every lattice we
@@ -437,6 +466,12 @@ note. The reproduction environment is \texttt{Python 3.11} with pinned dependenc
 in the archive's provenance metadata for every result file). All figures and tables in this document are generated programmatically from
 \texttt{results/*.json} by \texttt{scripts/make\_figures.py} and \texttt{scripts/make\_values.py}; no
 figure uses generative-AI imagery.
+The linear-algebra lemmas above are additionally formalised in Lean~4 (against
+Mathlib~4.15.0): \texttt{Math/Proofs/Lemma1IdempotentGap.lean}
+(Lemma~\ref{lem:idempotent-gap}), \texttt{Math/Proofs/Lemma2Commuting.lean}
+(Lemma~\ref{lem:commuting}, in the stated generality of pairwise commuting
+idempotents), and \texttt{Math/Proofs/Lemma3LegacyScalingIdentity.lean}
+(Lemma~\ref{lem:scaling}).
 
 \section*{Use of AI Tools}
 An AI coding assistant was used throughout the preparation of this correction: to write and test the
