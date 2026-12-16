@@ -86,9 +86,9 @@ Mathlib~4.15.0). The general counting argument above — the collapse of the Ver
 edge sums to $\sum_m S_{0m}^{-F}$ by $S$-matrix orthogonality and graph connectedness — is
 formalised in \texttt{Math/Proofs/VerlindeCounting.lean} from abstract fusion-rule and
 $S$-matrix hypotheses, and the $\mathrm{SU}{(2)}_k$ modular data satisfy those hypotheses:
-$S$-matrix orthogonality, the fusion rules, and the vacuum sector of the Verlinde formula are
-proved in \texttt{Math/Proofs/SU2k.lean} (the general triple Verlinde formula remains open
-there); at
+the $S$-matrix orthogonality, the fusion rules, and the Verlinde formula itself are
+proved in \texttt{Math/Proofs/SU2k.lean}, giving the concrete counting formula
+$N_T = \sum_j S_{0j}^{-F}$ for $\mathrm{SU}(2)_k$ at
 $k=3$, $N_{T_{2\times2}} = \valNtwoByTwoKthree$ and $N_{T_{3\times2}} = \valNthreeByTwoKthree$.
 \end{proposition}
 \begin{proof}[Proof sketch]
