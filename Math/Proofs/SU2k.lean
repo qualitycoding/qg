@@ -659,4 +659,111 @@ private theorem sin_sum_fusion_le {a b : Fin (k + 1)} (hab : b.val ≤ a.val)
       omega
     exact hsv
 
+
+/-- Sine-sum fusion diagonalisation, general case (both label orders). -/
+theorem sin_sum_fusion (a b : Fin (k + 1)) (m : Fin (k + 1)) :
+    (∑ j ∈ Finset.range (Nat.min a.val b.val + 1),
+      Real.sin ((a.val + b.val - 2 * j + 1) * (Real.pi * (m.val + 1) / (k + 2))))
+    = ∑ c : Fin (k + 1),
+      (if Admissible k a b c then
+        Real.sin ((c.val + 1) * (Real.pi * (m.val + 1) / (k + 2))) else 0) := by
+  rcases le_total b.val a.val with h | h
+  · exact sin_sum_fusion_le k h m
+  · -- a < b: swap roles, then convert min and admissibility
+    have h' := sin_sum_fusion_le k (Nat.le_of_lt h) m
+    rw [Nat.min_comm] at h'
+    rw [show (∑ j ∈ Finset.range (Nat.min a.val b.val + 1),
+        Real.sin ((a.val + b.val - 2 * j + 1) * (Real.pi * (m.val + 1) / (k + 2))))
+      = ∑ j ∈ Finset.range (Nat.min b.val a.val + 1),
+        Real.sin ((b.val + a.val - 2 * j + 1) * (Real.pi * (m.val + 1) / (k + 2))) from by
+      rw [Nat.min_comm]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      congr 1
+      omega]
+    rw [h']
+    refine Finset.sum_congr rfl fun c _ => ?_
+    rw [if_congr (admissible_swap k b a c) rfl rfl]
+
+/-- Fusion diagonalisation: `S a m * S b m = S 0 m * sum_c N a b c * S c m`.
+From the Clebsch-Gordan telescoping and the sine-sum fusion, multiplying the
+normalization sqrt(2/(k+2)) back through. -/
+theorem fusion_diagonalisation (a b : Fin (k + 1)) (m : Fin (k + 1)) :
+    S k a m * S k b m
+    = S k 0 m * ∑ c : Fin (k + 1), N k a b c * S k c m := by
+  set θ : ℝ := Real.pi * (m.val + 1) / (k + 2) with hθ
+  have hcg := sin_mul_sin_sum_telescope k a.val b.val θ
+  have hfus := sin_sum_fusion k a b m
+  -- strip the factor 2 sin θ from both
+  have key : Real.sin ((a.val + 1) * θ) * Real.sin ((b.val + 1) * θ)
+      = ∑ c : Fin (k + 1), N k a b c * Real.sin ((c.val + 1) * θ) := by
+    have e1 : (∑ j ∈ Finset.range (Nat.min a.val b.val + 1),
+        2 * Real.sin θ * Real.sin ((a.val + b.val - 2 * j + 1) * θ))
+      = 2 * Real.sin θ * (∑ j ∈ Finset.range (Nat.min a.val b.val + 1),
+        Real.sin ((a.val + b.val - 2 * j + 1) * θ)) := by
+      rw [Finset.mul_sum]
+    rw [hcg, e1, hfus]
+    have e2 : (∑ c : Fin (k + 1),
+        (if Admissible k a b c then Real.sin ((c.val + 1) * θ) else 0))
+      = ∑ c : Fin (k + 1), N k a b c * Real.sin ((c.val + 1) * θ) := by
+      refine Finset.sum_congr rfl fun c _ => ?_
+      unfold N
+      split_ifs with h
+      · rw [mul_one]
+      · rw [mul_zero]
+    rw [e2]
+    rw [mul_comm (Real.sin θ) _]
+    rw [← Finset.mul_sum]
+  -- multiply by the normalization (2/(k+2)) and package as S
+  have hnorm : (Real.sqrt (2 / (k + 2)) * Real.sin ((a.val + 1) * θ))
+      * (Real.sqrt (2 / (k + 2)) * Real.sin ((b.val + 1) * θ))
+    = Real.sqrt (2 / (k + 2)) * Real.sin θ
+      * (Real.sqrt (2 / (k + 2))
+        * ∑ c : Fin (k + 1), N k a b c * Real.sin ((c.val + 1) * θ)) := by
+    rw [show (Real.sqrt (2 / (k + 2)) * Real.sin ((a.val + 1) * θ))
+        * (Real.sqrt (2 / (k + 2)) * Real.sin ((b.val + 1) * θ))
+      = (Real.sqrt (2 / (k + 2)) * Real.sqrt (2 / (k + 2)))
+        * (Real.sin ((a.val + 1) * θ) * Real.sin ((b.val + 1) * θ)) by ring,
+      Real.mul_self_sqrt (by positivity), key]
+    ring
+  rw [show S k a m * S k b m
+      = (Real.sqrt (2 / (k + 2)) * Real.sin ((a.val + 1) * θ))
+        * (Real.sqrt (2 / (k + 2)) * Real.sin ((b.val + 1) * θ)) from rfl,
+    hnorm]
+  rw [show S k 0 m * ∑ c : Fin (k + 1), N k a b c * S k c m
+      = Real.sqrt (2 / (k + 2)) * Real.sin θ
+        * (Real.sqrt (2 / (k + 2))
+          * ∑ c : Fin (k + 1), N k a b c * Real.sin ((c.val + 1) * θ)) from by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun c _ => ?_
+    unfold S
+    ring]
+  rfl
+
+/-- The Verlinde formula for SU(2)_k (all triples): `N a b c` equals the
+S-matrix triple product. From fusion diagonalisation and S_ortho: multiply
+the diagonalisation by `S c m / S 0 m`, sum over m, and the orthogonality
+delta kills all c' ≠ c. -/
+theorem verlinde_all (a b c : Fin (k + 1)) :
+    N k a b c = ∑ m, S k a m * S k b m * S k c m / S k 0 m := by
+  have hdiag := fusion_diagonalisation k a b
+  calc N k a b c
+      = ∑ m, (S k 0 m * (∑ c' : Fin (k + 1), N k a b c' * S k c' m)) * S k c m
+        / S k 0 m := by
+        rw [← Finset.sum_div, Finset.sum_congr rfl fun m _ => by
+          rw [hdiag m]
+          field_simp [S_vac_ne k m]]
+    _ = ∑ m, ∑ c' : Fin (k + 1), N k a b c' * (S k c' m * S k c m) := by
+        refine Finset.sum_congr rfl fun m _ => ?_
+        rw [Finset.mul_sum, Finset.sum_mul]
+        refine Finset.sum_congr rfl fun c' _ => ?_
+        field_simp [S_vac_ne k m]
+        ring
+    _ = ∑ c' : Fin (k + 1), N k a b c' * (∑ m, S k c' m * S k c m) := by
+        rw [Finset.sum_comm]
+    _ = ∑ c' : Fin (k + 1), N k a b c' * (if c' = c then 1 else 0) := by
+        rw [Finset.sum_congr rfl fun c' _ => congrArg _ (S_ortho k c' c)]
+    _ = N k a b c := by
+        rw [Finset.sum_mul, Finset.sum_ite_eq Finset.univ c (fun c' => N k a b c')]
+        simp
+
 end SU2k
