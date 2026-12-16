@@ -125,4 +125,41 @@ theorem cos_sum_telescope (θ : ℝ) (hθ : Real.sin (θ / 2) ≠ 0) (n : ℕ) :
   field_simp
   linarith [hmul]
 
+
+/-- Evaluation of the Dirichlet sum at the SU(2)_k angle: for `1 ≤ ℓ ≤ 2k+2`,
+`sum_{i} cos(pi*(i+1)*ℓ/(k+2)) = -((-1)^ℓ + 1) / 2`, i.e. -1 for even ℓ and 0
+for odd ℓ. The boundary sine uses `sin_nat_mul_pi_sub`. (The degenerate case
+ℓ = 0, where the sum is k+1, is handled separately at the call site.) -/
+theorem cos_sum_pi (ℓ : ℕ) (hℓ1 : 1 ≤ ℓ) (hℓ2 : ℓ ≤ 2 * k + 2) :
+    (∑ i : Fin (k + 1), Real.cos (Real.pi * (i + 1) * ℓ / (k + 2)))
+    = -(((-1 : ℝ) ^ ℓ + 1) / 2) := by
+  have hθ : Real.sin (Real.pi * ℓ / (k + 2) / 2) ≠ 0 := by
+    have h1 : (0 : ℝ) < Real.pi * ℓ / (k + 2) / 2 := by
+      have hpi : (0 : ℝ) < Real.pi := Real.pi_pos
+      have hℓ : (0 : ℝ) < (ℓ : ℝ) := by exact_mod_cast hℓ1
+      positivity
+    have h2 : Real.pi * ℓ / (k + 2) / 2 < Real.pi := by
+      have hpi : (0 : ℝ) < Real.pi := Real.pi_pos
+      have hℓ : (ℓ : ℝ) < 2 * (k + 2 : ℝ) := by
+        have : ℓ < 2 * (k + 2) := by omega
+        exact_mod_cast this
+      rw [div_lt_iff (by positivity), div_lt_iff (by positivity), mul_comm]
+      exact (mul_lt_mul_left hpi).2 hℓ
+    exact ne_of_gt (Real.sin_pos_of_pos_of_lt_pi h1 h2)
+  rw [Fin.sum_univ_eq_sum_range]
+  rw [show (∑ i ∈ Finset.range (k + 1), Real.cos (Real.pi * (i + 1) * ℓ / (k + 2)))
+      = ∑ i ∈ Finset.range (k + 1), Real.cos ((i + 1) * (Real.pi * ℓ / (k + 2))) from by
+    refine Finset.sum_congr rfl fun i _ => ?_
+    congr 1
+    ring]
+  rw [cos_sum_telescope k (Real.pi * ℓ / (k + 2)) hθ (k + 1)]
+  -- boundary: (k + 1 + 1/2) * (pi * ℓ / (k+2)) = ℓ * pi - (pi * ℓ / (k+2)) / 2
+  have hb : (k + 1 + 1/2 : ℝ) * (Real.pi * ℓ / (k + 2))
+      = ℓ * Real.pi - Real.pi * ℓ / (k + 2) / 2 := by
+    field_simp
+    ring
+  rw [hb, Real.sin_nat_mul_pi_sub]
+  field_simp
+  ring
+
 end SU2k
