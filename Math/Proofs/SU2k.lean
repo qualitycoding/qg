@@ -162,4 +162,38 @@ theorem cos_sum_pi (ℓ : ℕ) (hℓ1 : 1 ≤ ℓ) (hℓ2 : ℓ ≤ 2 * k + 2) :
   field_simp
   ring
 
+
+/-- Diagonal case of the sine orthogonality: `sum_i sin^2(pi*(i+1)*(m+1)/(k+2))
+= (k+2)/2`. The A - A cosine sum is k+1 (all terms cos 0), and the A + A sum
+is the Dirichlet sum at the even frequency 2(m+1), which is -1. -/
+theorem sin_sq_sum_diagonal (m : Fin (k + 1)) :
+    (∑ i : Fin (k + 1),
+      Real.sin (Real.pi * (i + 1) * (m + 1) / (k + 2))
+        * Real.sin (Real.pi * (i + 1) * (m + 1) / (k + 2)))
+    = (k + 2 : ℝ) / 2 := by
+  set A : Fin (k + 1) → ℝ := fun i => Real.pi * (i + 1) * (m + 1) / (k + 2) with hA
+  rw [sum_sin_mul_sin_eq_cos_sums k A A]
+  -- the A - A sum is k+1
+  have hsub : (∑ i, Real.cos (A i - A i)) = (k + 1 : ℝ) := by
+    have : (∑ i, Real.cos (A i - A i)) = ∑ i : Fin (k + 1), (1 : ℝ) := by
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [show A i - A i = 0 from sub_self _, Real.cos_zero]
+    rw [this, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+  -- the A + A sum is the Dirichlet sum at frequency 2(m+1), which is -1
+  have hadd : (∑ i, Real.cos (A i + A i)) = -1 := by
+    have h2 : (∑ i, Real.cos (A i + A i))
+        = ∑ i : Fin (k + 1), Real.cos (Real.pi * (i + 1) * (2 * (m + 1)) / (k + 2)) := by
+      refine Finset.sum_congr rfl fun i _ => ?_
+      congr 1
+      simp only [hA]
+      ring
+    rw [h2, cos_sum_pi k (2 * (m + 1)) (by omega) (by omega)]
+    have hone : ((-1 : ℝ) ^ (2 * (m + 1))) = 1 := by
+      rw [pow_mul, neg_one_sq, one_pow]
+    rw [hone]
+    norm_num
+  rw [hsub, hadd]
+  field_simp
+  ring
+
 end SU2k
