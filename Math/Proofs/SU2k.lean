@@ -509,4 +509,30 @@ theorem sin_mul_sin_sum_telescope (a b : ℕ) (θ : ℝ) :
     push_cast
     ring
 
+
+/-- Affine reflection (truncation folding) at the SU(2)_k angles: for
+`c + 1 ≤ 2(k+2)` and `θ_m = pi*(m+1)/(k+2)`,
+`sin((c+1)θ_m) = -sin((2(k+2)-c-1)θ_m)`. Indeed the two arguments sum to
+`2(k+2)θ_m = 2π(m+1)`, a full period. This folds the Clebsch-Gordan terms with
+label c > k back to the admissible label 2k+2-c with a sign. -/
+theorem sin_fold (m c : ℕ) (hc : c + 1 ≤ 2 * (k + 2)) :
+    Real.sin ((c + 1) * (Real.pi * (m + 1) / (k + 2)))
+    = -Real.sin ((2 * (k + 2) - c - 1) * (Real.pi * (m + 1) / (k + 2))) := by
+  have hcast : ((2 * (k + 2) - c - 1 : ℕ) : ℝ) = 2 * (k + 2) - (c + 1 : ℝ) := by
+    have h1 : (2 * (k + 2) - c - 1 : ℕ) = 2 * (k + 2) - (c + 1) := by omega
+    rw [h1]
+    exact Nat.cast_sub hc
+  have h1 : (2 * (k + 2) - c - 1 : ℕ) * (Real.pi * (m + 1) / (k + 2))
+      = 2 * Real.pi * (m + 1) - (c + 1) * (Real.pi * (m + 1) / (k + 2)) := by
+    rw [hcast]
+    field_simp
+    ring
+  rw [h1]
+  have h2 : Real.sin (2 * Real.pi * (m + 1) - (c + 1) * (Real.pi * (m + 1) / (k + 2)))
+      = Real.sin (-((c + 1) * (Real.pi * (m + 1) / (k + 2)))) := by
+    rw [show 2 * Real.pi * (m + 1) - (c + 1) * (Real.pi * (m + 1) / (k + 2))
+        = -((c + 1) * (Real.pi * (m + 1) / (k + 2))) + (m + 1) * (2 * Real.pi) by ring]
+    exact (Real.sin_periodic.nat_mul (m + 1)) _
+  rw [h2, Real.sin_neg]
+
 end SU2k
