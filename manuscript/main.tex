@@ -78,7 +78,11 @@ label assignments to the edges of $T$.
 
 \begin{proposition}\label{prop:counting}
 For a torus triangulation $T$ with $F$ triangles, $N_T = \sum_{j \in L_k} S_{0j}^{-F}$, where $S$ is
-the modular $S$-matrix of $\mathrm{SU}{(2)}_k$. In particular $N_{T_{\min}} = \binom{k+3}{3}$; at
+the modular $S$-matrix of $\mathrm{SU}{(2)}_k$. In particular $N_{T_{\min}} = \binom{k+3}{3}$ (the counting core
+$\#\{(x,y,z)\in\mathbb{N}^3 : x+y+z\le k\} = \binom{k+3}{3}$, to which admissible
+$\mathrm{SU}{(2)}_k$ label triples biject via $(x,y,z) = (j_1 + j_2 - j_3,\, j_1 - j_2 + j_3,\,
+-j_1 + j_2 + j_3)$, is formalised in \texttt{Math/Proofs/CountingMin.lean}, Lean~4 against
+Mathlib~4.15.0); at
 $k=3$, $N_{T_{2\times2}} = \valNtwoByTwoKthree$ and $N_{T_{3\times2}} = \valNthreeByTwoKthree$.
 \end{proposition}
 \begin{proof}[Proof sketch]
