@@ -266,4 +266,49 @@ theorem sin_sum_orthogonality_off_diag {m n : Fin (k + 1)} (hmn : m ≠ n) :
         rw [show m.val + n.val = (m.val - n.val) + 2 * n.val by omega, pow_add, h2n, mul_one]
   rw [hsub, hadd, sub_self, zero_div]
 
+
+/-- Full sine-product orthogonality: the sum of `sin(pi*(i+1)*(m+1)/(k+2)) *
+sin(pi*(i+1)*(n+1)/(k+2))` over `i : Fin (k+1)` is `(k+2)/2` for `m = n`
+(sin_sq_sum_diagonal) and `0` for `m ≠ n` (sin_sum_orthogonality_off_diag). -/
+theorem sin_sum_orthogonality (m n : Fin (k + 1)) :
+    (∑ i : Fin (k + 1),
+      Real.sin (Real.pi * (i + 1) * (m + 1) / (k + 2))
+        * Real.sin (Real.pi * (i + 1) * (n + 1) / (k + 2)))
+    = if m = n then (k + 2 : ℝ) / 2 else 0 := by
+  by_cases h : m = n
+  · rw [if_pos h]
+    cases h
+    exact sin_sq_sum_diagonal k m
+  · rw [if_neg h]
+    exact sin_sum_orthogonality_off_diag k h
+
+/-- Orthogonality of the SU(2)_k S-matrix rows (FusionData hypothesis S_ortho):
+`sum_a S a m * S a n = if m = n then 1 else 0`. The normalization
+`(sqrt (2/(k+2)))^2 = 2/(k+2)` cancels the `(k+2)/2` from the sine sum. -/
+theorem S_ortho (m n : Fin (k + 1)) :
+    (∑ a, S k a m * S k a n) = if m = n then 1 else 0 := by
+  have hconst : Real.sqrt (2 / (k + 2)) * Real.sqrt (2 / (k + 2)) = (2 / (k + 2 : ℝ)) :=
+    Real.mul_self_sqrt (by positivity)
+  calc (∑ a, S k a m * S k a n)
+      = ∑ a, (2 / (k + 2 : ℝ)) * (Real.sin (Real.pi * (a + 1) * (m + 1) / (k + 2))
+          * Real.sin (Real.pi * (a + 1) * (n + 1) / (k + 2))) := by
+        refine Finset.sum_congr rfl fun a _ => ?_
+        have e : Real.sqrt (2 / (k + 2)) * Real.sin (Real.pi * (a + 1) * (m + 1) / (k + 2))
+            * (Real.sqrt (2 / (k + 2)) * Real.sin (Real.pi * (a + 1) * (n + 1) / (k + 2)))
+            = (Real.sqrt (2 / (k + 2)) * Real.sqrt (2 / (k + 2)))
+              * (Real.sin (Real.pi * (a + 1) * (m + 1) / (k + 2))
+                * Real.sin (Real.pi * (a + 1) * (n + 1) / (k + 2))) := by ring
+        unfold S
+        rw [e, hconst]
+    _ = (2 / (k + 2 : ℝ)) * (∑ a, Real.sin (Real.pi * (a + 1) * (m + 1) / (k + 2))
+          * Real.sin (Real.pi * (a + 1) * (n + 1) / (k + 2))) := by rw [Finset.mul_sum]
+    _ = (2 / (k + 2 : ℝ)) * (if m = n then (k + 2 : ℝ) / 2 else 0) := by
+        rw [sin_sum_orthogonality k m n]
+    _ = if m = n then 1 else 0 := by
+        by_cases h : m = n
+        · rw [if_pos h, if_pos h]
+          have hk : (k + 2 : ℝ) ≠ 0 := by positivity
+          field_simp
+        · rw [if_neg h, if_neg h, mul_zero]
+
 end SU2k
