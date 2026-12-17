@@ -8,7 +8,7 @@ open Finset Nat
 The number of admissible SU(2)_k labellings of the one-vertex torus triangulation
 T_min (two triangles, three edges) is N_{T_min} = C(k+3,3). Via the change of
 variables (x,y,z) = (j_1 + j_2 - j_3, j_1 - j_2 + j_3, -j_1 + j_2 + j_3) of
-math/proofs/M-003.md, admissible label triples (j_1,j_2,j_3) are in bijection with
+Math/Proofs/M-003.md, admissible label triples (j_1,j_2,j_3) are in bijection with
 ordered triples of naturals (x,y,z) with x + y + z ≤ k (inverse j_1 = (x+z)/2,
 j_2 = (x+y)/2, j_3 = (y+z)/2; x+z ≤ x+y+z ≤ k keeps the labels in L_k, and
 j_1 + j_2 + j_3 = x + y + z ≤ k is the level truncation). This file proves the

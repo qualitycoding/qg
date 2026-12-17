@@ -6,7 +6,7 @@ import Mathlib.Data.Fintype.Basic
 
 open Matrix BigOperators
 
-/-- Lemma 2 (manuscript `lem:commuting`, proof in `math/proofs/M-002.md`).
+/-- Lemma 2 (manuscript `lem:commuting`, proof in `Math/Proofs/M-002.md`).
 
 Let P_1,...,P_V be pairwise-commuting idempotents on R^N and H = sum_v (I - P_v).
 Then:

@@ -98,7 +98,7 @@ the Verlinde formula $N_{abc} = \sum_m S_{am}S_{bm}S_{cm}/S_{0m}$~\cite{Ver88} a
 vertex, the edge sums collapse (by orthogonality of $S$) to a single label $m$ running over the whole
 connected graph, giving $N_T = \sum_m S_{0m}^{-F}$. For $T_{\min}$ ($F=2$) this sum equals
 $\binom{k+3}{3}$ by an independent triangle-inequality count. The full derivation and the closed-form
-evaluation at $k=3$ are given in the reproducibility archive (\texttt{math/proofs/M-003.md}) and
+evaluation at $k=3$ are given in the reproducibility archive (\texttt{Math/Proofs/M-003.md}) and
 checked symbolically and by brute-force enumeration (Table~\ref{tab:counts}).
 \end{proof}
 
@@ -181,7 +181,7 @@ $Q_g$: if $H x = 0$ then $|\{v : g_v = 0\}|\, Q_g x = 0$, so $Q_g x = 0$ wheneve
 immediate from the spectral inclusion. This argument uses only idempotence and commutation; it is
 formalised in \texttt{Math/Proofs/Lemma2Commuting.lean} (Lean~4, against Mathlib~4.15.0), and a
 write-up of the equivalent diagonalisation argument (which does use symmetry) is in the archive
-(\texttt{math/proofs/M-002.md}). Commutation is essential: two non-commuting projectors generically
+(\texttt{Math/Proofs/M-002.md}). Commutation is essential: two non-commuting projectors generically
 give a non-integer spectrum, so pairwise commutation of the $P_v$ is checked numerically before this
 lemma is invoked (Table~\ref{tab:lattice}).
 \end{proof}
@@ -190,7 +190,7 @@ lemma is invoked (Table~\ref{tab:lattice}).
 Symmetry is not needed: the Boolean-decomposition proof above never orthogonal-diagonalises, so
 Lemma~\ref{lem:commuting} holds for pairwise commuting idempotents over any field of
 characteristic $0$ (with $\{0,\dots,V\}$ interpreted in the prime subfield). The symmetric case
-is what the Turaev--Viro construction produces, and the archived proof (\texttt{math/proofs/M-002.md})
+is what the Turaev--Viro construction produces, and the archived proof (\texttt{Math/Proofs/M-002.md})
 gives the simultaneous-diagonalisation argument in that setting.
 \end{remark}
 
@@ -392,7 +392,7 @@ where $-\beta$ is the slope of $\log \Delta_i$ against $\log k_i$.
 With $u_i=\log k_i$, $z_i=\log\Delta_i$: the covariance/variance algebra gives
 $\gamma = \tfrac12 - \tfrac12\operatorname{Cov}(u,z)/\operatorname{Var}(u) = \tfrac12 -
 \tfrac12(-\beta) = (1+\beta)/2$, using $\operatorname{Var}(k_i^{-2}\text{'s log}) = 4\operatorname{Var}(u)$.
-Full algebra: \texttt{math/proofs/M-009.md}.
+Full algebra: \texttt{Math/Proofs/M-009.md}.
 \end{proof}
 \noindent The published values $\beta = \valBetaPublished$, $\gamma = \valGammaPublished \pm
 \valGammaPublishedSE$ satisfy this identity exactly (to the reported precision): $\gamma$ is the
@@ -493,7 +493,7 @@ An AI coding assistant was used throughout the preparation of this correction: t
 reference implementation, to draft the mathematical proofs given above, each of which was then
 independently re-derived and checked (by the same class of AI coding assistant, in a fresh context,
 against the numerical results and against a from-scratch derivation; see the archived
-\texttt{math/proofs/*.md} and \texttt{research/REVIEW-wording.md}/\texttt{REFEREE-sim.md} for the
+\texttt{Math/Proofs/*.md} and \texttt{research/REVIEW-wording.md}/\texttt{REFEREE-sim.md} for the
 review trail) rather than accepted from a single derivation, to run the numerical experiments cited,
 and to
 draft this manuscript text. Referee-style reviews performed during development were AI-simulated and
