@@ -4,7 +4,7 @@ import Mathlib.Data.Fintype.Basic
 
 open Finset BigOperators
 
-/-- Abstract Verlinde counting (manuscript Proposition prop:counting / math/proofs/M-003.md).
+/-- Abstract Verlinde counting (manuscript Proposition prop:counting / Math/Proofs/M-003.md).
 
 The general counting formula N_T = sum_m S_{0m}^{-F} is proved in M-003 from five
 hypotheses on the SU(2)_k fusion rules and modular S-matrix: (H1) fusion

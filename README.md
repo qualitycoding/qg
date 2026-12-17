@@ -28,8 +28,8 @@ section explains precisely what the v1 operator actually computes.
 - `figures/`, `scripts/make_figures.py`, `scripts/make_values.py` — figures and every numeric value
   quoted in the manuscript, generated programmatically from `results/*.json` (never hand-typed).
 - `manuscript/` — the correction note's LaTeX sources (build the PDF with `make all`; it is not committed, only built).
-- `math/` — the written proofs behind every `proved`/`cited` statement in the manuscript, and the
-  evidence-class log (`math/EVIDENCE_LOG.md`) recording exactly what class (proved / cited /
+- `Math/` — the written proofs behind every `proved`/`cited` statement in the manuscript, and the
+  evidence-class log (`Math/EVIDENCE_LOG.md`) recording exactly what class (proved / cited /
   numerically-supported / heuristic) each mathematical statement carries.
 - `legacy.bundle` — a complete `git bundle` snapshot of the original (withdrawn) v1 repository at
   the pinned commit used throughout this note, so the erratum's claims about v1's behaviour can be

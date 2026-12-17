@@ -180,7 +180,7 @@ def explore_table() -> str:
         lines.append(f"| {case_s} | {r['N']} | {r['valid']} | {r['ker_dim']} | {gap} | {maxerr:.2e} |")
     lines += [
         "",
-        "Verdict (math/EXPLORATION.md Outcome, S-011): X-001 (gap = 2 for k=1, gap = 1 for k in {2,3}) holds "
+        "Verdict (Math/EXPLORATION.md Outcome, S-011): X-001 (gap = 2 for k=1, gap = 1 for k in {2,3}) holds "
         "on every computed case above; no case contradicts it. Reported as a numerically-supported "
         "Observation/Conjecture restricted to these cases (Rule 7), never a Theorem. No prior published "
         "statement was found in the literature searches performed at S-011 (research/NOVELTY.md, queries "
