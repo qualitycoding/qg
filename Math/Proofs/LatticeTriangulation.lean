@@ -24,6 +24,9 @@ finite tables and general lemmas about quotients:
   are the geometric edges and vertices (`*_ids_geometric`), and the edges and vertices of the maps
   number `3 Lx Ly` and `Lx Ly`, so `V - E + F = 0`: the surface is a torus;
 * the number of admissible edge labellings equals `pyCount`, the count as `tvtorus` defines it;
+* the tables of `torus_lattice` itself (`Math/Proofs/LatticeTables.lean`, generated from the Python
+  by `tools/gen_lattice_tables.py` and checked by `tests/test_lean_lattice_tables.py`) equal the
+  tables derived from the geometry, and their edge slots are `pyTri`;
 * by `TorusTriangulation.count_eq_sum` and the pentagon values of `S_{0j}` at `k = 3`, this
   count is `5600` for `T_{2×2}` and `288000` for `T_{3×2}`; and `T11` has `C(k+3, 3)` labellings.
 
@@ -287,6 +290,33 @@ def edgeCode {Lx Ly : ℕ} (e : OSeg Lx Ly) : ℕ :=
 /-- All darts in index order. -/
 def allDarts (F : ℕ) : List (Dart F) :=
   (List.finRange F).flatMap fun t => (List.finRange 3).map fun i => (t, i)
+
+/-- Triangle `t` of the geometric triangulation as `(p, q, r, e_pq, e_qr, e_pr)`, the slot layout of
+`torus_lattice` in `src/tvtorus/lattice.py`. Upper triangles list their sides in the slot order;
+lower triangles are clockwise in the coordinates, so slots `q` and `r` are the corners at the start
+of sides `2` and `1`, and the edge slots are sides `2`, `1`, `0`. -/
+def geomTri (Lx Ly t : ℕ) : ℕ × ℕ × ℕ × ℕ × ℕ × ℕ :=
+  let tl := fun i => vertexCode Lx Ly (bdry Lx Ly t i).base
+  let ed := fun i => edgeCode (bdry Lx Ly t i)
+  if t % 2 = 0 then (tl 0, tl 1, tl 2, ed 0, ed 1, ed 2)
+  else (tl 0, tl 2, tl 1, ed 2, ed 1, ed 0)
+
+/-- All triangles of the geometric triangulation, in index order. -/
+def geomTris (Lx Ly : ℕ) : List (ℕ × ℕ × ℕ × ℕ × ℕ × ℕ) :=
+  (List.range (2 * Lx * Ly)).map (geomTri Lx Ly)
+
+/-- Edge `j` of the geometric triangulation as `(id, tail, head)`: the undirected segment of any
+side carrying that edge code. -/
+def geomEdge (Lx Ly j : ℕ) : ℕ × ℕ × ℕ :=
+  match (allDarts (2 * Lx * Ly)).find? (fun d => edgeCode (bdry Lx Ly d.1 d.2) == j) with
+  | some d =>
+    let c := canon (bdry Lx Ly d.1 d.2)
+    (j, vertexCode Lx Ly c.base, vertexCode Lx Ly (shift c.base c.step))
+  | none => (j, 0, 0)
+
+/-- All edges of the geometric triangulation, in identifier order. -/
+def geomEdges (Lx Ly : ℕ) : List (ℕ × ℕ × ℕ) :=
+  (List.range (3 * Lx * Ly)).map (geomEdge Lx Ly)
 
 /-- The gluing, derived from the geometry: the dart whose boundary segment is the reverse of the
 boundary segment of `d`. -/

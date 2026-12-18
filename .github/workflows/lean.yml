@@ -15,6 +15,11 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v4
       
+    - name: Check generated Lean lattice tables match tvtorus
+      run: |
+        python3 -m pip install mpmath
+        PYTHONPATH=src python3 tools/gen_lattice_tables.py --check
+
     - name: Install Elan (Lean version manager)
       run: |
         curl -O https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh
