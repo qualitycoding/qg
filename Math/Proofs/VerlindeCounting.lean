@@ -15,9 +15,12 @@ multiplicities are {0,1}-valued with N_{ab}^c = 1 iff (a,b,c) is admissible;
 (H4) S real, symmetric, orthogonal with S_{0m} > 0; (H5) the dual graph is connected
 and trivalent. This file packages those hypotheses as Lean structures and proves
 the algebraic content of the argument: the edge collapse (orthogonality), the
-dart/involution model of the dual graph, orbit regrouping, and the F = 2 (theta)
-case. The full assembly (tau-invariant labelling factorisation + connectedness
-collapse for general F) is TODO. -/
+dart/involution model of the dual graph, orbit regrouping, the F = 2 (theta)
+case, and the general collapse `counting_formula` (tau-invariant labelling factorisation
++ connectedness collapse) for any connected trivalent multigraph with at least one vertex.
+Not formalised here: that the Verlinde-inserted sum equals the number of admissible edge
+labellings of a triangulation, and that the dual graph of a torus triangulation is connected
+and trivalent. -/
 
 namespace VerlindeCounting
 
