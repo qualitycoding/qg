@@ -1,10 +1,12 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset
+import Mathlib.Algebra.BigOperators.Ring
 import Mathlib.Data.Fintype.Basic
 
 open Finset BigOperators
+open scoped Classical
 
-/-- Abstract Verlinde counting (manuscript Proposition prop:counting / Math/Proofs/M-003.md).
+/- Abstract Verlinde counting (manuscript Proposition prop:counting / Math/Proofs/M-003.md).
 
 The general counting formula N_T = sum_m S_{0m}^{-F} is proved in M-003 from five
 hypotheses on the SU(2)_k fusion rules and modular S-matrix: (H1) fusion
@@ -25,7 +27,7 @@ structure FusionData where
   /-- Label set (finite). -/
   Label : Type
   /-- Finiteness of the label set. -/
-  instFintype : Fintype Label
+  [instFintype : Fintype Label]
   /-- The vacuum label. -/
   vac : Label
   /-- Modular S-matrix (real, symmetric, orthogonal). -/
@@ -61,8 +63,10 @@ theorem edge_collapse (m n : D.Label) :
 /-- The vacuum-row normalisation forced by orthogonality: sum_m S_{0m}^2 = 1
 (the m = n = vac case of orthogonality). -/
 theorem vacuum_row_norm : ∑ m, S D (vac D) m * S D (vac D) m = 1 := by
-  rw [S_ortho]
-  exact if_pos rfl
+  have h := S_ortho D (vac D) (vac D)
+  simp only [if_true] at h
+  rw [← h]
+  exact Finset.sum_congr rfl fun m _ => by rw [S_symm D (vac D) m]
 
 /-- The theta-graph collapse (F = 2 case of the M-003 argument). With independent
 Verlinde summation variables m, m' at the two vertices, expanding the product of
@@ -80,17 +84,12 @@ theorem theta_collapse :
         * (∑ z, S D z m * S D z m') / (S D (vac D) m * S D (vac D) m')
       = (if m = m' then 1 else 0) / (S D (vac D) m * S D (vac D) m') := by
     intro m m'
-    rw [edge_collapse D m m', edge_collapse D m m', edge_collapse D m m']
+    rw [edge_collapse D m m']
     by_cases h : m = m' <;> simp [h]
   rw [Finset.sum_congr rfl fun m _ => Finset.sum_congr rfl fun m' _ => key m m']
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun m _ => ?_
-  rw [Finset.sum_ite_eq Finset.univ m (fun m' => 1 / (S D (vac D) m * S D (vac D) m'))]
-  by_cases hm : m ∈ (Finset.univ : Finset D.Label)
-  · rw [if_pos hm]
-    field_simp
-  · rw [if_neg hm]
-    exact absurd (Finset.mem_univ m) hm
+  simp [ite_div, Finset.sum_ite_eq, sq]
 
 /-- A connected trivalent multigraph in half-edge (dart) form: the model for the
 dual graph of a torus triangulation (M-003, H5). Darts `D` are paired into edges
@@ -128,7 +127,7 @@ a product of per-dart sums (the engine of the M-003 factorisation over edges,
 before the tau-invariance restriction on labellings). -/
 theorem dart_factorisation (g : G.Dart → D.Label → ℝ) :
     ∑ ℓ : G.Dart → D.Label, ∏ d, g d (ℓ d) = ∏ d, ∑ a, g d a := by
-  rw [← Finset.prod_univ_sum]
+  exact (Fintype.prod_sum g).symm
 
 /-- Grouping the dart product by vertex: the product over all darts of per-dart
 factors equals the product over vertices of the products over the darts at that
@@ -136,12 +135,11 @@ vertex. This is the regrouping `prod_v prod_{d at v}` used when inserting the
 Verlinde formula at each vertex. -/
 theorem dart_prod_by_vertex (f : G.Dart → ℝ) :
     ∏ d, f d = ∏ v, ∏ d ∈ (Finset.univ : Finset G.Dart).filter (fun d => endpt G d = v), f d := by
-  rw [← Finset.prod_fiberwise_eq_prod_filter (s := Finset.univ) (t := Finset.univ)
-    (g := fun d => endpt G d) (f := f)]
-  simp
+  exact (Finset.prod_fiberwise_of_maps_to (s := Finset.univ) (t := Finset.univ)
+    (g := fun d => endpt G d) (fun _ _ => Finset.mem_univ _) f).symm
 
 /-- The edge-pairing setoid: darts are related iff they are equal or paired by tau. -/
-def dartSetoid (G : TrivalentMultigraph) : Setoid G.Dart where
+instance dartSetoid (G : TrivalentMultigraph) : Setoid G.Dart where
   r a b := b = a ∨ b = G.tau a
   iseqv := {
     refl := fun a => Or.inl rfl
@@ -149,12 +147,13 @@ def dartSetoid (G : TrivalentMultigraph) : Setoid G.Dart where
       rcases h with rfl | h
       · exact Or.inl rfl
       · refine Or.inr ?_
-        rw [← h, tau_involutive G a]
+        rw [h]
+        exact (tau_involutive G a).symm
     trans := fun {a b c} h1 h2 => by
       rcases h1 with rfl | h1 <;> rcases h2 with rfl | h2
       · exact Or.inl rfl
       · exact Or.inr h2
-      · exact Or.inr (h2.trans h1)
+      · exact Or.inr h1
       · refine Or.inl ?_
         exact h2.trans ((congrArg G.tau h1).trans (tau_involutive G a))
   }
@@ -162,18 +161,17 @@ def dartSetoid (G : TrivalentMultigraph) : Setoid G.Dart where
 /-- The quotient of darts by the edge pairing: the edge set of the multigraph. -/
 def Edge (G : TrivalentMultigraph) : Type := Quotient (dartSetoid G)
 
-instance : Fintype G.Edge := by
+noncomputable instance : Fintype (Edge G) := by
   classical exact Quotient.fintype _
 
 /-- Regrouping a product over darts as a product over edge-orbits: each orbit is
 the fibre of the quotient map. This is the orbit form of the factorisation
 `prod_d F d = prod_{e} prod_{d in e} F d` used in the M-003 edge collapse. -/
 theorem orbit_prod_regroup (f : G.Dart → ℝ) :
-    ∏ d, f d = ∏ e : G.Edge, ∏ d ∈ (Finset.univ : Finset G.Dart).filter
+    ∏ d, f d = ∏ e : Edge G, ∏ d ∈ (Finset.univ : Finset G.Dart).filter
       (fun d => Quotient.mk' d = e), f d := by
-  rw [← Finset.prod_fiberwise_eq_prod_filter (s := Finset.univ) (t := Finset.univ)
-    (g := fun d => Quotient.mk' d) (f := f)]
-  simp
+  exact (Finset.prod_fiberwise_of_maps_to (s := Finset.univ) (t := Finset.univ)
+    (g := fun d => Quotient.mk' d) (fun _ _ => Finset.mem_univ _) f).symm
 
 /-- An edge orbit is the pair {d, tau d}: the quotient fibre of d is exactly the
 two darts paired by tau (fixed-point-freeness gives the cardinality). -/
@@ -184,10 +182,12 @@ theorem orbit_eq_pair (d : G.Dart) :
   simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert, Finset.mem_singleton]
   constructor
   · intro h
-    have hrel : dartSetoid G r d' d := Quotient.exact h
-    rcases hrel with rfl | h'
-    · exact Or.inl rfl
-    · exact Or.inr h'
+    have hrel : (dartSetoid G).r d' d := Quotient.exact h
+    rcases hrel with h' | h'
+    · exact Or.inl h'.symm
+    · refine Or.inr ?_
+      rw [h']
+      exact (tau_involutive G d').symm
   · intro h
     rcases h with rfl | rfl
     · rfl
@@ -197,20 +197,20 @@ theorem orbit_eq_pair (d : G.Dart) :
 the product of its two factors. -/
 theorem orbit_pair_prod (g : G.Dart → ℝ) (d : G.Dart) :
     ∏ d' ∈ ({d, G.tau d} : Finset G.Dart), g d' = g d * g (G.tau d) := by
-  rw [Finset.prod_pair (tau_no_fixed G d)]
+  rw [Finset.prod_pair (tau_no_fixed G d).symm]
 
 
 /-- The factorisation engine, edge-indexed: a sum over edge labellings of a
 product of per-edge factors factorises into a product of per-edge sums. Same
 proof as `dart_factorisation` (Finset.prod_univ_sum works for any finite index). -/
-theorem edge_factorisation (g : G.Edge → D.Label → ℝ) :
-    ∑ ℓ : G.Edge → D.Label, ∏ e, g e (ℓ e) = ∏ e, ∑ a, g e a := by
-  rw [← Finset.prod_univ_sum]
+theorem edge_factorisation (g : Edge G → D.Label → ℝ) :
+    ∑ ℓ : Edge G → D.Label, ∏ e, g e (ℓ e) = ∏ e, ∑ a, g e a := by
+  exact (Fintype.prod_sum g).symm
 
 /-- The per-edge factor in the counting formula: the product over the darts of
 the edge e of `S a (m_{endpt d})`, i.e. the two S-matrix entries at the two
 endpoint vertex colours. Well-defined independent of the orbit representative. -/
-def edgeFactor (m : G.Vert → D.Label) (e : G.Edge) (a : D.Label) : ℝ :=
+noncomputable def edgeFactor (m : G.Vert → D.Label) (e : Edge G) (a : D.Label) : ℝ :=
   ∏ d ∈ (Finset.univ : Finset G.Dart).filter (fun d => Quotient.mk' d = e),
     S D a (m (endpt G d))
 
@@ -220,7 +220,7 @@ product. This is the structural step converting the vertex-inserted form of the
 count into the edge-factorised form. -/
 theorem vertex_orbit_regroup (h : G.Dart → ℝ) :
     ∏ v, ∏ d ∈ (Finset.univ : Finset G.Dart).filter (fun d => endpt G d = v), h d
-    = ∏ e : G.Edge, ∏ d ∈ (Finset.univ : Finset G.Dart).filter
+    = ∏ e : Edge G, ∏ d ∈ (Finset.univ : Finset G.Dart).filter
         (fun d => Quotient.mk' d = e), h d := by
   rw [← orbit_prod_regroup G h, dart_prod_by_vertex G h]
 
@@ -230,7 +230,7 @@ edges of the per-edge label sums. This is the M-003 factorisation
 `sum_{labellings} prod_v ... = prod_e sum_a S_{a m_u} S_{a m_w}` with endpoint
 colours m_u, m_w. -/
 theorem counting_as_edge_sum (m : G.Vert → D.Label) :
-    (∑ ℓ : G.Edge → D.Label,
+    (∑ ℓ : Edge G → D.Label,
       ∏ v, ∏ d ∈ (Finset.univ : Finset G.Dart).filter (fun d => endpt G d = v),
         S D (ℓ (Quotient.mk' d)) (m (endpt G d)))
     = ∏ e, ∑ a, edgeFactor D G m e a := by
@@ -280,7 +280,7 @@ private theorem exists_edge_ne_of_not_constant {m : G.Vert → D.Label}
   by_contra hall
   push_neg at hall
   have hc := G.connected (fun x => if m x = m v then true else false) (fun d => by
-    rw [hall d]) v w
+    simp only [hall d]) v w
   rw [if_pos rfl, if_neg hvw.symm] at hc
   exact Bool.noConfusion hc
 
@@ -289,22 +289,23 @@ private theorem edgeDelta_prod_zero_of_not_constant {m : G.Vert → D.Label}
     (hnc : ¬ IsConstantColouring D G m) :
     (∏ e, ∑ a, edgeFactor D G m e a) = 0 := by
   obtain ⟨d, hd⟩ := exists_edge_ne_of_not_constant D G hnc
-  refine Finset.prod_eq_zero (Finset.mem_univ (Quotient.mk' d)) ?_
-  rw [edgeFactor_sum_collapse D G m d, if_neg hd]
+  exact Finset.prod_eq_zero (Finset.mem_univ (Quotient.mk' d))
+    (by rw [edgeFactor_sum_collapse D G m d, if_neg hd])
 
 /-- The per-edge delta product is 1 on constant colourings. -/
 private theorem edgeDelta_prod_one_of_constant {m : G.Vert → D.Label}
     (hc : IsConstantColouring D G m) :
     (∏ e, ∑ a, edgeFactor D G m e a) = 1 := by
   obtain ⟨c, rfl⟩ := hc
-  refine Finset.prod_congr rfl fun e _ => ?_
+  refine Finset.prod_eq_one fun e _ => ?_
   obtain ⟨d, rfl⟩ := Quotient.exists_rep e
-  rw [edgeFactor_sum_collapse D G (Function.const G.Vert c) d, if_pos rfl]
+  exact (edgeFactor_sum_collapse D G (Function.const G.Vert c) d).trans (if_pos rfl)
 
 /-- The vacuum-row product over vertices for a constant colouring. -/
 private theorem vacProd_const (c : D.Label) :
     (∏ v, (S D (vac D) (Function.const G.Vert c v))⁻¹)
     = (S D (vac D) c)⁻¹ ^ Fintype.card G.Vert := by
+  simp only [Function.const_apply]
   rw [Finset.prod_const, Finset.card_univ]
 
 /-- The general Verlinde counting formula (abstract form of manuscript
@@ -330,7 +331,7 @@ theorem counting_formula :
     = Finset.univ.image (Function.const G.Vert) := by
     ext m
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image,
-      Finset.mem_univ, true_exists]
+      Finset.mem_univ]
     constructor
     · rintro ⟨c, rfl⟩
       exact ⟨c, rfl⟩

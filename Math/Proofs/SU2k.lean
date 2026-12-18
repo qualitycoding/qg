@@ -5,7 +5,7 @@ import Math.Proofs.VerlindeCounting
 
 open Real Finset BigOperators
 
-/-- The SU(2)_k modular S-matrix (manuscript Proposition prop:counting /
+/- The SU(2)_k modular S-matrix (manuscript Proposition prop:counting /
 Math/Proofs/M-003.md, hypothesis H4).
 
 Labels are `Fin (k+1)`, corresponding to spins `j = i/2` for `i : Fin (k+1)`
