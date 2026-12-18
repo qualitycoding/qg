@@ -90,7 +90,7 @@
  "artifacts": {
   ".gitattributes": "bd98af756e1c13863660dd8c9508e94d381a34fae9f7fce8ad2e9e973db15913",
   ".github/workflows/lean.yml": "7d18ff1bcedf1a2a4e087594af7c9148441dd56b9091254ab4d12eae83a2dcaf",
-  ".github/workflows/python.yml": "3e635a59a8dcd22bb33aeb214035309d1b753965b902dbf534fa6516111104d9",
+  ".github/workflows/python.yml": "335242f35eb0b9bc6044c158209ad251506c1b22af5e7b5885c236e858fec9f5",
   ".gitignore": "4656775c51f81b680be156bf20037d9948345a074ebaf317085c213d4a89d0ac",
   "CHANGELOG.md": "c1102d4db4d04ab0e6aa9a0d2449738ec7b62da5f94961aa68a0d8f0079fd8da",
   "CITATION.cff": "d2e69cac60488b0b7a421b1b24f537eec59a9e72172e3229d1c33f5c02f8b0a2",
@@ -284,7 +284,7 @@
   "S-016 remote-sync verified 2026-09-23: git push to qualitycoding/qg remained blocked by sandbox git-proxy authorization for both tokens (per D-022, manual web upload used instead, per human choice); after re-supplying GITHUB_TOKEN_QG post environment-reset and unsetting ambient proxy-injected GIT_CONFIG_*/GH_TOKEN vars, git fetch succeeded and tree hash of HEAD == origin/impl-tv-remediation (543fcc7...), confirming byte-for-byte identical content; local branch reset to origin tip 56f332e (content-only rename of commit history, no data change); see logs/S-016.txt",
   "S-017 marked not applicable (human decision Option 1, 2026-09-23): D-020/S-019/G-002 revised to a human-executes-via-web-UI Zenodo/GitHub publish flow; implementer prepares and verifies, does not call the Zenodo/GitHub APIs. Full rationale in DEVIATIONS.md S-017-D1 [RESOLVED]. BLOCKED.md deleted (was naming this same blocker; no longer applicable since the step is deliberately skipped, not stuck)."
  ],
- "updated_at": "2026-12-18T23:13:02Z",
+ "updated_at": "2026-12-18T23:19:11Z",
  "environment": {
   "subagents": true,
   "tiers": [
