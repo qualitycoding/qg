@@ -15,3 +15,5 @@ Current evidence class of every M-###, copied from Math/STATEMENTS.md "Current" 
 | M-009 | proved | S-001 (initial, from plan freeze) | Complete proof in Math/Proofs/M-009.md, passed adversarial review. |
 
 Conjecture X-001: numerically-supported on all 6 computed cases (S-011, results/explore_x001.json, Math/EXPLORATION.md Outcome). **G-001 Q2 ruling: stated as a Conjecture** in the manuscript (human response, 2026-09-22), with the citation caveat that no prior published statement was found in the S-011 literature search (research/NOVELTY.md).
+
+2026-12-18 (issue #22, no class change): `Math/Proofs/TorusMap.lean` adds the Lean predicate `IsTorusMap` (transitive monodromy group, triangular faces, `V - E + F = 0`, genus `(2 - chi)/2 = 1`) with instances `Tmin`, `T11`, `T22`, `T32`, and records that none of these maps is a strict simplicial complex (loops or multiple edges; they are Delta-complex triangulations). The link from a connected oriented map with `chi = 0` to the topological torus remains a cited input (classification of closed surfaces); see `Math/Proofs/torus-model.md`. Lean check status: see the PR.
