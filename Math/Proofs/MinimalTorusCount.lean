@@ -22,8 +22,9 @@ This file proves:
   (`VerlindeCounting.theta_collapse`).
 * `sum_S_inv_sq`: hence `∑ m, S_{0m}^{-2} = C(k+3, 3)`, the `F = 2` evaluation.
 
-Not formalised: that the edge labellings of the geometric triangulation `T_min` are exactly
-the triples `(a, b, c)` with both triangles admissible (the combinatorial model above). -/
+That the edge labellings of the explicit triangulation `T_min` are exactly the triples
+`(a, b, c)` with both triangles admissible is proved in `Math/Proofs/TorusTriangulation.lean`
+(`Tmin_count`), which defines `T_min` as a combinatorial map. -/
 
 namespace MinimalTorusCount
 

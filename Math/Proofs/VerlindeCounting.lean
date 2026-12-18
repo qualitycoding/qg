@@ -18,9 +18,9 @@ the algebraic content of the argument: the edge collapse (orthogonality), the
 dart/involution model of the dual graph, orbit regrouping, the F = 2 (theta)
 case, and the general collapse `counting_formula` (tau-invariant labelling factorisation
 + connectedness collapse) for any connected trivalent multigraph with at least one vertex.
-Not formalised here: that the Verlinde-inserted sum equals the number of admissible edge
-labellings of a triangulation, and that the dual graph of a torus triangulation is connected
-and trivalent. -/
+That the Verlinde-inserted sum equals the number of admissible edge labellings of a
+triangulation, and that the dual graph of a triangulation is connected and trivalent, are
+proved in `Math/Proofs/TorusTriangulation.lean`. -/
 
 namespace VerlindeCounting
 

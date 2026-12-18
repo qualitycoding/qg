@@ -84,17 +84,20 @@ $\#\{(x,y,z)\in\mathbb{N}^3 : x+y+z\le k\} = \binom{k+3}{3}$ is formalised in
 \texttt{Math/Proofs/MinimalTorusCount.lean} the bijection from admissible $\mathrm{SU}{(2)}_k$ label
 triples to these triples, via $(x,y,z) = (j_1 + j_2 - j_3,\, j_1 - j_2 + j_3,\, -j_1 + j_2 + j_3)$,
 is formalised, and so is the evaluation $\sum_j S_{0j}^{-2} = \binom{k+3}{3}$ at $F=2$, proved from
-the Verlinde formula and $S$-matrix orthogonality; that the edge labellings of $T_{\min}$ are exactly
-the triples with both triangles admissible is not formalised. The collapse of the Verlinde-inserted edge sums to
+the Verlinde formula and $S$-matrix orthogonality. The collapse of the Verlinde-inserted edge sums to
 $\sum_m S_{0m}^{-F}$, by $S$-matrix orthogonality and graph connectedness, is formalised in
 \texttt{Math/Proofs/VerlindeCounting.lean} for any connected trivalent multigraph with at least one
 vertex, from abstract fusion-rule and $S$-matrix hypotheses. The $\mathrm{SU}{(2)}_k$ modular data
 satisfy those hypotheses: $S$-matrix orthogonality, and the Verlinde formula for the admissibility
 fusion multiplicities, are proved in \texttt{Math/Proofs/SU2k.lean}, which gives the concrete identity
-for the Verlinde-inserted sum, $\sum_j S_{0j}^{-F}$. That this sum equals $N_T$ (inserting the Verlinde
-formula at each vertex of the count of admissible labellings, and the fact that the dual graph of a
-torus triangulation is connected and trivalent) is the argument of the proof sketch below and is not
-formalised in Lean. At $k=3$ this gives
+for the Verlinde-inserted sum, $\sum_j S_{0j}^{-F}$. In \texttt{Math/Proofs/TorusTriangulation.lean}
+a connected closed oriented triangulation is modelled as a combinatorial map (triangles, a
+side-gluing involution, connectedness). There it is proved that the dual graph is a connected
+trivalent multigraph, that the number $N_T$ of edge labellings admissible at every triangle equals
+$\sum_j S_{0j}^{-F}$ (inserting the Verlinde formula at each triangle), and that $T_{\min}$, with one
+vertex, three edges and two triangles, has exactly the admissible triples as its admissible
+labellings, so $N_{T_{\min}} = \binom{k+3}{3}$. That the combinatorial-map model describes the
+triangulations used here is a modelling choice and is not proved. At $k=3$ this gives
 $N_{T_{2\times2}} = \valNtwoByTwoKthree$ and $N_{T_{3\times2}} = \valNthreeByTwoKthree$.
 \end{proposition}
 \begin{proof}[Proof sketch]
@@ -489,10 +492,11 @@ Mathlib~\texttt{4.15.0}): \texttt{Math/Proofs/Lemma1IdempotentGap.lean}
 (Lemma~\ref{lem:commuting}, in the stated generality of pairwise commuting
 idempotents), \texttt{Math/Proofs/Lemma3LegacyScalingIdentity.lean}
 (Lemma~\ref{lem:scaling}), \texttt{Math/Proofs/CountingMin.lean},
-\texttt{Math/Proofs/MinimalTorusCount.lean} and
-\texttt{Math/Proofs/VerlindeCounting.lean} (the counting core, the minimal-torus bijection and
-$F=2$ evaluation, and the collapse of the Verlinde-inserted sum in
-Proposition~\ref{prop:counting}), and
+\texttt{Math/Proofs/MinimalTorusCount.lean},
+\texttt{Math/Proofs/VerlindeCounting.lean} and
+\texttt{Math/Proofs/TorusTriangulation.lean} (the counting core, the minimal-torus bijection and
+$F=2$ evaluation, the collapse of the Verlinde-inserted sum, and the passage from a triangulation
+to that sum in Proposition~\ref{prop:counting}), and
 \texttt{Math/Proofs/SU2k.lean} (the $\mathrm{SU}{(2)}_k$ modular-data hypotheses:
 $S$-matrix orthogonality and the Verlinde formula for the admissibility fusion multiplicities).
 

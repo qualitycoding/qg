@@ -104,9 +104,7 @@ Hamiltonian erratum, in Lean 4 against Mathlib 4.15.0 (pinned by
   S-matrix hypotheses: for any connected trivalent multigraph with at least
   one vertex (the dual of a torus triangulation), the Verlinde-inserted
   labelling sum collapses to `sum_m S_{0m}^{-F}` with `F` the number of
-  vertices (triangles). That this sum is the number of admissible labellings
-  of a triangulation, and that the dual graph of a torus triangulation is
-  connected and trivalent, are not formalised.
+  vertices (triangles).
 - `Math/Proofs/SU2k.lean` — the concrete SU(2)_k modular data: the S-matrix
   `S_{ij} = sqrt(2/(k+2)) sin(pi (i+1)(j+1)/(k+2))`, row orthogonality (via
   the Dirichlet kernel), the fusion rules, and the Verlinde formula (via the
@@ -119,9 +117,18 @@ Hamiltonian erratum, in Lean 4 against Mathlib 4.15.0 (pinned by
   the admissible SU(2)_k label triples are in bijection with
   `{(x,y,z) in N^3 | x+y+z <= k}`, so there are `C(k+3,3)` of them; and
   `sum_j S_{0j}^{-2} = C(k+3,3)` (the `F = 2` evaluation), proved from the
-  Verlinde formula and S-matrix orthogonality. That the edge labellings of
-  the geometric triangulation `T_min` are the admissible triples is the
-  combinatorial model stated in the file header, not formalised.
+  Verlinde formula and S-matrix orthogonality.
+- `Math/Proofs/TorusTriangulation.lean` — the link between triangulations and
+  the counting formula. A connected closed oriented triangulation is modelled
+  as a combinatorial map (triangles, side-gluing involution `sigma`, face
+  rotation `rho`, connectedness). Proved: its dual graph is a connected
+  trivalent multigraph (`toGraph`); the number of edge labellings admissible
+  at every triangle is `sum_j S_{0j}^{-F}` (`count_eq_sum`, inserting the
+  Verlinde formula at each triangle); the explicit `T_min` (`Tmin`) has one
+  vertex, three edges and two triangles (`Tmin_isTorus`), and its admissible
+  edge labellings are exactly the admissible triples, so `N_{T_min} =
+  C(k+3,3)` (`Tmin_count`). The map model is a definition; that it describes
+  the triangulations of the manuscript is not proved.
 
 Build: `lake build` (Lean toolchain `leanprover/lean4:v4.15.0`, Mathlib
 pinned to the same version).
