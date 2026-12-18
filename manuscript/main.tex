@@ -98,10 +98,14 @@ $\sum_j S_{0j}^{-F}$ (inserting the Verlinde formula at each triangle), and that
 vertex, three edges and two triangles, has exactly the admissible triples as its admissible
 labellings, so $N_{T_{\min}} = \binom{k+3}{3}$. That the combinatorial-map model describes the
 triangulations used here is a modelling choice and is not proved. For the lattice triangulations
-$T_{2\times2}$ and $T_{3\times2}$, \texttt{Math/Proofs/LatticeTriangulation.lean} builds the maps from
-the edge and vertex tables of \texttt{torus\_lattice}, and proves that each is a torus ($V-E+F=0$
-with $(V,E,F)=(4,12,8)$ and $(6,18,12)$), that its admissible edge labellings are counted as the code
-counts them, and that the counts at $k=3$ below follow from the formula. At $k=3$ this gives
+$T_{2\times2}$ and $T_{3\times2}$ (and $T_{1\times1}$), \texttt{Math/Proofs/LatticeTriangulation.lean}
+derives the map from the geometry: the plane is triangulated by counter-clockwise upper and lower
+triangles, the torus is its quotient by $L_x\mathbb{Z}\times L_y\mathbb{Z}$, and two sides are glued
+exactly when their oriented segments are reverses of each other. It proves that the vertex and edge
+identifiers of \texttt{torus\_lattice} are the lattice points and undirected segments of this
+geometry, that each map is a torus ($V-E+F=0$ with $(V,E,F)=(4,12,8)$ and $(6,18,12)$), that its
+admissible edge labellings are counted as the code counts them, and that the counts at $k=3$ below
+follow from the formula. At $k=3$ this gives
 $N_{T_{2\times2}} = \valNtwoByTwoKthree$ and $N_{T_{3\times2}} = \valNthreeByTwoKthree$.
 \end{proposition}
 \begin{proof}[Proof sketch]

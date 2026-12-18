@@ -130,14 +130,18 @@ Hamiltonian erratum, in Lean 4 against Mathlib 4.15.0 (pinned by
   C(k+3,3)` (`Tmin_count`). The map model is a definition; that it describes
   the triangulations of the manuscript is not proved.
 - `Math/Proofs/LatticeTriangulation.lean` — the lattice triangulations
-  `T_{2x2}` and `T_{3x2}` as combinatorial maps, built from the edge and
-  vertex tables of `torus_lattice` in `src/tvtorus/lattice.py`. Proved: the
-  gluing is a fixed-point-free involution and the surface is connected;
-  `V - E + F = 0` with `(V,E,F) = (4,12,8)` and `(6,18,12)`; the admissible
-  edge-labelling count equals `pyCount`, the count as `admissible_basis`
-  defines it; and at `k = 3` the counts are `5600` and `288000`, from
-  `sum_j S_{0j}^{-F}` with the pentagon values of `S_{0j}`. The tables are
-  transcribed by hand from the Python.
+  `T_{1x1}`, `T_{2x2}` and `T_{3x2}` derived from their geometry: the plane
+  is triangulated by counter-clockwise triangles, the torus is the quotient
+  by translations, and two sides are glued exactly when their oriented
+  segments are reverses of each other. Proved: this gluing is a
+  fixed-point-free involution and every oriented segment bounds exactly one
+  triangle; the surface is connected; the vertex and edge identifiers of
+  `torus_lattice` in `src/tvtorus/lattice.py` (transcribed by hand) are the
+  geometric lattice points and undirected segments; `V - E + F = 0` with
+  `(V,E,F) = (4,12,8)` and `(6,18,12)`; the admissible edge-labelling count
+  equals `pyCount`, the count as `admissible_basis` defines it; at `k = 3`
+  the counts are `5600` and `288000`, from `sum_j S_{0j}^{-F}` with the
+  pentagon values of `S_{0j}`; and `T_{1x1}` has `C(k+3,3)` labellings.
 
 Build: `lake build` (Lean toolchain `leanprover/lean4:v4.15.0`, Mathlib
 pinned to the same version).

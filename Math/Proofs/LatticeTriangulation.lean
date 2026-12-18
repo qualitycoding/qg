@@ -4,24 +4,32 @@ import Math.Proofs.TorusTriangulation
 open Finset BigOperators
 open scoped Classical
 
-/- The lattice triangulations `T_{Lx × Ly}` of manuscript Proposition prop:counting, as
-combinatorial maps (`Math/Proofs/TorusTriangulation.lean`).
+/- The lattice triangulations `T_{Lx × Ly}` of manuscript Proposition prop:counting, derived from
+their geometry as combinatorial maps (`Math/Proofs/TorusTriangulation.lean`).
 
-The tables below transcribe `torus_lattice` of `src/tvtorus/lattice.py`: triangle
-`t = 2 (x Ly + y) + u` has an upper (`u = 0`) or lower (`u = 1`) shape, and the edge identifier of
-a side is `3 (x Ly + y) + {0: h, 1: v, 2: d}` with coordinates reduced modulo `(Lx, Ly)`. Lower
-triangles are clockwise in the coordinates, so their sides are listed in the opposite cyclic
-order to the Python slot order; admissibility is symmetric, so this does not change the count.
-Two darts are glued by `σ` exactly when they carry the same edge identifier.
+Geometry. The plane `ℤ²` is triangulated by an upper triangle `(x,y), (x+1,y), (x+1,y+1)` and a
+lower triangle `(x,y), (x+1,y+1), (x,y+1)` (both counter-clockwise) at each lattice point, and the
+torus `T_{Lx × Ly}` is the quotient by `Lx ℤ × Ly ℤ`. A side of a triangle is an oriented segment
+(`OSeg`: base vertex in `ℤ/Lx × ℤ/Ly` and an integer step, so that the two directions of an edge stay
+distinct for small `Lx`, `Ly`). `bdry_chain` proves that every triangle boundary is closed. The
+gluing `latSigma` is defined by the geometry alone: side `d` is glued to the side whose segment is
+the reverse of that of `d`. The vertices are the lattice points at the start of sides and the edges
+are the undirected segments.
 
-For `T_{2×2}` (`T22`) and `T_{3×2}` (`T32`) this file proves, by `decide` on the finite
-tables and general lemmas about quotients:
-* the gluing is an involution without fixed points and the surface is connected;
-* the edges are exactly the identifiers `0 .. 3 Lx Ly - 1`, the vertices exactly the
-  identifiers `0 .. Lx Ly - 1` (so `V - E + F = 0`: the surface is a torus);
+For `T_{1×1}` (`T11`), `T_{2×2}` (`T22`) and `T_{3×2}` (`T32`) this file proves, by `decide` on the
+finite tables and general lemmas about quotients:
+* every oriented segment bounds exactly one triangle, so the gluing is the geometric one
+  (`*_geometric`), and it is a fixed-point-free involution; the surface is connected;
+* the identifiers of the tables transcribed from `src/tvtorus/lattice.py` (`sideEdge`, `sideTail`)
+  are the geometric edges and vertices (`*_ids_geometric`), and the edges and vertices of the maps
+  number `3 Lx Ly` and `Lx Ly`, so `V - E + F = 0`: the surface is a torus;
 * the number of admissible edge labellings equals `pyCount`, the count as `tvtorus` defines it;
 * by `TorusTriangulation.count_eq_sum` and the pentagon values of `S_{0j}` at `k = 3`, this
-  count is `5600` for `T_{2×2}` and `288000` for `T_{3×2}`. -/
+  count is `5600` for `T_{2×2}` and `288000` for `T_{3×2}`; and `T11` has `C(k+3, 3)` labellings.
+
+The geometric input is the list of counter-clockwise boundaries in `bdry`; that the combinatorial
+map built from it is the torus (rather than another surface with the same counts) is not derived
+from topology here, but the Euler characteristic and the gluing are computed, not assumed. -/
 
 namespace LatticeTriangulation
 
@@ -205,14 +213,85 @@ def pyTri (Lx Ly t : ℕ) : ℕ × ℕ × ℕ :=
     (eid Lx Ly (t / 2 / Ly) (t / 2 % Ly) 1, eid Lx Ly (t / 2 / Ly) (t / 2 % Ly + 1) 0,
       eid Lx Ly (t / 2 / Ly) (t / 2 % Ly) 2)
 
+/-! ### The geometry: the triangulated plane modulo translations
+
+The lattice triangulation of `ℤ²` has, for each lattice point `(x, y)`, an upper triangle with
+corners `(x,y), (x+1,y), (x+1,y+1)` and a lower triangle with corners `(x,y), (x+1,y+1), (x,y+1)`,
+both listed counter-clockwise. The torus `T_{Lx × Ly}` is the quotient by translations by
+`Lx ℤ × Ly ℤ`. An oriented segment of the torus is a base vertex in `ℤ/Lx × ℤ/Ly` together with an
+integer step: the step is kept in `ℤ²`, so for small `Lx`, `Ly` the two directions of an edge are
+still different segments. The side `i` of a triangle is its `i`-th counter-clockwise boundary
+segment, and two sides are glued exactly when their segments are reverses of each other. -/
+
+/-- An oriented lattice segment on the torus: base vertex and integer step. -/
+structure OSeg (Lx Ly : ℕ) where
+  base : ZMod Lx × ZMod Ly
+  step : ℤ × ℤ
+  deriving DecidableEq
+
+/-- Translate a vertex of the torus by an integer step. -/
+def shift {Lx Ly : ℕ} (p : ZMod Lx × ZMod Ly) (s : ℤ × ℤ) : ZMod Lx × ZMod Ly :=
+  (p.1 + (s.1 : ZMod Lx), p.2 + (s.2 : ZMod Ly))
+
+/-- The reversed segment. -/
+def OSeg.rev {Lx Ly : ℕ} (e : OSeg Lx Ly) : OSeg Lx Ly :=
+  ⟨shift e.base e.step, (-e.step.1, -e.step.2)⟩
+
+/-- The lattice point of the cell of triangle `t` (triangle `t = 2 (x Ly + y) + u`). -/
+def cell (Lx Ly t : ℕ) : ZMod Lx × ZMod Ly :=
+  (((t / 2 / Ly : ℕ) : ZMod Lx), ((t / 2 % Ly : ℕ) : ZMod Ly))
+
+/-- Side `i` of triangle `t` as an oriented segment, counter-clockwise. -/
+def bdry (Lx Ly t i : ℕ) : OSeg Lx Ly :=
+  if t % 2 = 0 then
+    (if i = 0 then ⟨cell Lx Ly t, (1, 0)⟩
+     else if i = 1 then ⟨shift (cell Lx Ly t) (1, 0), (0, 1)⟩
+     else ⟨shift (cell Lx Ly t) (1, 1), (-1, -1)⟩)
+  else
+    (if i = 0 then ⟨cell Lx Ly t, (1, 1)⟩
+     else if i = 1 then ⟨shift (cell Lx Ly t) (1, 1), (-1, 0)⟩
+     else ⟨shift (cell Lx Ly t) (0, 1), (0, -1)⟩)
+
+theorem shift_shift_neg {Lx Ly : ℕ} (p : ZMod Lx × ZMod Ly) (s : ℤ × ℤ) :
+    shift (shift p s) (-s.1, -s.2) = p := by
+  simp [shift]
+
+theorem OSeg.rev_rev {Lx Ly : ℕ} (e : OSeg Lx Ly) : e.rev.rev = e := by
+  obtain ⟨b, s⟩ := e
+  simp only [OSeg.rev]
+  have := shift_shift_neg b s
+  simp [this]
+
+/-- The boundary of every triangle is closed: side `i` ends where side `i + 1` starts. -/
+theorem bdry_chain (Lx Ly t i : ℕ) (hi : i < 3) :
+    shift (bdry Lx Ly t i).base (bdry Lx Ly t i).step = (bdry Lx Ly t ((i + 1) % 3)).base := by
+  have : i = 0 ∨ i = 1 ∨ i = 2 := by omega
+  rcases this with rfl | rfl | rfl <;> by_cases h : t % 2 = 0 <;>
+    simp [bdry, shift, h, Prod.ext_iff]
+
+/-- The code of a torus vertex as a vertex identifier (`x Ly + y`, as in `torus_lattice`). -/
+def vertexCode (Lx Ly : ℕ) (p : ZMod Lx × ZMod Ly) : ℕ := p.1.val * Ly + p.2.val
+
+/-- The undirected segment of an oriented segment: the one whose step is positive. -/
+def canon {Lx Ly : ℕ} (e : OSeg Lx Ly) : OSeg Lx Ly :=
+  if 0 < e.step.1 + e.step.2 then e else e.rev
+
+/-- The kind of an edge: horizontal `0`, vertical `1`, diagonal `2`. -/
+def kind (s : ℤ × ℤ) : ℕ := if s = (1, 0) then 0 else if s = (0, 1) then 1 else 2
+
+/-- The edge identifier of an oriented segment: `3 (x Ly + y) + kind` of its undirected segment,
+as in `torus_lattice`. -/
+def edgeCode {Lx Ly : ℕ} (e : OSeg Lx Ly) : ℕ :=
+  3 * ((canon e).base.1.val * Ly + (canon e).base.2.val) + kind (canon e).step
+
 /-- All darts in index order. -/
 def allDarts (F : ℕ) : List (Dart F) :=
   (List.finRange F).flatMap fun t => (List.finRange 3).map fun i => (t, i)
 
-/-- The gluing: the other dart carrying the same edge identifier. -/
+/-- The gluing, derived from the geometry: the dart whose boundary segment is the reverse of the
+boundary segment of `d`. -/
 def latSigma (Lx Ly : ℕ) (d : Dart (2 * Lx * Ly)) : Dart (2 * Lx * Ly) :=
-  ((allDarts _).find? fun e => decide (e ≠ d) &&
-    (sideEdge Lx Ly e.1 e.2 == sideEdge Lx Ly d.1 d.2)).getD d
+  ((allDarts _).find? fun e => decide (bdry Lx Ly e.1 e.2 = (bdry Lx Ly d.1 d.2).rev)).getD d
 
 /-- The lattice triangulation as a combinatorial map, given the finite checks. -/
 @[reducible] def mkLattice (Lx Ly : ℕ) (hpos : 0 < 2 * Lx * Ly)
@@ -416,6 +495,23 @@ theorem T22_hparent : ∀ t : Fin (2 * 2 * 2),
 abbrev T22 : ClosedTriangulation :=
   mkLattice 2 2 (by norm_num) T22_hinv T22_hfix T22_rk T22_hparent
 
+/-- Every oriented segment of the torus bounds exactly one triangle, and `σ` glues each side to
+the side bounding the reversed segment: `σ` is the geometric gluing and nothing else. -/
+theorem T22_geometric :
+    (∀ d : Dart (2 * 2 * 2), bdry 2 2 (latSigma 2 2 d).1 (latSigma 2 2 d).2
+        = (bdry 2 2 d.1 d.2).rev) ∧
+    (∀ d e : Dart (2 * 2 * 2), bdry 2 2 d.1 d.2 = bdry 2 2 e.1 e.2 → d = e) := by
+  constructor <;> decide
+
+/-- The vertex identifiers of the tables are the lattice points at the start of each side, and the
+edge identifiers are the undirected segments: both are derived from the geometry. -/
+theorem T22_ids_geometric :
+    (∀ d : Dart (2 * 2 * 2),
+      sideTail 2 2 d.1 d.2 = vertexCode 2 2 (bdry 2 2 d.1 d.2).base) ∧
+    (∀ d : Dart (2 * 2 * 2),
+      sideEdge 2 2 d.1 d.2 = edgeCode (bdry 2 2 d.1 d.2)) := by
+  constructor <;> decide
+
 theorem T22_main :
     numEdges T22 = 12 ∧ numVertices T22 = 4 ∧
       ∀ k, countAdmissible T22 k = pyCount 2 2 12 k :=
@@ -467,6 +563,23 @@ theorem T32_hparent : ∀ t : Fin (2 * 3 * 2),
 abbrev T32 : ClosedTriangulation :=
   mkLattice 3 2 (by norm_num) T32_hinv T32_hfix T32_rk T32_hparent
 
+/-- Every oriented segment of the torus bounds exactly one triangle, and `σ` glues each side to
+the side bounding the reversed segment: `σ` is the geometric gluing and nothing else. -/
+theorem T32_geometric :
+    (∀ d : Dart (2 * 3 * 2), bdry 3 2 (latSigma 3 2 d).1 (latSigma 3 2 d).2
+        = (bdry 3 2 d.1 d.2).rev) ∧
+    (∀ d e : Dart (2 * 3 * 2), bdry 3 2 d.1 d.2 = bdry 3 2 e.1 e.2 → d = e) := by
+  constructor <;> decide
+
+/-- The vertex identifiers of the tables are the lattice points at the start of each side, and the
+edge identifiers are the undirected segments: both are derived from the geometry. -/
+theorem T32_ids_geometric :
+    (∀ d : Dart (2 * 3 * 2),
+      sideTail 3 2 d.1 d.2 = vertexCode 3 2 (bdry 3 2 d.1 d.2).base) ∧
+    (∀ d : Dart (2 * 3 * 2),
+      sideEdge 3 2 d.1 d.2 = edgeCode (bdry 3 2 d.1 d.2)) := by
+  constructor <;> decide
+
 theorem T32_main :
     numEdges T32 = 18 ∧ numVertices T32 = 6 ∧
       ∀ k, countAdmissible T32 k = pyCount 3 2 18 k :=
@@ -499,5 +612,66 @@ theorem T32_count : pyCount 3 2 18 3 = 288000 := by
   have h4 : countAdmissible T32 3 = 288000 := by exact_mod_cast h3
   rw [← h1]
   exact h4
+
+/-! ### `T_{1×1}`: the minimal torus -/
+
+theorem T11_hinv : ∀ d, latSigma 1 1 (latSigma 1 1 d) = d := by decide
+theorem T11_hfix : ∀ d, latSigma 1 1 d ≠ d := by decide
+
+/-- Distance of each triangle from triangle `0`. -/
+def T11_rk (t : Fin (2 * 1 * 1)) : ℕ := ([0, 1] : List ℕ).getD t 0
+
+theorem T11_hparent : ∀ t : Fin (2 * 1 * 1),
+    t.val = 0 ∨ ∃ i, T11_rk (latSigma 1 1 (t, i)).1 < T11_rk t := by decide
+
+/-- The one-vertex lattice triangulation `T_{1×1}`. -/
+abbrev T11 : ClosedTriangulation :=
+  mkLattice 1 1 (by norm_num) T11_hinv T11_hfix T11_rk T11_hparent
+
+/-- Every oriented segment of the torus bounds exactly one triangle, and `σ` glues each side to
+the side bounding the reversed segment: `σ` is the geometric gluing and nothing else. -/
+theorem T11_geometric :
+    (∀ d : Dart (2 * 1 * 1), bdry 1 1 (latSigma 1 1 d).1 (latSigma 1 1 d).2
+        = (bdry 1 1 d.1 d.2).rev) ∧
+    (∀ d e : Dart (2 * 1 * 1), bdry 1 1 d.1 d.2 = bdry 1 1 e.1 e.2 → d = e) := by
+  constructor <;> decide
+
+/-- The vertex identifiers of the tables are the lattice points at the start of each side, and the
+edge identifiers are the undirected segments: both are derived from the geometry. -/
+theorem T11_ids_geometric :
+    (∀ d : Dart (2 * 1 * 1),
+      sideTail 1 1 d.1 d.2 = vertexCode 1 1 (bdry 1 1 d.1 d.2).base) ∧
+    (∀ d : Dart (2 * 1 * 1),
+      sideEdge 1 1 d.1 d.2 = edgeCode (bdry 1 1 d.1 d.2)) := by
+  constructor <;> decide
+
+theorem T11_main :
+    numEdges T11 = 3 ∧ numVertices T11 = 1 ∧
+      ∀ k, countAdmissible T11 k = pyCount 1 1 3 k :=
+  lattice_main 1 1 3 1 (by norm_num) T11_hinv T11_hfix T11_rk T11_hparent
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by
+      have h : ∀ d e : Dart (2 * 1 * 1),
+          ((sideTail 1 1 d.1 d.2 : ℕ) : Fin 1) = ((sideTail 1 1 e.1 e.2 : ℕ) : Fin 1) →
+            ∃ n, n < 6 ∧ (fun x => rho (latSigma 1 1 x))^[n] d = e := by decide
+      exact fun d e hde => let ⟨n, _, hn⟩ := h d e hde; ⟨n, hn⟩)
+    (by decide)
+
+/-- `T_{1×1}` is a torus: one vertex, three edges, two triangles. -/
+theorem T11_isTorus : IsTorus T11 := by
+  obtain ⟨he, hv, _⟩ := T11_main
+  unfold IsTorus
+  rw [hv, he]
+  show ((1 : ℕ) : ℤ) - ((3 : ℕ) : ℤ) + ((2 * 1 * 1 : ℕ) : ℤ) = 0
+  norm_num
+
+/-- The derived minimal torus has `C(k+3, 3)` admissible labellings, from the general formula. -/
+theorem T11_count (k : ℕ) : countAdmissible T11 k = Nat.choose (k + 3) 3 := by
+  have h2 := count_eq_sum T11 k
+  have h3 : ((countAdmissible T11 k : ℕ) : ℝ) = (Nat.choose (k + 3) 3 : ℝ) := by
+    rw [h2]
+    show ∑ c : Fin (k + 1), (SU2k.S k 0 c)⁻¹ ^ 2 = _
+    exact MinimalTorusCount.sum_S_inv_sq k
+  exact_mod_cast h3
 
 end LatticeTriangulation
