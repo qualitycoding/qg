@@ -97,7 +97,11 @@ trivalent multigraph, that the number $N_T$ of edge labellings admissible at eve
 $\sum_j S_{0j}^{-F}$ (inserting the Verlinde formula at each triangle), and that $T_{\min}$, with one
 vertex, three edges and two triangles, has exactly the admissible triples as its admissible
 labellings, so $N_{T_{\min}} = \binom{k+3}{3}$. That the combinatorial-map model describes the
-triangulations used here is a modelling choice and is not proved. At $k=3$ this gives
+triangulations used here is a modelling choice and is not proved. For the lattice triangulations
+$T_{2\times2}$ and $T_{3\times2}$, \texttt{Math/Proofs/LatticeTriangulation.lean} builds the maps from
+the edge and vertex tables of \texttt{torus\_lattice}, and proves that each is a torus ($V-E+F=0$
+with $(V,E,F)=(4,12,8)$ and $(6,18,12)$), that its admissible edge labellings are counted as the code
+counts them, and that the counts at $k=3$ below follow from the formula. At $k=3$ this gives
 $N_{T_{2\times2}} = \valNtwoByTwoKthree$ and $N_{T_{3\times2}} = \valNthreeByTwoKthree$.
 \end{proposition}
 \begin{proof}[Proof sketch]
@@ -494,9 +498,11 @@ idempotents), \texttt{Math/Proofs/Lemma3LegacyScalingIdentity.lean}
 (Lemma~\ref{lem:scaling}), \texttt{Math/Proofs/CountingMin.lean},
 \texttt{Math/Proofs/MinimalTorusCount.lean},
 \texttt{Math/Proofs/VerlindeCounting.lean} and
-\texttt{Math/Proofs/TorusTriangulation.lean} (the counting core, the minimal-torus bijection and
-$F=2$ evaluation, the collapse of the Verlinde-inserted sum, and the passage from a triangulation
-to that sum in Proposition~\ref{prop:counting}), and
+\texttt{Math/Proofs/TorusTriangulation.lean} and
+\texttt{Math/Proofs/LatticeTriangulation.lean} (the counting core, the minimal-torus bijection and
+$F=2$ evaluation, the collapse of the Verlinde-inserted sum, the passage from a triangulation
+to that sum, and the lattice cases $T_{2\times2}$, $T_{3\times2}$ in
+Proposition~\ref{prop:counting}), and
 \texttt{Math/Proofs/SU2k.lean} (the $\mathrm{SU}{(2)}_k$ modular-data hypotheses:
 $S$-matrix orthogonality and the Verlinde formula for the admissibility fusion multiplicities).
 

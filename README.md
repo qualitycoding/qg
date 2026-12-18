@@ -129,6 +129,15 @@ Hamiltonian erratum, in Lean 4 against Mathlib 4.15.0 (pinned by
   edge labellings are exactly the admissible triples, so `N_{T_min} =
   C(k+3,3)` (`Tmin_count`). The map model is a definition; that it describes
   the triangulations of the manuscript is not proved.
+- `Math/Proofs/LatticeTriangulation.lean` — the lattice triangulations
+  `T_{2x2}` and `T_{3x2}` as combinatorial maps, built from the edge and
+  vertex tables of `torus_lattice` in `src/tvtorus/lattice.py`. Proved: the
+  gluing is a fixed-point-free involution and the surface is connected;
+  `V - E + F = 0` with `(V,E,F) = (4,12,8)` and `(6,18,12)`; the admissible
+  edge-labelling count equals `pyCount`, the count as `admissible_basis`
+  defines it; and at `k = 3` the counts are `5600` and `288000`, from
+  `sum_j S_{0j}^{-F}` with the pentagon values of `S_{0j}`. The tables are
+  transcribed by hand from the Python.
 
 Build: `lake build` (Lean toolchain `leanprover/lean4:v4.15.0`, Mathlib
 pinned to the same version).

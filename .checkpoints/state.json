@@ -104,6 +104,7 @@
   "Math/EXPLORATION.md": "32175019a91e9fef7c32c208a77bbb9325d9f171c704ed961d64f4a25fc94a84",
   "Math/NOTATION.md": "2b4bfe7c568169d79a24a1a51bc691784ff521d9b838a99022a96e1a6ae924f3",
   "Math/Proofs/CountingMin.lean": "3abe088c82c5c712dece39044b619a6a6487afc06b59e86ee0b5ea350cb9b674",
+  "Math/Proofs/LatticeTriangulation.lean": "2eb2f73fe375b6a3cf4949dc6dc62410fe31050d989515b13cce803419609af4",
   "Math/Proofs/Lemma1IdempotentGap.lean": "15ba90171b583d63650ec3aa1bd9787b1caf179347b6cca9832b94f3190c5b71",
   "Math/Proofs/Lemma2Commuting.lean": "34bf96c9ef1d0b100a7df43c0f2ed4128aecfa143ea31e8e21c336d02f539f89",
   "Math/Proofs/Lemma3LegacyScalingIdentity.lean": "3c94b69dc20ad0b7c646f564ce71475bc3e743113a60ce0f9c8a87b035a98876",
@@ -113,7 +114,7 @@
   "Math/Proofs/M-009.md": "91bd29b381ead5f595297f0e4f94b21fdbb4f9d5f5bb449f18a8859c8092111d",
   "Math/Proofs/MinimalTorusCount.lean": "52d2c0ede57b54f1bea88876bd300e7ec3a453f57d740f3706ba1f1583447150",
   "Math/Proofs/SU2k.lean": "68e642042a9e2748ad8ca7284af8e1d96cec46855bc706fb0a6a9f8c05df835c",
-  "Math/Proofs/TorusTriangulation.lean": "5eec3813253b926467a49ffc6dae5dd2edd4d846d542cbeaa3abe21aacce1b9f",
+  "Math/Proofs/TorusTriangulation.lean": "3a38cf60a40e57cf96e956141bd1e62ef765558599adf073c76703617fa14f33",
   "Math/Proofs/VerlindeCounting.lean": "1cbcb759ee1ac5fd18188f3e9492a8db80c990568a28e489bc743775077a9cb4",
   "Math/STATEMENTS.md": "e6e1fb8d68376ee66ce1c9afc2bd8b99351a41d2678f7f8e08e36fcda13bcb75",
   "Math/Test.lean": "003625ae4fa11c39ce189df5e0abb73a2e32fae8351becbe06b78ed20a7db6f7",
@@ -123,7 +124,7 @@
   "Math/reviews/M-009-r1.md": "99697b07f9dcd25145c0428b935f8d15fa3065768ae954dbce5388c9f319d851",
   "Math/reviews/M-00x-r2.md": "e8b1ff27caea9f41edcb6fffefeabd14cf79a9c2259f181c0677955fd5c2c2d2",
   "Math/reviews/M-00x-r3.md": "ab683b057f664c4b179096b2b7ecc2b8b249f9e8f57ef56041e0db9a793f24e8",
-  "README.md": "cdf9e87554b455a29d804ed567eb94c560b351e1b4630ff1e7b04790d717926c",
+  "README.md": "4f54036d5066f637888204c1eccae7e80df545b64135be146e0f7a2baa22105e",
   "TEST_CHALLENGE.md": "dbd01968bcc394e3ea9f5397724331773334cbc53ed55a1ebb10ddcd60aacc7e",
   "configs/counts.json": "66c596ab039cfebb6f34debca87d6fd5110f92c11e6a435328af263471cf605f",
   "configs/explore_x001.json": "d2b76852cf55e25e150cf1296b9cd1391fcb310b1cc698f2974f22b13744b23b",
@@ -149,7 +150,7 @@
   "manuscript/generated/table_legacy.tex": "939df4c78533b44e1821f4d3e940a2e3756f637737b4e3edf0c25e4c378acb2d",
   "manuscript/generated/table_minimal.tex": "19664022afb8b525afd1fac1cc5537ae7f69624992a7b0430c8f20d27e2fcf52",
   "manuscript/generated/values.tex": "33e0c1604060ea29d1ebfe4934a90bed92b3712348dc31ceb6d3e513f4060e56",
-  "manuscript/main.tex": "e38c4dae36747786c590be0ca1df24e552c6d7f317185cc13f58238356bd2332",
+  "manuscript/main.tex": "dce7d509caac3bbaeccc944a4eeb78d40fd9bbabdc6080be2accdfa5971bb54f",
   "manuscript/preamble.tex": "9fa95ab5aeb824f5a7b4ae0ce14d92d097f5598a29f95b5f0e494d4338683e01",
   "manuscript/refs.bib": "c55f8ab9e8f6063a010d21de6537ece10a4c14753c6f61f6bf3113a66cc149d1",
   "manuscript/template/README.md": "b70da56983ccef50e3075783c32fe8a22d8bb5117ddc12dbf8d9028670d4401e",
@@ -279,7 +280,7 @@
   "S-016 remote-sync verified 2026-09-23: git push to qualitycoding/qg remained blocked by sandbox git-proxy authorization for both tokens (per D-022, manual web upload used instead, per human choice); after re-supplying GITHUB_TOKEN_QG post environment-reset and unsetting ambient proxy-injected GIT_CONFIG_*/GH_TOKEN vars, git fetch succeeded and tree hash of HEAD == origin/impl-tv-remediation (543fcc7...), confirming byte-for-byte identical content; local branch reset to origin tip 56f332e (content-only rename of commit history, no data change); see logs/S-016.txt",
   "S-017 marked not applicable (human decision Option 1, 2026-09-23): D-020/S-019/G-002 revised to a human-executes-via-web-UI Zenodo/GitHub publish flow; implementer prepares and verifies, does not call the Zenodo/GitHub APIs. Full rationale in DEVIATIONS.md S-017-D1 [RESOLVED]. BLOCKED.md deleted (was naming this same blocker; no longer applicable since the step is deliberately skipped, not stuck)."
  ],
- "updated_at": "2026-12-18T21:59:16Z",
+ "updated_at": "2026-12-18T22:16:24Z",
  "environment": {
   "subagents": true,
   "tiers": [

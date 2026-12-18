@@ -34,8 +34,8 @@ Proved here:
   `Tmin_count_consistent` combines it with `count_eq_sum` at `F = 2`.
 
 The combinatorial-map model itself is a definition. That it describes the triangulations
-meant in the manuscript (for example the lattice cases `T_{Lx × Ly}`) is not proved here, and
-`T_min` is one instance of it. The torus condition is not used by `count_eq_sum`, which holds
+meant in the manuscript is not proved. `T_min` is one instance here; the lattice cases
+`T_{2×2}` and `T_{3×2}` are in `Math/Proofs/LatticeTriangulation.lean`. The torus condition is not used by `count_eq_sum`, which holds
 on every connected closed oriented triangulation. -/
 
 namespace TorusTriangulation
