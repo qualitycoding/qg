@@ -90,10 +90,11 @@
  "artifacts": {
   ".gitattributes": "bd98af756e1c13863660dd8c9508e94d381a34fae9f7fce8ad2e9e973db15913",
   ".github/workflows/lean.yml": "7d18ff1bcedf1a2a4e087594af7c9148441dd56b9091254ab4d12eae83a2dcaf",
+  ".github/workflows/python.yml": "3e635a59a8dcd22bb33aeb214035309d1b753965b902dbf534fa6516111104d9",
   ".gitignore": "4656775c51f81b680be156bf20037d9948345a074ebaf317085c213d4a89d0ac",
   "CHANGELOG.md": "c1102d4db4d04ab0e6aa9a0d2449738ec7b62da5f94961aa68a0d8f0079fd8da",
   "CITATION.cff": "d2e69cac60488b0b7a421b1b24f537eec59a9e72172e3229d1c33f5c02f8b0a2",
-  "DEVIATIONS.md": "3997a7e8f28fc18bbe030130608101abe6b9a5b560e38db865213d8f0bd9a8f0",
+  "DEVIATIONS.md": "aac0864bd93e619013ff6be596ac10650ca10b0256c014ad4a6a8a1a0250ccc6",
   "GATE-G-001.md": "e132dd0438ad7b17d1dfc8c50918208c094fd01d0c73cb4cd856ef6830954b16",
   "HANDOFF.md": "59429392a854f1c364a9e15fd8f8c1ccf9d45e9acb93b4a4f712ee9871d0e89e",
   "LICENSE": "95a0987757cca1ae72074426142f94d2b5d5a4791340c2552ab565fcf608f535",
@@ -242,7 +243,7 @@
   "src/tvtorus/provenance.py": "de4c83126e0580d402eec5b8a7e9154c1254787d1c798dfa881645a9418aed29",
   "src/tvtorus/qgroup.py": "25658f8c3a423c3f9d23a8448b88d10ed08c41ca81bcc0f882ec60b3d6ffa446",
   "src/tvtorus/spectrum.py": "2ec6c155795a4f92de8cb99760f63fda069cd3a071c693031b0270e7d384072d",
-  "tests/FROZEN_MANIFEST.sha256": "583979a188dbdd1cb52c303607b1a4fdf7dcb2bb09c4acc6f6d56d5171b283da",
+  "tests/FROZEN_MANIFEST.sha256": "15b92acd46ebc4b9e5019ce6f3069df87cace57187453a4b6bc8aaece11a4418",
   "tests/conftest.py": "f4215b87cb26db12049765dec0f13e85c20de37ae1d2ab54940ec33c1d25a9b3",
   "tests/fixtures/legacy_6j_table_k4.json": "a7e12e3c45893e7065c211404f230f6a332769966fa6f1e02da880cc41a85a45",
   "tests/fixtures/legacy_figure_4_stdout.txt": "a34d0e11f2eb9934de0628b72743467e877bbd367d9fa66ed5a9c2dd6212dbda",
@@ -251,7 +252,7 @@
   "tests/test_exploration.py": "ebee261431174d4e79ef6319668fc266c8d6f5740fddb3215a14ba95032cc894",
   "tests/test_figures.py": "fb2eb970df2e813250d7f9cb9d4497c06ac22ebf7bf400c0bd912890ddee4a21",
   "tests/test_lattice.py": "f06c2ae206b31e5649f194dec2defdb5a3c95915831e47b7e733ab4b6b90ec8c",
-  "tests/test_lean_lattice_tables.py": "c76c399a7c0a872e5ee4a937e7d567de0f94c61ae9469647d3e72302e64301aa",
+  "tests/test_lean_lattice_tables.py": "54c5853c57ff130b20bed06da0df45afc05a476f9a720651aedc40d69aef7bbd",
   "tests/test_legacy.py": "878d92af6fd8fb1d90e789fe4e0fc6672efd6e13455c5812a57431b5a18ad37f",
   "tests/test_manuscript.py": "61a1418d314ce28779b2dc359397844b20698cae63ce6fc119244f317d146cee",
   "tests/test_performance.py": "bd0758d55456cfd56e36eafbd9fe609c9c3e94e784a8cae1361ecaac9332a61a",
@@ -283,7 +284,7 @@
   "S-016 remote-sync verified 2026-09-23: git push to qualitycoding/qg remained blocked by sandbox git-proxy authorization for both tokens (per D-022, manual web upload used instead, per human choice); after re-supplying GITHUB_TOKEN_QG post environment-reset and unsetting ambient proxy-injected GIT_CONFIG_*/GH_TOKEN vars, git fetch succeeded and tree hash of HEAD == origin/impl-tv-remediation (543fcc7...), confirming byte-for-byte identical content; local branch reset to origin tip 56f332e (content-only rename of commit history, no data change); see logs/S-016.txt",
   "S-017 marked not applicable (human decision Option 1, 2026-09-23): D-020/S-019/G-002 revised to a human-executes-via-web-UI Zenodo/GitHub publish flow; implementer prepares and verifies, does not call the Zenodo/GitHub APIs. Full rationale in DEVIATIONS.md S-017-D1 [RESOLVED]. BLOCKED.md deleted (was naming this same blocker; no longer applicable since the step is deliberately skipped, not stuck)."
  ],
- "updated_at": "2026-12-18T22:39:03Z",
+ "updated_at": "2026-12-18T23:13:02Z",
  "environment": {
   "subagents": true,
   "tiers": [

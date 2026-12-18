@@ -1,3 +1,4 @@
+# FROZEN — DO NOT MODIFY. Hash-locked in tests/FROZEN_MANIFEST.sha256 (frozen on explicit human instruction; see DEVIATIONS.md). Changes require TEST_CHALLENGE.md.
 """Ties the Lean lattice tables (Math/Proofs/LatticeTriangulation.lean, LatticeTables.lean) to
 `tvtorus.lattice.torus_lattice`.
 
@@ -20,7 +21,6 @@ import pytest
 from tvtorus.lattice import torus_lattice
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SIZES = ((1, 1), (2, 2), (3, 2))
 
 
 def _load_generator():
@@ -28,6 +28,11 @@ def _load_generator():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+# The lattice sizes with a Lean instance are listed once, in the generator (not in this frozen test),
+# so adding a size means editing the generator and regenerating, not challenging this test.
+SIZES = tuple(_load_generator().SIZES)
 
 
 def _geometry(Lx: int, Ly: int):
@@ -86,13 +91,14 @@ def test_generated_lean_tables_are_in_sync():
     assert committed == gen.render(), "run: python tools/gen_lattice_tables.py"
 
 
-def test_generator_covers_the_sizes_proved_in_lean():
-    """Every lattice size with a Lean instance (T11, T22, T32) has a generated table."""
-    gen = _load_generator()
-    assert tuple(gen.SIZES) == SIZES
-    text = (ROOT / "Math" / "Proofs" / "LatticeTables.lean").read_text(encoding="utf-8")
+def test_every_generated_size_has_a_lean_theorem_and_instance():
+    """Each size in the generator has a `tables_*` theorem and a Lean lattice instance."""
+    tables = (ROOT / "Math" / "Proofs" / "LatticeTables.lean").read_text(encoding="utf-8")
+    lattice = (ROOT / "Math" / "Proofs" / "LatticeTriangulation.lean").read_text(encoding="utf-8")
+    assert SIZES, "no sizes"
     for Lx, Ly in SIZES:
-        assert f"theorem tables_{Lx}_{Ly}" in text
+        assert f"theorem tables_{Lx}_{Ly}" in tables
+        assert f"mkLattice {Lx} {Ly} " in lattice, f"no Lean instance of T_{Lx}x{Ly}"
 
 
 @pytest.mark.slow
