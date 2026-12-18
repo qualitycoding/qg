@@ -115,8 +115,13 @@ structure TrivalentMultigraph where
       Kronecker deltas forced by edge collapse. -/
   connected : ∀ c : Vert → Bool,
     (∀ d, c (endpt d) = c (endpt (tau d))) → ∀ v w, c v = c w
+  /-- Nonemptiness: a connected graph has at least one vertex (the dual graph of a torus
+      triangulation has one vertex per triangle). The `connected` field alone holds
+      vacuously for the empty graph, for which the counting formula is false. -/
+  vert_nonempty : Nonempty Vert
 
 attribute [instance] TrivalentMultigraph.instVertFintype TrivalentMultigraph.instDartFintype
+  TrivalentMultigraph.vert_nonempty
 
 open TrivalentMultigraph
 
