@@ -1,8 +1,8 @@
 {
  "provenance": {
-  "git_commit": "88bb74df72e4000b63e19a35281de2c4f77d4d0f",
+  "git_commit": "75eb151148181de1acda99771283bf964aa9c166",
   "env_lock_sha256": "c80431ba6dfd8a17d950f7c2b5e806508bfdc28f6ba410adf8488bcb16e0dfbb",
-  "env_matches_lock": false,
+  "env_matches_lock": true,
   "seeds": [],
   "params": {
    "task": "lattice",
@@ -26,7 +26,7 @@
    ],
    "max_dense_dim": 20000
   },
-  "utc_timestamp": "2026-09-21T23:41:27Z",
+  "utc_timestamp": "2026-12-17T20:04:45Z",
   "hardware": {
    "machine": "x86_64",
    "processor": "x86_64",
@@ -36,7 +36,7 @@
   },
   "tvtorus_version": "0.1.0",
   "software": {
-   "python": "3.11.15",
+   "python": "3.11.18",
    "numpy": "2.4.4",
    "scipy": "1.17.1",
    "mpmath": "1.3.0",
@@ -82,11 +82,11 @@
     "N": 36,
     "levels": [
      [
-      2.5041697110989644e-15,
+      2.4548264655600683e-15,
       9
      ],
      [
-      0.9999999999999999,
+      1.0,
       27
      ]
     ],
@@ -109,16 +109,16 @@
     "N": 32,
     "levels": [
      [
-      1.0581813203458523e-15,
+      1.0547118733938987e-15,
       4
      ],
      [
-      0.9999999999999998,
+      0.9999999999999999,
       28
      ]
     ],
     "ker_dim": 4,
-    "gap": 0.9999999999999984,
+    "gap": 0.9999999999999989,
     "idem_err": 1.5265566588595902e-16,
     "sym_err": 0.0,
     "comm_err": null,

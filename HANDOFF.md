@@ -6,7 +6,7 @@ Correct the Zenodo record 10.5281/zenodo.20395773 ("Spectral gap of the Hamilton
 Active profiles: software, math, computational, publication (`math.exploration = true`, `software.deploys = false`) — plan/PROFILE.md.
 
 ## Reading order
-1. This file. 2. plan/PROFILE.md. 3. plan/PLAN.md (steps S-001…S-019). 4. plan/DECISIONS.md (D-001…D-026). 5. plan/GATES.md. 6. math/NOTATION.md, math/STATEMENTS.md, math/EXPLORATION.md. 7. plan/ENVIRONMENT.md. 8. plan/ASSUMPTIONS.md. 9. figures/SPEC.md, manuscript/OUTLINE.md, manuscript/CHECKLIST.md. 10. research/ (claims.json, SOURCES.md, spikes/ — reference code for D-003/D-004). 11. plan/TRACEABILITY.md. 12. premortem/RISK_REGISTER.md.
+1. This file. 2. plan/PROFILE.md. 3. plan/PLAN.md (steps S-001…S-019). 4. plan/DECISIONS.md (D-001…D-026). 5. plan/GATES.md. 6. Math/NOTATION.md, Math/STATEMENTS.md, Math/EXPLORATION.md. 7. plan/ENVIRONMENT.md. 8. plan/ASSUMPTIONS.md. 9. figures/SPEC.md, research/OUTLINE.md, research/CHECKLIST.md. 10. research/ (claims.json, SOURCES.md, spikes/ — reference code for D-003/D-004). 11. plan/TRACEABILITY.md. 12. premortem/RISK_REGISTER.md.
 
 ## Environment setup
 Run the literal commands in plan/ENVIRONMENT.md ("Setup commands" and "Legacy inputs"). Secrets are exported only inside the commands that need them (e.g. `ZENODO_TOKEN=… python scripts/zenodo_publish.py …`), never for the whole session (R-061). Required env vars (never write them to files): `GATE_APPROVER_LOGIN` (the human's GitHub login; not secret), `GITHUB_TOKEN_QG`, `ZENODO_SANDBOX_TOKEN` (S-017), `ZENODO_TOKEN` (read-only GETs in S-010 and S-017; write actions only in S-019 after G-002). Push without putting the token on any command line (D-024; git ≥ 2.31; `printf` is a shell builtin so the token never appears in a process argv):
@@ -51,13 +51,13 @@ G-001 (headline results, S-012), G-002 (any Zenodo/GitHub release action, S-018)
 
 ## Evidence classes (Rule 7, verbatim)
 **Evidence Classes** `[math, publication]`: Every mathematical statement destined for a deliverable carries exactly one evidence class, and its wording must match that class:
-* `proved`: a complete written proof exists in `math/proofs/` and has passed adversarial proof review (2A.4). May be stated as Theorem, Lemma, or Proposition.
+* `proved`: a complete written proof exists in `Math/Proofs/` and has passed adversarial proof review (2A.4). May be stated as Theorem, Lemma, or Proposition.
 * `formally-checked`: `proved`, and additionally checked in a proof assistant. May be stated as Theorem.
 * `cited`: established in a Tier 1 source, recorded with the exact theorem, equation, or page number, and with its hypotheses checked. May be stated with the citation.
 * `numerically-supported`: supported by verified computation only. May be stated only as Observation, Conjecture, or a numerical result with stated error bounds; **never** as a Theorem.
 * `heuristic`: a plausibility argument. May appear only as Remark or motivation.
 
-Current classes live in `math/EVIDENCE_LOG.md` (D-013); targets in the frozen `math/STATEMENTS.md`.
+Current classes live in `Math/EVIDENCE_LOG.md` (D-013); targets in the frozen `Math/STATEMENTS.md`.
 
 ## Checkpointing
 After each step update `.checkpoints/state.json` with `python tools/checkpoint.py S S-### '{"completed":["S-###"]}'` and commit it with the step. On restart: run `python tools/checkpoint.py --verify` (lists MISMATCH/MISSING artifacts; exit 1 if any). If all match, resume at the first item in `pending`; for any mismatch re-run the step that produced that artifact before continuing.

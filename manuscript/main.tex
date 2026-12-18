@@ -82,14 +82,14 @@ the modular $S$-matrix of $\mathrm{SU}{(2)}_k$. In particular $N_{T_{\min}} = \b
 $\#\{(x,y,z)\in\mathbb{N}^3 : x+y+z\le k\} = \binom{k+3}{3}$, to which admissible
 $\mathrm{SU}{(2)}_k$ label triples biject via $(x,y,z) = (j_1 + j_2 - j_3,\, j_1 - j_2 + j_3,\,
 -j_1 + j_2 + j_3)$, is formalised in \texttt{Math/Proofs/CountingMin.lean}, Lean~4 against
-Mathlib~4.15.0). The general counting argument above — the collapse of the Verlinde-inserted
+Mathlib~\texttt{4.15.0}). The general counting argument above — the collapse of the Verlinde-inserted
 edge sums to $\sum_m S_{0m}^{-F}$ by $S$-matrix orthogonality and graph connectedness — is
 formalised in \texttt{Math/Proofs/VerlindeCounting.lean} from abstract fusion-rule and
 $S$-matrix hypotheses, and the $\mathrm{SU}{(2)}_k$ modular data satisfy those hypotheses:
 the $S$-matrix orthogonality, the fusion rules, and the Verlinde formula itself are
 proved in \texttt{Math/Proofs/SU2k.lean}, giving the concrete counting formula
-$N_T = \sum_j S_{0j}^{-F}$ for $\mathrm{SU}(2)_k$ at
-$k=3$, $N_{T_{2\times2}} = \valNtwoByTwoKthree$ and $N_{T_{3\times2}} = \valNthreeByTwoKthree$.
+$N_T = \sum_j S_{0j}^{-F}$ for $\mathrm{SU}{(2)}_k$. At $k=3$ this gives
+$N_{T_{2\times2}} = \valNtwoByTwoKthree$ and $N_{T_{3\times2}} = \valNthreeByTwoKthree$.
 \end{proposition}
 \begin{proof}[Proof sketch]
 The dual graph of a torus triangulation with $F$ triangles is connected and trivalent. Writing the
@@ -158,7 +158,7 @@ semidefiniteness statement $H \succeq 0$ (there it could be weakened to diagonal
 over $\mathbb{C}$). The spectral-inclusion, existence, and multiplicity statements of this
 lemma (including $\dim\ker(1-P)=\operatorname{rank}P$ and $\dim\ker P=N-\operatorname{rank}P$)
 are formalised in \texttt{Math/Proofs/Lemma1IdempotentGap.lean} (Lean~4, against
-Mathlib~4.15.0).
+Mathlib~\texttt{4.15.0}).
 \end{remark}
 
 \begin{lemma}\label{lem:commuting}
@@ -169,7 +169,7 @@ symmetric; see Remark~\ref{rem:commuting-symmetry}) and $H =
 eigenvalues its gap above the lowest one is a positive integer at most $V$.
 \end{lemma}
 \begin{proof}
-For each $f \in \{0,1\}^V$ set $Q_f = \prod_v (f_v ? P_v : I - P_v)$. The $Q_f$ are pairwise
+For each $f \in {\{0,1\}}^V$ set $Q_f = \prod_v (f_v ? P_v : I - P_v)$. The $Q_f$ are pairwise
 orthogonal idempotents ($Q_f Q_g = 0$ for $f \neq g$, since some factor is $P_v(I-P_v)=0$) summing
 to $I$ (expand $\prod_v (P_v + (I-P_v))$), and $H = \sum_f |\{v : f_v = 0\}|\, Q_f$ because
 $(I-P_v) Q_f$ equals $Q_f$ when $f_v = 0$ and $0$ when $f_v = 1$. Hence the polynomial
@@ -179,7 +179,7 @@ explicit inverse of $H - xI$. For the kernel, multiply the partition of unity $x
 $Q_g$: if $H x = 0$ then $|\{v : g_v = 0\}|\, Q_g x = 0$, so $Q_g x = 0$ whenever $g \neq
 (1,\dots,1)$, leaving $x = Q_{(1,\dots,1)} x = \bigl(\prod_v P_v\bigr) x$. The gap bound is
 immediate from the spectral inclusion. This argument uses only idempotence and commutation; it is
-formalised in \texttt{Math/Proofs/Lemma2Commuting.lean} (Lean~4, against Mathlib~4.15.0), and a
+formalised in \texttt{Math/Proofs/Lemma2Commuting.lean} (Lean~4, against Mathlib~\texttt{4.15.0}), and a
 write-up of the equivalent diagonalisation argument (which does use symmetry) is in the archive
 (\texttt{Math/Proofs/M-002.md}). Commutation is essential: two non-commuting projectors generically
 give a non-integer spectrum, so pairwise commutation of the $P_v$ is checked numerically before this
@@ -239,7 +239,7 @@ circles, zero to machine precision). Source: \texttt{results/minimal\_k2\_12.jso
 
 \paragraph{Ground-space dimension.} $\dim\ker\Hmin = {(k+1)}^2$ at each computed $k$ is consistent with
 the Turaev--Viro state-space dimension of the torus expected from $\mathrm{TV} = |\mathrm{RT}|^2$ for
-the modular $\mathrm{SU}{(2)}_k$ category~\cite{TV92,Rob95,BK10} (Figure~\ref{fig:F-002}). The v1 value $k+1$
+the modular $\mathrm{SU}{(2)}_k$ category~\cite{TV92,Rob95,BK10,TV10} (Figure~\ref{fig:F-002}). The v1 value $k+1$
 coincides instead with the Reshetikhin--Turaev (Chern--Simons) ground-state count for a single chiral
 half of the theory~\cite{Ver88}, not the doubled Turaev--Viro count; we do not claim this is why v1
 reported $k+1$, only that the two numbers agree.
@@ -276,8 +276,7 @@ beyond the six computed cases, and independently predicts the first-excited-leve
 we checked these predictions against \texttt{results/explore\_x001.json} and \texttt{results/lattice\_tents.json}
 and all six match ($\valMultKtwoTtwotwo$, $\valMultKtwoTthreetwo$, $\valMultKthreeTtwotwo$ states at
 $k=2,2,3$ on $T_{2\times2},T_{3\times2},T_{2\times2}$, and $\valMultKoneTtwotwo,\valMultKoneTthreetwo,\valMultKoneTthreethree$
-at $k=1$ on $T_{2\times2},T_{3\times2},T_{3\times3}$; see also Vidal et al., ``Partition function of the
-Levin--Wen model'' (\texttt{Phys. Rev. B 105, L041110 (2022)}; \texttt{arXiv:2108.13425}), which gives the
+at $k=1$ on $T_{2\times2},T_{3\times2},T_{3\times3}$; see also~\cite{Vid22}, which gives the
 general Levin--Wen spectrum with degeneracies on arbitrary surfaces). This is reported as a heuristic
 explanation, not a proof: we have not verified that a single tent violation in this specific
 construction carries a pure flux of type $(a,a)$, nor confirmed against the cited reference that the
@@ -424,11 +423,13 @@ Table~\ref{tab:counts}). The repository's \texttt{generate\_6j\_symbols.py} comp
 as $\mathrm{q\_int}(n) = \sin(n\pi/(2k+4))/\sin(\pi/(2k+4))$ (half powers of $q=e^{i\pi/(k+2)}$), i.e.\
 at level $2k+2$ rather than $k$: its $\mathrm{q\_int}(k+2) = 1/\sin(\pi/(2k+4)) \ne 0$, unlike the
 correct convention's $\qint{k+2}=0$ used throughout this note. The repository's \texttt{6j\_table\_k4.json}
-has four entries (spin labels), none of which is a correct $q$-$6j$ value at $k=4$: it lists $\{0\,0\,0;\,1\,1\,1\} = \valLegacySixjFileA$ where the
+has four entries (spin labels), of which three are not correct $q$-$6j$ values at $k=4$: it lists $\{0\,0\,0;\,1\,1\,1\} = \valLegacySixjFileA$ where the
 $q$-Racah value at $k=4$ is $1/\sqrt{d_1} = 1/\sqrt2$; it lists $\{1\,1\,1;\,1\,1\,1\} = \valLegacySixjFileB$ where the value
 is exactly $0$ (the Racah sum reduces to $\qint{4}!\,(1-\qint{5})$ and $\qint{5}=1$ at $k=4$); a third entry
-contains the inadmissible triple $(\tfrac12,\tfrac12,\tfrac12)$; and the fourth lists four triads that
-do not come from any single six-label tetrahedron.
+contains the inadmissible triple $(\tfrac12,\tfrac12,\tfrac12)$. The fourth entry is a consistent tetrahedron,
+$\{0\,\tfrac12\,\tfrac12;\,0\,\tfrac12\,\tfrac12\}$ (its four triads are exactly those of that symbol), and has
+the correct magnitude but the wrong sign: the $q$-Racah value at $k=4$ is $-1/\sqrt3$, while the file lists
+$+1/\sqrt3$.
 Finally, the
 repository's separate $k=16$ addendum script (added in a later commit, \texttt{2026-06-01}, i.e.\ after
 v1's publication on \texttt{2026-05-26/27}, so not part of v1's published claims) uses a different operator
@@ -477,7 +478,7 @@ in the archive's provenance metadata for every result file). All figures and tab
 \texttt{results/*.json} by \texttt{scripts/make\_figures.py} and \texttt{scripts/make\_values.py}; no
 figure uses generative-AI imagery.
 The linear-algebra lemmas above are additionally formalised in Lean~4 (against
-Mathlib~4.15.0): \texttt{Math/Proofs/Lemma1IdempotentGap.lean}
+Mathlib~\texttt{4.15.0}): \texttt{Math/Proofs/Lemma1IdempotentGap.lean}
 (Lemma~\ref{lem:idempotent-gap}), \texttt{Math/Proofs/Lemma2Commuting.lean}
 (Lemma~\ref{lem:commuting}, in the stated generality of pairwise commuting
 idempotents), \texttt{Math/Proofs/Lemma3LegacyScalingIdentity.lean}

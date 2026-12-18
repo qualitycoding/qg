@@ -131,12 +131,17 @@ Before publication, record the Zenodo file's checksum, and quote the record's fi
 
 **P8 [Minor] E4's description of `6j_table_k4.json` was vague. Fixed on this branch.** The old text said
 "entries inconsistent with tetrahedral symmetry … not exhaustively quantified". The file has only four
-entries, and none is a correct q-6j value at k = 4:
+entries, and three of them are not correct q-6j values at k = 4 (the fourth has the wrong sign):
 - {0 0 0; 1 1 1} is listed as 0.5, but the correct value is 1/√d₁ = 1/√2.
 - {1 1 1; 1 1 1} is listed as 0.5, but the correct value is exactly 0. The Racah sum is [4]!(1 − [5]), and
   [5] = 1 at k = 4.
 - One entry contains the inadmissible triple (½,½,½).
 - One lists four triads that come from no single six-label tetrahedron.
+
+  **Correction (post-merge verification):** this last bullet is wrong. The four triads (0,½,½), (0,½,½), (½,0,½),
+  (½,½,0) are exactly those of {0 ½ ½; 0 ½ ½}. Its q-Racah value at k = 4 is −1/√3 (checked at 50 digits with
+  mpmath; the repository's own `SU2k(4).sixj(0,1,1,0,1,1)` agrees), and the file lists +1/√3, so only the sign is wrong.
+  The manuscript's E4 paragraph now says so; only three of the four entries are wrong in magnitude or admissibility.
 
 Both values are checked at 50 digits in `tests/test_prl_review.py`. The quoted file values enter through new
 `\valLegacySixjFile{A,B}` macros, generated from `results/legacy.json`, so T-085 (no hand-typed numbers)
