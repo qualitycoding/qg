@@ -15,3 +15,5 @@ Current evidence class of every M-###, copied from Math/STATEMENTS.md "Current" 
 | M-009 | proved | S-001 (initial, from plan freeze) | Complete proof in Math/Proofs/M-009.md, passed adversarial review. |
 
 Conjecture X-001: numerically-supported on all 6 computed cases (S-011, results/explore_x001.json, Math/EXPLORATION.md Outcome). **G-001 Q2 ruling: stated as a Conjecture** in the manuscript (human response, 2026-09-22), with the citation caveat that no prior published statement was found in the S-011 literature search (research/NOVELTY.md).
+
+2026-12-18 (issue #23, no class change): Added `Math/Proofs/SU2kFusionRules.lean` (CI-checked) and `Math/Proofs/SU2k-fusion-identification.md`. Lean `N` is proved equal to the standard truncated Clebsch–Gordan rule, is proved unital, self-dual and associative for all k, satisfies the spin-1/2 recursion, and is the unique family with these properties. Identification with Hom dimensions in the SU(2)_k fusion category remains a cited input (locators and their limits in the note).
