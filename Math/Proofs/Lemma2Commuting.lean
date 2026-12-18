@@ -3,10 +3,17 @@ import Mathlib.Algebra.Algebra.Spectrum
 import Mathlib.Data.Matrix.Basic
 import Mathlib.LinearAlgebra.Matrix.Symmetric
 import Mathlib.Data.Fintype.Basic
+import Mathlib.Data.Finset.NoncommProd
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.Polynomial.Div
+import Mathlib.Tactic.NoncommRing
+import Mathlib.RingTheory.Adjoin.Basic
+import Mathlib.Algebra.BigOperators.Ring
+import Mathlib.Algebra.Polynomial.AlgebraMap
 
 open Matrix BigOperators
 
-/-- Lemma 2 (manuscript `lem:commuting`, proof in `Math/Proofs/M-002.md`).
+/- Lemma 2 (manuscript `lem:commuting`, proof in `Math/Proofs/M-002.md`).
 
 Let P_1,...,P_V be pairwise-commuting idempotents on R^N and H = sum_v (I - P_v).
 Then:
@@ -20,119 +27,115 @@ then for x not in {0,...,V} exhibit an explicit inverse of H - x.1 by the
 factor theorem — the same argument as `spectrum_subset_zero_one_of_idem`
 (the V = 1 case). For (b) we use the Boolean spectral terms
 Q f = prod_v (if f v then P_v else 1 - P_v), pairwise orthogonal idempotents
-summing to the identity. -/
+summing to the identity.
+
+The products over `v` are products of pairwise commuting matrices. In the statement of (b)
+the product of the `P v` is `Finset.noncommProd`, which is well defined exactly because the
+family commutes. In the proofs, the commuting family generates a commutative subalgebra
+(`bridge`), where the products are ordinary `Finset.prod`s, and the results are mapped back. -/
 
 namespace Lemma2Commuting
 
 variable {N V : ℕ}
 
-/-- The Boolean-spectral terms of the family P. -/
-private def Q (P : Fin V → Matrix (Fin N) (Fin N) ℝ) (f : Fin V → Bool) :
-    Matrix (Fin N) (Fin N) ℝ :=
-  ∏ v, if f v then P v else (1 - P v)
+/-! ### The Boolean-spectral terms, in a commutative ring
 
-/-- c * prod f = prod (c * f) when c commutes with every factor. -/
-private theorem mul_prod_of_commute {ι : Type*} [Fintype ι]
-    (c : Matrix (Fin N) (Fin N) ℝ) (f : ι → Matrix (Fin N) (Fin N) ℝ)
-    (h : ∀ i, Commute c (f i)) :
-    c * ∏ i, f i = ∏ i, c * f i := by
-  classical
-  induction Finset.univ using Finset.induction_on with
-  | empty => simp
-  | insert a s ha ih =>
-    rw [Finset.prod_insert ha, Finset.prod_insert ha, mul_assoc,
-      (h a).eq, ← mul_assoc, ih (fun i _ => h i)]
+The pairwise-commuting idempotents `P v` generate a commutative subalgebra of the
+matrix algebra (see `bridge`). Inside a commutative ring the products below are
+ordinary `Finset.prod`s, and all the algebra is carried out there. -/
+
+section Generic
+
+variable {R : Type*} [CommRing R] [Algebra ℝ R]
+
+/-- The Boolean-spectral terms of the family `p`. -/
+private def Q (p : Fin V → R) (f : Fin V → Bool) : R :=
+  ∏ v, if f v then p v else (1 - p v)
 
 /-- Each Q f is idempotent. -/
-private theorem Q_mul_self (P : Fin V → Matrix (Fin N) (Fin N) ℝ)
-    (h_idem : ∀ v, P v * P v = P v) (h_comm : ∀ v w, Commute (P v) (P w))
-    (f : Fin V → Bool) : Q P f * Q P f = Q P f := by
+private theorem Q_mul_self (p : Fin V → R) (h_idem : ∀ v, p v * p v = p v)
+    (f : Fin V → Bool) : Q p f * Q p f = Q p f := by
   classical
   unfold Q
-  rw [Finset.prod_mul_distrib]
+  rw [← Finset.prod_mul_distrib]
   refine Finset.prod_congr rfl fun v _ => ?_
-  by_cases hf : f v <;> simp [hf]
-  · exact h_idem v
-  · noncomm_ring [h_idem v]
+  by_cases hf : f v
+  · simp only [hf, ↓reduceIte]
+    exact h_idem v
+  · simp only [hf, Bool.false_eq_true, ↓reduceIte]
+    linear_combination h_idem v
 
 /-- Q f * Q g = 0 for f ≠ g. -/
-private theorem Q_mul_of_ne (P : Fin V → Matrix (Fin N) (Fin N) ℝ)
-    (h_idem : ∀ v, P v * P v = P v) (h_comm : ∀ v w, Commute (P v) (P w))
-    {f g : Fin V → Bool} (hfg : f ≠ g) : Q P f * Q P g = 0 := by
+private theorem Q_mul_of_ne (p : Fin V → R) (h_idem : ∀ v, p v * p v = p v)
+    {f g : Fin V → Bool} (hfg : f ≠ g) : Q p f * Q p g = 0 := by
   classical
-  have h_exists : ∃ v, f v ≠ g v := by
+  obtain ⟨v, hv⟩ : ∃ v, f v ≠ g v := by
     by_contra! hall
     exact hfg (funext hall)
-  obtain ⟨v, hv⟩ := h_exists
   unfold Q
-  rw [Finset.prod_mul_distrib]
+  rw [← Finset.prod_mul_distrib]
   refine Finset.prod_eq_zero (Finset.mem_univ v) ?_
-  cases hf : f v <;> cases hg : g v <;> simp [hf, hg] at hv ⊢
-  · noncomm_ring [h_idem v]
-  · noncomm_ring [h_idem v]
+  cases hf : f v <;> cases hg : g v
+  · exact absurd (hf.trans hg.symm) hv
+  · simp only [hf, hg, Bool.false_eq_true, ↓reduceIte]
+    linear_combination -(h_idem v)
+  · simp only [hf, hg, Bool.false_eq_true, ↓reduceIte]
+    linear_combination -(h_idem v)
+  · exact absurd (hf.trans hg.symm) hv
 
 /-- Orthogonality: Q f * Q g = if f = g then Q f else 0. -/
-private theorem Q_mul_Q (P : Fin V → Matrix (Fin N) (Fin N) ℝ)
-    (h_idem : ∀ v, P v * P v = P v) (h_comm : ∀ v w, Commute (P v) (P w))
-    (f g : Fin V → Bool) : Q P f * Q P g = if f = g then Q P f else 0 := by
+private theorem Q_mul_Q (p : Fin V → R) (h_idem : ∀ v, p v * p v = p v)
+    (f g : Fin V → Bool) : Q p f * Q p g = if f = g then Q p f else 0 := by
   by_cases hfg : f = g
-  · rw [hfg, if_pos rfl, Q_mul_self P h_idem h_comm]
-  · rw [if_neg hfg, Q_mul_of_ne P h_idem h_comm hfg]
+  · rw [hfg, if_pos rfl, Q_mul_self p h_idem]
+  · rw [if_neg hfg, Q_mul_of_ne p h_idem hfg]
 
 /-- The Boolean partition of unity: sum_f Q f = 1. -/
-private theorem Q_sum (P : Fin V → Matrix (Fin N) (Fin N) ℝ)
-    (h_idem : ∀ v, P v * P v = P v) (h_comm : ∀ v w, Commute (P v) (P w)) :
-    ∑ f : Fin V → Bool, Q P f = 1 := by
+private theorem Q_sum (p : Fin V → R) : ∑ f : Fin V → Bool, Q p f = 1 := by
   classical
-  have key : (∑ f : Fin V → Bool, ∏ v, (if f v then P v else (1 - P v)))
-      = ∏ v, ∑ b : Bool, (if b then P v else (1 - P v)) := by
-    rw [← Fintype.piFinset_univ, ← Finset.prod_univ_sum, Finset.sum_univ_pi]
+  have key : (∑ f : Fin V → Bool, ∏ v, (if f v then p v else (1 - p v)))
+      = ∏ v, ∑ b : Bool, (if b then p v else (1 - p v)) :=
+    (Fintype.prod_sum fun v (b : Bool) => if b then p v else (1 - p v)).symm
+  unfold Q
   rw [key]
-  refine Finset.prod_congr rfl fun v _ => ?_
+  refine Finset.prod_eq_one fun v _ => ?_
   rw [Fintype.sum_bool]
-  noncomm_ring
-
-/-- (1 - P v) * Q f = if f v then 0 else Q f. -/
-private theorem one_sub_P_mul_Q (P : Fin V → Matrix (Fin N) (Fin N) ℝ)
-    (h_idem : ∀ v, P v * P v = P v) (h_comm : ∀ v w, Commute (P v) (P w))
-    (v : Fin V) (f : Fin V → Bool) :
-    (1 - P v) * Q P f = if f v then 0 else Q P f := by
-  classical
-  unfold Q
-  rw [Finset.mul_prod_erase _ _ (Finset.mem_univ v)]
-  by_cases hf : f v <;> simp [hf]
-  · rw [mul_assoc, show (1 - P v) * P v = 0 by noncomm_ring [h_idem v], zero_mul]
-  · rw [mul_assoc, show (1 - P v) * (1 - P v) = 1 - P v by noncomm_ring [h_idem v]]
-
-/-- prod_v P v = Q (fun _ => true). -/
-private theorem prod_P_eq_Q_true (P : Fin V → Matrix (Fin N) (Fin N) ℝ) :
-    (∏ v, P v) = Q P (fun _ => true) := by
-  classical
-  unfold Q
-  refine Finset.prod_congr rfl fun v _ => ?_
   simp
+
+/-- (1 - p v) * Q f = if f v then 0 else Q f. -/
+private theorem one_sub_P_mul_Q (p : Fin V → R) (h_idem : ∀ v, p v * p v = p v)
+    (v : Fin V) (f : Fin V → Bool) :
+    (1 - p v) * Q p f = if f v then 0 else Q p f := by
+  classical
+  unfold Q
+  rw [← Finset.mul_prod_erase Finset.univ (fun w => if f w then p w else (1 - p w))
+    (Finset.mem_univ v)]
+  by_cases hf : f v
+  · simp only [hf, ↓reduceIte]
+    rw [← mul_assoc, show (1 - p v) * p v = 0 by linear_combination -(h_idem v), zero_mul]
+  · simp only [hf, Bool.false_eq_true, ↓reduceIte]
+    rw [← mul_assoc, show (1 - p v) * (1 - p v) = 1 - p v by linear_combination h_idem v]
 
 /-- The number of v with f v = false. -/
 private noncomputable def falseCount (f : Fin V → Bool) : ℕ :=
   Fintype.card {v : Fin V // f v = false}
 
-/-- H * Q f = falseCount f • Q f, where H = sum_v (1 - P v). -/
-private theorem H_mul_Q (P : Fin V → Matrix (Fin N) (Fin N) ℝ)
-    (h_idem : ∀ v, P v * P v = P v) (h_comm : ∀ v w, Commute (P v) (P w))
+/-- H * Q f = falseCount f • Q f, where H = sum_v (1 - p v). -/
+private theorem H_mul_Q (p : Fin V → R) (h_idem : ∀ v, p v * p v = p v)
     (f : Fin V → Bool) :
-    (∑ v, (1 - P v)) * Q P f = (falseCount f : ℝ) • Q P f := by
+    (∑ v, (1 - p v)) * Q p f = (falseCount f : ℝ) • Q p f := by
   classical
-  calc (∑ v, (1 - P v)) * Q P f
-      = ∑ v, (1 - P v) * Q P f := by rw [Finset.sum_mul]
-    _ = ∑ v, (if f v then 0 else Q P f) := by
-        refine Finset.sum_congr rfl fun v _ => one_sub_P_mul_Q P h_idem h_comm v f
-    _ = (falseCount f : ℝ) • Q P f := by
-        have : ∑ v, (if f v then (0 : Matrix (Fin N) (Fin N) ℝ) else Q P f)
-            = ∑ v ∈ Finset.univ.filter (fun v => f v = false), Q P f := by
-          rw [Finset.sum_filter' _ (fun v => f v = false)]
+  calc (∑ v, (1 - p v)) * Q p f
+      = ∑ v, (1 - p v) * Q p f := by rw [Finset.sum_mul]
+    _ = ∑ v, (if f v then 0 else Q p f) := by
+        refine Finset.sum_congr rfl fun v _ => one_sub_P_mul_Q p h_idem v f
+    _ = (falseCount f : ℝ) • Q p f := by
+        have : ∑ v, (if f v then (0 : R) else Q p f)
+            = ∑ v ∈ Finset.univ.filter (fun v => f v = false), Q p f := by
+          rw [Finset.sum_filter]
           refine Finset.sum_congr rfl fun v _ => ?_
           by_cases hv : f v = false <;> simp [hv]
-        rw [this, Finset.sum_const, nsmul_eq_smul_cast ℝ, falseCount]
+        rw [this, Finset.sum_const, ← Nat.cast_smul_eq_nsmul ℝ, falseCount]
         congr 1
         rw [← Fintype.card_subtype (fun v => f v = false)]
 
@@ -151,52 +154,87 @@ private lemma annPoly_eval_ne_zero {x : ℝ} (hx : ∀ j : Fin (V + 1), x ≠ (j
   exact hx ⟨j, Finset.mem_range.1 hj⟩
 
 /-- p(H) = 0: the annihilating polynomial kills H. -/
-private theorem annPoly_aeval_eq_zero (P : Fin V → Matrix (Fin N) (Fin N) ℝ)
+private theorem annPoly_aeval_eq_zero (p : Fin V → R) (h_idem : ∀ v, p v * p v = p v) :
+    Polynomial.aeval (∑ v, (1 - p v)) (annPoly V) = 0 := by
+  classical
+  set H : R := ∑ v, (1 - p v) with hH_def
+  have hstep : ∀ (f : Fin V → Bool) (j : ℕ),
+      (H - algebraMap ℝ R (j : ℝ)) * Q p f = ((falseCount f : ℝ) - j) • Q p f := by
+    intro f j
+    rw [sub_mul, H_mul_Q p h_idem, Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul,
+      sub_smul]
+  have hprod : ∀ (f : Fin V → Bool) (n : ℕ),
+      (∏ j ∈ Finset.range n, (H - algebraMap ℝ R (j : ℝ))) * Q p f
+      = (∏ j ∈ Finset.range n, ((falseCount f : ℝ) - j)) • Q p f := by
+    intro f n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [Finset.prod_range_succ, Finset.prod_range_succ, mul_assoc, hstep f n, mul_smul_comm,
+        ih, smul_smul, mul_comm]
+  have hzero : ∀ f : Fin V → Bool,
+      (∏ j ∈ Finset.range (V + 1), (H - algebraMap ℝ R (j : ℝ))) * Q p f = 0 := by
+    intro f
+    rw [hprod f (V + 1)]
+    have hmem : falseCount f ∈ Finset.range (V + 1) := by
+      refine Finset.mem_range.2 (Nat.lt_succ_of_le ?_)
+      unfold falseCount
+      calc Fintype.card {v : Fin V // f v = false} ≤ Fintype.card (Fin V) :=
+            Fintype.card_subtype_le _
+        _ = V := Fintype.card_fin V
+    rw [Finset.prod_eq_zero hmem (sub_self _), zero_smul]
+  have hmap : Polynomial.aeval H (annPoly V)
+      = ∏ j ∈ Finset.range (V + 1), (H - algebraMap ℝ R (j : ℝ)) := by
+    simp only [annPoly, map_prod, map_sub, Polynomial.aeval_X, Polynomial.aeval_C]
+  rw [hmap]
+  calc (∏ j ∈ Finset.range (V + 1), (H - algebraMap ℝ R (j : ℝ)))
+      = (∏ j ∈ Finset.range (V + 1), (H - algebraMap ℝ R (j : ℝ))) * ∑ f, Q p f := by
+        rw [Q_sum, mul_one]
+    _ = 0 := by
+        rw [Finset.mul_sum]
+        exact Finset.sum_eq_zero fun f _ => hzero f
+
+end Generic
+
+/-! ### The bridge: pairwise commuting matrices live in a commutative subalgebra -/
+
+/-- A pairwise commuting family of matrices lifts to a family in a commutative `ℝ`-algebra
+`C` with an algebra map `φ : C →ₐ[ℝ] Matrix`. Idempotence lifts too, because `φ` is injective. -/
+private theorem bridge (P : Fin V → Matrix (Fin N) (Fin N) ℝ)
+    (h_idem : ∀ v, P v * P v = P v) (h_comm : ∀ v w, Commute (P v) (P w)) :
+    ∃ (C : Type) (_ : CommRing C) (_ : Algebra ℝ C) (φ : C →ₐ[ℝ] Matrix (Fin N) (Fin N) ℝ)
+      (p : Fin V → C), (∀ v, φ (p v) = P v) ∧ (∀ v, p v * p v = p v) := by
+  have hc : ∀ a ∈ Set.range P, ∀ b ∈ Set.range P, a * b = b * a := by
+    rintro _ ⟨v, rfl⟩ _ ⟨w, rfl⟩
+    exact (h_comm v w).eq
+  letI : CommRing (Algebra.adjoin ℝ (Set.range P)) := Algebra.adjoinCommRingOfComm ℝ hc
+  exact ⟨Algebra.adjoin ℝ (Set.range P), inferInstance, inferInstance,
+    (Algebra.adjoin ℝ (Set.range P)).val,
+    fun v => ⟨P v, Algebra.subset_adjoin ⟨v, rfl⟩⟩, fun v => rfl,
+    fun v => Subtype.ext (h_idem v)⟩
+
+/-- The `noncommProd` of the family is the image of the ordinary product. -/
+private theorem map_prod_eq_noncommProd {C : Type} [CommRing C] [Algebra ℝ C]
+    (φ : C →ₐ[ℝ] Matrix (Fin N) (Fin N) ℝ) (p : Fin V → C)
+    (P : Fin V → Matrix (Fin N) (Fin N) ℝ) (hφ : ∀ v, φ (p v) = P v)
+    (s : Finset (Fin V)) (hc : (s : Set (Fin V)).Pairwise (Commute on P)) :
+    φ (∏ v ∈ s, p v) = s.noncommProd P hc := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih =>
+    rw [Finset.prod_insert ha, _root_.map_mul, hφ a, Finset.noncommProd_insert_of_not_mem _ _ _ _ ha,
+      ih]
+
+/-- p(H) = 0 for matrices. -/
+private theorem annPoly_aeval_matrix (P : Fin V → Matrix (Fin N) (Fin N) ℝ)
     (h_idem : ∀ v, P v * P v = P v) (h_comm : ∀ v w, Commute (P v) (P w)) :
     Polynomial.aeval (∑ v, (1 - P v)) (annPoly V) = 0 := by
-  classical
-  set H := ∑ v, (1 - P v) with hH_def
-  unfold annPoly
-  rw [Polynomial.aeval_def, Polynomial.eval₂_prod]
-  rw [← Q_sum P h_idem h_comm, Finset.mul_sum]
-  refine Finset.sum_eq_zero fun f _ => ?_
-  -- factor-wise: (H - j•1) * Q f = (falseCount f - j) • Q f
-  have hstep : ∀ j ∈ Finset.range (V + 1),
-      (H - (j : ℝ) • 1) * Q P f = ((falseCount f : ℝ) - j) • Q P f := by
-    intro j _
-    rw [sub_mul, H_mul_Q P h_idem h_comm, one_mul, sub_smul, one_smul]
-  -- pull the product inside, using that Q f commutes with every factor
-  have hcomm : ∀ j ∈ Finset.range (V + 1), Commute (Q P f) (H - (j : ℝ) • 1) := by
-    intro j _
-    apply Commute.sub_right _ (Commute.refl _)
-    apply Commute.sum_right
-    intro v _
-    -- Q f commutes with (1 - P v): Q f is a product of factors each commuting with P v
-    apply Commute.prod_right
-    intro w _
-    by_cases hw : f w
-    · simp [hw]; exact h_comm w v
-    · simp [hw]
-      exact ((h_comm w v).sub_right (Commute.refl _))
-  rw [Commute.prod_left hcomm |>.eq, mul_prod_of_commute _ _ hcomm]
-  rw [Finset.prod_congr rfl hstep]
-  -- now: prod j of ((c - j) • Q f) = (prod j of (c - j)) • Q f = 0
-  have hidem : Q P f * Q P f = Q P f := Q_mul_self P h_idem h_comm f
-  have hprod : (∏ j ∈ Finset.range (V + 1), ((falseCount f : ℝ) - j) • Q P f)
-      = (∏ j ∈ Finset.range (V + 1), ((falseCount f : ℝ) - j)) • Q P f := by
-    induction Finset.range (V + 1) using Finset.induction_on with
-    | empty => simp
-    | insert a s ha ih =>
-      rw [Finset.prod_insert ha, Finset.prod_insert ha, ih]
-      rw [show ((falseCount f : ℝ) - a) • Q P f * ((∏ j ∈ s, ((falseCount f : ℝ) - j)) • Q P f)
-          = (((falseCount f : ℝ) - a) * ∏ j ∈ s, ((falseCount f : ℝ) - j)) • (Q P f * Q P f) by
-        rw [Algebra.smul_mul_assoc, Algebra.mul_smul_comm, Algebra.smul_mul_assoc, smul_smul]]
-      rw [hidem]
-  rw [hprod]
-  rw [show (∏ j ∈ Finset.range (V + 1), ((falseCount f : ℝ) - j)) = 0 from
-    Finset.prod_eq_zero (Finset.mem_range.2 (Nat.lt_succ_of_le (Nat.le_of_lt_succ
-      (Fintype.card_subtype_lt _)))) (sub_self _)]
-  rw [zero_smul]
+  obtain ⟨C, _, _, φ, p, hφ, hp⟩ := bridge P h_idem h_comm
+  have h := annPoly_aeval_eq_zero p hp
+  have hH : (∑ v, (1 - P v)) = φ (∑ v, (1 - p v)) := by
+    simp [map_sum, map_sub, hφ]
+  rw [hH, Polynomial.aeval_algHom_apply, h, map_zero]
 
 /-- Main statement, part (a): the spectrum of H is integral. -/
 theorem lemma2_spectrum (P : Fin V → Matrix (Fin N) (Fin N) ℝ)
@@ -210,98 +248,110 @@ theorem lemma2_spectrum (P : Fin V → Matrix (Fin N) (Fin N) ℝ)
   have hp_eval : (annPoly V).eval x ≠ 0 := annPoly_eval_ne_zero h
   -- explicit inverse of H - x•1 from the factor theorem
   have hunit : IsUnit (H - x • 1) := by
-    obtain ⟨q, hq⟩ := Polynomial.X_sub_C_dvd_sub_C_eval x (annPoly V)
-    -- aeval H (annPoly V - C (eval x)) = -eval x • 1
-    have h1 : Polynomial.aeval H (annPoly V - Polynomial.C ((annPoly V).eval x)) = (-(annPoly V).eval x) • 1 := by
-      rw [map_sub, annPoly_aeval_eq_zero P h_idem h_comm (by rw [hH]), zero_sub,
+    obtain ⟨q, hq⟩ := Polynomial.X_sub_C_dvd_sub_C_eval (a := x) (p := annPoly V)
+    set c : ℝ := (annPoly V).eval x with hc
+    -- aeval H (annPoly V - C c) = -(c • 1)
+    have h1 : Polynomial.aeval H (annPoly V - Polynomial.C c)
+        = -(c • (1 : Matrix (Fin N) (Fin N) ℝ)) := by
+      rw [_root_.map_sub, hH, annPoly_aeval_matrix P h_idem h_comm, zero_sub,
         Polynomial.aeval_C, Algebra.algebraMap_eq_smul_one]
-    have h2 : Polynomial.aeval H (annPoly V - Polynomial.C ((annPoly V).eval x))
+    have h2 : Polynomial.aeval H (annPoly V - Polynomial.C c)
         = (H - x • 1) * Polynomial.aeval H q := by
-      rw [hq, map_mul, Polynomial.aeval_sub, Polynomial.aeval_X, Polynomial.aeval_C,
+      rw [hq, _root_.map_mul, _root_.map_sub, Polynomial.aeval_X, Polynomial.aeval_C,
         Algebra.algebraMap_eq_smul_one]
     rw [h1] at h2
-    -- (H - x•1) * (aeval H q) = -p(x) • 1, and both factors commute
+    -- (H - x•1) * (aeval H q) = -(c • 1), and both factors commute
     have hcomm : Commute (H - x • 1) (Polynomial.aeval H q) := by
-      apply Commute.mul_left
-      · -- H commutes with aeval H q
-        rw [← Polynomial.aeval_X (R := ℝ) (A := Matrix (Fin N) (Fin N) ℝ) H]
-        apply Commute.aeval (Commute.refl H)
-      · -- x•1 commutes with everything
-        apply Commute.smul_left
-        exact Commute.one_right _
+      have h := (Commute.all (Polynomial.X - Polynomial.C x) q).map
+        (Polynomial.aeval H : Polynomial ℝ →ₐ[ℝ] Matrix (Fin N) (Fin N) ℝ)
+      simpa [Algebra.algebraMap_eq_smul_one] using h
+    have hc0 : c ≠ 0 := hp_eval
+    have hmul : (H - x • 1) * ((-c)⁻¹ • Polynomial.aeval H q) = 1 := by
+      rw [Algebra.mul_smul_comm, ← h2, smul_neg, smul_smul, inv_neg, neg_mul,
+        inv_mul_cancel₀ hc0, neg_smul, one_smul, neg_neg]
     refine ⟨{ val := H - x • 1
-              inv := (-(annPoly V).eval x)⁻¹ • Polynomial.aeval H q
-              val_inv := ?_
+              inv := (-c)⁻¹ • Polynomial.aeval H q
+              val_inv := hmul
               inv_val := ?_ }, rfl⟩
-    · rw [Algebra.smul_mul_assoc, h2, smul_smul, neg_mul_comm, inv_mul_cancel₀ hp_eval, one_smul]
-    · rw [Algebra.mul_smul_comm, h2, smul_smul, mul_neg, mul_inv_cancel₀ hp_eval, one_smul]
+    rw [Algebra.smul_mul_assoc, ← hcomm.eq, ← Algebra.mul_smul_comm]
+    exact hmul
   -- contradiction with x ∈ spectrum H
-  rw [spectrum.mem_iff, hH] at hx
+  rw [spectrum.mem_iff] at hx
   rw [Algebra.algebraMap_eq_smul_one, ← neg_sub, IsUnit.neg_iff] at hx
   exact hx hunit
 
-/-- Main statement, part (b): ker H = im (prod P), pointwise. -/
+/-- Main statement, part (b): ker H = im (prod P), pointwise. The product is the
+`noncommProd` of the pairwise commuting family. -/
 theorem lemma2_kernel (P : Fin V → Matrix (Fin N) (Fin N) ℝ)
     (h_idem : ∀ v, P v * P v = P v) (h_comm : ∀ v w, Commute (P v) (P w))
     (H : Matrix (Fin N) (Fin N) ℝ) (hH : H = ∑ v, (1 - P v)) (x : Fin N → ℝ) :
-    H.mulVec x = 0 ↔ ∃ y : Fin N → ℝ, x = (∏ v, P v).mulVec y := by
+    H.mulVec x = 0 ↔ ∃ y : Fin N → ℝ,
+      x = (Finset.univ.noncommProd P (fun v _ w _ _ => h_comm v w)).mulVec y := by
   classical
+  obtain ⟨C, _, _, φ, p, hφ, hp⟩ := bridge P h_idem h_comm
+  have hHφ : H = φ (∑ v, (1 - p v)) := by
+    rw [hH]
+    simp [map_sum, map_sub, hφ]
+  have hprodφ : Finset.univ.noncommProd P (fun v _ w _ _ => h_comm v w)
+      = φ (Q p (fun _ => true)) := by
+    rw [← map_prod_eq_noncommProd φ p P hφ Finset.univ (fun v _ w _ _ => h_comm v w)]
+    congr 1
   constructor
   · -- forward: H x = 0 → x = (prod P) x
     intro hx
-    have hdecomp : x = ∑ f : Fin V → Bool, (Q P f).mulVec x := by
-      rw [← Matrix.mulVec_one x, ← Q_sum P h_idem h_comm, Matrix.mulVec_sum]
-    rw [hdecomp]
+    have hQsum : (∑ f : Fin V → Bool, φ (Q p f)) = 1 := by
+      rw [← _root_.map_sum, Q_sum, _root_.map_one]
+    have hdecomp : x = ∑ f : Fin V → Bool, (φ (Q p f)).mulVec x := by
+      calc x = (1 : Matrix (Fin N) (Fin N) ℝ).mulVec x := (Matrix.one_mulVec x).symm
+        _ = (∑ f : Fin V → Bool, φ (Q p f)).mulVec x := by rw [hQsum]
+        _ = ∑ f : Fin V → Bool, (φ (Q p f)).mulVec x := by
+          funext i
+          simp [Matrix.mulVec, dotProduct, Matrix.sum_apply, Finset.sum_mul]
+          rw [Finset.sum_comm]
     -- each term with falseCount f ≠ 0 vanishes
-    have hterm : ∀ f : Fin V → Bool, falseCount f ≠ 0 → (Q P f).mulVec x = 0 := by
+    have hterm : ∀ f : Fin V → Bool, falseCount f ≠ 0 → (φ (Q p f)).mulVec x = 0 := by
       intro f hf
-      -- H * (Q f x) = falseCount f • (Q f x), and H (Q f x) is part of H x = 0
-      have hHq : H * Q P f = (falseCount f : ℝ) • Q P f := by rw [hH]; exact H_mul_Q P h_idem h_comm f
-      have : H.mulVec ((Q P f).mulVec x) = (falseCount f : ℝ) • (Q P f).mulVec x := by
-        rw [← Matrix.mulVec_mulVec, hHq, Matrix.smul_mulVec_assoc]
-      -- H (Q f x) = Q f (H x) since Q f commutes with H
-      have hcomm : Commute (Q P f) H := by
-        rw [hH]
-        apply Commute.sum_right
-        intro v _
-        apply Commute.prod_right
-        intro w _
-        by_cases hw : f w
-        · simp [hw]; exact (h_comm w v).symm
-        · simp [hw]
-          exact ((h_comm w v).sub_right (Commute.refl _)).symm
-      have hHQ : H.mulVec ((Q P f).mulVec x) = (Q P f).mulVec (H.mulVec x) := by
-        rw [← Matrix.mulVec_mulVec, hcomm.eq, Matrix.mulVec_mulVec]
+      have hHq : H * φ (Q p f) = (falseCount f : ℝ) • φ (Q p f) := by
+        rw [hHφ, ← _root_.map_mul, H_mul_Q p hp f, _root_.map_smul]
+      have h1 : H.mulVec ((φ (Q p f)).mulVec x)
+          = (falseCount f : ℝ) • (φ (Q p f)).mulVec x := by
+        rw [Matrix.mulVec_mulVec, hHq, Matrix.smul_mulVec_assoc]
+      have hcomm : Commute (φ (Q p f)) H := by
+        rw [hHφ]
+        exact (Commute.all (Q p f) (∑ v, (1 - p v))).map φ
+      have hHQ : H.mulVec ((φ (Q p f)).mulVec x) = (φ (Q p f)).mulVec (H.mulVec x) := by
+        rw [Matrix.mulVec_mulVec, ← hcomm.eq, Matrix.mulVec_mulVec]
       rw [hx, Matrix.mulVec_zero] at hHQ
-      rw [hHQ] at this
+      rw [hHQ] at h1
       have hf' : (falseCount f : ℝ) ≠ 0 := Nat.cast_ne_zero.2 hf
-      exact smul_eq_zero.1 this |>.resolve_left hf'
-    -- so only the f ≡ true term survives, and that term is (prod P) x
-    rw [Finset.sum_eq_single (fun _ => true)]
-    · rw [prod_P_eq_Q_true]
-    · intro f _ hf_ne
-      exact hterm f (by
-        by_contra hfc
-        apply hf_ne
-        funext v
-        by_contra hv
-        -- f v ≠ true means f v = false, giving a nonempty subtype
-        have : Nonempty {w : Fin V // f w = false} := ⟨⟨v, by cases hfv : f v <;> simp_all⟩⟩
-        exact hfc (Fintype.card_ne_zero.2 this))
-    · intro hcontra
-      exact absurd rfl hcontra
+      exact (smul_eq_zero.1 h1.symm).resolve_left hf'
+    refine ⟨x, ?_⟩
+    rw [hprodφ]
+    calc x = ∑ f : Fin V → Bool, (φ (Q p f)).mulVec x := hdecomp
+      _ = (φ (Q p (fun _ => true))).mulVec x := by
+        rw [Finset.sum_eq_single (fun _ => true)]
+        · intro f _ hf_ne
+          refine hterm f ?_
+          intro hfc
+          apply hf_ne
+          funext v
+          by_contra hv
+          have : Nonempty {w : Fin V // f w = false} :=
+            ⟨⟨v, by simpa using hv⟩⟩
+          exact (Fintype.card_pos_iff.2 this).ne' hfc
+        · intro hcontra
+          exact absurd (Finset.mem_univ _) hcontra
   · -- backward: x = (prod P) y → H x = 0
     rintro ⟨y, rfl⟩
-    have hzero : H * (∏ v, P v) = 0 := by
-      rw [hH, Finset.sum_mul]
-      refine Finset.sum_eq_zero fun v _ => ?_
-      -- (1 - P v) * prod P = 0
-      rw [mul_prod_of_commute _ _ (fun w => by
-        by_cases hw : w = v
-        · subst hw; exact ((h_comm v v).sub_right (Commute.refl _)).symm
-        · exact ((h_comm w v).sub_right (Commute.refl _)).symm)]
-      rw [Finset.mul_prod_erase _ _ (Finset.mem_univ v), mul_assoc,
-        show (1 - P v) * P v = 0 by noncomm_ring [h_idem v], zero_mul]
+    have hzeroC : (∑ v, (1 - p v)) * Q p (fun _ => true) = 0 := by
+      rw [H_mul_Q p hp]
+      have : falseCount (fun _ : Fin V => true) = 0 := by
+        unfold falseCount
+        simp
+      rw [this]
+      simp
+    have hzero : H * Finset.univ.noncommProd P (fun v _ w _ _ => h_comm v w) = 0 := by
+      rw [hprodφ, hHφ, ← _root_.map_mul, hzeroC, _root_.map_zero]
     rw [Matrix.mulVec_mulVec, hzero, Matrix.zero_mulVec]
 
 /-- Part (c): any two distinct eigenvalues differ by a positive integer ≤ V. -/
@@ -313,9 +363,14 @@ theorem lemma2_gap (P : Fin V → Matrix (Fin N) (Fin N) ℝ)
   classical
   obtain ⟨i, hi⟩ := lemma2_spectrum P h_idem h_comm H hH x hx
   obtain ⟨j, hj⟩ := lemma2_spectrum P h_idem h_comm H hH y hy
-  refine ⟨j - i, by omega, by omega, ?_⟩
-  rw [hi, hj]
-  push_cast
-  omega
+  have hlt : (i : ℕ) < (j : ℕ) := by
+    have h : ((i : ℕ) : ℝ) < ((j : ℕ) : ℝ) := by
+      rw [← hi, ← hj]
+      exact hxy
+    exact_mod_cast h
+  have hjV := j.isLt
+  refine ⟨(j : ℕ) - (i : ℕ), by omega, by omega, ?_⟩
+  rw [hi, hj, Nat.cast_sub hlt.le]
+  ring
 
 end Lemma2Commuting

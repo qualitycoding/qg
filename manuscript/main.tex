@@ -78,17 +78,34 @@ label assignments to the edges of $T$.
 
 \begin{proposition}\label{prop:counting}
 For a torus triangulation $T$ with $F$ triangles, $N_T = \sum_{j \in L_k} S_{0j}^{-F}$, where $S$ is
-the modular $S$-matrix of $\mathrm{SU}{(2)}_k$. In particular $N_{T_{\min}} = \binom{k+3}{3}$ (the counting core
-$\#\{(x,y,z)\in\mathbb{N}^3 : x+y+z\le k\} = \binom{k+3}{3}$, to which admissible
-$\mathrm{SU}{(2)}_k$ label triples biject via $(x,y,z) = (j_1 + j_2 - j_3,\, j_1 - j_2 + j_3,\,
--j_1 + j_2 + j_3)$, is formalised in \texttt{Math/Proofs/CountingMin.lean}, Lean~4 against
-Mathlib~\texttt{4.15.0}). The general counting argument above — the collapse of the Verlinde-inserted
-edge sums to $\sum_m S_{0m}^{-F}$ by $S$-matrix orthogonality and graph connectedness — is
-formalised in \texttt{Math/Proofs/VerlindeCounting.lean} from abstract fusion-rule and
-$S$-matrix hypotheses, and the $\mathrm{SU}{(2)}_k$ modular data satisfy those hypotheses:
-the $S$-matrix orthogonality, the fusion rules, and the Verlinde formula itself are
-proved in \texttt{Math/Proofs/SU2k.lean}, giving the concrete counting formula
-$N_T = \sum_j S_{0j}^{-F}$ for $\mathrm{SU}{(2)}_k$. At $k=3$ this gives
+the modular $S$-matrix of $\mathrm{SU}{(2)}_k$. In particular $N_{T_{\min}} = \binom{k+3}{3}$. Of this, the counting core
+$\#\{(x,y,z)\in\mathbb{N}^3 : x+y+z\le k\} = \binom{k+3}{3}$ is formalised in
+\texttt{Math/Proofs/CountingMin.lean} (Lean~4 against Mathlib~\texttt{4.15.0}). In
+\texttt{Math/Proofs/MinimalTorusCount.lean} the bijection from admissible $\mathrm{SU}{(2)}_k$ label
+triples to these triples, via $(x,y,z) = (j_1 + j_2 - j_3,\, j_1 - j_2 + j_3,\, -j_1 + j_2 + j_3)$,
+is formalised, and so is the evaluation $\sum_j S_{0j}^{-2} = \binom{k+3}{3}$ at $F=2$, proved from
+the Verlinde formula and $S$-matrix orthogonality. The collapse of the Verlinde-inserted edge sums to
+$\sum_m S_{0m}^{-F}$, by $S$-matrix orthogonality and graph connectedness, is formalised in
+\texttt{Math/Proofs/VerlindeCounting.lean} for any connected trivalent multigraph with at least one
+vertex, from abstract fusion-rule and $S$-matrix hypotheses. The $\mathrm{SU}{(2)}_k$ modular data
+satisfy those hypotheses: $S$-matrix orthogonality, and the Verlinde formula for the admissibility
+fusion multiplicities, are proved in \texttt{Math/Proofs/SU2k.lean}, which gives the concrete identity
+for the Verlinde-inserted sum, $\sum_j S_{0j}^{-F}$. In \texttt{Math/Proofs/TorusTriangulation.lean}
+a connected closed oriented triangulation is modelled as a combinatorial map (triangles, a
+side-gluing involution, connectedness). There it is proved that the dual graph is a connected
+trivalent multigraph, that the number $N_T$ of edge labellings admissible at every triangle equals
+$\sum_j S_{0j}^{-F}$ (inserting the Verlinde formula at each triangle), and that $T_{\min}$, with one
+vertex, three edges and two triangles, has exactly the admissible triples as its admissible
+labellings, so $N_{T_{\min}} = \binom{k+3}{3}$. That the combinatorial-map model describes the
+triangulations used here is a modelling choice and is not proved. For the lattice triangulations
+$T_{2\times2}$ and $T_{3\times2}$ (and $T_{1\times1}$), \texttt{Math/Proofs/LatticeTriangulation.lean}
+derives the map from the geometry: the plane is triangulated by counter-clockwise upper and lower
+triangles, the torus is its quotient by $L_x\mathbb{Z}\times L_y\mathbb{Z}$, and two sides are glued
+exactly when their oriented segments are reverses of each other. It proves that the vertex and edge
+identifiers of \texttt{torus\_lattice} are the lattice points and undirected segments of this
+geometry, that each map is a torus ($V-E+F=0$ with $(V,E,F)=(4,12,8)$ and $(6,18,12)$), that its
+admissible edge labellings are counted as the code counts them, and that the counts at $k=3$ below
+follow from the formula. At $k=3$ this gives
 $N_{T_{2\times2}} = \valNtwoByTwoKthree$ and $N_{T_{3\times2}} = \valNthreeByTwoKthree$.
 \end{proposition}
 \begin{proof}[Proof sketch]
@@ -482,12 +499,16 @@ Mathlib~\texttt{4.15.0}): \texttt{Math/Proofs/Lemma1IdempotentGap.lean}
 (Lemma~\ref{lem:idempotent-gap}), \texttt{Math/Proofs/Lemma2Commuting.lean}
 (Lemma~\ref{lem:commuting}, in the stated generality of pairwise commuting
 idempotents), \texttt{Math/Proofs/Lemma3LegacyScalingIdentity.lean}
-(Lemma~\ref{lem:scaling}), \texttt{Math/Proofs/CountingMin.lean} and
-\texttt{Math/Proofs/VerlindeCounting.lean} (the counting core and the general
-counting formula of Proposition~\ref{prop:counting}), and
+(Lemma~\ref{lem:scaling}), \texttt{Math/Proofs/CountingMin.lean},
+\texttt{Math/Proofs/MinimalTorusCount.lean},
+\texttt{Math/Proofs/VerlindeCounting.lean} and
+\texttt{Math/Proofs/TorusTriangulation.lean} and
+\texttt{Math/Proofs/LatticeTriangulation.lean} (the counting core, the minimal-torus bijection and
+$F=2$ evaluation, the collapse of the Verlinde-inserted sum, the passage from a triangulation
+to that sum, and the lattice cases $T_{2\times2}$, $T_{3\times2}$ in
+Proposition~\ref{prop:counting}), and
 \texttt{Math/Proofs/SU2k.lean} (the $\mathrm{SU}{(2)}_k$ modular-data hypotheses:
-$S$-matrix orthogonality, fusion rules, and the vacuum sector of the Verlinde
-formula).
+$S$-matrix orthogonality and the Verlinde formula for the admissibility fusion multiplicities).
 
 \section*{Use of AI Tools}
 An AI coding assistant was used throughout the preparation of this correction: to write and test the
