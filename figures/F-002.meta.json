@@ -3,17 +3,17 @@
  "sources": [
   {
    "path": "results/minimal_k2_12.json",
-   "sha256": "01bf9369c3ed898461a4278cb2362c9af692e2b9dc13a8828b1e656439206d3c"
+   "sha256": "7875e609b0c426e8375199c6d1c56015548b2b3dfb34215fd3e3239dab364264"
   },
   {
    "path": "results/lattice_staircase.json",
-   "sha256": "5cb6d23a4408ec05d7455041a06a5211b5fabba9a2a8c1c2537a961bdc3f4fe3"
+   "sha256": "7fa0773dbe1eddcf138168d29a01e3aacceb3798d59e6a9efd0d7cf21e5c50b3"
   },
   {
    "path": "results/lattice_tents.json",
-   "sha256": "c594dd4cb3f245dd69b424aa91c9cc01dbb4a52a9becf2865a3c6b9f63bfb87d"
+   "sha256": "ce8fbb8e327945ee2102c0f793b76c5ee7fbb3ede60371f58144609ed2f6c9bb"
   }
  ],
  "script": "scripts/make_figures.py",
- "git_commit": "88bb74df72e4000b63e19a35281de2c4f77d4d0f"
+ "git_commit": "75eb151148181de1acda99771283bf964aa9c166"
 }
