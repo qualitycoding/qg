@@ -98,19 +98,30 @@ Hamiltonian erratum, in Lean 4 against Mathlib 4.15.0 (pinned by
 - `Math/Proofs/Lemma3LegacyScalingIdentity.lean` — Lemma 3: the weighted
   least-squares slope identity relating the scaling exponents.
 - `Math/Proofs/CountingMin.lean` — the counting core for the minimal torus:
-  `#{(x,y,z) in N^3 | x+y+z <= k} = C(k+3,3)`, the bijective image of
-  admissible SU(2)_k label triples.
+  `#{(x,y,z) in N^3 | x+y+z <= k} = C(k+3,3)`.
 - `Math/Proofs/VerlindeCounting.lean` — the general counting formula
   (manuscript Proposition prop:counting) from abstract fusion-rule and
-  S-matrix hypotheses: for any connected trivalent multigraph (the dual of a
-  torus triangulation), the number of admissible labellings equals
-  `sum_m S_{0m}^{-F}` with `F` the number of triangles.
+  S-matrix hypotheses: for any connected trivalent multigraph with at least
+  one vertex (the dual of a torus triangulation), the Verlinde-inserted
+  labelling sum collapses to `sum_m S_{0m}^{-F}` with `F` the number of
+  vertices (triangles). That this sum is the number of admissible labellings
+  of a triangulation, and that the dual graph of a torus triangulation is
+  connected and trivalent, are not formalised.
 - `Math/Proofs/SU2k.lean` — the concrete SU(2)_k modular data: the S-matrix
   `S_{ij} = sqrt(2/(k+2)) sin(pi (i+1)(j+1)/(k+2))`, row orthogonality (via
   the Dirichlet kernel), the fusion rules, and the Verlinde formula (via the
   Clebsch-Gordan telescoping identity and the affine reflection at level k).
-  Instantiated as `su2kFusionData`, this gives the concrete
-  `N_T = sum_j S_{0j}^{-F}` for SU(2)_k via `counting_formula_su2k`.
+  Instantiated as `su2kFusionData`, this gives the concrete collapse
+  `sum_j S_{0j}^{-F}` for SU(2)_k via `counting_formula_su2k`. The fusion
+  multiplicities `N` are defined by admissibility, and the Verlinde formula
+  is proved for them.
+- `Math/Proofs/MinimalTorusCount.lean` — the minimal-torus count, two ways:
+  the admissible SU(2)_k label triples are in bijection with
+  `{(x,y,z) in N^3 | x+y+z <= k}`, so there are `C(k+3,3)` of them; and
+  `sum_j S_{0j}^{-2} = C(k+3,3)` (the `F = 2` evaluation), proved from the
+  Verlinde formula and S-matrix orthogonality. That the edge labellings of
+  the geometric triangulation `T_min` are the admissible triples is the
+  combinatorial model stated in the file header, not formalised.
 
 Build: `lake build` (Lean toolchain `leanprover/lean4:v4.15.0`, Mathlib
 pinned to the same version).
