@@ -15,3 +15,5 @@ Current evidence class of every M-###, copied from Math/STATEMENTS.md "Current" 
 | M-009 | proved | S-001 (initial, from plan freeze) | Complete proof in Math/Proofs/M-009.md, passed adversarial review. |
 
 Conjecture X-001: numerically-supported on all 6 computed cases (S-011, results/explore_x001.json, Math/EXPLORATION.md Outcome). **G-001 Q2 ruling: stated as a Conjecture** in the manuscript (human response, 2026-09-22), with the citation caveat that no prior published statement was found in the S-011 literature search (research/NOVELTY.md).
+
+M-004 addendum (2026-12-18, issue #18; class unchanged, still numerically-supported): the TV10 theorem numbers are now read from arXiv:1006.3501v5 (Theorem 11.1/11.2, Lemma 11.3, Lemma 15.1, Theorem 10.3; torus count dim τ_Z(C)(S¹×S¹) = card Irr(Z(C)) in the proof of Lemma 13.3) and combined with Müger (arXiv:math/0111205v1, Theorem 7.10, Corollary 7.11) into a chain giving (k+1)². Full chain, hypotheses, and the unread/unverified links: Math/Proofs/M-004-sources.md. Committed results/minimal_k2_12.json gives ker dim = (k+1)² for k=2..12. Whether to upgrade to `cited` is the author's decision.
