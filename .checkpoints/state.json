@@ -105,7 +105,7 @@
   "Math/NOTATION.md": "2b4bfe7c568169d79a24a1a51bc691784ff521d9b838a99022a96e1a6ae924f3",
   "Math/Proofs/CountingMin.lean": "7db25a6982e4600062e3063665e19eee133c20bdac8356b90ca4d65dbccd320f",
   "Math/Proofs/Lemma1IdempotentGap.lean": "15ba90171b583d63650ec3aa1bd9787b1caf179347b6cca9832b94f3190c5b71",
-  "Math/Proofs/Lemma2Commuting.lean": "eaff9108b39fc9b5792013d7a91b77da2af960fc3b3dcc976cd92a0d8c2283c1",
+  "Math/Proofs/Lemma2Commuting.lean": "34bf96c9ef1d0b100a7df43c0f2ed4128aecfa143ea31e8e21c336d02f539f89",
   "Math/Proofs/Lemma3LegacyScalingIdentity.lean": "3c94b69dc20ad0b7c646f564ce71475bc3e743113a60ce0f9c8a87b035a98876",
   "Math/Proofs/M-001.md": "c232eb4c2d0782900e6cddb2f6aa006bde11043f381e277c8e2ab1e7dc4553e0",
   "Math/Proofs/M-002.md": "53121893df3117150d2eb7a15b8cfb4ed4a4a4e5daa8729966b6f23b3140faea",
@@ -277,7 +277,7 @@
   "S-016 remote-sync verified 2026-09-23: git push to qualitycoding/qg remained blocked by sandbox git-proxy authorization for both tokens (per D-022, manual web upload used instead, per human choice); after re-supplying GITHUB_TOKEN_QG post environment-reset and unsetting ambient proxy-injected GIT_CONFIG_*/GH_TOKEN vars, git fetch succeeded and tree hash of HEAD == origin/impl-tv-remediation (543fcc7...), confirming byte-for-byte identical content; local branch reset to origin tip 56f332e (content-only rename of commit history, no data change); see logs/S-016.txt",
   "S-017 marked not applicable (human decision Option 1, 2026-09-23): D-020/S-019/G-002 revised to a human-executes-via-web-UI Zenodo/GitHub publish flow; implementer prepares and verifies, does not call the Zenodo/GitHub APIs. Full rationale in DEVIATIONS.md S-017-D1 [RESOLVED]. BLOCKED.md deleted (was naming this same blocker; no longer applicable since the step is deliberately skipped, not stuck)."
  ],
- "updated_at": "2026-12-18T20:44:56Z",
+ "updated_at": "2026-12-18T20:59:41Z",
  "environment": {
   "subagents": true,
   "tiers": [
