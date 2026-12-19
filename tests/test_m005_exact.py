@@ -139,3 +139,34 @@ def test_sign_of_w_squared_does_not_matter_for_theorems_A_B(k):
     ET.F.w2 = lambda n, F=ET.F: F.d[n]
     assert all(ET.check_idempotent_exact(v)["failures"] == 0 for v in range(4))
     assert ET.check_commute_exact(0, 1)["failures"] == 0
+
+
+def test_committed_k5_tents_and_staircase_rows():
+    """Out-of-budget cases of the first draft that fit once chunk sizes were reduced / rows are computed selectively."""
+    p = ROOT / "results/m005_tents_blocked_k5.json"
+    if p.exists():
+        for r in read_result(str(p))["payload"]["records"]:
+            assert r["computed"]
+            assert max(r["block_idem_err"], r["sparse_idem_err"], r["block_sym_err"], r["sparse_sym_err"], r["comm_err_max"]) < 1e-10
+            assert abs(r["rank_trace"] - (r["case"][0] + 1) ** 2) < 1e-8
+    p = ROOT / "results/m005_staircase_rows.json"
+    if p.exists():
+        for r in read_result(str(p))["payload"]["records"]:
+            assert r["computed"] and r["support_mismatch"] == 0
+            assert r["max_abs_modulus_diff"] < 1e-12 and r["sign_structure_is_diagonal_gauge_on_rows"]
+    p = ROOT / "results/m005_staircase_fast_k78.json"
+    if p.exists():
+        for r in read_result(str(p))["payload"]["records"]:
+            if r["computed"]:
+                assert max(r["idem_err"], r["sym_err"]) < 1e-10 and r["rank"] == (r["case"][0] + 1) ** 2
+
+
+def test_staircase_rows_equals_full_rows():
+    from tvtorus.lattice import admissible_basis
+    from tvtorus.staircase_fast import staircase_projector_fast, staircase_rows
+
+    T = torus_lattice(2, 1)
+    B = admissible_basis(T, 3)
+    P, _ = staircase_projector_fast(T, 3, basis=B)
+    R, _, _ = staircase_rows(T, 3, [0, 7, len(B) - 1], basis=B)
+    assert abs(R - P[[0, 7, len(B) - 1]]).max() < 1e-13
