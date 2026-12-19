@@ -109,3 +109,86 @@ def staircase_projector_fast(T, k: int, basis=None, max_iterations: int = 5_000_
         return None, stats["iterations"]
     P *= np.outer(bw, bw) / D2 ** V
     return P, stats["iterations"]
+
+
+def staircase_rows(T, k: int, rows, basis=None, max_iterations: int = 50_000_000, progress=None):
+    """Selected rows P_T[rows, :] of the staircase projector (D-003), same amplitude as staircase_projector_fast.
+
+    Only assignments (t,d) with U(x) != 0 for at least one selected row x contribute, and each costs O(len(rows) * N)
+    instead of O(N^2); this makes rows of cases whose full matrix is out of budget (e.g. T_{2x2}, k=3) computable.
+    Returns (array of shape (len(rows), N), number of surviving (t,d) assignments, number that contributed)."""
+    if basis is None:
+        basis = admissible_basis(T, k)
+    G = SU2k(k)
+    n = k + 1
+    A, B, C = _tables(G)
+    nA = np.abs(A).reshape(n, n, n, -1).max(axis=3)
+    nB = np.abs(B).reshape(n, n, n, n, -1).max(axis=4)
+    nC = np.abs(C).reshape(n, n, n, -1).max(axis=3)
+    X = np.array(basis, dtype=np.int64)
+    N = len(X)
+    rows = np.asarray(list(rows), dtype=np.int64)
+    Xr = X[rows]
+    V, E = T.n_vertices, T.n_edges
+    dim_vals = np.array([float(G.dim(m)) for m in range(n)])
+    D2 = float(G.total_dim_sq())
+    bw = np.sqrt(np.prod(dim_vals[X], axis=1))
+    tris = T.triangles
+    order = [("t", i) for i in range(V)] + [("d", i) for i in range(E)]
+    pos = {v: i for i, v in enumerate(order)}
+    chk = {}
+    for tr in tris:
+        p, q, r, e1, e2, e3 = tr
+        m = max(pos[("t", p)], pos[("t", q)], pos[("t", r)], pos[("d", e1)], pos[("d", e2)], pos[("d", e3)])
+        chk.setdefault(m, []).append(tr)
+
+    P = np.zeros((len(rows), N))
+    asg = [0] * len(order)
+    stats = {"iterations": 0, "contributing": 0}
+
+    def leaf():
+        t = asg[:V]
+        d = asg[V:]
+        U = np.ones(len(rows))
+        for (p, q, r, e1, e2, e3) in tris:
+            U = U * A[t[r], d[e3], d[e2]][Xr[:, e1], Xr[:, e2], Xr[:, e3]]
+            if not U.any():
+                return
+        ix = np.flatnonzero(U)
+        Vv = np.ones(N)
+        for (p, q, r, e1, e2, e3) in tris:
+            Vv = Vv * C[t[p], d[e1], d[e3]][X[:, e1], X[:, e2], X[:, e3]]
+        iy = np.flatnonzero(Vv)
+        if iy.size == 0:
+            return
+        M = np.ones((ix.size, iy.size))
+        for (p, q, r, e1, e2, e3) in tris:
+            M = M * B[t[q], d[e1], d[e3], d[e2]][Xr[ix, e1][:, None], X[iy, e2][None, :]]
+        w = float(np.prod(dim_vals[t]) * np.prod(dim_vals[d]))
+        P[np.ix_(ix, iy)] += w * (U[ix, None] * M * Vv[None, iy])
+        stats["contributing"] += 1
+
+    def rec(i):
+        if i == len(order):
+            stats["iterations"] += 1
+            if stats["iterations"] > max_iterations:
+                raise RuntimeError("staircase_rows: iteration budget exceeded")
+            if progress and stats["iterations"] % progress == 0:
+                print("  staircase_rows iterations", stats["iterations"], "contributing", stats["contributing"], flush=True)
+            leaf()
+            return
+        for val in range(n):
+            asg[i] = val
+            ok = True
+            for (p, q, r, e1, e2, e3) in chk.get(i, ()):
+                if not (nA[asg[pos[("t", r)]], asg[V + e3], asg[V + e2]] > 1e-12
+                        and nB[asg[pos[("t", q)]], asg[V + e1], asg[V + e3], asg[V + e2]] > 1e-12
+                        and nC[asg[pos[("t", p)]], asg[V + e1], asg[V + e3]] > 1e-12):
+                    ok = False
+                    break
+            if ok:
+                rec(i + 1)
+
+    rec(0)
+    P *= np.outer(bw[rows], bw) / D2 ** V
+    return P, stats["iterations"], stats["contributing"]
