@@ -1,0 +1,9 @@
+TV-O k 2 instances 36 max err 3.94e-31
+FUS k 2 7.89e-31
+TV-O k 3 instances 120 max err 1.18e-30
+FUS k 3 4.73e-30
+TV-O k 4 instances 329 max err 2.37e-30
+FUS k 4 1.26e-29
+TV-O k 6 instances 1680 max err 7.89e-31
+FUS k 6 1.26e-29
+BE-R k=3: nonzero instances 798 max err 1.18e-30

@@ -1,0 +1,10 @@
+T_3x3 k 1 N 1024
+max imag 0.0 max asym 0.0
+Theorem A  max|Lt Lu - sum N Lr| = 0
+Theorem B  max per-label commutator over 36 vertex pairs = 0
+P idempotence 0.0 P commutator 0.0
+tr Pi (4+0j) expected 4  idem(Pi) 0.0
+[remark] P' (d_t weights) idem 0.0 comm 0.0
+[neg] wrong D2 idem 0.041322314049586806
+[neg] flipped sign of t=0 weight idem 1.0
+[neg] nophase positive-weight tents idem 1.0 max imag 0.0
