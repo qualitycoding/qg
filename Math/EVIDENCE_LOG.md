@@ -15,3 +15,5 @@ Current evidence class of every M-###, copied from Math/STATEMENTS.md "Current" 
 | M-009 | proved | S-001 (initial, from plan freeze) | Complete proof in Math/Proofs/M-009.md, passed adversarial review. |
 
 Conjecture X-001: numerically-supported on all 6 computed cases (S-011, results/explore_x001.json, Math/EXPLORATION.md Outcome). **G-001 Q2 ruling: stated as a Conjecture** in the manuscript (human response, 2026-09-22), with the citation caveat that no prior published statement was found in the S-011 literature search (research/NOVELTY.md).
+
+2026-12-19 (issue #19, class unchanged): M-008 remains `numerically-supported`. New evidence, no class change: exact algebraic verification of tetrahedral symmetry, orthogonality, the special value and D² for every k = 1..18 over Q(2cos(π/(k+2))) (scripts/verify_m008_exact.py, results/m008_exact.json); elementary proof of the D² identity for all k; open-access convention-matched source locators (Dittrich–Geiller arXiv:1604.05195 App. A (A3)–(A8), (3.9b),(3.9c); Barrett–Westbury hep-th/9311155 Prop. 5.2). KR89/CFS95 still not obtained. Details: Math/Proofs/M-008-sources-and-exact-check.md.
