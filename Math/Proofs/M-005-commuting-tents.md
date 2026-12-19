@@ -62,7 +62,7 @@ which is the pentagon of Dittrich-Geiller (3.9f), p. 16, written in 6j form via 
 and is verified exhaustively over all 4^10 residue patterns (`check_PH` in `scripts/verify_m005_local_exact.py`).
 
 *Exact verification* (`scripts/verify_m005_local_exact.py`, python-flint, field K_k = Q(2cos(pi/(k+2))), no square roots evaluated: radical parts of the two sides are asserted equal and the K_k coefficients compared):
-(TV-BE) for **all** label 9-tuples with k <= 12 (instances are listed per k in the JSON), (TV-O) for all admissible data with k <= 18, (FUS) for k <= 18, Lemma S. Negative controls (a wrong weight or a flipped phase are rejected) are in `tests/test_m005_exact.py`.
+(TV-BE) for **all** label 9-tuples with k <= 12 (a nonzero term needs six faces, abd, abe, bcd, bce, acd, ace, admissible, so the enumeration runs over exactly the tuples satisfying them; all other tuples give 0 = 0; instance counts per k are in the JSON, 5,770,583 at k = 12), (TV-O) for all admissible data with k <= 18, (FUS) for k <= 18, Lemma S. Negative controls (a wrong weight or a flipped phase are rejected) are in `tests/test_m005_exact.py`.
 
 ## 3. Lemmas on a single tent
 
@@ -133,7 +133,8 @@ Read from the PDFs (arXiv listing versions): Levin-Wen cond-mat/0404617: Eq. (8)
 
 * `results/m005_local_identities_exact.json`: the local identities in K_k (section 2).
 * `results/m005_tents_exact.json` (script `scripts/verify_m005_tents_exact.py`, `src/tvtorus/exact_tents.py`): in the gauge P~_v = G^{-1} P_v G (G a global diagonal matrix with entries sqrt of elements of K_k; checked against `vertex_projectors` to 1e-15) the entries of P~_v and of every single-label Lambda~_t lie in K_k, and the following are verified **exactly**: block-wise idempotence of every P~_v; Theorem A on every block; Theorem B for the listed pairs and every (t,u); [P~_v, P~_w] = 0; tr P_v (rational integer); for N <= 1100 tr(P_0...P_{V-1}) = (k+1)^2 and Pi idempotent. Cases and counts are in the JSON.
-* Floating point: `results/m005_tents_blocked.json` (+ `_k5`), `results/m005_staircase_*.json`.
+* Exact, k = 4 (T_{2x2}, N = 42065): block-wise idempotence of all four P~_v and tr P_v = 3611 (`results/m005_tents_exact_k4.json`); the exact dense class-wise commutators exceed 4 GB at k = 4 and were not run (the proof covers them).
+* Floating point, new cases: tents T_{2x2} k = 5 (N = 241472; `results/m005_tents_blocked_k5.json`: idempotence 5.0e-16, commutators 4.3e-17, tr(P_0 P_1 P_2 P_3) = 36 to 1.8e-13); staircase T_{2x1} k = 7, 8 (`results/m005_staircase_fast_k78.json`); rows of the staircase projector of T_{2x2} k = 2, 3 against the tent product (`results/m005_staircase_rows.json`: 12 rows each, 16784 entries compared at k = 3, moduli agree to 7e-18, supports identical, sign ratios consistent with one diagonal +-1 gauge; this is a row sample, not the full matrix). Earlier cases: `results/m005_tents_blocked.json`, `results/m005_staircase_fast.json`.
 
 ## 9. Open points for the reviewer
 

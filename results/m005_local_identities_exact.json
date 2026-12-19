@@ -1,0 +1,306 @@
+{
+ "provenance": {
+  "git_commit": "9fb36b7d539de78f921f346d402ed49c268e000f",
+  "env_lock_sha256": "c80431ba6dfd8a17d950f7c2b5e806508bfdc28f6ba410adf8488bcb16e0dfbb",
+  "env_matches_lock": true,
+  "seeds": [],
+  "params": {
+   "kmax_BE": 12,
+   "kmax_O": 18
+  },
+  "utc_timestamp": "2026-12-19T11:58:25Z",
+  "hardware": {
+   "machine": "x86_64",
+   "processor": "x86_64",
+   "cpu_count": 2,
+   "omp_num_threads": "1",
+   "openblas_num_threads": "1"
+  },
+  "tvtorus_version": "0.1.0",
+  "software": {
+   "python": "3.11.18",
+   "numpy": "2.4.4",
+   "scipy": "1.17.1",
+   "mpmath": "1.3.0",
+   "blas": "scipy-openblas"
+  }
+ },
+ "payload": {
+  "BE": [
+   {
+    "k": 1,
+    "tuples_with_six_common_faces": 16,
+    "nontrivial_instances": 16,
+    "failures": 0,
+    "seconds": 0.0
+   },
+   {
+    "k": 2,
+    "tuples_with_six_common_faces": 136,
+    "nontrivial_instances": 136,
+    "failures": 0,
+    "seconds": 0.0
+   },
+   {
+    "k": 3,
+    "tuples_with_six_common_faces": 800,
+    "nontrivial_instances": 800,
+    "failures": 0,
+    "seconds": 0.1
+   },
+   {
+    "k": 4,
+    "tuples_with_six_common_faces": 3611,
+    "nontrivial_instances": 3611,
+    "failures": 0,
+    "seconds": 0.2
+   },
+   {
+    "k": 5,
+    "tuples_with_six_common_faces": 13328,
+    "nontrivial_instances": 13328,
+    "failures": 0,
+    "seconds": 0.9
+   },
+   {
+    "k": 6,
+    "tuples_with_six_common_faces": 42048,
+    "nontrivial_instances": 42048,
+    "failures": 0,
+    "seconds": 3.5
+   },
+   {
+    "k": 7,
+    "tuples_with_six_common_faces": 117072,
+    "nontrivial_instances": 117072,
+    "failures": 0,
+    "seconds": 10.2
+   },
+   {
+    "k": 8,
+    "tuples_with_six_common_faces": 294525,
+    "nontrivial_instances": 294525,
+    "failures": 0,
+    "seconds": 40.2
+   },
+   {
+    "k": 9,
+    "tuples_with_six_common_faces": 681472,
+    "nontrivial_instances": 681472,
+    "failures": 0,
+    "seconds": 95.5
+   },
+   {
+    "k": 10,
+    "tuples_with_six_common_faces": 1470040,
+    "nontrivial_instances": 1470040,
+    "failures": 0,
+    "seconds": 199.9
+   },
+   {
+    "k": 11,
+    "tuples_with_six_common_faces": 2987920,
+    "nontrivial_instances": 2987920,
+    "failures": 0,
+    "seconds": 510.4
+   },
+   {
+    "k": 12,
+    "tuples_with_six_common_faces": 5770583,
+    "nontrivial_instances": 5770583,
+    "failures": 0,
+    "seconds": 953.0
+   }
+  ],
+  "O": [
+   {
+    "k": 1,
+    "pairs": 8,
+    "failures": 0,
+    "seconds": 0.0
+   },
+   {
+    "k": 2,
+    "pairs": 35,
+    "failures": 0,
+    "seconds": 0.0
+   },
+   {
+    "k": 3,
+    "pairs": 112,
+    "failures": 0,
+    "seconds": 0.0
+   },
+   {
+    "k": 4,
+    "pairs": 294,
+    "failures": 0,
+    "seconds": 0.0
+   },
+   {
+    "k": 5,
+    "pairs": 672,
+    "failures": 0,
+    "seconds": 0.0
+   },
+   {
+    "k": 6,
+    "pairs": 1386,
+    "failures": 0,
+    "seconds": 0.1
+   },
+   {
+    "k": 7,
+    "pairs": 2640,
+    "failures": 0,
+    "seconds": 0.3
+   },
+   {
+    "k": 8,
+    "pairs": 4719,
+    "failures": 0,
+    "seconds": 0.5
+   },
+   {
+    "k": 9,
+    "pairs": 8008,
+    "failures": 0,
+    "seconds": 0.9
+   },
+   {
+    "k": 10,
+    "pairs": 13013,
+    "failures": 0,
+    "seconds": 1.6
+   },
+   {
+    "k": 11,
+    "pairs": 20384,
+    "failures": 0,
+    "seconds": 2.8
+   },
+   {
+    "k": 12,
+    "pairs": 30940,
+    "failures": 0,
+    "seconds": 4.5
+   },
+   {
+    "k": 13,
+    "pairs": 45696,
+    "failures": 0,
+    "seconds": 6.3
+   },
+   {
+    "k": 14,
+    "pairs": 65892,
+    "failures": 0,
+    "seconds": 11.1
+   },
+   {
+    "k": 15,
+    "pairs": 93024,
+    "failures": 0,
+    "seconds": 16.0
+   },
+   {
+    "k": 16,
+    "pairs": 128877,
+    "failures": 0,
+    "seconds": 22.6
+   },
+   {
+    "k": 17,
+    "pairs": 175560,
+    "failures": 0,
+    "seconds": 34.5
+   },
+   {
+    "k": 18,
+    "pairs": 235543,
+    "failures": 0,
+    "seconds": 47.2
+   }
+  ],
+  "FUS": [
+   {
+    "k": 1,
+    "failures": 0
+   },
+   {
+    "k": 2,
+    "failures": 0
+   },
+   {
+    "k": 3,
+    "failures": 0
+   },
+   {
+    "k": 4,
+    "failures": 0
+   },
+   {
+    "k": 5,
+    "failures": 0
+   },
+   {
+    "k": 6,
+    "failures": 0
+   },
+   {
+    "k": 7,
+    "failures": 0
+   },
+   {
+    "k": 8,
+    "failures": 0
+   },
+   {
+    "k": 9,
+    "failures": 0
+   },
+   {
+    "k": 10,
+    "failures": 0
+   },
+   {
+    "k": 11,
+    "failures": 0
+   },
+   {
+    "k": 12,
+    "failures": 0
+   },
+   {
+    "k": 13,
+    "failures": 0
+   },
+   {
+    "k": 14,
+    "failures": 0
+   },
+   {
+    "k": 15,
+    "failures": 0
+   },
+   {
+    "k": 16,
+    "failures": 0
+   },
+   {
+    "k": 17,
+    "failures": 0
+   },
+   {
+    "k": 18,
+    "failures": 0
+   }
+  ],
+  "PH": {
+   "residue_patterns_checked": 16384,
+   "ok": true
+  },
+  "python_flint": "0.9.0",
+  "all_ok": true
+ }
+}
