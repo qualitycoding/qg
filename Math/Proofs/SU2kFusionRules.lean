@@ -249,7 +249,7 @@ theorem N_satisfies_recursion :
       ∑ e, N k a b e * N k e c d = ∑ e, N k b c e * N k a e d) ∧
     (∀ i : Fin (k + 1), i.val = 1 → ∀ x y : Fin (k + 1),
       N k i x y = (if y.val + 1 = x.val then 1 else 0) + (if y.val = x.val + 1 then 1 else 0)) :=
-  ⟨N_zero_left k, N_assoc k, fun i x y hi => N_spinHalf k i x y hi⟩
+  ⟨N_zero_left k, N_assoc k, fun i hi x y => N_spinHalf k i x y hi⟩
 
 /-- `N` is the unique family with a unit, associativity and the spin-1/2 recursion. -/
 theorem N_unique (M : Fin (k + 1) → Fin (k + 1) → Fin (k + 1) → ℝ) :
