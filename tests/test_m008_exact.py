@@ -6,6 +6,8 @@ import importlib.util, itertools, math, pathlib
 import pytest
 from tvtorus.qgroup import SU2k
 
+pytest.importorskip("flint", reason="python-flint is not in the lock files (see PR #31)")
+
 _p = pathlib.Path(__file__).resolve().parents[1] / "scripts" / "verify_m008_exact.py"
 _spec = importlib.util.spec_from_file_location("verify_m008_exact", _p)
 V = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(V)
