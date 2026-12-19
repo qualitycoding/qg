@@ -15,3 +15,5 @@ Current evidence class of every M-###, copied from Math/STATEMENTS.md "Current" 
 | M-009 | proved | S-001 (initial, from plan freeze) | Complete proof in Math/Proofs/M-009.md, passed adversarial review. |
 
 Conjecture X-001: numerically-supported on all 6 computed cases (S-011, results/explore_x001.json, Math/EXPLORATION.md Outcome). **G-001 Q2 ruling: stated as a Conjecture** in the manuscript (human response, 2026-09-22), with the citation caveat that no prior published statement was found in the S-011 literature search (research/NOVELTY.md).
+
+**2026-12-19 (issue #16, evidence added; class unchanged).** `results/pmin_exact_certificate.json` (script `scripts/certify_pmin_exact.py`, method in `Math/Proofs/M-007-exact-certificate.md`) records an exact-arithmetic (number field ℚ(2cos(π/(k+2)))) certificate that the D-003 matrix P_{T_min} is symmetric, idempotent and of trace/rank (k+1)² for every k = 2..15. M-007 stays numerically-supported pending the author's decision; no general-k proof exists.
