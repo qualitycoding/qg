@@ -15,3 +15,5 @@ Current evidence class of every M-###, copied from Math/STATEMENTS.md "Current" 
 | M-009 | proved | S-001 (initial, from plan freeze) | Complete proof in Math/Proofs/M-009.md, passed adversarial review. |
 
 Conjecture X-001: numerically-supported on all 6 computed cases (S-011, results/explore_x001.json, Math/EXPLORATION.md Outcome). **G-001 Q2 ruling: stated as a Conjecture** in the manuscript (human response, 2026-09-22), with the citation caveat that no prior published statement was found in the S-011 literature search (research/NOVELTY.md).
+
+2026-12-19, issue #17 (M-005, class unchanged: numerically-supported): new computed evidence in `results/m005_tents_blocked.json` and `results/m005_staircase_fast.json` (block-local tents, T_{2x2} k=2..4, T_{3x2} k=2,3, T_{4x2} k=2, T_{3x3} k=1,2, T_{4x4} k=1; staircase T_{2x1} k=3..6, T_{3x1} k=2, T_{2x2} k=2 and T_{3x2} k=1 with agreement with the tents up to a +-1 gauge) and a draft reduction to Levin-Wen/Kirillov with gaps flagged in `Math/Proofs/M-005-commuting-tents.md` (not reviewed). See DEVIATIONS.md (S-009-D1 follow-up).
