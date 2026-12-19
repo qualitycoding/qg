@@ -7,10 +7,11 @@
 - Threads: every run sets `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS` explicitly (default `1`; reproducibility test T-051 also uses `2`).
 
 ## Python packages
-Direct pins: `requirements.lock` (sha256 `1c3345d4b8701d1b5b4fba788ba65a00f94cd7bbe6f9d1184ddc6841d143175f`):
-numpy 2.4.4, scipy 1.17.1, mpmath 1.3.0, sympy 1.14.0, matplotlib 3.10.9, pandas 3.0.2, pytest 9.0.3, pip-audit 2.10.1.
+Direct pins: `requirements.lock` (sha256 `e62da500a7c5b8601585b4d6462693a207ef6c25ba4ff1b289eec895ddbf33b9`):
+numpy 2.4.4, scipy 1.17.1, mpmath 1.3.0, sympy 1.14.0, matplotlib 3.10.9, pandas 3.0.2, pytest 9.0.3, pip-audit 2.10.1, python-flint 0.9.0.
 (pytest was moved from 8.3.3 to 9.0.3 during planning because `pip-audit` reported PYSEC-2026-1845; D-011.)
-Full transitive freeze: `requirements.full.lock` (44 lines, sha256 `c80431ba6dfd8a17d950f7c2b5e806508bfdc28f6ba410adf8488bcb16e0dfbb`). The provenance "environment lockfile hash" (D-008) is the SHA-256 of `requirements.full.lock`.
+Full transitive freeze: `requirements.full.lock` (45 lines, sha256 `a3a7311c21ed81a50fdca5d8a77120eb9282eec85534cd26bf074f004e7f30a4`). The provenance "environment lockfile hash" (D-008) is the SHA-256 of `requirements.full.lock`.
+(2026-12-19: python-flint 0.9.0 added to both lock files for the exact-arithmetic certificates of issues #16, #19, #20; previous hashes were `1c3345d4…175f` and `c80431ba…bfdc28f6ba410adf8488bcb16e0dfbb` (44 lines). Results generated before this date record the previous full-lock hash, which is correct provenance for them. See DEVIATIONS.md PIN-FLINT-D1.)
 
 ## TeX
 - TeX Live 2023 (Debian): `pdflatex`, `latexmk`, `bibtex`, `pdffonts` (poppler-utils) present.
