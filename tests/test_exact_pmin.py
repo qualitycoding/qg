@@ -10,6 +10,8 @@ import pathlib
 
 import pytest
 
+pytest.importorskip("flint")  # python-flint is not in the lock files; skip where absent (e.g. CI)
+
 from tvtorus.exact_pmin import (KField, _triad_plan, certify, check_R, compare_with_float, compute_R,
                                 real_cyclotomic_minpoly)
 from tvtorus.provenance import read_result
