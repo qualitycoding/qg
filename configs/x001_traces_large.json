@@ -1,0 +1,5 @@
+{"task": "x001_traces", "script": "scripts/x001_traces.py",
+ "cases": [[4,2,2],[2,4,2],[3,3,2],[2,3,3],[1,4,4],[5,2,2]],
+ "check_sym": [],
+ "sizes": {"1,4,4": [14,15,16]},
+ "note": "memory cap ulimit -v 2500000, 60 min per job"}

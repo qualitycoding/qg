@@ -28,6 +28,22 @@ def predicted_levels(k: int, V: int) -> list[int]:
     return out
 
 
+def predicted_g(k: int, V: int) -> list[int]:
+    """Predicted g(n) = tr prod_{v in S} P_v for |S| = n (Lemma T of Math/Proofs/X-001.md):
+    g(n) = sum_x S_{0x}^{-2(V-n)} for n < V and g(V) = (k+1)^2."""
+    with mpmath.workdps(200):
+        K = k + 1
+        theta = mpmath.pi / (k + 2)
+        c = [1 / (mpmath.mpf(2) / (k + 2) * mpmath.sin((j + 1) * theta) ** 2) for j in range(K)]
+        out = []
+        for n in range(V + 1):
+            s = K * K if n == V else sum(cx ** (V - n) for cx in c)
+            m = int(mpmath.nint(s))
+            assert abs(s - m) < mpmath.mpf("1e-40"), (k, V, n, s)
+            out.append(m)
+    return out
+
+
 def predicted_gap(k: int, V: int):
     """Smallest m >= 1 with predicted multiplicity > 0 (None if no excited level)."""
     for m, mult in enumerate(predicted_levels(k, V)):

@@ -1,0 +1,4 @@
+{"task": "x001_traces", "script": "scripts/x001_traces.py",
+ "cases": [[2,4,2],[3,3,2],[4,2,2],[2,3,3]],
+ "check_sym": [[2,4,2],[3,3,2],[4,2,2],[2,3,3]],
+ "note": "same as x001_traces_large for these cases, plus all-2^V-subset traces compared with the orbit values; ulimit -v 2500000"}
