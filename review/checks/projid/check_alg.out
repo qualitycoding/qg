@@ -1,0 +1,18 @@
+k=1 nonzero6j=8 own-vs-repo 6j max=0.0e+00 | G-tau(DG)=4.9e-16 sym24(DG)=3.3e-16 sym24(principal)=2.5e-16
+   (3.9b) DG-branch maxdiff rel1,2,3=0.0e+00,0.0e+00,3.3e-16 fails=[0, 0, 0, 0]; (3.9e) max=4.3e-16 fails=0  (of 8 symbols / 8 triples)
+   principal-branch: (3.9b) fails=[0, 0, 0, 0] (3.9e) fails=0 max39e=3.31e-16; orthogonality(3.9c)=6.6e-16
+k=2 nonzero6j=36 own-vs-repo 6j max=0.0e+00 | G-tau(DG)=9.8e-16 sym24(DG)=5.4e-16 sym24(principal)=1.7e+00
+   (3.9b) DG-branch maxdiff rel1,2,3=0.0e+00,0.0e+00,5.4e-16 fails=[0, 0, 0, 0]; (3.9e) max=7.7e-16 fails=0  (of 36 symbols / 27 triples)
+   principal-branch: (3.9b) fails=[0, 0, 12, 0] (3.9e) fails=3 max39e=2.00e+00; orthogonality(3.9c)=1.2e-15
+k=3 nonzero6j=120 own-vs-repo 6j max=0.0e+00 | G-tau(DG)=2.4e-15 sym24(DG)=7.7e-16 sym24(principal)=1.2e+00
+   (3.9b) DG-branch maxdiff rel1,2,3=3.3e-16,2.2e-16,7.7e-16 fails=[0, 0, 0, 0]; (3.9e) max=1.1e-15 fails=0  (of 120 symbols / 64 triples)
+   principal-branch: (3.9b) fails=[0, 0, 32, 0] (3.9e) fails=4 max39e=1.57e+00; orthogonality(3.9c)=1.5e-15
+k=4 nonzero6j=329 own-vs-repo 6j max=0.0e+00 | G-tau(DG)=2.7e-15 sym24(DG)=9.8e-16 sym24(principal)=1.5e+00
+   (3.9b) DG-branch maxdiff rel1,2,3=2.2e-16,3.3e-16,9.8e-16 fails=[0, 0, 0, 0]; (3.9e) max=1.5e-15 fails=0  (of 329 symbols / 125 triples)
+   principal-branch: (3.9b) fails=[0, 0, 136, 0] (3.9e) fails=13 max39e=2.00e+00; orthogonality(3.9c)=3.0e-15
+k=5 nonzero6j=784 own-vs-repo 6j max=0.0e+00 | G-tau(DG)=3.0e-15 sym24(DG)=1.2e-15 sym24(principal)=1.1e+00
+   (3.9b) DG-branch maxdiff rel1,2,3=3.3e-16,3.3e-16,1.2e-15 fails=[0, 0, 0, 0]; (3.9e) max=1.9e-15 fails=0  (of 784 symbols / 216 triples)
+   principal-branch: (3.9b) fails=[0, 0, 288, 0] (3.9e) fails=16 max39e=1.66e+00; orthogonality(3.9c)=2.5e-15
+k=6 nonzero6j=1680 own-vs-repo 6j max=0.0e+00 | G-tau(DG)=5.9e-15 sym24(DG)=3.5e-15 sym24(principal)=1.5e+00
+   (3.9b) DG-branch maxdiff rel1,2,3=3.3e-16,3.3e-16,4.8e-15 fails=[0, 0, 0, 0]; (3.9e) max=5.5e-15 fails=0  (of 1680 symbols / 343 triples)
+   principal-branch: (3.9b) fails=[0, 0, 744, 0] (3.9e) fails=34 max39e=2.00e+00; orthogonality(3.9c)=1.0e-14

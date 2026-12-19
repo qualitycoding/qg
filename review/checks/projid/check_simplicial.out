@@ -1,0 +1,8 @@
+(1, 1) tets have 4 distinct vertices: False tets distinct: False vertex pairs/edges: 3 expected edges 10 => NOT simplicial
+(2, 2) tets have 4 distinct vertices: True tets distinct: True vertex pairs/edges: 28 expected edges 40 => NOT simplicial
+(2, 3) tets have 4 distinct vertices: True tets distinct: True vertex pairs/edges: 54 expected edges 60 => NOT simplicial
+(3, 2) tets have 4 distinct vertices: True tets distinct: True vertex pairs/edges: 54 expected edges 60 => NOT simplicial
+(3, 3) tets have 4 distinct vertices: True tets distinct: True vertex pairs/edges: 90 expected edges 90 => simplicial
+(3, 4) tets have 4 distinct vertices: True tets distinct: True vertex pairs/edges: 120 expected edges 120 => simplicial
+(4, 4) tets have 4 distinct vertices: True tets distinct: True vertex pairs/edges: 160 expected edges 160 => simplicial
+(5, 5) tets have 4 distinct vertices: True tets distinct: True vertex pairs/edges: 250 expected edges 250 => simplicial
