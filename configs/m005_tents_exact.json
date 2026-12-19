@@ -1,0 +1,8 @@
+{"cases": [
+ {"k": 1, "Lx": 2, "Ly": 2, "pairs": "all", "trace": true, "loops": true},
+ {"k": 2, "Lx": 2, "Ly": 2, "pairs": "all", "trace": true, "loops": true},
+ {"k": 3, "Lx": 2, "Ly": 2, "pairs": "all", "loops": true, "loop_pairs": [[0, 1]]},
+ {"k": 1, "Lx": 3, "Ly": 2, "pairs": "all", "trace": true, "loops": true},
+ {"k": 2, "Lx": 3, "Ly": 2, "pairs": "all", "loops": true, "loop_pairs": [[0, 1], [0, 2], [0, 4]]},
+ {"k": 1, "Lx": 3, "Ly": 3, "pairs": "all", "trace": true, "loops": true, "dense_max": 1100}
+]}
