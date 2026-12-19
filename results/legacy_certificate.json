@@ -1,0 +1,869 @@
+{
+ "provenance": {
+  "git_commit": "d5ace180a031aac86a12ca32a5584c363e013e12-dirty",
+  "env_lock_sha256": "c80431ba6dfd8a17d950f7c2b5e806508bfdc28f6ba410adf8488bcb16e0dfbb",
+  "env_matches_lock": true,
+  "seeds": [],
+  "params": {
+   "task": "legacy_certificate",
+   "k": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "prec_bits": 192
+  },
+  "utc_timestamp": "2026-12-19T00:13:13Z",
+  "hardware": {
+   "machine": "x86_64",
+   "processor": "x86_64",
+   "cpu_count": 2,
+   "omp_num_threads": "1",
+   "openblas_num_threads": "1"
+  },
+  "tvtorus_version": "0.1.0",
+  "software": {
+   "python": "3.11.18",
+   "numpy": "2.4.4",
+   "scipy": "1.17.1",
+   "mpmath": "1.3.0",
+   "blas": "scipy-openblas"
+  }
+ },
+ "payload": {
+  "records": [
+   {
+    "k": 3,
+    "prec_bits": 192,
+    "N": 20,
+    "float_sym_sha256": "dd2ee68f1bafc232f5ba6256afdeae1bc4f9dd604011670f94f9e55257d8f71b",
+    "float_raw_sha256": "87184e374edb65b7b0fc5b220ef7c64d47b0a4cdaec938f9adf6798807c32b45",
+    "float_raw_asymmetry_max": 0.9732489894677302,
+    "float64": {
+     "symmetric_exactly": true,
+     "idem_sym": {
+      "entry": [
+       14,
+       14
+      ],
+      "abs_lower_bound": 5.922979129132305,
+      "entry_ball": "[5.92297912913230 +/- 4.45e-15]",
+      "certified_ge_1": true
+     },
+     "idem_raw": {
+      "entry": [
+       14,
+       14
+      ],
+      "abs_lower_bound": 3.80494514038241,
+      "entry_ball": "[3.80494514038241 +/- 1.66e-16]",
+      "certified_ge_1": true
+     },
+     "float_min_eig": -2.443205247110115,
+     "float_min_abs_eig": 0.03936823541295498,
+     "rayleigh_witness": {
+      "quotient_ball": "[-2.44320524711011 +/- 3.57e-16]",
+      "lambda_min_upper_bound": -2.4432052471101096,
+      "certified_negative": true,
+      "certified_below_minus_0p1": true
+     },
+     "no_zero_modes": {
+      "nonsingular_certified": true,
+      "min_abs_eigenvalue_lower_bound": 0.02479796539401204,
+      "certified_gt_1e-8": true
+     }
+    },
+    "real": {
+     "N": 20,
+     "max_qfact_index": 4,
+     "n_6j_terms_zeroed_by_[k+2]=0": 1,
+     "max_entry_radius_sym": 1.9185620614533165e-56,
+     "max_abs_diff_float_vs_real_midpoint": 4.440892098500626e-16,
+     "symmetric_by_construction": true,
+     "idem_sym": {
+      "entry": [
+       14,
+       14
+      ],
+      "abs_lower_bound": 5.922979129132304,
+      "entry_ball": "[5.92297912913230 +/- 3.83e-15]",
+      "certified_ge_1": true
+     },
+     "idem_raw": {
+      "entry": [
+       14,
+       14
+      ],
+      "abs_lower_bound": 3.804945140382409,
+      "entry_ball": "[3.80494514038241 +/- 1.03e-15]",
+      "certified_ge_1": true
+     },
+     "raw_asymmetry_lower_bound": 0.9732489894677302,
+     "float_min_eig": -2.443205247110115,
+     "float_min_abs_eig": 0.03936823541295498,
+     "rayleigh_witness": {
+      "quotient_ball": "[-2.44320524711011 +/- 9.28e-17]",
+      "lambda_min_upper_bound": -2.44320524711011,
+      "certified_negative": true,
+      "certified_below_minus_0p1": true
+     },
+     "no_zero_modes": {
+      "nonsingular_certified": true,
+      "min_abs_eigenvalue_lower_bound": 0.02479796539401212,
+      "certified_gt_1e-8": true
+     }
+    }
+   },
+   {
+    "k": 4,
+    "prec_bits": 192,
+    "N": 35,
+    "float_sym_sha256": "e8fcd796e8248817436fdbec9e6b59f2f8f680b604c81539305059516a25e68c",
+    "float_raw_sha256": "a1a3d52cf56f7a6f96c04a1c4b12054c854fc420e584795eb16157648bee1ce7",
+    "float_raw_asymmetry_max": 1.2247448713915898,
+    "float64": {
+     "symmetric_exactly": true,
+     "idem_sym": {
+      "entry": [
+       17,
+       17
+      ],
+      "abs_lower_bound": 12.90056864072393,
+      "entry_ball": "[12.9005686407239 +/- 3.03e-14]",
+      "certified_ge_1": true
+     },
+     "idem_raw": {
+      "entry": [
+       17,
+       17
+      ],
+      "abs_lower_bound": 8.309401076758506,
+      "entry_ball": "[8.30940107675851 +/- 3.45e-15]",
+      "certified_ge_1": true
+     },
+     "float_min_eig": -3.616325678432472,
+     "float_min_abs_eig": 0.054176862302357964,
+     "rayleigh_witness": {
+      "quotient_ball": "[-3.61632567843247 +/- 2.10e-15]",
+      "lambda_min_upper_bound": -3.616325678432472,
+      "certified_negative": true,
+      "certified_below_minus_0p1": true
+     },
+     "no_zero_modes": {
+      "nonsingular_certified": true,
+      "min_abs_eigenvalue_lower_bound": 0.025701618846836402,
+      "certified_gt_1e-8": true
+     }
+    },
+    "real": {
+     "N": 35,
+     "max_qfact_index": 5,
+     "n_6j_terms_zeroed_by_[k+2]=0": 3,
+     "max_entry_radius_sym": 3.8817671814282025e-56,
+     "max_abs_diff_float_vs_real_midpoint": 8.326672684688674e-16,
+     "symmetric_by_construction": true,
+     "idem_sym": {
+      "entry": [
+       17,
+       17
+      ],
+      "abs_lower_bound": 12.900568640723922,
+      "entry_ball": "[12.9005686407239 +/- 2.23e-14]",
+      "certified_ge_1": true
+     },
+     "idem_raw": {
+      "entry": [
+       17,
+       17
+      ],
+      "abs_lower_bound": 8.309401076758503,
+      "entry_ball": "[8.30940107675850 +/- 3.06e-15]",
+      "certified_ge_1": true
+     },
+     "raw_asymmetry_lower_bound": 1.224744871391589,
+     "float_min_eig": -3.616325678432472,
+     "float_min_abs_eig": 0.054176862302357964,
+     "rayleigh_witness": {
+      "quotient_ball": "[-3.61632567843247 +/- 4.87e-16]",
+      "lambda_min_upper_bound": -3.6163256784324704,
+      "certified_negative": true,
+      "certified_below_minus_0p1": true
+     },
+     "no_zero_modes": {
+      "nonsingular_certified": true,
+      "min_abs_eigenvalue_lower_bound": 0.025701618846836315,
+      "certified_gt_1e-8": true
+     }
+    }
+   },
+   {
+    "k": 5,
+    "prec_bits": 192,
+    "N": 56,
+    "float_sym_sha256": "d1f3fefdd366fe3990a716d61ce035ef13b1f596f5a542fc0e81134fb8a8c472",
+    "float_raw_sha256": "9949306d222043a8cfed1b7983846aa6530f6ee7e05b7bd6b3fc9c774b124cf9",
+    "float_raw_asymmetry_max": 1.4075953635556344,
+    "float64": {
+     "symmetric_exactly": true,
+     "idem_sym": {
+      "entry": [
+       20,
+       20
+      ],
+      "abs_lower_bound": 14.949943283308945,
+      "entry_ball": "[14.9499432833089 +/- 4.60e-14]",
+      "certified_ge_1": true
+     },
+     "idem_raw": {
+      "entry": [
+       23,
+       23
+      ],
+      "abs_lower_bound": 9.336337089576679,
+      "entry_ball": "[9.33633708957668 +/- 7.12e-16]",
+      "certified_ge_1": true
+     },
+     "float_min_eig": -6.466547034995142,
+     "float_min_abs_eig": 0.008479315209833693,
+     "rayleigh_witness": {
+      "quotient_ball": "[-6.46654703499516 +/- 3.48e-15]",
+      "lambda_min_upper_bound": -6.466547034995156,
+      "certified_negative": true,
+      "certified_below_minus_0p1": true
+     },
+     "no_zero_modes": {
+      "nonsingular_certified": true,
+      "min_abs_eigenvalue_lower_bound": 0.0037162025021889146,
+      "certified_gt_1e-8": true
+     }
+    },
+    "real": {
+     "N": 56,
+     "max_qfact_index": 6,
+     "n_6j_terms_zeroed_by_[k+2]=0": 10,
+     "max_entry_radius_sym": 5.945956769896762e-56,
+     "max_abs_diff_float_vs_real_midpoint": 6.661338147750939e-16,
+     "symmetric_by_construction": true,
+     "idem_sym": {
+      "entry": [
+       20,
+       20
+      ],
+      "abs_lower_bound": 14.949943283308944,
+      "entry_ball": "[14.9499432833089 +/- 4.28e-14]",
+      "certified_ge_1": true
+     },
+     "idem_raw": {
+      "entry": [
+       23,
+       23
+      ],
+      "abs_lower_bound": 9.336337089576679,
+      "entry_ball": "[9.33633708957668 +/- 1.23e-15]",
+      "certified_ge_1": true
+     },
+     "raw_asymmetry_lower_bound": 1.4075953635556344,
+     "float_min_eig": -6.466547034995142,
+     "float_min_abs_eig": 0.008479315209833693,
+     "rayleigh_witness": {
+      "quotient_ball": "[-6.46654703499516 +/- 3.38e-15]",
+      "lambda_min_upper_bound": -6.466547034995156,
+      "certified_negative": true,
+      "certified_below_minus_0p1": true
+     },
+     "no_zero_modes": {
+      "nonsingular_certified": true,
+      "min_abs_eigenvalue_lower_bound": 0.0037162025021889233,
+      "certified_gt_1e-8": true
+     }
+    }
+   },
+   {
+    "k": 6,
+    "prec_bits": 192,
+    "N": 84,
+    "float_sym_sha256": "0165140255a9ad522915d3aedcd72df79c58775e0cf0ea7492e5fb78eb2ad91e",
+    "float_raw_sha256": "74ebe31fd2874fbf2b2cb5fa6c2bef500faf1aa8d81eae9306693ba826d23ed3",
+    "float_raw_asymmetry_max": 1.8755711004828288,
+    "float64": {
+     "symmetric_exactly": true,
+     "idem_sym": {
+      "entry": [
+       53,
+       53
+      ],
+      "abs_lower_bound": 28.438951897355217,
+      "entry_ball": "[28.4389518973552 +/- 1.73e-14]",
+      "certified_ge_1": true
+     },
+     "idem_raw": {
+      "entry": [
+       38,
+       38
+      ],
+      "abs_lower_bound": 16.181517405205557,
+      "entry_ball": "[16.1815174052056 +/- 4.37e-14]",
+      "certified_ge_1": true
+     },
+     "float_min_eig": -9.425559032545884,
+     "float_min_abs_eig": 0.0337558332168868,
+     "rayleigh_witness": {
+      "quotient_ball": "[-9.42555903254588 +/- 2.91e-15]",
+      "lambda_min_upper_bound": -9.425559032545882,
+      "certified_negative": true,
+      "certified_below_minus_0p1": true
+     },
+     "no_zero_modes": {
+      "nonsingular_certified": true,
+      "min_abs_eigenvalue_lower_bound": 0.015184304142533911,
+      "certified_gt_1e-8": true
+     }
+    },
+    "real": {
+     "N": 84,
+     "max_qfact_index": 7,
+     "n_6j_terms_zeroed_by_[k+2]=0": 28,
+     "max_entry_radius_sym": 6.352740708611396e-56,
+     "max_abs_diff_float_vs_real_midpoint": 9.992007221626409e-16,
+     "symmetric_by_construction": true,
+     "idem_sym": {
+      "entry": [
+       53,
+       53
+      ],
+      "abs_lower_bound": 28.438951897355224,
+      "entry_ball": "[28.4389518973552 +/- 2.51e-14]",
+      "certified_ge_1": true
+     },
+     "idem_raw": {
+      "entry": [
+       26,
+       26
+      ],
+      "abs_lower_bound": 16.181517405205557,
+      "entry_ball": "[16.1815174052056 +/- 4.31e-14]",
+      "certified_ge_1": true
+     },
+     "raw_asymmetry_lower_bound": 1.8755711004828286,
+     "float_min_eig": -9.425559032545884,
+     "float_min_abs_eig": 0.0337558332168868,
+     "rayleigh_witness": {
+      "quotient_ball": "[-9.42555903254588 +/- 4.10e-15]",
+      "lambda_min_upper_bound": -9.425559032545884,
+      "certified_negative": true,
+      "certified_below_minus_0p1": true
+     },
+     "no_zero_modes": {
+      "nonsingular_certified": true,
+      "min_abs_eigenvalue_lower_bound": 0.01518430414253387,
+      "certified_gt_1e-8": true
+     }
+    }
+   },
+   {
+    "k": 7,
+    "prec_bits": 192,
+    "N": 120,
+    "float_sym_sha256": "ccc5a921484437e41e188aca59cca3f9135a2d2dd6db22333b1489b22bc7aa68",
+    "float_raw_sha256": "bfdd498e6d4308724bd0fc3b57f715cad7b1c0354419d32f6ee25dd2781001f5",
+    "float_raw_asymmetry_max": 2.0717127917786855,
+    "float64": {
+     "symmetric_exactly": true,
+     "idem_sym": {
+      "entry": [
+       67,
+       67
+      ],
+      "abs_lower_bound": 46.09125296063517,
+      "entry_ball": "[46.0912529606352 +/- 3.66e-14]",
+      "certified_ge_1": true
+     },
+     "idem_raw": {
+      "entry": [
+       72,
+       72
+      ],
+      "abs_lower_bound": 27.221987768582906,
+      "entry_ball": "[27.2219877685829 +/- 4.79e-15]",
+      "certified_ge_1": true
+     },
+     "float_min_eig": -14.327987757719292,
+     "float_min_abs_eig": 0.010572641748460399,
+     "rayleigh_witness": {
+      "quotient_ball": "[-14.3279877577193 +/- 2.25e-14]",
+      "lambda_min_upper_bound": -14.327987757719278,
+      "certified_negative": true,
+      "certified_below_minus_0p1": true
+     },
+     "no_zero_modes": {
+      "nonsingular_certified": true,
+      "min_abs_eigenvalue_lower_bound": 0.005496934015820694,
+      "certified_gt_1e-8": true
+     }
+    },
+    "real": {
+     "N": 120,
+     "max_qfact_index": 8,
+     "n_6j_terms_zeroed_by_[k+2]=0": 70,
+     "max_entry_radius_sym": 1.1614471281752495e-55,
+     "max_abs_diff_float_vs_real_midpoint": 1.1102230246251565e-15,
+     "symmetric_by_construction": true,
+     "idem_sym": {
+      "entry": [
+       67,
+       67
+      ],
+      "abs_lower_bound": 46.09125296063516,
+      "entry_ball": "[46.0912529606352 +/- 3.81e-14]",
+      "certified_ge_1": true
+     },
+     "idem_raw": {
+      "entry": [
+       72,
+       72
+      ],
+      "abs_lower_bound": 27.221987768582903,
+      "entry_ball": "[27.2219877685829 +/- 1.13e-15]",
+      "certified_ge_1": true
+     },
+     "raw_asymmetry_lower_bound": 2.0717127917786846,
+     "float_min_eig": -14.327987757719292,
+     "float_min_abs_eig": 0.010572641748460399,
+     "rayleigh_witness": {
+      "quotient_ball": "[-14.3279877577193 +/- 2.29e-14]",
+      "lambda_min_upper_bound": -14.327987757719278,
+      "certified_negative": true,
+      "certified_below_minus_0p1": true
+     },
+     "no_zero_modes": {
+      "nonsingular_certified": true,
+      "min_abs_eigenvalue_lower_bound": 0.00549693401582041,
+      "certified_gt_1e-8": true
+     }
+    }
+   },
+   {
+    "k": 8,
+    "prec_bits": 192,
+    "N": 165,
+    "float_sym_sha256": "c1e8a3709a85c37ab7b346b371fff7f976ef0d8f0bc314bbf707d8e605207210",
+    "float_raw_sha256": "0507afc9e290e89f80f2fc4a9063af43de8395f5e6d2d9b63cfdee85ac47655c",
+    "float_raw_asymmetry_max": 2.3548004101992888,
+    "float64": {
+     "symmetric_exactly": true,
+     "idem_sym": {
+      "entry": [
+       82,
+       82
+      ],
+      "abs_lower_bound": 68.5360312975421,
+      "entry_ball": "[68.5360312975421 +/- 3.41e-15]",
+      "certified_ge_1": true
+     },
+     "idem_raw": {
+      "entry": [
+       82,
+       82
+      ],
+      "abs_lower_bound": 40.88704349659422,
+      "entry_ball": "[40.8870434965942 +/- 2.02e-14]",
+      "certified_ge_1": true
+     },
+     "float_min_eig": -19.521661148121662,
+     "float_min_abs_eig": 0.054101043572128305,
+     "rayleigh_witness": {
+      "quotient_ball": "[-19.5216611481217 +/- 4.18e-14]",
+      "lambda_min_upper_bound": -19.52166114812166,
+      "certified_negative": true,
+      "certified_below_minus_0p1": true
+     },
+     "no_zero_modes": {
+      "nonsingular_certified": true,
+      "min_abs_eigenvalue_lower_bound": 0.017939664619308588,
+      "certified_gt_1e-8": true
+     }
+    },
+    "real": {
+     "N": 165,
+     "max_qfact_index": 9,
+     "n_6j_terms_zeroed_by_[k+2]=0": 165,
+     "max_entry_radius_sym": 1.0510955650683025e-55,
+     "max_abs_diff_float_vs_real_midpoint": 1.3600232051658168e-15,
+     "symmetric_by_construction": true,
+     "idem_sym": {
+      "entry": [
+       82,
+       82
+      ],
+      "abs_lower_bound": 68.53603129754205,
+      "entry_ball": "[68.5360312975421 +/- 4.23e-14]",
+      "certified_ge_1": true
+     },
+     "idem_raw": {
+      "entry": [
+       82,
+       82
+      ],
+      "abs_lower_bound": 40.8870434965942,
+      "entry_ball": "[40.8870434965942 +/- 5.93e-16]",
+      "certified_ge_1": true
+     },
+     "raw_asymmetry_lower_bound": 2.3548004101992883,
+     "float_min_eig": -19.521661148121662,
+     "float_min_abs_eig": 0.054101043572128305,
+     "rayleigh_witness": {
+      "quotient_ball": "[-19.5216611481217 +/- 4.72e-14]",
+      "lambda_min_upper_bound": -19.52166114812165,
+      "certified_negative": true,
+      "certified_below_minus_0p1": true
+     },
+     "no_zero_modes": {
+      "nonsingular_certified": true,
+      "min_abs_eigenvalue_lower_bound": 0.017939664619308612,
+      "certified_gt_1e-8": true
+     }
+    }
+   },
+   {
+    "k": 9,
+    "prec_bits": 192,
+    "N": 220,
+    "float_sym_sha256": "1f041728d61bd6733e649b69e5c6556b94bf8e4cec82ffb217614bf5a6db6287",
+    "float_raw_sha256": "c3d882c8c2770998f1f818dc8b724d4776d10ee15a68cc824b04daacfd5bf7e5",
+    "float_raw_asymmetry_max": 2.7016001092210256,
+    "float64": {
+     "symmetric_exactly": true,
+     "idem_sym": {
+      "entry": [
+       146,
+       146
+      ],
+      "abs_lower_bound": 90.11575534151153,
+      "entry_ball": "[90.1157553415115 +/- 3.67e-14]",
+      "certified_ge_1": true
+     },
+     "idem_raw": {
+      "entry": [
+       92,
+       92
+      ],
+      "abs_lower_bound": 54.192194236568426,
+      "entry_ball": "[54.1921942365684 +/- 2.61e-14]",
+      "certified_ge_1": true
+     },
+     "float_min_eig": -26.521221534093424,
+     "float_min_abs_eig": 0.007247451004518426,
+     "rayleigh_witness": {
+      "quotient_ball": "[-26.5212215340934 +/- 3.07e-14]",
+      "lambda_min_upper_bound": -26.52122153409343,
+      "certified_negative": true,
+      "certified_below_minus_0p1": true
+     },
+     "no_zero_modes": {
+      "nonsingular_certified": true,
+      "min_abs_eigenvalue_lower_bound": 0.003229038859473674,
+      "certified_gt_1e-8": true
+     }
+    },
+    "real": {
+     "N": 220,
+     "max_qfact_index": 10,
+     "n_6j_terms_zeroed_by_[k+2]=0": 347,
+     "max_entry_radius_sym": 2.3561988921572915e-55,
+     "max_abs_diff_float_vs_real_midpoint": 2.1094237467877974e-15,
+     "symmetric_by_construction": true,
+     "idem_sym": {
+      "entry": [
+       146,
+       146
+      ],
+      "abs_lower_bound": 90.11575534151154,
+      "entry_ball": "[90.1157553415115 +/- 4.23e-14]",
+      "certified_ge_1": true
+     },
+     "idem_raw": {
+      "entry": [
+       92,
+       92
+      ],
+      "abs_lower_bound": 54.19219423656841,
+      "entry_ball": "[54.1921942365684 +/- 1.13e-14]",
+      "certified_ge_1": true
+     },
+     "raw_asymmetry_lower_bound": 2.7016001092210247,
+     "float_min_eig": -26.521221534093424,
+     "float_min_abs_eig": 0.007247451004518426,
+     "rayleigh_witness": {
+      "quotient_ball": "[-26.5212215340934 +/- 3.16e-14]",
+      "lambda_min_upper_bound": -26.52122153409343,
+      "certified_negative": true,
+      "certified_below_minus_0p1": true
+     },
+     "no_zero_modes": {
+      "nonsingular_certified": true,
+      "min_abs_eigenvalue_lower_bound": 0.003229038859473622,
+      "certified_gt_1e-8": true
+     }
+    }
+   },
+   {
+    "k": 10,
+    "prec_bits": 192,
+    "N": 286,
+    "float_sym_sha256": "61aeabb8bdfec620804cf977ac4ad8a523a0cc50a817dc9085ad683d02de1275",
+    "float_raw_sha256": "344cba26801bc87bcab0a5794e05b5fed41c357c2bae83b19a00ec3aa5d1b473",
+    "float_raw_asymmetry_max": 3.08433780912766,
+    "float64": {
+     "symmetric_exactly": true,
+     "idem_sym": {
+      "entry": [
+       172,
+       172
+      ],
+      "abs_lower_bound": 136.23329896155096,
+      "entry_ball": "[136.233298961551 +/- 3.35e-14]",
+      "certified_ge_1": true
+     },
+     "idem_raw": {
+      "entry": [
+       107,
+       107
+      ],
+      "abs_lower_bound": 72.55121102836044,
+      "entry_ball": "[72.5512110283604 +/- 3.94e-14]",
+      "certified_ge_1": true
+     },
+     "float_min_eig": -34.53750589031935,
+     "float_min_abs_eig": 0.001180050447205469,
+     "rayleigh_witness": {
+      "quotient_ball": "[-34.5375058903193 +/- 4.00e-14]",
+      "lambda_min_upper_bound": -34.53750589031934,
+      "certified_negative": true,
+      "certified_below_minus_0p1": true
+     },
+     "no_zero_modes": {
+      "nonsingular_certified": true,
+      "min_abs_eigenvalue_lower_bound": 0.00038057967104923775,
+      "certified_gt_1e-8": true
+     }
+    },
+    "real": {
+     "N": 286,
+     "max_qfact_index": 11,
+     "n_6j_terms_zeroed_by_[k+2]=0": 696,
+     "max_entry_radius_sym": 2.9292361200426087e-55,
+     "max_abs_diff_float_vs_real_midpoint": 3.0531133177191805e-15,
+     "symmetric_by_construction": true,
+     "idem_sym": {
+      "entry": [
+       172,
+       172
+      ],
+      "abs_lower_bound": 136.23329896155093,
+      "entry_ball": "[136.233298961551 +/- 5.84e-14]",
+      "certified_ge_1": true
+     },
+     "idem_raw": {
+      "entry": [
+       107,
+       107
+      ],
+      "abs_lower_bound": 72.5512110283604,
+      "entry_ball": "[72.5512110283604 +/- 2.64e-15]",
+      "certified_ge_1": true
+     },
+     "raw_asymmetry_lower_bound": 3.0843378091276596,
+     "float_min_eig": -34.53750589031935,
+     "float_min_abs_eig": 0.001180050447205469,
+     "rayleigh_witness": {
+      "quotient_ball": "[-34.5375058903193 +/- 3.57e-14]",
+      "lambda_min_upper_bound": -34.53750589031934,
+      "certified_negative": true,
+      "certified_below_minus_0p1": true
+     },
+     "no_zero_modes": {
+      "nonsingular_certified": true,
+      "min_abs_eigenvalue_lower_bound": 0.00038057967104924116,
+      "certified_gt_1e-8": true
+     }
+    }
+   },
+   {
+    "k": 11,
+    "prec_bits": 192,
+    "N": 364,
+    "float_sym_sha256": "6f94a78218f2fd949d6b880964b56b1df864c0dc325d8f3003fba85c8788fd7e",
+    "float_raw_sha256": "c0d4dfbe155b3e9e54046ab7c913a11b1db82e47cab28f262438cf82462370d1",
+    "float_raw_asymmetry_max": 3.2786231161822097,
+    "float64": {
+     "symmetric_exactly": true,
+     "idem_sym": {
+      "entry": [
+       199,
+       199
+      ],
+      "abs_lower_bound": 191.12991916524282,
+      "entry_ball": "[191.129919165243 +/- 1.69e-13]",
+      "certified_ge_1": true
+     },
+     "idem_raw": {
+      "entry": [
+       158,
+       158
+      ],
+      "abs_lower_bound": 102.73850616680961,
+      "entry_ball": "[102.738506166810 +/- 3.88e-13]",
+      "certified_ge_1": true
+     },
+     "float_min_eig": -43.61732500486097,
+     "float_min_abs_eig": 0.019543533965380805,
+     "rayleigh_witness": {
+      "quotient_ball": "[-43.6173250048610 +/- 4.75e-14]",
+      "lambda_min_upper_bound": -43.617325004861044,
+      "certified_negative": true,
+      "certified_below_minus_0p1": true
+     },
+     "no_zero_modes": {
+      "nonsingular_certified": true,
+      "min_abs_eigenvalue_lower_bound": 0.005739521962148439,
+      "certified_gt_1e-8": true
+     }
+    },
+    "real": {
+     "N": 364,
+     "max_qfact_index": 12,
+     "n_6j_terms_zeroed_by_[k+2]=0": 1297,
+     "max_entry_radius_sym": 2.8712254542104833e-55,
+     "max_abs_diff_float_vs_real_midpoint": 3.9968028886505635e-15,
+     "symmetric_by_construction": true,
+     "idem_sym": {
+      "entry": [
+       199,
+       199
+      ],
+      "abs_lower_bound": 191.12991916524274,
+      "entry_ball": "[191.129919165243 +/- 2.61e-13]",
+      "certified_ge_1": true
+     },
+     "idem_raw": {
+      "entry": [
+       158,
+       158
+      ],
+      "abs_lower_bound": 102.73850616680957,
+      "entry_ball": "[102.738506166810 +/- 4.33e-13]",
+      "certified_ge_1": true
+     },
+     "raw_asymmetry_lower_bound": 3.2786231161822093,
+     "float_min_eig": -43.61732500486097,
+     "float_min_abs_eig": 0.019543533965380805,
+     "rayleigh_witness": {
+      "quotient_ball": "[-43.6173250048610 +/- 4.14e-14]",
+      "lambda_min_upper_bound": -43.617325004861044,
+      "certified_negative": true,
+      "certified_below_minus_0p1": true
+     },
+     "no_zero_modes": {
+      "nonsingular_certified": true,
+      "min_abs_eigenvalue_lower_bound": 0.0057395219621484,
+      "certified_gt_1e-8": true
+     }
+    }
+   },
+   {
+    "k": 12,
+    "prec_bits": 192,
+    "N": 455,
+    "float_sym_sha256": "c4e59cd2913a09839c552908bb9246ea77d21596d216c27140c20eccfb3f229b",
+    "float_raw_sha256": "4e04a0b322057550ff7c33379bbce5cf1c9483b69792d37a42ca5ca0b5402b02",
+    "float_raw_asymmetry_max": 3.7436151849054333,
+    "float64": {
+     "symmetric_exactly": true,
+     "idem_sym": {
+      "entry": [
+       227,
+       227
+      ],
+      "abs_lower_bound": 254.76176675088178,
+      "entry_ball": "[254.761766750882 +/- 2.17e-13]",
+      "certified_ge_1": true
+     },
+     "idem_raw": {
+      "entry": [
+       227,
+       227
+      ],
+      "abs_lower_bound": 142.4111266049785,
+      "entry_ball": "[142.411126604979 +/- 4.85e-13]",
+      "certified_ge_1": true
+     },
+     "float_min_eig": -54.86776499889977,
+     "float_min_abs_eig": 0.0010488980240936918,
+     "rayleigh_witness": {
+      "quotient_ball": "[-54.8677649988998 +/- 2.13e-14]",
+      "lambda_min_upper_bound": -54.86776499889978,
+      "certified_negative": true,
+      "certified_below_minus_0p1": true
+     },
+     "no_zero_modes": {
+      "nonsingular_certified": true,
+      "min_abs_eigenvalue_lower_bound": 0.0005104302154689954,
+      "certified_gt_1e-8": true
+     }
+    },
+    "real": {
+     "N": 455,
+     "max_qfact_index": 13,
+     "n_6j_terms_zeroed_by_[k+2]=0": 2321,
+     "max_entry_radius_sym": 3.4567273330800495e-55,
+     "max_abs_diff_float_vs_real_midpoint": 5.342948306008566e-15,
+     "symmetric_by_construction": true,
+     "idem_sym": {
+      "entry": [
+       227,
+       227
+      ],
+      "abs_lower_bound": 254.7617667508818,
+      "entry_ball": "[254.761766750882 +/- 2.07e-13]",
+      "certified_ge_1": true
+     },
+     "idem_raw": {
+      "entry": [
+       227,
+       227
+      ],
+      "abs_lower_bound": 142.41112660497853,
+      "entry_ball": "[142.411126604979 +/- 4.55e-13]",
+      "certified_ge_1": true
+     },
+     "raw_asymmetry_lower_bound": 3.743615184905433,
+     "float_min_eig": -54.86776499889977,
+     "float_min_abs_eig": 0.0010488980240936918,
+     "rayleigh_witness": {
+      "quotient_ball": "[-54.8677649988998 +/- 2.49e-14]",
+      "lambda_min_upper_bound": -54.86776499889977,
+      "certified_negative": true,
+      "certified_below_minus_0p1": true
+     },
+     "no_zero_modes": {
+      "nonsingular_certified": true,
+      "min_abs_eigenvalue_lower_bound": 0.0005104302154688975,
+      "certified_gt_1e-8": true
+     }
+    }
+   }
+  ],
+  "all_certified": {
+   "idem_ge_1": true,
+   "negative_eigenvalue": true,
+   "no_eigenvalue_in_pm_1e-8": true
+  }
+ }
+}
