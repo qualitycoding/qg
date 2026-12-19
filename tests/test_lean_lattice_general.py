@@ -39,7 +39,7 @@ def _mirror(Lx, Ly):
     return tris, edges
 
 
-@pytest.mark.parametrize("Lx,Ly", [(a, b) for a in range(1, 8) for b in range(1, 8)])
+@pytest.mark.parametrize("Lx,Ly", [(a, b) for a in range(1, 9) for b in range(1, 9)])
 def test_lean_transcription_mirror_matches_torus_lattice(Lx, Ly):
     T = torus_lattice(Lx, Ly)
     tris, edges = _mirror(Lx, Ly)
