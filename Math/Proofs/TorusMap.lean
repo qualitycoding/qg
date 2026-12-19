@@ -148,7 +148,7 @@ theorem face_orbit_iff {F : ℕ} (d e : Dart F) : (∃ n, rho^[n] d = e) ↔ d.1
   constructor
   · rintro ⟨n, hn⟩
     rw [rho_iterate] at hn
-    exact congrArg Prod.fst hn
+    exact (Prod.mk.inj hn).1
   · intro h
     have h : t = s := h
     subst h
