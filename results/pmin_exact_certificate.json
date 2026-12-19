@@ -1,0 +1,451 @@
+{
+ "provenance": {
+  "git_commit": "96959bfdb637d3d02de6f1c380760a0b32516ecb",
+  "env_lock_sha256": "a3a7311c21ed81a50fdca5d8a77120eb9282eec85534cd26bf074f004e7f30a4",
+  "env_matches_lock": true,
+  "seeds": [],
+  "params": {
+   "task": "pmin_exact_certificate",
+   "kmin": 2,
+   "kmax": 15
+  },
+  "utc_timestamp": "2026-12-19T14:57:21Z",
+  "hardware": {
+   "machine": "x86_64",
+   "processor": "x86_64",
+   "cpu_count": 2,
+   "omp_num_threads": "1",
+   "openblas_num_threads": "1"
+  },
+  "tvtorus_version": "0.1.0",
+  "software": {
+   "python": "3.11.18",
+   "numpy": "2.4.4",
+   "scipy": "1.17.1",
+   "mpmath": "1.3.0",
+   "blas": "scipy-openblas"
+  }
+ },
+ "payload": {
+  "records": [
+   {
+    "k": 2,
+    "m": 4,
+    "field_degree": 2,
+    "minpoly_coeffs_low_to_high": [
+     -2,
+     0,
+     1
+    ],
+    "N": 10,
+    "nnz_R": 22,
+    "R_common_denominator_bits": 3,
+    "symmetric": true,
+    "idempotent": true,
+    "trace_equals_(k+1)^2": true,
+    "rank": 9,
+    "R_sha256": "9de1eca15ca151096e715c28e1eecffd4c6865f0ecaa6a4352e91a7801067a1c",
+    "seconds_build_R": 0.23,
+    "seconds_exact_checks": 0.05,
+    "negative_control_perturbed_entry": [
+     0,
+     0
+    ],
+    "negative_control_symmetric": true,
+    "negative_control_idempotent": false,
+    "certified": true,
+    "max_abs_diff_vs_float64_projector": 1.7763568394002505e-15
+   },
+   {
+    "k": 3,
+    "m": 5,
+    "field_degree": 2,
+    "minpoly_coeffs_low_to_high": [
+     -1,
+     -1,
+     1
+    ],
+    "N": 20,
+    "nnz_R": 100,
+    "R_common_denominator_bits": 3,
+    "symmetric": true,
+    "idempotent": true,
+    "trace_equals_(k+1)^2": true,
+    "rank": 16,
+    "R_sha256": "ca6c90b25fc147d9b00294810e87fe6daeca8d6c8742379d5948d0050b03bbb5",
+    "seconds_build_R": 0.02,
+    "seconds_exact_checks": 0.0,
+    "negative_control_perturbed_entry": [
+     0,
+     0
+    ],
+    "negative_control_symmetric": true,
+    "negative_control_idempotent": false,
+    "certified": true,
+    "max_abs_diff_vs_float64_projector": 1.2212453270876722e-15
+   },
+   {
+    "k": 4,
+    "m": 6,
+    "field_degree": 2,
+    "minpoly_coeffs_low_to_high": [
+     -3,
+     0,
+     1
+    ],
+    "N": 35,
+    "nnz_R": 265,
+    "R_common_denominator_bits": 8,
+    "symmetric": true,
+    "idempotent": true,
+    "trace_equals_(k+1)^2": true,
+    "rank": 25,
+    "R_sha256": "7f8a746d853c9ab76a059e629de919b3d400773722e359c9e07c6c2f21614416",
+    "seconds_build_R": 0.1,
+    "seconds_exact_checks": 0.0,
+    "negative_control_perturbed_entry": [
+     0,
+     0
+    ],
+    "negative_control_symmetric": true,
+    "negative_control_idempotent": false,
+    "certified": true,
+    "max_abs_diff_vs_float64_projector": 1.3322676295501878e-15
+   },
+   {
+    "k": 5,
+    "m": 7,
+    "field_degree": 3,
+    "minpoly_coeffs_low_to_high": [
+     1,
+     -2,
+     -1,
+     1
+    ],
+    "N": 56,
+    "nnz_R": 784,
+    "R_common_denominator_bits": 3,
+    "symmetric": true,
+    "idempotent": true,
+    "trace_equals_(k+1)^2": true,
+    "rank": 36,
+    "R_sha256": "0ead355da17b70bd5b9675ce9849e818ba8a3c1ec95038e419d01bef76c2dca9",
+    "seconds_build_R": 0.27,
+    "seconds_exact_checks": 0.01,
+    "negative_control_perturbed_entry": [
+     0,
+     0
+    ],
+    "negative_control_symmetric": true,
+    "negative_control_idempotent": false,
+    "certified": true,
+    "max_abs_diff_vs_float64_projector": 1.2212453270876722e-15
+   },
+   {
+    "k": 6,
+    "m": 8,
+    "field_degree": 4,
+    "minpoly_coeffs_low_to_high": [
+     2,
+     0,
+     -4,
+     0,
+     1
+    ],
+    "N": 84,
+    "nnz_R": 1644,
+    "R_common_denominator_bits": 5,
+    "symmetric": true,
+    "idempotent": true,
+    "trace_equals_(k+1)^2": true,
+    "rank": 49,
+    "R_sha256": "b25376a0e3fefc7bf380dddb11ed3451e0d5b7d72f5163daf828a0334d0dfebc",
+    "seconds_build_R": 0.72,
+    "seconds_exact_checks": 0.02,
+    "negative_control_perturbed_entry": [
+     0,
+     0
+    ],
+    "negative_control_symmetric": true,
+    "negative_control_idempotent": false,
+    "certified": true,
+    "max_abs_diff_vs_float64_projector": 9.992007221626409e-16
+   },
+   {
+    "k": 7,
+    "m": 9,
+    "field_degree": 3,
+    "minpoly_coeffs_low_to_high": [
+     -1,
+     -3,
+     0,
+     1
+    ],
+    "N": 120,
+    "nnz_R": 3600,
+    "R_common_denominator_bits": 4,
+    "symmetric": true,
+    "idempotent": true,
+    "trace_equals_(k+1)^2": true,
+    "rank": 64,
+    "R_sha256": "c1e07cbe216b66f9b7658a6298b6b7771f8d998426fb7007d825fe6ed31d811a",
+    "seconds_build_R": 1.69,
+    "seconds_exact_checks": 0.04,
+    "negative_control_perturbed_entry": [
+     0,
+     0
+    ],
+    "negative_control_symmetric": true,
+    "negative_control_idempotent": false,
+    "certified": true,
+    "max_abs_diff_vs_float64_projector": 7.771561172376096e-16
+   },
+   {
+    "k": 8,
+    "m": 10,
+    "field_degree": 4,
+    "minpoly_coeffs_low_to_high": [
+     5,
+     0,
+     -5,
+     0,
+     1
+    ],
+    "N": 165,
+    "nnz_R": 6537,
+    "R_common_denominator_bits": 9,
+    "symmetric": true,
+    "idempotent": true,
+    "trace_equals_(k+1)^2": true,
+    "rank": 81,
+    "R_sha256": "d3fb61b29a5dc214c2e4780f7e15fffb14ead2805324a7f310b0a4faed1331c2",
+    "seconds_build_R": 3.62,
+    "seconds_exact_checks": 0.1,
+    "negative_control_perturbed_entry": [
+     0,
+     0
+    ],
+    "negative_control_symmetric": true,
+    "negative_control_idempotent": false,
+    "certified": true,
+    "max_abs_diff_vs_float64_projector": 6.661338147750939e-16
+   },
+   {
+    "k": 9,
+    "m": 11,
+    "field_degree": 5,
+    "minpoly_coeffs_low_to_high": [
+     -1,
+     3,
+     3,
+     -4,
+     -1,
+     1
+    ],
+    "N": 220,
+    "nnz_R": 12100,
+    "R_common_denominator_bits": 4,
+    "symmetric": true,
+    "idempotent": true,
+    "trace_equals_(k+1)^2": true,
+    "rank": 100,
+    "R_sha256": "9caedf052a9f3ef19c681c7a1ef7cea6a4f0864e62e049b6c6b02fba846afe8a",
+    "seconds_build_R": 7.68,
+    "seconds_exact_checks": 0.36,
+    "negative_control_perturbed_entry": [
+     0,
+     0
+    ],
+    "negative_control_symmetric": true,
+    "negative_control_idempotent": false,
+    "certified": true
+   },
+   {
+    "k": 10,
+    "m": 12,
+    "field_degree": 4,
+    "minpoly_coeffs_low_to_high": [
+     1,
+     0,
+     -4,
+     0,
+     1
+    ],
+    "N": 286,
+    "nnz_R": 19882,
+    "R_common_denominator_bits": 8,
+    "symmetric": true,
+    "idempotent": true,
+    "trace_equals_(k+1)^2": true,
+    "rank": 121,
+    "R_sha256": "533a5a8f07393131b2140aa2c22dfb098b4efceae4e36189913dca9eecc3351c",
+    "seconds_build_R": 14.43,
+    "seconds_exact_checks": 0.38,
+    "negative_control_perturbed_entry": [
+     0,
+     0
+    ],
+    "negative_control_symmetric": true,
+    "negative_control_idempotent": false,
+    "certified": true
+   },
+   {
+    "k": 11,
+    "m": 13,
+    "field_degree": 6,
+    "minpoly_coeffs_low_to_high": [
+     -1,
+     -3,
+     6,
+     4,
+     -5,
+     -1,
+     1
+    ],
+    "N": 364,
+    "nnz_R": 33124,
+    "R_common_denominator_bits": 4,
+    "symmetric": true,
+    "idempotent": true,
+    "trace_equals_(k+1)^2": true,
+    "rank": 144,
+    "R_sha256": "d488f61459da6f70f9fadd2e35558b2eb327492809cd8d8a26172096acc11a91",
+    "seconds_build_R": 27.94,
+    "seconds_exact_checks": 1.82,
+    "negative_control_perturbed_entry": [
+     0,
+     0
+    ],
+    "negative_control_symmetric": true,
+    "negative_control_idempotent": false,
+    "certified": true
+   },
+   {
+    "k": 12,
+    "m": 14,
+    "field_degree": 6,
+    "minpoly_coeffs_low_to_high": [
+     -7,
+     0,
+     14,
+     0,
+     -7,
+     0,
+     1
+    ],
+    "N": 455,
+    "nnz_R": 50977,
+    "R_common_denominator_bits": 10,
+    "symmetric": true,
+    "idempotent": true,
+    "trace_equals_(k+1)^2": true,
+    "rank": 169,
+    "R_sha256": "ff732a5ad879036ad86082fe3f880135c601f6624fdf80f56c2e39cf890909a2",
+    "seconds_build_R": 52.08,
+    "seconds_exact_checks": 2.51,
+    "negative_control_perturbed_entry": [
+     0,
+     0
+    ],
+    "negative_control_symmetric": true,
+    "negative_control_idempotent": false,
+    "certified": true
+   },
+   {
+    "k": 13,
+    "m": 15,
+    "field_degree": 4,
+    "minpoly_coeffs_low_to_high": [
+     1,
+     -4,
+     -4,
+     1,
+     1
+    ],
+    "N": 560,
+    "nnz_R": 78400,
+    "R_common_denominator_bits": 8,
+    "symmetric": true,
+    "idempotent": true,
+    "trace_equals_(k+1)^2": true,
+    "rank": 196,
+    "R_sha256": "2273087467b035659f2cb374f503c26f923d1909be5e728a2f5cac367c9483f8",
+    "seconds_build_R": 90.79,
+    "seconds_exact_checks": 3.12,
+    "negative_control_perturbed_entry": [
+     0,
+     0
+    ],
+    "negative_control_symmetric": true,
+    "negative_control_idempotent": false,
+    "certified": true
+   },
+   {
+    "k": 14,
+    "m": 16,
+    "field_degree": 8,
+    "minpoly_coeffs_low_to_high": [
+     2,
+     0,
+     -16,
+     0,
+     20,
+     0,
+     -8,
+     0,
+     1
+    ],
+    "N": 680,
+    "nnz_R": 114448,
+    "R_common_denominator_bits": 6,
+    "symmetric": true,
+    "idempotent": true,
+    "trace_equals_(k+1)^2": true,
+    "rank": 225,
+    "R_sha256": "837b3ed92e20595e247cfa88ab892d7a9dcbd324e2ef9cf4e5ea9ea6b9448aec",
+    "seconds_build_R": 164.56,
+    "seconds_exact_checks": 13.33,
+    "negative_control_perturbed_entry": [
+     0,
+     0
+    ],
+    "negative_control_symmetric": true,
+    "negative_control_idempotent": false,
+    "certified": true
+   },
+   {
+    "k": 15,
+    "m": 17,
+    "field_degree": 8,
+    "minpoly_coeffs_low_to_high": [
+     1,
+     4,
+     -10,
+     -10,
+     15,
+     6,
+     -7,
+     -1,
+     1
+    ],
+    "N": 816,
+    "nnz_R": 166464,
+    "R_common_denominator_bits": 5,
+    "symmetric": true,
+    "idempotent": true,
+    "trace_equals_(k+1)^2": true,
+    "rank": 256,
+    "R_sha256": "a6229c5a5b51a481a647cc64a6da901d9ca7e940886dd090df0135f7de3dba27",
+    "seconds_build_R": 270.4,
+    "seconds_exact_checks": 29.03,
+    "negative_control_perturbed_entry": [
+     0,
+     0
+    ],
+    "negative_control_symmetric": true,
+    "negative_control_idempotent": false,
+    "certified": true
+   }
+  ]
+ }
+}
