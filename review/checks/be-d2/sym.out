@@ -1,0 +1,4 @@
+group order 24
+k 13 symmetry max dev over 40 tuples x24: 1.34e-51
+k 17 symmetry max dev over 40 tuples x24: 1.0e-51
+k 20 symmetry max dev over 40 tuples x24: 6.68e-52
