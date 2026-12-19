@@ -110,3 +110,10 @@ Original investigation record below is preserved unchanged.
 - **Authorisation:** explicit human instruction (2026-12-18, "Address the remaining gap", in reply to the note that the new test was not in the manifest). Normally manifest changes are planning-only (`tools/freeze.sh`), as in the T-036 ruling in `TEST_CHALLENGE.md`.
 - **Scope:** the lattice sizes covered are listed in `tools/gen_lattice_tables.py` (not frozen), so adding a size needs a regenerated Lean file, not a test challenge. The test's generated-file comparison, independent geometry check and (when `lake` is available) Lean build are frozen as written.
 - **No halt:** no frozen test was altered; the existing 21 manifest lines still verify.
+
+## PIN-FLINT-D1: python-flint 0.9.0 pinned in `requirements.lock` and `requirements.full.lock`
+- **What:** `python-flint==0.9.0` added to both lock files. `pyproject.toml` is hash-locked in `tests/FROZEN_MANIFEST.sha256`, so its ranged dependencies are left unchanged; python-flint is a reproduction pin, not a declared runtime dependency, and the exact-arithmetic tests skip where it is absent. CI installs `requirements.lock`, so it now has it. It has no transitive dependencies (wheel bundles FLINT), so the full freeze grows by one line (44 → 45). `plan/ENVIRONMENT.md` records the new hashes and the old ones.
+- **Why:** the exact-arithmetic certificates (issues #16, #19, #20; PRs #33, #31, #32) use python-flint; without the pin their tests skip in CI.
+- **Authorisation:** explicit human instruction, 2026-12-19 ("Pin python-flint").
+- **Checks:** `pip-audit` on `python-flint==0.9.0`: no known vulnerabilities. Frozen manifest unchanged and verifies. The provenance environment hash (D-008) changes for results generated from now on; committed results keep the hash they were generated with.
+- **No halt:** no frozen test, statement or evidence class touched.
