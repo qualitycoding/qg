@@ -1,0 +1,1 @@
+{"task": "explore", "script": "scripts/x001_extend.py", "cases": [[4, 2, 2]], "sparse_low": [[4, 2, 2, 80]], "construction": "tents", "max_dense_dim": 9000, "tau_deg": 1e-8}
