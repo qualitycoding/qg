@@ -250,46 +250,46 @@ theorem sd_u0 (hc : cell Lx Ly t = ((x : ZMod Lx), (y : ZMod Ly))) (h : t % 2 = 
     DD Lx Ly t 0 x y 0 := by
   unfold DD
   rw [bd_u0 hc h]
-  refine code_data _ x y 0 (1, 0) (canon_pos _ (by decide)) (by simp [kind]) ?_
+  refine code_data _ x y 0 (1, 0) (canon_pos _ (by norm_num)) (by decide) ?_
   rw [vc_sh10]; simp [pyHead]
 
 theorem sd_u1 (hc : cell Lx Ly t = ((x : ZMod Lx), (y : ZMod Ly))) (h : t % 2 = 0) :
     DD Lx Ly t 1 (x + 1) y 1 := by
   unfold DD
   rw [bd_u1 hc h]
-  refine code_data _ (x + 1) y 1 (0, 1) ?_ (by simp [kind]) ?_
-  · rw [sh10]; exact canon_pos _ (by decide)
+  refine code_data _ (x + 1) y 1 (0, 1) ?_ (by decide) ?_
+  · rw [sh10]; exact canon_pos _ (by norm_num)
   · rw [vc_sh01]; simp [pyHead]
 
 theorem sd_u2 (hc : cell Lx Ly t = ((x : ZMod Lx), (y : ZMod Ly))) (h : t % 2 = 0) :
     DD Lx Ly t 2 x y 2 := by
   unfold DD
   rw [bd_u2 hc h]
-  refine code_data _ x y 2 (1, 1) ?_ (by simp [kind]) ?_
-  · rw [canon_neg _ (by decide), rev11]
+  refine code_data _ x y 2 (1, 1) ?_ (by decide) ?_
+  · rw [canon_neg _ (by norm_num), rev11]
   · rw [vc_sh11]; simp [pyHead]
 
 theorem sd_l0 (hc : cell Lx Ly t = ((x : ZMod Lx), (y : ZMod Ly))) (h : ¬ t % 2 = 0) :
     DD Lx Ly t 0 x y 2 := by
   unfold DD
   rw [bd_l0 hc h]
-  refine code_data _ x y 2 (1, 1) (canon_pos _ (by decide)) (by simp [kind]) ?_
+  refine code_data _ x y 2 (1, 1) (canon_pos _ (by norm_num)) (by decide) ?_
   rw [vc_sh11]; simp [pyHead]
 
 theorem sd_l1 (hc : cell Lx Ly t = ((x : ZMod Lx), (y : ZMod Ly))) (h : ¬ t % 2 = 0) :
     DD Lx Ly t 1 x (y + 1) 0 := by
   unfold DD
   rw [bd_l1 hc h]
-  refine code_data _ x (y + 1) 0 (1, 0) ?_ (by simp [kind]) ?_
-  · rw [canon_neg _ (by decide), rev10]
+  refine code_data _ x (y + 1) 0 (1, 0) ?_ (by decide) ?_
+  · rw [canon_neg _ (by norm_num), rev10]
   · rw [vc_sh10]; simp [pyHead]
 
 theorem sd_l2 (hc : cell Lx Ly t = ((x : ZMod Lx), (y : ZMod Ly))) (h : ¬ t % 2 = 0) :
     DD Lx Ly t 2 x y 1 := by
   unfold DD
   rw [bd_l2 hc h]
-  refine code_data _ x y 1 (0, 1) ?_ (by simp [kind]) ?_
-  · rw [canon_neg _ (by decide), rev01]
+  refine code_data _ x y 1 (0, 1) ?_ (by decide) ?_
+  · rw [canon_neg _ (by norm_num), rev01]
   · rw [vc_sh01]; simp [pyHead]
 
 end sides
@@ -298,12 +298,13 @@ end sides
 theorem dart_data (Lx Ly t i : ℕ) (hi : i < 3) :
     ∃ X Y K, K < 3 ∧ DD Lx Ly t i X Y K := by
   have hc : cell Lx Ly t = (((t / 2 / Ly : ℕ) : ZMod Lx), ((t / 2 % Ly : ℕ) : ZMod Ly)) := rfl
+  have hi3 : i = 0 ∨ i = 1 ∨ i = 2 := by omega
   by_cases h : t % 2 = 0
-  · interval_cases i
+  · rcases hi3 with rfl | rfl | rfl
     · exact ⟨_, _, 0, by norm_num, sd_u0 hc h⟩
     · exact ⟨_, _, 1, by norm_num, sd_u1 hc h⟩
     · exact ⟨_, _, 2, by norm_num, sd_u2 hc h⟩
-  · interval_cases i
+  · rcases hi3 with rfl | rfl | rfl
     · exact ⟨_, _, 2, by norm_num, sd_l0 hc h⟩
     · exact ⟨_, _, 0, by norm_num, sd_l1 hc h⟩
     · exact ⟨_, _, 1, by norm_num, sd_l2 hc h⟩
