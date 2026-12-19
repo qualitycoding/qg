@@ -1,0 +1,141 @@
+"""Issue #17 / M-005 (non-frozen): exact (python-flint) checks of the local identities and of the tent projectors in
+K_k = Q(2cos(pi/(k+2))), plus the committed results of scripts/verify_m005_*_exact.py and m005_lw_gauge_check.py.
+Everything that needs flint is skipped when python-flint is not installed."""
+import importlib.util
+import math
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from tvtorus.lattice import torus_lattice
+from tvtorus.projectors import vertex_projectors
+from tvtorus.provenance import read_result
+from tvtorus.qgroup import SU2k
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def _load(name):
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+@pytest.fixture(scope="module")
+def flint_mods():
+    pytest.importorskip("flint")
+    return _load("verify_m005_local_exact")
+
+
+@pytest.mark.parametrize("k", [1, 2, 3])
+def test_local_identities_exact(flint_mods, k):
+    assert flint_mods.check_BE(k)["failures"] == 0
+    assert flint_mods.check_O(k)["failures"] == 0
+    assert flint_mods.check_FUS(k)["failures"] == 0
+
+
+def test_phase_lemma(flint_mods):
+    assert flint_mods.check_PH()["ok"]
+
+
+def test_local_identities_negative_controls(flint_mods, monkeypatch):
+    """The checkers are not vacuous: a wrong weight (d_n^2 in place of w_n^2 = (-1)^n d_n) must be rejected."""
+    from tvtorus.exact_k import KField
+
+    monkeypatch.setattr(KField, "w2", lambda self, n: self.mul(self.d[n], self.d[n]))
+    assert flint_mods.check_O(3)["failures"] > 0
+    assert flint_mods.check_BE(3)["failures"] > 0
+    assert flint_mods.check_FUS(3)["failures"] > 0
+
+
+@pytest.mark.parametrize("k,Lx,Ly", [(1, 2, 2), (2, 2, 2), (1, 3, 2)])
+def test_exact_tents(k, Lx, Ly):
+    pytest.importorskip("flint")
+    from tvtorus.exact_tents import ExactTents
+
+    T = torus_lattice(Lx, Ly)
+    ET = ExactTents(T, k)
+    for v in range(T.n_vertices):
+        r = ET.check_idempotent_exact(v)
+        assert r["failures"] == 0
+        assert ET.check_fusion_exact(v)["failures"] == 0
+    assert ET.check_commute_exact(0, 1)["failures"] == 0
+    assert ET.check_loop_commute_exact(0, 1)["failures"] == 0
+    if ET.N <= 600:
+        P = ET.exact_rank_of_product()
+        assert P.trace() == (k + 1) ** 2
+        assert (P * P).equals(P)
+
+
+def test_exact_gauge_matches_float_builder():
+    pytest.importorskip("flint")
+    from tvtorus.exact_tents import ExactTents
+
+    k = 2
+    T = torus_lattice(2, 2)
+    ET = ExactTents(T, k)
+    G = SU2k(k)
+
+    def ghat(x):
+        g = 1.0
+        for (_p, _q, _r, e1, e2, e3) in T.triangles:
+            g *= math.sqrt(G._tri_delta(x[e1], x[e2], x[e3]))
+        for e in x:
+            g *= math.sqrt(G.dim(e))
+        return g
+
+    gh = np.array([ghat(x) for x in ET.basis])
+    P = vertex_projectors(T, k, basis=ET.basis)[0].toarray()
+    Pt = (P * gh[None, :]) / gh[:, None]
+    D = ET.dense_ptilde(0).to_float(2 * math.cos(math.pi / (k + 2)))
+    assert abs(D - Pt).max() < 1e-12
+
+
+def test_exact_tents_negative_control():
+    """With the wrong weight d_t^2 in place of w_t^2 the exact block idempotence check must fail."""
+    pytest.importorskip("flint")
+    from tvtorus.exact_tents import ExactTents
+
+    ET = ExactTents(torus_lattice(2, 2), 2)
+    ET.F.w2 = lambda n: ET.F.mul(ET.F.d[n], ET.F.d[n])
+    try:
+        rejected = ET.check_idempotent_exact(0)["failures"] > 0
+    except AssertionError:  # the exact trace is then not an integer: also a rejection
+        rejected = True
+    assert rejected
+
+
+def test_committed_exact_results_pass():
+    for name in ("m005_local_identities_exact.json", "m005_tents_exact.json"):
+        path = ROOT / "results" / name
+        if not path.exists():
+            pytest.skip(f"{name} not committed")
+        assert read_result(str(path))["payload"]["all_ok"] is True
+
+
+def test_naive_levin_wen_identification_fails():
+    """Gap G1: B_p^LW built from the Dittrich-Geiller F-symbols is the T-038 negative control, not a projector, while the
+    D-004 tent is; the moduli coincide entrywise."""
+    d = read_result(str(ROOT / "results/m005_lw_gauge_check.json"))["payload"]["records"]
+    for r in d:
+        assert r["idem_err_P_D004"] < 1e-10
+        assert r["idem_err_B_LW_DG"] > 0.1
+        assert r["max_abs_diff_modulus"] < 1e-12
+        assert r["max_diff_B_LW_vs_negative_control"] < 1e-12
+        assert r["sign_ratio_counts"]["+1"] > 0 and r["sign_ratio_counts"]["-1"] > 0
+
+
+@pytest.mark.parametrize("k", [1, 2])
+def test_sign_of_w_squared_does_not_matter_for_theorems_A_B(k):
+    """Remark of Math/Proofs/M-005-commuting-tents.md section 4: Theorems A, B hold per label t, and FUS holds with
+    d_t in place of w_t^2 (N_{tu}^r != 0 forces t+u = r mod 2), so P'_v = D^{-2} sum_t d_t Lambda_t is again a commuting family
+    of projectors; the exact checks cannot distinguish w_t^2 = (-1)^t d_t from d_t.  What is essential is the phase i^{-sum j}."""
+    pytest.importorskip("flint")
+    from tvtorus.exact_tents import ExactTents
+
+    ET = ExactTents(torus_lattice(2, 2), k)
+    ET.F.w2 = lambda n, F=ET.F: F.d[n]
+    assert all(ET.check_idempotent_exact(v)["failures"] == 0 for v in range(4))
+    assert ET.check_commute_exact(0, 1)["failures"] == 0

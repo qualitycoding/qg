@@ -15,7 +15,7 @@ from tvtorus.provenance import write_result
 from tvtorus.tent_blocks import (pair_commutator_err, product_trace,
                                  vertex_projectors_blocked, _maxabs)
 
-def run_case(k, Lx, Ly, max_N):
+def run_case(k, Lx, Ly, max_N, comm_chunk=20000, trace_chunk=4000):
     T = torus_lattice(Lx, Ly)
     basis = admissible_basis(T, k)
     N = len(basis)
@@ -40,12 +40,12 @@ def run_case(k, Lx, Ly, max_N):
     V = len(Ps)
     for i in range(V):
         for j in range(i + 1, V):
-            comm[f"{i},{j}"] = pair_commutator_err(Ps[i], Ps[j])
+            comm[f"{i},{j}"] = pair_commutator_err(Ps[i], Ps[j], chunk=comm_chunk)
     rec["comm_err_max"] = max(comm.values())
     rec["comm_err_pairs"] = comm
     rec["t_comm_s"] = round(time.time() - t0, 1)
     t0 = time.time()
-    tr = product_trace(Ps)
+    tr = product_trace(Ps, chunk=trace_chunk)
     rec["rank_trace"] = tr
     rec["rank_trace_minus_expected"] = tr - (k + 1) ** 2
     rec["t_trace_s"] = round(time.time() - t0, 1)
@@ -57,7 +57,7 @@ def main(cfg_path, out):
     recs = []
     for k, Lx, Ly in cfg["cases"]:
         try:
-            r = run_case(k, Lx, Ly, cfg.get("max_N", 10**9))
+            r = run_case(k, Lx, Ly, cfg.get("max_N", 10**9), cfg.get("comm_chunk", 20000), cfg.get("trace_chunk", 4000))
         except MemoryError as exc:  # recorded, never retried (D-006 protocol)
             r = {"case": [k, Lx, Ly], "computed": False, "note": f"not computed (MemoryError under ulimit -v: {exc})"}
         print(json.dumps({x: r[x] for x in r if x not in ("comm_err_pairs",)}), flush=True)
