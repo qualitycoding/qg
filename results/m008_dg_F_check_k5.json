@@ -1,0 +1,15 @@
+{
+ "k": 5,
+ "script": "scripts/check_dg_F_relations.py",
+ "counts": {
+  "tuples": 784,
+  "sym1_fail": 0,
+  "sym2_fail": 0,
+  "sym3_fail": 288,
+  "orth_cases": 784,
+  "orth_fail": 0,
+  "norm_cases": 56,
+  "norm_sign_fail": 16,
+  "norm_abs_fail": 0
+ }
+}
