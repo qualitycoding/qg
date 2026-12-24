@@ -1,0 +1,2 @@
+sin args 76 not correctly rounded 0
+squares 85 x**2 != rounded exact square: 0 type float64 float64
