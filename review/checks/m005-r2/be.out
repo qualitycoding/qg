@@ -1,0 +1,7 @@
+k=2: six-face tuples 136, nonzero LHS 132, max|lhs-rhs| 8.9e-16, failures 0
+k=3: six-face tuples 800, nonzero LHS 752, max|lhs-rhs| 6.7e-16, failures 0
+k=4: six-face tuples 3611, nonzero LHS 3278, max|lhs-rhs| 1.8e-15, failures 0
+k=5: six-face tuples 13328, nonzero LHS 11968, max|lhs-rhs| 7.8e-16, failures 0
+k=6: six-face tuples 42048, nonzero LHS 36236, max|lhs-rhs| 6.7e-16, failures 0
+k=7: six-face tuples 117072, nonzero LHS 102464, max|lhs-rhs| 8.9e-16, failures 0
+k=8: six-face tuples 294525, nonzero LHS 249787, max|lhs-rhs| 8.9e-16, failures 0
