@@ -1,0 +1,4 @@
+DG->BE LHS True
+DG->BE RHS True
+TW->BE LHS True RHS True
+TW->TV: BE-RHS (3 terms) True  LHS(2) True
