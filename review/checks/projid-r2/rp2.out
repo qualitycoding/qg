@@ -1,0 +1,5 @@
+degrees {0: 4, 1: 4, 2: 4} roles {0: ['s', 's'], 2: ['s', 's'], 4: ['l', 'l'], 3: ['s', 's'], 5: ['l', 'l'], 1: ['s', 's']}
+k=1 N=8 own-vs-repo P_T 3.3e-16
+   max||A|-|P_T|| 0.250  support mismatch 32  idem P_T 0.000  idem A 0.000  tr P_T 1.0000  tr A 1.0000
+k=2 N=36 own-vs-repo P_T 1.1e-16
+   max||A|-|P_T|| 0.088  support mismatch 0  idem P_T 0.000  idem A 0.000  tr P_T 1.0000  tr A 1.0000

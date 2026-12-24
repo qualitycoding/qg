@@ -1,0 +1,10 @@
+S3 k 1 target 0.500000 ['tau/signed=0.500000', 'tau/positive=0.500000', 'principalG/signed=0.500000', 'principalG/positive=0.500000', 'plain6j/signed=-0.125000', 'plain6j/positive=-0.125000']
+S3 k 2 target 0.250000 ['tau/signed=0.250000', 'tau/positive=0.250000', 'principalG/signed=0.250000', 'principalG/positive=0.250000', 'plain6j/signed=0.015625', 'plain6j/positive=0.015625']
+S3 k 3 target 0.138197 ['tau/signed=0.138197', 'tau/positive=0.138197', 'principalG/signed=0.138197', 'principalG/positive=0.138197', 'plain6j/signed=-0.006910', 'plain6j/positive=-0.006910']
+PropIV T_2x2 k=1 N=32 rows=32: max|P_v-E Z_v E|=0.0e+00  control without E=0.000  nonadmissible y amp=0.0e+00
+PropIV T_2x2 k=2 N=528 rows=40: max|P_v-E Z_v E|=0.0e+00  control without E=0.354  nonadmissible y amp=0.0e+00
+PropIV T_2x3 k=1 N=128 rows=30: max|P_v-E Z_v E|=0.0e+00  control without E=0.000  nonadmissible y amp=0.0e+00
+PropIV T_3x3 k=1 N=1024 rows=40: max|P_v-E Z_v E|=0.0e+00  control without E=0.000  nonadmissible y amp=0.0e+00
+PropIV T_3x4 k=1 N=8192 rows=10: max|P_v-E Z_v E|=0.0e+00  control without E=0.000  nonadmissible y amp=0.0e+00
+PropIV T_2x2 k=3 N=5600 rows=8: max|P_v-E Z_v E|=1.7e-16  control without E=0.217  nonadmissible y amp=0.0e+00
+staircase simplicial iff min>=3 for 1..8: exceptions []

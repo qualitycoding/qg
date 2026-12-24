@@ -1,0 +1,2 @@
+F 2 (orientable,bipartite,degrees even,chi): count {(False, False, True, 0): 1, (True, True, True, 2): 1, (True, True, True, 0): 1}
+F 4 (orientable,bipartite,degrees even,chi): count {(False, False, True, 0): 90, (False, False, True, -1): 72, (True, True, True, 2): 30, (True, True, True, 0): 90, (False, False, True, 1): 6}
