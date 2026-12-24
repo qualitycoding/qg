@@ -1,0 +1,19 @@
+sphere2 k=1: V,E,F=3,3,2 deg=[2, 2, 2] linkcomps=[1, 1, 1] N=4 imag=0.0e+00 asym=0.0e+00 ThmA_by_vertex=['8.9e-16', '8.9e-16', '8.9e-16'] ThmB=4.4e-16 idem=3.3e-16 trPi=1.000000
+sphere2 k=6: V,E,F=3,3,2 deg=[2, 2, 2] linkcomps=[1, 1, 1] N=84 imag=0.0e+00 asym=4.4e-16 ThmA_by_vertex=['3.4e-15', '3.4e-15', '3.4e-15'] ThmB=2.1e-15 idem=1.4e-16 trPi=1.000000
+sphere2 k=13: V,E,F=3,3,2 deg=[2, 2, 2] linkcomps=[1, 1, 1] N=560 imag=0.0e+00 asym=1.1e-15 ThmA_by_vertex=['2.7e-14', '2.7e-14', '2.7e-14'] ThmB=8.0e-15 idem=2.2e-16 trPi=1.000000
+rp2 k=1: V,E,F=3,6,4 deg=[4, 4, 4] linkcomps=[1, 1, 1] N=8 imag=0.0e+00 asym=0.0e+00 ThmA_by_vertex=['1.8e-15', '1.8e-15', '1.8e-15'] ThmB=8.9e-16 idem=6.7e-16 trPi=1.000000
+rp2 k=2: V,E,F=3,6,4 deg=[4, 4, 4] linkcomps=[1, 1, 1] N=36 imag=0.0e+00 asym=0.0e+00 ThmA_by_vertex=['3.3e-15', '3.3e-15', '3.3e-15'] ThmB=2.3e-15 idem=9.4e-16 trPi=1.000000
+rp2 k=5: V,E,F=3,6,4 deg=[4, 4, 4] linkcomps=[1, 1, 1] N=784 imag=0.0e+00 asym=7.8e-16 ThmA_by_vertex=['5.8e-15', '5.8e-15', '5.8e-15'] ThmB=3.8e-15 idem=3.3e-16 trPi=1.000000
+rp2 k=8: V,E,F=3,6,4 deg=[4, 4, 4] linkcomps=[1, 1, 1] N=6105 imag=0.0e+00 asym=8.9e-16 ThmA_by_vertex=['7.5e-15', '7.5e-15', '7.5e-15'] ThmB=4.1e-15 idem=2.5e-16 trPi=1.000000
+susp2 k=3: V,E,F=4,6,4 deg=[4, 4, 2, 2] linkcomps=[1, 1, 1, 1] N=120 imag=0.0e+00 asym=4.4e-16 ThmA_by_vertex=['3.3e-15', '3.3e-15', '1.9e-15', '1.9e-15'] ThmB=3.3e-15 idem=3.1e-16 trPi=1.000000
+susp2 k=6: V,E,F=4,6,4 deg=[4, 4, 2, 2] linkcomps=[1, 1, 1, 1] N=1680 imag=0.0e+00 asym=8.9e-16 ThmA_by_vertex=['7.3e-15', '7.3e-15', '3.4e-15', '3.4e-15'] ThmB=4.3e-15 idem=2.5e-16 trPi=1.000000
+klein k=1: V,E,F=4,12,8 deg=[6, 6, 6, 6] linkcomps=[1, 1, 1, 1] N=32 imag=0.0e+00 asym=0.0e+00 ThmA_by_vertex=['2.7e-15', '2.7e-15', '2.7e-15', '2.7e-15'] ThmB=8.9e-16 idem=1.0e-15 trPi=2.000000
+klein k=2: V,E,F=4,12,8 deg=[6, 6, 6, 6] linkcomps=[1, 1, 1, 1] N=528 imag=0.0e+00 asym=0.0e+00 ThmA_by_vertex=['4.8e-15', '4.8e-15', '4.7e-15', '4.8e-15'] ThmB=2.3e-15 idem=1.4e-15 trPi=3.000000
+octahedron k=1: V,E,F=6,12,8 deg=[4, 4, 4, 4, 4, 4] linkcomps=[1, 1, 1, 1, 1, 1] N=32 imag=0.0e+00 asym=0.0e+00 ThmA_by_vertex=['1.8e-15', '1.8e-15', '1.8e-15', '1.8e-15', '1.8e-15', '1.8e-15'] ThmB=4.4e-16 idem=6.7e-16 trPi=1.000000
+octahedron k=2: V,E,F=6,12,8 deg=[4, 4, 4, 4, 4, 4] linkcomps=[1, 1, 1, 1, 1, 1] N=528 imag=0.0e+00 asym=0.0e+00 ThmA_by_vertex=['3.3e-15', '3.3e-15', '3.3e-15', '3.3e-15', '3.3e-15', '3.3e-15'] ThmB=1.6e-15 idem=9.4e-16 trPi=1.000000
+octahedron k=3: V,E,F=6,12,8 deg=[4, 4, 4, 4, 4, 4] linkcomps=[1, 1, 1, 1, 1, 1] N=5600 imag=0.0e+00 asym=4.4e-16 ThmA_by_vertex=['3.3e-15', '3.3e-15', '3.3e-15', '3.3e-15', '3.3e-15', '3.3e-15'] ThmB=2.2e-15 idem=3.1e-16 trPi=not formed
+wedge_sphere2 k=2: V,E,F=5,6,4 deg=[4, 2, 2, 2, 2] linkcomps=[2, 1, 1, 1, 1] N=100 imag=0.0e+00 asym=0.0e+00 ThmA_by_vertex=['2.0e+00', '1.6e-15', '1.6e-15', '1.6e-15', '1.6e-15'] ThmB=1.4e-15 idem=2.5e-01 trPi=-0.207107
+wedge_sphere2 k=3: V,E,F=5,6,4 deg=[4, 2, 2, 2, 2] linkcomps=[2, 1, 1, 1, 1] N=400 imag=0.0e+00 asym=4.4e-16 ThmA_by_vertex=['2.0e+00', '1.9e-15', '1.9e-15', '1.9e-15', '1.9e-15'] ThmB=2.2e-15 idem=2.0e-01 trPi=0.000000
+tetrahedron k=2: V,E,F=4,6,4 deg=[3, 3, 3, 3] linkcomps=[1, 1, 1, 1] N=36 imag=0.0e+00 asym=0.0e+00 ThmA_by_vertex=['2.3e-15', '2.3e-15', '2.3e-15', '2.6e-15'] ThmB=1.0e-15 idem=6.7e-16 trPi=1.000000
+tetrahedron k=3: V,E,F=4,6,4 deg=[3, 3, 3, 3] linkcomps=[1, 1, 1, 1] N=120 imag=0.0e+00 asym=4.4e-16 ThmA_by_vertex=['2.7e-15', '2.7e-15', '2.7e-15', '2.7e-15'] ThmB=1.7e-15 idem=1.9e-16 trPi=1.000000
+rp2 k=3 positive-weights: V,E,F=3,6,4 deg=[4, 4, 4] linkcomps=[1, 1, 1] N=120 imag=0.0e+00 asym=4.4e-16 ThmA_by_vertex=['3.3e-15', '3.3e-15', '3.3e-15'] ThmB=4.0e-15 idem=3.1e-16 trPi=1.000000

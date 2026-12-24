@@ -1,0 +1,4 @@
+tetrahedron k=3: N=120 idem=1.7e-16 comm=5.6e-17 (no imaginary-part assertion raised)
+bipyramid3 k=3: N=800 idem=1.9e-16 comm=6.9e-17 (no imaginary-part assertion raised)
+bipyramid5 k=1: N=64 idem=5.6e-16 comm=1.1e-16 (no imaginary-part assertion raised)
+bipyramid5 k=2: N=2080 idem=9.4e-16 comm=1.1e-16 (no imaginary-part assertion raised)
