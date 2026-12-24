@@ -133,9 +133,10 @@ def cylinder_projector(T, k: int, basis=None, max_dense_dim: int = 20000, assume
     assume_symmetric only affects non-minimal T (see _cylinder_general); the T_min path always evaluates
     every entry.
 
-    Precondition (not checked): every vertex of T has even degree and each edge is the long edge (slots 0-2)
-    of both of its triangles or of neither.  T_min and torus_lattice satisfy it.  Otherwise the positive
-    D-003 amplitude need not be a projector (Math/Proofs/projector-identification.md, section 4)."""
+    Precondition (not checked): T is a closed, connected, orientable surface and each edge is the long edge
+    (slots 0-2) of both of its triangles or of neither (every vertex degree is then even).  T_min and
+    torus_lattice satisfy it.  Otherwise the positive D-003 amplitude need not be the TV amplitude, nor a
+    projector (Math/Proofs/projector-identification.md, section 4)."""
     if basis is None:
         basis = admissible_basis(T, k)
     N = len(basis)
