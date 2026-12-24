@@ -230,5 +230,4 @@ Review: `Math/reviews/M-006-r1.md` (PR #50), verdict accept-with-fixes. Evidence
 | own nit | `python-flint` is now in the lock files; the sentence saying otherwise is corrected. |
 
 **Open points.** (1) No locator in Horn-Johnson, Kato, Stewart-Sun or Golub-Van Loan has been checked against the book.
-(2) `DEVIATIONS.md` (M-006-D2 / L-41, item 2) still states the byte-identity condition without the `pow` clause (c); it
-was not edited here. (3) The original author's platform has not been examined.
+(2) `DEVIATIONS.md` (M-006-D2 / L-41, item 2) now includes the `pow` clause (c) (updated 2026-12-24). (3) The original author's platform has not been examined.
