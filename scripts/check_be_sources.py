@@ -41,6 +41,23 @@ TV_L = [("ab", "ad", "bd", "r", "be", "ae"), ("bc", "bd", "cd", "r", "ce", "be")
 TV_R = [("ab", "ac", "bc", "cd", "bd", "ad"), ("ab", "ac", "bc", "ce", "be", "ae")]
 
 
+# The label maps quoted in BE-gauge.md section 2 (source letter -> BE-R letter), verified directly in run().
+STATED = {
+    "DG": dict(zip("ijklmpqrsn", "adcbprfeqx")),
+    "TW": {"j12": "a", "j13": "d", "j14": "e", "j23": "p", "j24": "r", "j25": "b", "j34": "q", "j35": "c", "j45": "f", "j15": "x"},
+}
+
+
+def maps_faces(m, src_L, src_R):
+    def img(side):
+        return sorted(tuple(sorted(tuple(sorted(f)) for f in faces(*[m[x] for x in t]))) for t in side)
+
+    def tgt(side):
+        return sorted(tuple(sorted(tuple(sorted(f)) for f in faces(*t))) for t in side)
+
+    return img(src_L) == tgt(BER_L) and img(src_R) == tgt(BER_R)
+
+
 def find_bijections(src_L, src_R, s_src, tgt_L, tgt_R, s_tgt):
     sl = sorted({x for t in src_L + src_R for x in t} - {s_src})
     tl = sorted({x for t in tgt_L + tgt_R for x in t} - {s_tgt})
@@ -62,6 +79,8 @@ def run(kmax):
         bs = find_bijections(L, R, s, BER_L, BER_R, "x")
         out["bijections"][name + "_to_BER"] = {"count": len(bs), "example": bs[0] if bs else None}
         assert bs, name
+    assert maps_faces(STATED["DG"], DG_L, DG_R) and maps_faces(STATED["TW"], TW_L, TW_R)
+    out["bijections"]["stated_maps_of_BE-gauge_section_2_verified"] = True
     # the TV points (d,a,b,c,e) = Taylor-Woodward points (1,2,3,4,5)
     tvtw = {"ab": "j23", "ac": "j24", "bc": "j34", "ad": "j12", "bd": "j13", "cd": "j14", "ae": "j25", "be": "j35", "ce": "j45", "r": "j15"}
     assert {faces(*[tvtw[x] for x in t]) for t in TV_L} == {faces(*t) for t in TW_L}
@@ -76,7 +95,9 @@ def run(kmax):
         adm = G.admissible
         stats = {"k": k, "tuples": 0}
         worst = {"DG": 0.0, "DG6": 0.0, "TW": 0.0, "BER": 0.0, "TV": 0.0}
-        nonvac = {"max_abs_rhs_BER": 0.0, "negative_control_BER_without_sign_max_abs_diff": 0.0}
+        nonvac = {"max_abs_rhs_BER": 0.0, "negative_control_BER_without_sign_max_abs_diff": 0.0,
+                  "negative_control_TV_no_phase_max_abs_diff": 0.0, "negative_control_TV_no_sign_r_max_abs_diff": 0.0,
+                  "control_TV_conjugate_phase_max_abs_diff (NOT a failing control: identity is conjugation-invariant)": 0.0}
 
         def F(I, J, M, K, Q, N):
             if (I + J + K + Q) % 2:
@@ -147,7 +168,27 @@ def run(kmax):
                             tr = sum((-1) ** x * d[x] * tau(v["ab"], v["ad"], v["bd"], x, v["be"], v["ae"]) * tau(v["bc"], v["bd"], v["cd"], x, v["ce"], v["be"])
                                      * tau(v["ac"], v["ad"], v["cd"], x, v["ce"], v["ae"]) for x in L)
                             worst["TV"] = max(worst["TV"], abs(tl - tr))
-        stats.update({"max_abs_diff": worst, "nonvacuity": nonvac, "ok": all(w < 1e-9 for w in worst.values()) and nonvac["negative_control_BER_without_sign_max_abs_diff"] > 1e-3})
+                            # Controls.  The three that must fail: no phase, no (-1)^r in w_r^2, (BE-R) without (-1)^{(S9+x)/2} (above).
+                            # Flipping i^{-Sum} to i^{+Sum} is complex conjugation of both sides and is NOT a failing control (recorded for the record).
+                            def tau_np(*j):
+                                return sj(*j)
+
+                            def tau_cj(*j):
+                                return (1j) ** (sum(j)) * sj(*j)
+
+                            def tvdiff(tf, sg):
+                                l_ = tf(v["ab"], v["ac"], v["bc"], v["cd"], v["bd"], v["ad"]) * tf(v["ab"], v["ac"], v["bc"], v["ce"], v["be"], v["ae"])
+                                r_ = sum(sg(x) * d[x] * tf(v["ab"], v["ad"], v["bd"], x, v["be"], v["ae"]) * tf(v["bc"], v["bd"], v["cd"], x, v["ce"], v["be"])
+                                         * tf(v["ac"], v["ad"], v["cd"], x, v["ce"], v["ae"]) for x in L)
+                                return abs(l_ - r_)
+
+                            kk_ = "negative_control_TV_no_phase_max_abs_diff"
+                            nonvac[kk_] = max(nonvac[kk_], tvdiff(tau_np, lambda x: (-1) ** x))
+                            kk_ = "negative_control_TV_no_sign_r_max_abs_diff"
+                            nonvac[kk_] = max(nonvac[kk_], tvdiff(tau, lambda x: 1))
+                            kk_ = "control_TV_conjugate_phase_max_abs_diff (NOT a failing control: identity is conjugation-invariant)"
+                            nonvac[kk_] = max(nonvac[kk_], tvdiff(tau_cj, lambda x: (-1) ** x))
+        stats.update({"max_abs_diff": worst, "nonvacuity": nonvac, "ok": all(w < 1e-9 for w in worst.values()) and all(nonvac[c] > 1e-3 for c in ("negative_control_BER_without_sign_max_abs_diff", "negative_control_TV_no_phase_max_abs_diff", "negative_control_TV_no_sign_r_max_abs_diff")) and nonvac["control_TV_conjugate_phase_max_abs_diff (NOT a failing control: identity is conjugation-invariant)"] < 1e-9})
         out["float_checks"].append(stats)
         print(stats, flush=True)
     out["all_ok"] = all(s["ok"] for s in out["float_checks"])
