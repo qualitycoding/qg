@@ -314,7 +314,13 @@ def tent_case(T, k: int, A_stair: np.ndarray | None) -> dict:
         Pi = Pi @ P
     Pi = Pi.toarray()
     rec["trace_Pi_repository_tents"] = float(np.trace(Pi))
+    # one global diagonal gauge E(x) = (-1)^{sum over ALL edges of floor(x_e/2)}: P_v = E Z_v E for every v, hence prod P_v = E (prod Z_v) E
+    E = np.array([(-1) ** sum(e // 2 for e in x) for x in basis], dtype=float)
+    gauge = lambda M: E[:, None] * M * E[None, :]
+    rec["max_Pv_minus_E_Zv_E"] = max(float(np.abs(Ps[v].toarray() - gauge(Zd[v])).max()) for v in range(T.n_vertices))
+    rec["max_Pi_minus_E_Zproduct_E"] = float(np.abs(Pi - gauge(prod.toarray())).max())
     if A_stair is not None:
+        rec["max_Pi_minus_E_A_E"] = float(np.abs(Pi - gauge(A_stair)).max())
         rec["max_Zproduct_minus_A_DG_staircase"] = float(np.abs(prod.toarray() - A_stair).max())
         R = A_stair.real
         both = (np.abs(R) > 1e-9) & (np.abs(Pi) > 1e-9)
@@ -465,6 +471,50 @@ def residues_Tmin() -> dict:
                 S0_values=sorted({int(s) for s in S0}))
 
 
+def s3_case(k: int) -> dict:
+    """Closed-manifold check that does see the Frobenius-Schur phases: S^3 = boundary of the 4-simplex (5 interior vertices, 10 interior
+    edges, 5 tetrahedra).  (E1) must give D^-2; the plain Racah-Wigner symbol (no phase) is the negative control."""
+    G = SU2k(k)
+    n = k + 1
+    edge_key = lambda a, b: ("e", min(a, b), max(a, b))
+    face_key = lambda tri: tuple(sorted(tri))
+    tets = [ts._tet_from_vertices(vs, edge_key, face_key) for vs in itertools.combinations(range(5), 4)]
+    cx = ts.Complex3(tets, {e: "interior" for t in tets for e in t["edges"]}, 0, 5)
+    D2 = float(G.total_dim_sq())
+    plain = np.zeros((n,) * 6, dtype=complex)
+    for a in np.ndindex(*(n,) * 6):
+        plain[a] = G.sixj(*a)
+    value = lambda TAU: complex(ts.amplitude_tensor(cx, G, TAU, {}, [])) / D2**5  # D^-2 per interior vertex
+    dg, ctrl = value(ts.tau_table(G)), value(plain)
+    rec = dict(k=k, target=1.0 / D2, value_DG=dg.real, imag_DG=dg.imag, value_plain_6j=ctrl.real, imag_plain_6j=ctrl.imag)
+    print("s3", rec, flush=True)
+    return rec
+
+
+def simplicial_case(Lx: int, Ly: int) -> dict:
+    """Are the staircase and the tent stack (vertices moved in the order 0..V-1) on torus_lattice(Lx, Ly) simplicial complexes: every
+    tetrahedron on four distinct vertices, no two on the same set, and as many vertex pairs as edges of the glued complex (3E + V)?"""
+    T = torus_lattice(Lx, Ly)
+    stair, stack = [], []
+    level = [0] * T.n_vertices
+    for p, q, r, *_ in T.triangles:
+        stair += [((p, 0), (q, 0), (r, 0), (r, 1)), ((p, 0), (q, 0), (q, 1), (r, 1)), ((p, 0), (p, 1), (q, 1), (r, 1))]
+    for v in range(T.n_vertices):
+        for p, q, r, *_ in T.triangles:
+            if v in (p, q, r):
+                stack.append(((v, 0), (v, 1)) + tuple((u, level[u]) for u in (p, q, r) if u != v))
+        level[v] = 1
+
+    def simplicial(tets):
+        sets = [frozenset(t) for t in tets]
+        pairs = {frozenset(c) for t in sets for c in itertools.combinations(t, 2)}
+        return bool(all(len(t) == 4 for t in sets) and len(set(sets)) == len(sets) and len(pairs) == 3 * T.n_edges + T.n_vertices)
+
+    rec = dict(Lx=Lx, Ly=Ly, staircase_simplicial=simplicial(stair), tent_stack_simplicial=simplicial(stack))
+    print("simplicial", rec, flush=True)
+    return rec
+
+
 # ---------------------------------------------------------------------------------------------
 def main(cfg_path, out):
     cfg = json.load(open(cfg_path))
@@ -495,6 +545,8 @@ def main(cfg_path, out):
         print("combinatorics", r, flush=True)
     payload["residues_Tmin"] = residues_Tmin()
     print("residues_Tmin", payload["residues_Tmin"], flush=True)
+    payload["s3"] = [s3_case(k) for k in cfg["s3_k"]]
+    payload["simplicial"] = [simplicial_case(*L) for L in cfg["simplicial"]]
     write_result(out, payload, cfg)
 
 

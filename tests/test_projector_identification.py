@@ -68,6 +68,31 @@ def test_tents_are_ball_amplitudes_and_stack_to_the_cylinder():
         assert r["Pi_vs_A_DG_sign_graph_balanced"] and r["Pi_vs_A_DG_support_mismatch"] == 0
 
 
+def test_one_global_gauge_relates_repository_tents_to_the_cylinder():
+    for r in RES["tents"]:
+        assert r["max_Pv_minus_E_Zv_E"] < 1e-12
+        assert r["max_Pi_minus_E_Zproduct_E"] < 1e-12
+        assert r["max_Pi_minus_E_A_E"] < 1e-12
+
+
+def test_s3_value_discriminates_the_frobenius_schur_phases():
+    assert [r["k"] for r in RES["s3"]] == [1, 2, 3]
+    for r in RES["s3"]:
+        assert abs(r["value_DG"] - r["target"]) < 1e-12 and abs(r["imag_DG"]) < 1e-12
+        assert abs(r["value_plain_6j"] - r["target"]) > 0.1  # negative control
+
+
+def test_staircase_and_tent_stack_are_simplicial_exactly_when_both_sides_are_at_least_3():
+    for r in RES["simplicial"]:
+        want = min(r["Lx"], r["Ly"]) >= 3
+        assert r["staircase_simplicial"] == want and r["tent_stack_simplicial"] == want
+
+
+def test_recompute_s3_k2():
+    r = _script().s3_case(2)
+    assert abs(r["value_DG"] - r["target"]) < 1e-12 and abs(r["value_plain_6j"] - r["target"]) > 0.1
+
+
 def test_combinatorial_lemma_data():
     for r in RES["combinatorics"]:
         assert r["faces_multiplicity_ok"] and r["phi_equals_c_plus_0_interior_or_c_minus_1_boundary"]
