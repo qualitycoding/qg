@@ -1,0 +1,6 @@
+12 renamings preserve LHS and RHS factor multisets: OK
+my perms == their PERMS (as sets): True
+2 full 136 their reps 31 sum sizes 136 my orbit count 31
+3 full 800 their reps 129 sum sizes 800 my orbit count 129
+4 full 3611 their reps 472 sum sizes 3611 my orbit count 472
+5 full 13328 their reps 1515 sum sizes 13328 my orbit count 1515

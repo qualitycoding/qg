@@ -1,0 +1,3 @@
+k=0..400 max rel err D^2 formula 2.66e-50
+sum n=0..k sin^2 (nth) 4.3830222  vs (k+2)/2 = 4.5  (mutation: truncated range fails)
+mutation omega=e^{i theta}: |sum| 5.7588

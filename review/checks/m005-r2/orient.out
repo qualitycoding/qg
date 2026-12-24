@@ -1,0 +1,8 @@
+sphere2 chi=2 orientable=True ([2, 2, 2], [1, 1, 1])
+rp2 chi=1 orientable=False ([4, 4, 4], [1, 1, 1])
+susp2 chi=2 orientable=True ([4, 4, 2, 2], [1, 1, 1, 1])
+klein chi=0 orientable=False ([6, 6, 6, 6], [1, 1, 1, 1])
+octahedron chi=2 orientable=True ([4, 4, 4, 4, 4, 4], [1, 1, 1, 1, 1, 1])
+tetrahedron chi=2 orientable=True ([3, 3, 3, 3], [1, 1, 1, 1])
+bipyramid3 chi=2 orientable=True ([3, 3, 4, 4, 4], [1, 1, 1, 1, 1])
+bipyramid5 chi=2 orientable=True ([5, 5, 4, 4, 4, 4, 4], [1, 1, 1, 1, 1, 1, 1])

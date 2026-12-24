@@ -1,0 +1,6 @@
+Euler characteristic 0
+k=1 N=8 sym_err=5.00e-01 idem_err=0.250 trace=2.000000 (k+1)^2=4 eig range=(-0.104,0.604)
+      numerical rank 4
+k=2 N=36 sym_err=2.65e-01 idem_err=0.243 trace=2.500000 (k+1)^2=9 eig range=(-0.195,0.375)
+      numerical rank 16
+control T_2x1 k=1 sym_err=0.00e+00 idem_err=3.33e-16

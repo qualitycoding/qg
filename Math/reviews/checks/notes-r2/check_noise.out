@@ -1,0 +1,4 @@
+k=4: 7 vanishing terms, largest float contribution to a 6j symbol 1.22e-16
+k=8: 490 vanishing terms, largest float contribution to a 6j symbol 4.09e-16
+k=12: 6014 vanishing terms, largest float contribution to a 6j symbol 9.35e-16
+k=15: 24578 vanishing terms, largest float contribution to a 6j symbol 1.75e-15

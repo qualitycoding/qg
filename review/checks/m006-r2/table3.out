@@ -1,0 +1,7 @@
+[0.0, 0.0, 0.0] {'p_vac': True, 'p_exc': True} rel sign 1 published +
+[0.5, 0.5, 1.0] {'p_vac': True, 'p_exc': True} rel sign -1 published -
+[1.0, 1.0, 1.0] {'p_vac': True, 'p_exc': True} rel sign 1 published +
+[1.5, 1.5, 1.0] {'p_vac': True, 'p_exc': True} rel sign -1 published -
+[2.0, 2.0, 0.0] {'p_vac': True, 'p_exc': True} rel sign None published -
+[1.0, 0.5, 1.5] {'p_vac': True, 'p_exc': True} rel sign 1 published +
+certified signs consistent with one global sign: True

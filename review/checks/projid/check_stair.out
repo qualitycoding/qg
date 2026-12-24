@@ -1,0 +1,25 @@
+T_min k=1 N=4 P: idem=8.9e-16 trace=4.000000000 (k+1)^2=4
+   dg       : max||A|-|P||=2.2e-16 suppdiff=0 maxImag=1.3e-15 ratio values=[np.float64(1.0)] g,h consistent=True max|A-gPg|=1.4e-15 A idem=1.7e-15 A sym=0.0e+00 trA=4.000000000
+   principal: max||A|-|P||=2.2e-16 suppdiff=0 maxImag=1.1e-15 ratio values=[np.float64(1.0)] g,h consistent=True max|A-gPg|=1.1e-15 A idem=1.6e-15 A sym=0.0e+00 trA=4.000000000
+   ctrl_nophase_signed: max||A|-|P||=0.0e+00 suppdiff=0 maxImag=0.0e+00 ratio values=[np.float64(1.0)] g,h consistent=True max|A-gPg|=0.0e+00 A idem=8.9e-16 A sym=0.0e+00 trA=4.000000000
+   ctrl_phase_posweights: max||A|-|P||=0.0e+00 suppdiff=0 maxImag=1.3e-15 ratio values=[np.float64(1.0)] g,h consistent=True max|A-gPg|=1.3e-15 A idem=1.6e-15 A sym=0.0e+00 trA=4.000000000
+T_min k=2 N=10 P: idem=2.2e-15 trace=9.000000000 (k+1)^2=9
+   dg       : max||A|-|P||=4.4e-16 suppdiff=0 maxImag=2.1e-15 ratio values=[np.float64(-1.0), np.float64(1.0)] g,h consistent=True max|A-gPg|=2.1e-15 A idem=2.7e-15 A sym=5.6e-17 trA=9.000000000
+   principal: max||A|-|P||=4.4e-16 suppdiff=0 maxImag=1.8e-15 ratio values=[np.float64(-1.0), np.float64(1.0)] g,h consistent=True max|A-gPg|=1.9e-15 A idem=2.6e-15 A sym=5.6e-17 trA=9.000000000
+   ctrl_nophase_signed: max||A|-|P||=0.0e+00 suppdiff=0 maxImag=0.0e+00 ratio values=[np.float64(1.0)] g,h consistent=True max|A-gPg|=2.2e-16 A idem=2.2e-15 A sym=5.6e-17 trA=9.000000000
+   ctrl_phase_posweights: max||A|-|P||=1.5e-31 suppdiff=0 maxImag=2.6e-15 ratio values=[np.float64(-1.0), np.float64(1.0)] g,h consistent=True max|A-gPg|=2.6e-15 A idem=3.4e-15 A sym=5.6e-17 trA=9.000000000
+T_min k=3 N=20 P: idem=8.9e-16 trace=16.000000000 (k+1)^2=16
+   dg       : max||A|-|P||=7.8e-16 suppdiff=0 maxImag=2.8e-15 ratio values=[np.float64(-1.0), np.float64(1.0)] g,h consistent=True max|A-gPg|=3.2e-15 A idem=2.7e-15 A sym=2.2e-16 trA=16.000000000
+   principal: max||A|-|P||=7.8e-16 suppdiff=0 maxImag=2.5e-15 ratio values=[np.float64(-1.0), np.float64(1.0)] g,h consistent=True max|A-gPg|=2.9e-15 A idem=2.5e-15 A sym=2.2e-16 trA=16.000000000
+   ctrl_nophase_signed: max||A|-|P||=0.0e+00 suppdiff=0 maxImag=0.0e+00 ratio values=[np.float64(1.0)] g,h consistent=True max|A-gPg|=2.2e-16 A idem=8.9e-16 A sym=2.8e-16 trA=16.000000000
+   ctrl_phase_posweights: max||A|-|P||=0.0e+00 suppdiff=0 maxImag=8.2e-15 ratio values=[np.float64(-1.0), np.float64(1.0)] g,h consistent=True max|A-gPg|=8.2e-15 A idem=7.7e-15 A sym=2.8e-16 trA=16.000000000
+T_min k=4 N=35 P: idem=1.2e-15 trace=25.000000000 (k+1)^2=25
+   dg       : max||A|-|P||=3.3e-16 suppdiff=0 maxImag=3.5e-15 ratio values=[np.float64(-1.0), np.float64(1.0)] g,h consistent=True max|A-gPg|=3.5e-15 A idem=3.5e-15 A sym=1.4e-16 trA=25.000000000
+   principal: max||A|-|P||=3.3e-16 suppdiff=0 maxImag=3.1e-15 ratio values=[np.float64(-1.0), np.float64(1.0)] g,h consistent=True max|A-gPg|=3.3e-15 A idem=3.1e-15 A sym=1.4e-16 trA=25.000000000
+   ctrl_nophase_signed: max||A|-|P||=0.0e+00 suppdiff=0 maxImag=0.0e+00 ratio values=[np.float64(1.0)] g,h consistent=True max|A-gPg|=5.6e-16 A idem=1.2e-15 A sym=1.1e-16 trA=25.000000000
+   ctrl_phase_posweights: max||A|-|P||=1.4e-15 suppdiff=0 maxImag=5.9e-15 ratio values=[np.float64(-1.0), np.float64(1.0)] g,h consistent=True max|A-gPg|=5.9e-15 A idem=4.8e-15 A sym=1.1e-16 trA=25.000000000
+T_2x2 k=1 N=32 P: idem=3.9e-16 trace=4.000000000 (k+1)^2=4
+   dg       : max||A|-|P||=1.5e-16 suppdiff=0 maxImag=6.7e-16 ratio values=[np.float64(-1.0), np.float64(1.0)] g,h consistent=True max|A-gPg|=6.8e-16 A idem=5.5e-16 A sym=2.8e-17 trA=4.000000000
+   principal: max||A|-|P||=1.5e-16 suppdiff=0 maxImag=5.5e-16 ratio values=[np.float64(-1.0), np.float64(1.0)] g,h consistent=True max|A-gPg|=5.6e-16 A idem=5.2e-16 A sym=2.8e-17 trA=4.000000000
+   ctrl_nophase_signed: max||A|-|P||=0.0e+00 suppdiff=0 maxImag=0.0e+00 ratio values=[np.float64(1.0)] g,h consistent=True max|A-gPg|=0.0e+00 A idem=3.9e-16 A sym=4.2e-17 trA=4.000000000
+   ctrl_phase_posweights: max||A|-|P||=0.0e+00 suppdiff=0 maxImag=6.7e-16 ratio values=[np.float64(-1.0), np.float64(1.0)] g,h consistent=True max|A-gPg|=6.7e-16 A idem=6.7e-16 A sym=4.2e-17 trA=4.000000000

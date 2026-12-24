@@ -62,15 +62,14 @@ faces determined by their vertex sets):
 | `T_{3x2}` | 6, 18, 12 | multiple edges (`T32_hasMultiEdge`); `18 > C(6,2) = 15`; no loops, no repeated vertex sets (`T32_noLoop`, `T32_noRepeatedFace`) |
 
 The correct notion is therefore a semi-simplicial (Delta-complex, in the sense of Hatcher,
-*Algebraic Topology*, Section 2.1; section number from memory, not verified: the PDF host was not
-reachable in the session) triangulation, which allows loops and multiple edges. `DeltaCompatible`
+*Algebraic Topology*, Section 2.1; section number verified 2026-12-19, see "Locators verified" below) triangulation, which allows loops and multiple edges. `DeltaCompatible`
 (proved for `T11`, `T22`, `T32` by `decide` on the tables) says that each triangle
 `(p, q, r, e_pq, e_qr, e_pr)` has `e_pq : p -> q`, `e_qr : q -> r`, `e_pr : p -> r` as the
 single direction of those edges, so ordering the corners `p < q < r` is consistent across
 triangles, as a Delta-complex structure requires. That a Delta-complex built this way has a
 geometric realisation homeomorphic to the quotient torus is not formalised.
 
-## What is a cited input (not formalised) [cited, locators not verified]
+## What is a cited input (not formalised) [cited; locators checked 2026-12-19, see "Locators verified" below]
 
 1. **Classification of closed surfaces.** A closed connected orientable surface is a sphere with
    `g` handles, and its Euler characteristic is `2 - 2g`; hence a connected closed orientable
@@ -86,7 +85,7 @@ geometric realisation homeomorphic to the quotient torus is not formalised.
    one polygon per `rho`-orbit along `sigma`, and the Euler characteristic of that surface is
    `V - E + F` with `V` the number of `phi`-orbits. This is the standard dictionary between
    oriented maps and surface embeddings (Mohar and Thomassen, Chapter 3, rotation systems;
-   Lando and Zvonkin, Ch. 1); locators not verified.
+   Lando and Zvonkin, Ch. 1); locators: see "Locators verified" below (2026-12-19).
 
 Given these two inputs, a connected `IsTorusMap` has genus `1` and is the torus. This step is
 not formalised in Lean; the manuscript wording is unchanged and remains the author's decision.
@@ -101,3 +100,38 @@ the lattice instances are tori, never in the counting argument: the counting res
 (`N_T = sum_j S_{0j}^{-F}`) hold on any closed triangulated surface map; torus-specific claims are
 the instance values `V - E + F = 0` and the numbers of triangles, edges and vertices of the
 lattice maps.
+
+## Locators verified (issue #40, 2026-12-19; additive, no change of evidence class)
+
+Method: each page was fetched with WebFetch, which returns a model-mediated extract of the page, not raw
+text. Every entry below is therefore labelled READ (extract of the source itself, theorem numbers as the extract
+reports them; re-check against the PDF before quoting in a manuscript) or UNOBTAINABLE.
+
+1. Classification of closed surfaces (input 1).
+   - READ: A. Putman, *The classification of surfaces* (Notre Dame lecture notes),
+     <https://academicweb.nd.edu/~andyp/notes/ClassificationSurfacesLong.pdf>: Theorem 4.12 (Section 4.9)
+     classifies closed connected surfaces: orientable Sigma_g with chi = 2 - 2g, non-orientable with chi = 2 - n;
+     Lemma 4.10 states chi(Sigma_g) = 2 - 2g; Sigma_1 is the torus; Example 4.17 (4g-gon word gives Sigma_g).
+     Hence a closed connected orientable surface with chi = 0 is the torus (the use made in input 1).
+   - READ: J. Gallier and D. Xu, *A Guide to the Classification Theorem for Compact Surfaces*,
+     <https://www.cis.upenn.edu/~jean/surfclass-n.pdf>: Theorem 1.2 (Section 1.2): two compact surfaces are
+     homeomorphic iff they agree in orientability and Euler-Poincare characteristic (a special case of
+     Theorem 6.4); Section 1.1 attributes triangulability of surfaces to Rado (1925); invariance of chi is
+     Theorem 5.8. That extract does not state chi = 2 - 2g (Putman Lemma 4.10 does).
+   - Mohar-Thomassen, Chapter 3: unchanged (no theorem numbers on the page read earlier; book not accessed).
+2. Oriented maps and surfaces (input 2).
+   - READ: J. Bouttier, *Enumeration of maps* (Chapter 26 of the Oxford Handbook of Random Matrix Theory; arXiv:1104.3003v1, read directly from the arXiv PDF text),
+     Section 26.2.3: a labelled combinatorial map is a pair (sigma, alpha) with alpha a fixed-point-free involution and
+     <sigma, alpha> transitive; faces are the cycles of sigma o alpha; Theorem 1 (Section 26.2.2), eq. (26.2.1):
+     V - E + F = 2 - 2g; eq. (26.2.2): chi = c(sigma) - c(alpha) + c(sigma o alpha). This is the dictionary of
+     input 2 in the (sigma, alpha, phi) rather than (rho, sigma) naming; it cites no Lando-Zvonkin chapter.
+   - READ (partial): Lando-Zvonkin, *Graphs on Surfaces and Their Applications*, Chapter 1, via the Springer
+     front-matter/opening PDF hosted at
+     <https://www-users.cse.umn.edu/~reiner/Classes/Math8680Fall2014Papers/LandoZvonkin.pdf>: Section 1.3.3
+     (permutational model, darts, sigma and the edge involution alpha) and Theorem 1.3.10
+     (chi(M) = |V| - |E| + |F| = 2 - 2g). The text available to me stopped inside Section 1.3.3, so the
+     statement that the triple defines the surface (face permutation phi) is NOT confirmed there.
+3. Delta-complexes: READ: Hatcher, *Algebraic Topology* (Cambridge, 2002), Section 2.1 "Simplicial and
+   Singular Homology", subsection "Delta-Complexes", printed pp. 102-103; definition on p. 103 ("A Delta-complex
+   structure on a space X is a collection of maps sigma_alpha : Delta^n -> X"), from
+   <https://pi.math.cornell.edu/~hatcher/AT/ATch2.pdf>. This replaces "section number from memory".
