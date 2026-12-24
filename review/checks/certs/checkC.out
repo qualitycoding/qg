@@ -1,0 +1,7 @@
+A: R=R^T True  RWR=R True  tr(RW)= 5.0  P^2=P True  rank P 5  RW similar to P: eig equal True
+A neg: R=R^T False  RWR=R False  P=P^T False
+A neg (W != S^2): P^2=P True  with wrong W RWR=R False
+Kato: ||E||/delta=0.05: violations of bound 0/200, max actual/bound 0.111
+Kato: ||E||/delta=0.2: violations of bound 0/200, max actual/bound 0.071
+Kato: ||E||/delta=0.45: violations of bound 0/200, max actual/bound 0.013
+Kato: ||E||/delta=0.49: violations of bound 0/200, max actual/bound 0.003
