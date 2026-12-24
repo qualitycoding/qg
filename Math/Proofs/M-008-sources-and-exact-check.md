@@ -50,6 +50,11 @@ D is defined by D² := Σ_{j} d_j², the sum over the labels j = 0, ½, …, k/2
 ## 4. Open
 General-k proofs of (S), (O) (both follow from standard Uq(sl₂) representation theory / skein theory, e.g. via the spherical-category statements of Barrett–Westbury Prop. 5.2, once the gauge relating the repository's 6j to a spherical-category tetrahedron amplitude is written out) and (V) are not provided. Obtaining KR89/CFS95, or a carefully mapped TV92 §7, remains open.
 
+## Locator re-attempt, issue #40 (2026-12-19; additive)
+
+- Turaev-Viro 1992 (Topology 31, 865-902): re-fetched the author's PDF (https://www.math.stonybrook.edu/~oleg/math/papers/1992-TuraViro.pdf) by WebFetch; the extract is again garbled for the formulas, so still structural locators only. Confirmed from the extract (not equation contents): Section 1.1 relation (1) (tetrahedral-symmetry rearrangements of a 6-tuple), conditions (*) (orthogonality, yielding a Kronecker delta) and (**) (Biedenharn-Elliott), normalisation (***) (Lemma 1.1.A: the sum is independent of j for irreducible data); Theorem 1.3.A (triangulation independence given (*), (**), (***); proof deferred to Section 5); Section 7.1 weights w_i = (sqrt(-1))^{2i} [2i+1]^{1/2} (as extracted; compare the repo's w_j^2 = (-1)^{2j} d_j, consistent in modulus), with the Racah-Wigner-type symbol formula numbered (15), unreadable. Status: READ structurally; equation contents UNOBTAINABLE through this tool. Equations would need the PDF itself read directly (host not reachable from the shell in this session).
+- KR89 (Kirillov-Reshetikhin 1989), CFS95 (Carter-Flath-Saito, Princeton MN 43; only publisher catalogue pages found, e.g. https://www.degruyterbrill.com/document/doi/10.1515/9780691234670/html), Rob95 (Roberts, Topology 34 (1995) 771-787; no free copy found): UNOBTAINABLE, re-searched 2026-12-19.
+
 ## Changes after review r1 (2026-12-24)
 
 Review: `Math/reviews/M-008-r1.md` (branch `review-39-be-d2`, PR #49), section 3 and the reductions of section 2; verdict accept, no errors or gaps affecting correctness. No evidence class is changed.
