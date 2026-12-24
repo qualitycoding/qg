@@ -1,0 +1,4 @@
+k=3: own-vs-repo 5.6e-17; repo 24-fold spread 2.2e-16
+k=8: own-vs-repo 3.9e-16; repo 24-fold spread 2.2e-16
+k=18: own-vs-repo 1.4e-15; repo 24-fold spread 1.1e-16
+k=30: own-vs-repo 1.4e-16; repo 24-fold spread 1.1e-16
