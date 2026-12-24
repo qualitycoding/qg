@@ -1,0 +1,15 @@
+k=3 eps=1.485e-14 ||X||F||X^-1||F=20.000
+  S=[0, 1, 2, 3, 4]: delta=0.1310116296 delta>2eps=True ordering=True entry error <= 2.27e-11
+    60-digit eigsy inside own enclosure: True
+  S=[5]: delta=0.0923526904 delta>2eps=True ordering=True entry error <= 6.43e-12
+    60-digit eigsy inside own enclosure: True
+  control: non-contiguous S ordering: False
+k=4 eps=2.059e-14 ||X||F||X^-1||F=35.000
+  S=[0, 1, 2, 3, 4]: delta=0.3914853379 delta>2eps=True ordering=True entry error <= 1.84e-11
+    60-digit eigsy inside own enclosure: True
+    committed p_vac: intersects own=True; 60-digit value inside committed: strict 35/35, outliers(tol 1e-16)=[]
+  S=[5]: delta=0.2639506892 delta>2eps=True ordering=True entry error <= 5.46e-12
+    60-digit eigsy inside own enclosure: True
+    committed p_exc: intersects own=True; 60-digit value inside committed: strict 35/35, outliers(tol 1e-16)=[]
+  control: non-contiguous S ordering: False
+  control: eigenvector 6 inside committed p_exc on 2 of 35
