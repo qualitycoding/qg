@@ -1,0 +1,549 @@
+{
+ "provenance": {
+  "git_commit": "cbc779cc2db7ff4d59c8028eed173985744ce301",
+  "env_lock_sha256": "a3a7311c21ed81a50fdca5d8a77120eb9282eec85534cd26bf074f004e7f30a4",
+  "env_matches_lock": true,
+  "seeds": [],
+  "params": {
+   "task": "legacy_libm_check",
+   "k": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "mp_prec_bits": 200
+  },
+  "utc_timestamp": "2026-12-24T19:44:41Z",
+  "hardware": {
+   "machine": "x86_64",
+   "processor": "x86_64",
+   "cpu_count": 2,
+   "omp_num_threads": "1",
+   "openblas_num_threads": "1"
+  },
+  "tvtorus_version": "0.1.0",
+  "software": {
+   "python": "3.11.18",
+   "numpy": "2.4.4",
+   "scipy": "1.17.1",
+   "mpmath": "1.3.0",
+   "blas": "scipy-openblas"
+  }
+ },
+ "payload": {
+  "n_squares_checked": 85,
+  "pow2_differs_from_x_times_x": [],
+  "sum_of_squares_equals_left_to_right": true,
+  "matrices_identical_with_correctly_rounded_sin": {
+   "3": true,
+   "3_sha256_sym": "dd2ee68f1bafc232f5ba6256afdeae1bc4f9dd604011670f94f9e55257d8f71b",
+   "4": true,
+   "4_sha256_sym": "e8fcd796e8248817436fdbec9e6b59f2f8f680b604c81539305059516a25e68c",
+   "5": true,
+   "5_sha256_sym": "d1f3fefdd366fe3990a716d61ce035ef13b1f596f5a542fc0e81134fb8a8c472",
+   "6": true,
+   "6_sha256_sym": "0165140255a9ad522915d3aedcd72df79c58775e0cf0ea7492e5fb78eb2ad91e",
+   "7": true,
+   "7_sha256_sym": "ccc5a921484437e41e188aca59cca3f9135a2d2dd6db22333b1489b22bc7aa68",
+   "8": true,
+   "8_sha256_sym": "c1e8a3709a85c37ab7b346b371fff7f976ef0d8f0bc314bbf707d8e605207210",
+   "9": true,
+   "9_sha256_sym": "1f041728d61bd6733e649b69e5c6556b94bf8e4cec82ffb217614bf5a6db6287",
+   "10": true,
+   "10_sha256_sym": "61aeabb8bdfec620804cf977ac4ad8a523a0cc50a817dc9085ad683d02de1275",
+   "11": true,
+   "11_sha256_sym": "6f94a78218f2fd949d6b880964b56b1df864c0dc325d8f3003fba85c8788fd7e",
+   "12": true,
+   "12_sha256_sym": "c4e59cd2913a09839c552908bb9246ea77d21596d216c27140c20eccfb3f229b"
+  },
+  "n_distinct_sin_arguments": 76,
+  "args_per_k": {
+   "3": 5,
+   "4": 6,
+   "5": 7,
+   "6": 9,
+   "7": 10,
+   "8": 11,
+   "9": 13,
+   "10": 14,
+   "11": 15,
+   "12": 17
+  },
+  "np_sin_not_correctly_rounded": [],
+  "math_sin_not_correctly_rounded": [],
+  "np_sin_array_path_not_correctly_rounded": [],
+  "max_np_sin_error_ulp": 0.4904100855038363,
+  "min_distance_of_true_value_to_rounding_midpoint_ulp": 0.009589914496163717,
+  "n_distinct_sqrt_arguments_seen": 868,
+  "numpy": "2.4.4",
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "libc": "glibc 2.39",
+  "mpmath": "1.3.0",
+  "rows": [
+   {
+    "arg": 0.2243994752564138,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.10391912765052451
+   },
+   {
+    "arg": 0.241660973353061,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.3148427768186478
+   },
+   {
+    "arg": 0.2617993877991494,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.08752066667464431
+   },
+   {
+    "arg": 0.28559933214452665,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.3753511011727709
+   },
+   {
+    "arg": 0.3141592653589793,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.3009033618915255
+   },
+   {
+    "arg": 0.3490658503988659,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.027985515413583583
+   },
+   {
+    "arg": 0.39269908169872414,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.43583313556708664
+   },
+   {
+    "arg": 0.4487989505128276,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.28261595926345595
+   },
+   {
+    "arg": 0.483321946706122,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.06387362723923865
+   },
+   {
+    "arg": 0.5235987755982988,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.10422264748238319
+   },
+   {
+    "arg": 0.5711986642890533,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.14805042773099283
+   },
+   {
+    "arg": 0.6283185307179586,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.24994934959037657
+   },
+   {
+    "arg": 0.6731984257692414,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.2399863771634886
+   },
+   {
+    "arg": 0.6981317007977318,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.3974789142607025
+   },
+   {
+    "arg": 0.724982920059183,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.4904100855038363
+   },
+   {
+    "arg": 0.7853981633974483,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.3696278457494521
+   },
+   {
+    "arg": 0.8567979964335799,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.30120385466954397
+   },
+   {
+    "arg": 0.8975979010256552,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.15079430360522125
+   },
+   {
+    "arg": 0.9424777960769379,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.4391501056200279
+   },
+   {
+    "arg": 0.966643893412244,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.029943891638237956
+   },
+   {
+    "arg": 1.0471975511965976,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.0652372799904053
+   },
+   {
+    "arg": 1.121997376282069,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.3489351817926652
+   },
+   {
+    "arg": 1.1423973285781066,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.28091181650204383
+   },
+   {
+    "arg": 1.1780972450961724,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.0006358683147189539
+   },
+   {
+    "arg": 1.208304866765305,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.32318753454105853
+   },
+   {
+    "arg": 1.2566370614359172,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.23235902522432839
+   },
+   {
+    "arg": 1.308996938995747,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.3065930772737431
+   },
+   {
+    "arg": 1.3463968515384828,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.216198167500061
+   },
+   {
+    "arg": 1.3962634015954636,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.22802133623339713
+   },
+   {
+    "arg": 1.4279966607226333,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.4658904442680992
+   },
+   {
+    "arg": 1.449965840118366,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.010332405909041999
+   },
+   {
+    "arg": 1.5707963267948966,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 8.442896997926497e-18
+   },
+   {
+    "arg": 1.691626813471427,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.3637005999885014
+   },
+   {
+    "arg": 1.7135959928671598,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.3771272131783444
+   },
+   {
+    "arg": 1.7453292519943295,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.4195663503798805
+   },
+   {
+    "arg": 1.7951958020513104,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.029256613628160618
+   },
+   {
+    "arg": 1.832595714594046,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.10972508006467437
+   },
+   {
+    "arg": 1.8849555921538759,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.4267755228353408
+   },
+   {
+    "arg": 1.933287786824488,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.423549113485582
+   },
+   {
+    "arg": 1.9634954084936207,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.4227600993365538
+   },
+   {
+    "arg": 1.9991953250116865,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.2608589316210367
+   },
+   {
+    "arg": 2.019595277307724,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.12966625280810196
+   },
+   {
+    "arg": 2.0943951023931953,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.4862946068396436
+   },
+   {
+    "arg": 2.174948760177549,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.16473249830545436
+   },
+   {
+    "arg": 2.199114857512855,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.20921451287546033
+   },
+   {
+    "arg": 2.243994752564138,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.4630452899283398
+   },
+   {
+    "arg": 2.284794657156213,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.42114929773796367
+   },
+   {
+    "arg": 2.356194490192345,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.1496117201857305
+   },
+   {
+    "arg": 2.41660973353061,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.43840257948010264
+   },
+   {
+    "arg": 2.443460952792061,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.008519231597848653
+   },
+   {
+    "arg": 2.4683942278205517,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.10239636258094235
+   },
+   {
+    "arg": 2.5132741228718345,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.35755201081999677
+   },
+   {
+    "arg": 2.5703939893007397,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.08273974290817418
+   },
+   {
+    "arg": 2.617993877991494,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.10546878507848027
+   },
+   {
+    "arg": 2.658270706883671,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.09724141697334689
+   },
+   {
+    "arg": 2.6927937030769655,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.2949637205060383
+   },
+   {
+    "arg": 2.748893571891069,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.3976370484886322
+   },
+   {
+    "arg": 2.792526803190927,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.04075991292879515
+   },
+   {
+    "arg": 2.827433388230814,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.39905534154864275
+   },
+   {
+    "arg": 2.8559933214452666,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.3863639391196085
+   },
+   {
+    "arg": 2.8797932657906435,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.05878761376310352
+   },
+   {
+    "arg": 2.899931680236732,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.33736211419061524
+   },
+   {
+    "arg": 2.9171931783333793,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.4055497750818967
+   },
+   {
+    "arg": 3.141592653589793,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.12148229589871469
+   },
+   {
+    "arg": 3.365992128846207,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.1977115197808478
+   },
+   {
+    "arg": 3.383253626942854,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.23420707429878337
+   },
+   {
+    "arg": 3.4033920413889422,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.04810537216432225
+   },
+   {
+    "arg": 3.4271919857343196,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.3801082997781656
+   },
+   {
+    "arg": 3.4557519189487724,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.20275138223440808
+   },
+   {
+    "arg": 3.490658503988659,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.10540364052981131
+   },
+   {
+    "arg": 3.5342917352885173,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.4740292226455412
+   },
+   {
+    "arg": 3.5903916041026207,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.27026819802087376
+   },
+   {
+    "arg": 3.624914600295915,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.0040992772417561465
+   },
+   {
+    "arg": 3.665191429188092,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.46160933994555936
+   },
+   {
+    "arg": 3.7127913178788465,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.0613476640325221
+   },
+   {
+    "arg": 3.8147910793590345,
+    "np_sin_correctly_rounded": true,
+    "math_sin_correctly_rounded": true,
+    "np_sin_error_ulp": 0.37757639174603475
+   }
+  ]
+ }
+}
