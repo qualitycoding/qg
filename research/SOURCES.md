@@ -20,6 +20,26 @@
 | DG17 | B. Dittrich, M. Geiller, *Quantum gravity kinematics from extended TQFTs*, NJP 19 (2017) 013003 | 10.1088/1367-2630/aa54e2; arXiv:1604.05195 | abstract | abstract suffices |
 | NP05 | K. Noui, A. Perez, *Three-dimensional loop quantum gravity: physical scalar product and spin-foam models*, CQG 22 (2005) 1739 | arXiv:gr-qc/0402110 | abstract | abstract suffices |
 
+## Tier 1 — locators verified under issue #40 (2026-12-19)
+Status words: READ (text seen; arXiv via `pdftotext`, other hosts via WebFetch, a model-mediated extract), SECOND-HAND (quoted by a source read), UNOBTAINABLE. Details in the cited notes in `Math/Proofs/`.
+| Key | Reference | DOI / URL | Opened | Locator status |
+|---|---|---|---|---|
+| Mü2 | M. Müger, *From subfactors to categories and topology II*, J. Pure Appl. Algebra 180 (2003) 159–219 | arXiv:math/0111205; author copy https://www.math.ru.nl/~mueger/PDF/10.pdf | yes (arXiv v1 text; published version by WebFetch) | READ: Thm 1.2 (p. 160), Thm 7.10 (p. 206), Cor 7.11 (p. 207), Prop 5.18; numbering identical in arXiv v1 and the published version (M-004-sources.md). |
+| Row05 | E. C. Rowell, *From quantum groups to unitary modular tensor categories*, Contemp. Math. | arXiv:math/0503226v3 | yes (text) | READ: §3.1, Thm 4.1, §4.1, §4.2, Thm 4.2 (SU(2)_k ribbon, modular, unitary; cites primary proofs, SECOND-HAND for them). |
+| Beau94 | A. Beauville, *Conformal blocks, fusion rules and the Verlinde formula* | arXiv:alg-geom/9405001 | yes (text) | READ: Lemma 4.2 (sl_2 truncated Clebsch–Gordan), Prop 7.2 (fusion ring product). Lie-algebraic fusion ring, not the tensor category. |
+| BK01 | B. Bakalov, A. Kirillov Jr., *Lectures on tensor categories and modular functors*, AMS 2001 | https://www.math.stonybrook.edu/~kirillov/tensor/tensor.html | page only | UNOBTAINABLE: chapters offered as gzipped PostScript (preliminary 2000 version); fetch returned binary data. |
+| Tu94 | V. Turaev, *Quantum invariants of knots and 3-manifolds*, de Gruyter 1994 | — | no | UNOBTAINABLE first-hand. SECOND-HAND via Turaev–Virelizier arXiv:1006.3501: Ch. IV, Ch. III §3, §VII.3, Ch. II (3.8.d); the torus dimension is cited without a locator (M-004-sources.md). |
+| Put | A. Putman, *The classification of surfaces* (lecture notes) | https://academicweb.nd.edu/~andyp/notes/ClassificationSurfacesLong.pdf | yes (WebFetch) | READ: Thm 4.12, Lemma 4.10 (torus-model.md). |
+| GX | J. Gallier, D. Xu, *A Guide to the Classification Theorem for Compact Surfaces* | https://www.cis.upenn.edu/~jean/surfclass-n.pdf | yes (WebFetch) | READ: Thm 1.2, Thm 5.8, Thm 6.4 (torus-model.md). |
+| Bou11 | J. Bouttier, *Enumeration of maps*, Ch. 26 of the Oxford Handbook of Random Matrix Theory | arXiv:1104.3003 | yes (text) | READ: §26.2.3, Thm 1 = eq. (26.2.1), eq. (26.2.2). |
+| LZ04 | S. Lando, A. Zvonkin, *Graphs on Surfaces and Their Applications*, Springer 2004 | https://www-users.cse.umn.edu/~reiner/Classes/Math8680Fall2014Papers/LandoZvonkin.pdf | yes (partial, WebFetch) | READ (partial): §1.3.3, Thm 1.3.10. Face-permutation statement not confirmed. |
+| Hat02 | A. Hatcher, *Algebraic Topology*, CUP 2002 | https://pi.math.cornell.edu/~hatcher/AT/ATch2.pdf | yes (WebFetch) | READ: §2.1 "Δ-Complexes", pp. 102–103. |
+| Vid21 | J. Vidal, *Partition function of the Levin-Wen model*, PRB 105, L041110 | arXiv:2108.13425 | arXiv v2 (text) | READ arXiv v2 (reference list [30]–[46] recorded in X-001.md §10); published PRB version UNOBTAINABLE (APS page failed). |
+| BS10 | F. J. Burnell, S. H. Simon, arXiv:1004.5586 (Ann. Phys. 325, 2550) and arXiv:1004.5147 (NJP 13, 065001) | arXiv | yes (text) | READ (X-001.md §10), physics-level. |
+| HSW11 | Y. Hu, S. D. Stirling, Y.-S. Wu, *Ground state degeneracy in the Levin-Wen model for topological phases* | arXiv:1105.5771 | yes (text) | READ: Eq. (10); GSD = (k+1)^2 for SU_k(2) on the torus (X-001.md §10). |
+| Rob95, KR89, CFS95 | see Tier 1 table above | — | — | UNOBTAINABLE, re-searched 2026-12-19; only catalogue pages. |
+| TV92 | see Tier 1 table above | author page | yes (WebFetch) | Re-fetched 2026-12-19: equations still garbled; structural locators only (M-008-sources-and-exact-check.md). |
+
 ## Tier 1 — policies
 | Key | Source | Opened |
 |---|---|---|

@@ -60,3 +60,10 @@ These support Step 4; they do not test the identification of P_T with the cited 
 - NOT READ: Turaev's book, ch. VII (cited by TV-V §9.4 as [Tu, VII.3]); Barrett–Westbury 1996 (cited by BK10 as [BW1996], the source for "this definition coincides with the one in [BW1996]"); Robert 1995; any source proving SU(2)_k is spherical fusion; the BK10 identification with TV92 beyond BK10's own sentence.
 - NOT PROVED: the term-by-term identification of the repo's P_T (D-003) with the cited cylinder operator (convention item 3).
 - Pointer, not used for any class: TV-V Theorem 11.2 (|Σ|_C ≅ τ_{Z(C)}(Σ)) and Lemma 11.3 (equal dimensions, only Σ=T² needed for Thm 11.1) are the route to dim Z_TV(T²) = rank Z(C); for modular C, Z(C) ≃ C⊠C̄ (KKR §6.1, citing Müger) would give (k+1)². The Müger step was not read, and M-004 is not addressed here.
+
+## Locator verification, issue #40 (2026-12-19; additive; no class change)
+
+- "NOT READ: any source proving SU(2)_k is spherical fusion" is updated: Rowell, arXiv:math/0503226v3, Sections 3.1, 4.1, 4.2 and Theorems 4.1-4.2 (READ) state that C(sl_2, l, q = e^{pi i/l}) is a semisimple Hermitian ribbon category, modular (Bruguieres criterion; [TW1] for invertibility of S), unitary (Wenzl/Xu). It is a survey citing primary proofs (not read): status SECOND-HAND for the primary theorem. Details: M-004-sources.md, final section.
+- "NOT READ: Turaev's book, ch. VII": still UNOBTAINABLE first-hand. Second-hand, via Turaev-Virelizier arXiv:1006.3501 (READ): [Tu] Section VII.3 is the procedure removing skeletons ("pseudo-TQFT" to TQFT); Chapter IV the graph-TQFT extension; Chapter III Section 3 the isomorphism criterion.
+- "The Müger step was not read": READ now: [Mü2] Theorem 7.10 (published JPAA 180 (2003) p. 206; same number in arXiv v1); details in M-004-sources.md.
+- Barrett-Westbury 1996, Robert 1995: not re-attempted beyond a search that found no free copy of Roberts's *Skein theory and Turaev-Viro invariants*, Topology 34 (1995) 771-787 (UNOBTAINABLE).
