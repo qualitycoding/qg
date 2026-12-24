@@ -1,0 +1,17 @@
+T_2x2 k=1 N=32: max|P_v - E Z_v E| = 8.3e-16; max|Pi - E (prod Z) E| = 5.5e-16; trace Pi=4.000000
+T_2x2 k=2 N=528: max|P_v - E Z_v E| = 8.6e-16; max|Pi - E (prod Z) E| = 2.3e-16; trace Pi=9.000000
+T_3x2 k=1 N=128: max|P_v - E Z_v E| = 8.3e-16; max|Pi - E (prod Z) E| = 2.0e-16; trace Pi=4.000000
+Traceback (most recent call last):
+  File "/home/claude/review/projid/check_c3.py", line 12, in <module>
+    Ps=[p.toarray() for p in vertex_projectors(T,k,basis=B)]
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/review/projid/check_c3.py", line 12, in <listcomp>
+    Ps=[p.toarray() for p in vertex_projectors(T,k,basis=B)]
+        ^^^^^^^^^^^
+  File "/home/claude/venv/lib/python3.11/site-packages/scipy/sparse/_compressed.py", line 1005, in toarray
+    out = self._process_toarray_args(order, out)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/venv/lib/python3.11/site-packages/scipy/sparse/_base.py", line 1523, in _process_toarray_args
+    return np.zeros(self.shape, dtype=self.dtype, order=order)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 520. MiB for an array with shape (8256, 8256) and data type float64

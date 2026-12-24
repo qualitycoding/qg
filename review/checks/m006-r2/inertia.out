@@ -1,0 +1,43 @@
+k=3 N=20 sha_matches=True
+  count below mid(l4,l5)=5  below mid(l5,l6)=6  (l4,l5,l6 ~ 0.3984990450 0.5295106746 0.6218633650)
+  E5: committed [0.5295106745814468,0.5295106745814916] count(lo)=5 count(hi)=6 index=5 ok=True
+  E_k+1: committed [0.39849904499243244,0.39849904499247585] count(lo)=4 count(hi)=5 index=4 ok=True
+  min_eig: committed [-2.443205247110142,-2.443205247110079] count(lo)=0 count(hi)=1 index=0 ok=True
+  min|E|: none in [-L,L): True; some in [-U,U): True;  negative count=3 certified=3
+  negative control: E5 interval shifted by 1e-09: contains l5 = False
+k=4 N=35 sha_matches=True
+  count below mid(l4,l5)=5  below mid(l5,l6)=6  (l4,l5,l6 ~ -0.8653223633 -0.4738370254 -0.2098863362)
+  E5: committed [-0.47383702540420464,-0.47383702540398337] count(lo)=5 count(hi)=6 index=5 ok=True
+  E_k+1: committed [-0.47383702540420464,-0.47383702540398337] count(lo)=5 count(hi)=6 index=5 ok=True
+  min_eig: committed [-3.6163256784328426,-3.616325678432102] count(lo)=0 count(hi)=1 index=0 ok=True
+  min|E|: none in [-L,L): True; some in [-U,U): True;  negative count=10 certified=10
+  negative control: E5 interval shifted by 1e-09: contains l5 = False
+  committed lambda_4_5_6: [(4, 5), (5, 6), (6, 7)]
+k=5 N=56 sha_matches=True
+  count below mid(l4,l5)=5  below mid(l5,l6)=6  (l4,l5,l6 ~ -1.9951262531 -1.6901028306 -1.4217426856)
+  E5: committed [-1.6901028305571175,-1.6901028305564891] count(lo)=5 count(hi)=6 index=5 ok=True
+  E_k+1: committed [-1.421742685551687,-1.4217426855511226] count(lo)=6 count(hi)=7 index=6 ok=True
+  min_eig: committed [-6.466547034996039,-6.4665470349942735] count(lo)=0 count(hi)=1 index=0 ok=True
+  min|E|: none in [-L,L): True; some in [-U,U): True;  negative count=12 certified=12
+  negative control: E5 interval shifted by 1e-09: contains l5 = False
+k=6 N=84 sha_matches=True
+  count below mid(l4,l5)=5  below mid(l5,l6)=6  (l4,l5,l6 ~ -3.6869413975 -3.3508298824 -3.1296259843)
+  E5: committed [-3.3508298824269835,-3.35082988242458] count(lo)=5 count(hi)=6 index=5 ok=True
+  E_k+1: committed [-2.4208817047858604,-2.420881704784] count(lo)=7 count(hi)=8 index=7 ok=True
+  min_eig: committed [-9.42555903254886,-9.425559032542907] count(lo)=0 count(hi)=1 index=0 ok=True
+  min|E|: none in [-L,L): True; some in [-U,U): True;  negative count=23 certified=23
+  negative control: E5 interval shifted by 1e-09: contains l5 = False
+k=7 N=120 sha_matches=True
+  count below mid(l4,l5)=5  below mid(l5,l6)=6  (l4,l5,l6 ~ -5.3170198882 -4.8149397099 -4.3285416506)
+  E5: committed [-4.814939709913537,-4.814939709907449] count(lo)=5 count(hi)=6 index=5 ok=True
+  E_k+1: committed [-3.490463977955666,-3.4904639779508644] count(lo)=8 count(hi)=9 index=8 ok=True
+  min_eig: committed [-14.32798775772693,-14.327987757711607] count(lo)=0 count(hi)=1 index=0 ok=True
+  min|E|: none in [-L,L): True; some in [-U,U): True;  negative count=34 certified=34
+  negative control: E5 interval shifted by 1e-09: contains l5 = False
+k=8 N=165 sha_matches=True
+  count below mid(l4,l5)=5  below mid(l5,l6)=6  (l4,l5,l6 ~ -7.9888918015 -7.6932563443 -7.2535224939)
+  E5: committed [-7.693256344318178,-7.6932563442979305] count(lo)=5 count(hi)=6 index=5 ok=True
+  E_k+1: committed [-5.6884437569007344,-5.688443756884978] count(lo)=9 count(hi)=10 index=9 ok=True
+  min_eig: committed [-19.521661148145032,-19.52166114809829] count(lo)=0 count(hi)=1 index=0 ok=True
+  min|E|: none in [-L,L): True; some in [-U,U): True;  negative count=53 certified=53
+  negative control: E5 interval shifted by 1e-09: contains l5 = False

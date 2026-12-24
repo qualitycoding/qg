@@ -1,0 +1,14 @@
+k=3: max lower bound |P^2-P| = 5.9230; Rayleigh upper bound lambda_min <= -2.443205
+  eta=4.832e-15 eps=1.558e-14; mp eigsy eigenvalues inside all 20 enclosures: True; max width 6.723e-14
+  lambda_0: enclosure [-2.44320524711014, -2.44320524711008], mp eigsy -2.44320524711011
+  lambda_5: enclosure [0.52951067458145, 0.52951067458149], mp eigsy 0.5295106745814692
+  lambda_4: enclosure [0.39849904499244, 0.39849904499247], mp eigsy 0.3984990449924545
+  min|lambda| lower bound 0.0393682354; negatives certified: 3
+  raw matrix asymmetry max|P-P^T| = 0.973 (Weyl/Ostrowski/Rayleigh hypotheses fail for raw; not used)
+k=4: max lower bound |P^2-P| = 12.9006; Rayleigh upper bound lambda_min <= -3.616326
+  eta=8.266e-14 eps=6.512e-14; mp eigsy eigenvalues inside all 35 enclosures: True; max width 1.146e-12
+  lambda_0: enclosure [-3.61632567843284, -3.61632567843211], mp eigsy -3.616325678432472
+  lambda_5: enclosure [-0.47383702540420, -0.47383702540399], mp eigsy -0.4738370254040942
+  lambda_5: enclosure [-0.47383702540420, -0.47383702540399], mp eigsy -0.4738370254040942
+  min|lambda| lower bound 0.0541768623; negatives certified: 10
+  raw matrix asymmetry max|P-P^T| = 1.225 (Weyl/Ostrowski/Rayleigh hypotheses fail for raw; not used)

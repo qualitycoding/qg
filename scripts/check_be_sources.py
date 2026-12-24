@@ -19,6 +19,7 @@ Usage: check_be_sources.py KMAX OUT.json
 import itertools
 import math
 import sys
+from collections import Counter
 from functools import lru_cache
 
 import flint  # noqa: F401  (recorded in provenance only)
@@ -39,6 +40,35 @@ BER_L = [("a", "b", "x", "c", "d", "p"), ("c", "d", "x", "e", "f", "q"), ("e", "
 BER_R = [("q", "p", "r", "a", "e", "d"), ("q", "p", "r", "b", "f", "c")]
 TV_L = [("ab", "ad", "bd", "r", "be", "ae"), ("bc", "bd", "cd", "r", "ce", "be"), ("ac", "ad", "cd", "r", "ce", "ae")]
 TV_R = [("ab", "ac", "bc", "cd", "bd", "ad"), ("ab", "ac", "bc", "ce", "be", "ae")]
+
+
+# Figure 4 of TW with the RAW change-of-basis coefficient M(a b x; c t y) = 6j_0 of p. 8 (BE-gauge.md section 5.4), summed label j24.
+RAW_PAIR = [("j12", "j23", "j13", "j35", "j15", "j25"), ("j13", "j34", "j14", "j45", "j15", "j35")]
+RAW_SUM = [("j23", "j34", "j24", "j45", "j25", "j35"), ("j12", "j24", "j14", "j45", "j15", "j25"), ("j12", "j23", "j13", "j34", "j14", "j24")]
+
+
+def raw_pentagon_bookkeeping():
+    """Exact check of the substitution of the p. 8 definition into the raw pentagon: with f = sqrt|theta|, symmetric,
+    M(a b x; c t y) = (-1)^{a+b+c+t} d_x f(bcy) f(ayt) / (f(abx) f(xct)) S{a b x; c t y}.  Returns True if every term of both sides
+    carries the same f factors, d's differ by d_{j24} alone and the signs differ by (-1)^z, z the sum of the ten spins."""
+    def weight(term):
+        fs, ds, signs = Counter(), Counter(), Counter()
+        for a, b, x, c, t, y in term:
+            fs.update(frozenset(u) for u in ((b, c, y), (a, y, t)))
+            fs.subtract(frozenset(u) for u in ((a, b, x), (x, c, t)))
+            ds[x] += 1
+            signs.update((a, b, c, t))
+        return fs, ds, signs
+
+    lf, ld, ls = weight(RAW_PAIR)
+    rf, rd, rs = weight(RAW_SUM)
+    same_f = all(lf[u] == rf[u] for u in set(lf) | set(rf))
+    d_ratio = all(rd[x] - ld[x] == (1 if x == "j24" else 0) for x in set(ld) | set(rd))
+    # spin sums: (signs_R - signs_L) - z must be twice the face sum j13 + j15 + j35
+    z = Counter(["j12", "j13", "j14", "j15", "j23", "j24", "j25", "j34", "j35", "j45"])
+    rest = {x: rs[x] - ls[x] - z[x] for x in set(ls) | set(rs) | set(z)}
+    sign_ok = {x: v for x, v in rest.items() if v} == {"j13": -2, "j15": -2, "j35": -2}
+    return same_f and d_ratio and sign_ok
 
 
 # The label maps quoted in BE-gauge.md section 2 (source letter -> BE-R letter), verified directly in run().
@@ -81,6 +111,10 @@ def run(kmax):
         assert bs, name
     assert maps_faces(STATED["DG"], DG_L, DG_R) and maps_faces(STATED["TW"], TW_L, TW_R)
     out["bijections"]["stated_maps_of_BE-gauge_section_2_verified"] = True
+    assert raw_pentagon_bookkeeping()
+    raw = find_bijections(RAW_SUM, RAW_PAIR, "j24", BER_L, BER_R, "x")
+    assert raw
+    out["bijections"]["raw_pentagon_section_5.4_to_BER"] = {"count": len(raw), "example": raw[0], "bookkeeping_verified": True}
     # the TV points (d,a,b,c,e) = Taylor-Woodward points (1,2,3,4,5)
     tvtw = {"ab": "j23", "ac": "j24", "bc": "j34", "ad": "j12", "bd": "j13", "cd": "j14", "ae": "j25", "be": "j35", "ce": "j45", "r": "j15"}
     assert {faces(*[tvtw[x] for x in t]) for t in TV_L} == {faces(*t) for t in TW_L}
@@ -200,3 +234,4 @@ if __name__ == "__main__":
     doc = run(kmax)
     print("all_ok", doc["all_ok"])
     write_result(sys.argv[2], doc, {"kmax": kmax})
+    sys.exit(0 if doc["all_ok"] else 1)

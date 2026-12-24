@@ -1,0 +1,8 @@
+13 samples 25 abc-inadmissible 4 max|L-R| TV 8.26e-62 controls max|L-R| {'sgn+': '8.26e-62', 'w_unsigned': '0.914', 'no_phase': '0.139'}
+14 samples 25 abc-inadmissible 5 max|L-R| TV 2.14e-61 controls max|L-R| {'sgn+': '2.14e-61', 'w_unsigned': '0.323', 'no_phase': '0.34'}
+15 samples 25 abc-inadmissible 3 max|L-R| TV 3.99e-61 controls max|L-R| {'sgn+': '3.99e-61', 'w_unsigned': '0.177', 'no_phase': '0.14'}
+16 samples 25 abc-inadmissible 10 max|L-R| TV 1.07e-61 controls max|L-R| {'sgn+': '1.07e-61', 'w_unsigned': '0.227', 'no_phase': '0.213'}
+17 samples 25 abc-inadmissible 6 max|L-R| TV 1.63e-61 controls max|L-R| {'sgn+': '1.63e-61', 'w_unsigned': '0.199', 'no_phase': '0.351'}
+18 samples 25 abc-inadmissible 6 max|L-R| TV 2.92e-62 controls max|L-R| {'sgn+': '2.92e-62', 'w_unsigned': '0.275', 'no_phase': '0.275'}
+19 samples 25 abc-inadmissible 7 max|L-R| TV 3.89e-62 controls max|L-R| {'sgn+': '3.89e-62', 'w_unsigned': '0.208', 'no_phase': '0.113'}
+20 samples 25 abc-inadmissible 6 max|L-R| TV 5.83e-62 controls max|L-R| {'sgn+': '5.83e-62', 'w_unsigned': '0.188', 'no_phase': '0.158'}

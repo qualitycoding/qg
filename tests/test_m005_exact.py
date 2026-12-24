@@ -170,3 +170,12 @@ def test_staircase_rows_equals_full_rows():
     P, _ = staircase_projector_fast(T, 3, basis=B)
     R, _, _ = staircase_rows(T, 3, [0, 7, len(B) - 1], basis=B)
     assert abs(R - P[[0, 7, len(B) - 1]]).max() < 1e-13
+
+
+def test_t2x1_satisfies_even_degree_but_not_distinct_vertices():
+    """M-005 section 0 (review r1, G1): (H2) holds on T_{2x1} (degree 6 with multiplicity) but (H1) fails."""
+    T = torus_lattice(2, 1)
+    assert [sum((tail == v) + (head == v) for _, tail, head in T.edges) for v in range(T.n_vertices)] == [6, 6]
+    assert all(len(set(t[:3])) < 3 for t in T.triangles) and T.n_triangles == 4
+    with pytest.raises(ValueError):
+        vertex_projectors(T, 1)

@@ -1,0 +1,10 @@
+T_2x2 k 3 N 5600
+max imag 0.0 max asym 0.0
+Theorem A  max|Lt Lu - sum N Lr| = 1.7763568394002505e-15
+Theorem B  max per-label commutator over 6 vertex pairs = 1.1102230246251565e-15
+P idempotence 1.942890293094024e-16 P commutator 5.551115123125783e-17
+tr Pi (16.000000000000025+0j) expected 16  idem(Pi) 1.43982048506075e-16
+[remark] P' (d_t weights) idem 1.942890293094024e-16 comm 5.551115123125783e-17
+[neg] wrong D2 idem 0.029901107345040423
+[neg] flipped sign of t=0 weight idem 0.3055728090000844
+[neg] nophase positive-weight tents idem 0.7236067977499794 max imag 0.0

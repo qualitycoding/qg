@@ -1,0 +1,18 @@
+k=1: target 1/D^2=0.500000000
+   positive 6j, +d      : (-0.125+0j)
+   plain 6j, (-1)^n d   : (-0.125+0j)
+   DG tau, v^2=(-1)^n d : (0.5-0j)
+   DG tau, +d           : (0.5-0j)
+   G(principal), (-1)^n d: (0.5-0j)
+k=2: target 1/D^2=0.250000000
+   positive 6j, +d      : (0.015625+0j)
+   plain 6j, (-1)^n d   : (0.015625+0j)
+   DG tau, v^2=(-1)^n d : (0.25-0j)
+   DG tau, +d           : (0.25-0j)
+   G(principal), (-1)^n d: (0.25-0j)
+k=3: target 1/D^2=0.138196601
+   positive 6j, +d      : (-0.00690983+0j)
+   plain 6j, (-1)^n d   : (-0.00690983+0j)
+   DG tau, v^2=(-1)^n d : (0.138196601-0j)
+   DG tau, +d           : (0.138196601-0j)
+   G(principal), (-1)^n d: (0.138196601-0j)
