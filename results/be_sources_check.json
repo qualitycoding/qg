@@ -1,13 +1,13 @@
 {
  "provenance": {
-  "git_commit": "be5d4255f7c9b8581662e85a02a08d3513c229e2",
+  "git_commit": "a3741d17127454de8cdb6cd19b86ac7c10ac40ed",
   "env_lock_sha256": "a3a7311c21ed81a50fdca5d8a77120eb9282eec85534cd26bf074f004e7f30a4",
   "env_matches_lock": true,
   "seeds": [],
   "params": {
    "kmax": 5
   },
-  "utc_timestamp": "2026-12-19T20:57:22Z",
+  "utc_timestamp": "2026-12-24T19:42:49Z",
   "hardware": {
    "machine": "x86_64",
    "processor": "x86_64",
@@ -71,6 +71,7 @@
      "r": "x"
     }
    },
+   "stated_maps_of_BE-gauge_section_2_verified": true,
    "TV_is_TW_with_points_d,a,b,c,e=1,2,3,4,5": true
   },
   "float_checks": [
@@ -86,7 +87,10 @@
     },
     "nonvacuity": {
      "max_abs_rhs_BER": 1.0,
-     "negative_control_BER_without_sign_max_abs_diff": 1.9999999999999993
+     "negative_control_BER_without_sign_max_abs_diff": 1.9999999999999993,
+     "negative_control_TV_no_phase_max_abs_diff": 1.9999999999999996,
+     "negative_control_TV_no_sign_r_max_abs_diff": 1.9999999999999996,
+     "control_TV_conjugate_phase_max_abs_diff (NOT a failing control: identity is conjugation-invariant)": 4.440892098500626e-16
     },
     "ok": true
    },
@@ -102,7 +106,10 @@
     },
     "nonvacuity": {
      "max_abs_rhs_BER": 1.0,
-     "negative_control_BER_without_sign_max_abs_diff": 1.6817928305074281
+     "negative_control_BER_without_sign_max_abs_diff": 1.6817928305074281,
+     "negative_control_TV_no_phase_max_abs_diff": 1.6817928305074286,
+     "negative_control_TV_no_sign_r_max_abs_diff": 1.6817928305074286,
+     "control_TV_conjugate_phase_max_abs_diff (NOT a failing control: identity is conjugation-invariant)": 4.440892098500626e-16
     },
     "ok": true
    },
@@ -118,7 +125,10 @@
     },
     "nonvacuity": {
      "max_abs_rhs_BER": 1.0,
-     "negative_control_BER_without_sign_max_abs_diff": 1.9999999999999993
+     "negative_control_BER_without_sign_max_abs_diff": 1.9999999999999993,
+     "negative_control_TV_no_phase_max_abs_diff": 1.9999999999999996,
+     "negative_control_TV_no_sign_r_max_abs_diff": 1.9999999999999996,
+     "control_TV_conjugate_phase_max_abs_diff (NOT a failing control: identity is conjugation-invariant)": 5.551115123125783e-16
     },
     "ok": true
    },
@@ -134,7 +144,10 @@
     },
     "nonvacuity": {
      "max_abs_rhs_BER": 1.0,
-     "negative_control_BER_without_sign_max_abs_diff": 1.519671371303184
+     "negative_control_BER_without_sign_max_abs_diff": 1.519671371303184,
+     "negative_control_TV_no_phase_max_abs_diff": 1.519671371303185,
+     "negative_control_TV_no_sign_r_max_abs_diff": 1.519671371303185,
+     "control_TV_conjugate_phase_max_abs_diff (NOT a failing control: identity is conjugation-invariant)": 1.7763568394002505e-15
     },
     "ok": true
    },
@@ -150,7 +163,10 @@
     },
     "nonvacuity": {
      "max_abs_rhs_BER": 1.0,
-     "negative_control_BER_without_sign_max_abs_diff": 1.9999999999999993
+     "negative_control_BER_without_sign_max_abs_diff": 1.9999999999999993,
+     "negative_control_TV_no_phase_max_abs_diff": 1.9999999999999996,
+     "negative_control_TV_no_sign_r_max_abs_diff": 1.9999999999999996,
+     "control_TV_conjugate_phase_max_abs_diff (NOT a failing control: identity is conjugation-invariant)": 4.440892098500626e-16
     },
     "ok": true
    }
