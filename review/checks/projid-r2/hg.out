@@ -1,0 +1,10 @@
+T_min S0(x,x) values [1] over 10
+T_1x2 S0(x,x) values [1] over 36
+T_2x2 S0(x,x) values [1] over 528
+T_2x3 S0(x,x) values [1] over 200
+T_3x3 S0(x,x) values [1] over 200
+T_min 2 N 10 max|A-GPG| 7.8e-16 diag signs [np.float64(1.0)]
+T_min 4 N 35 max|A-GPG| 3.3e-16 diag signs [np.float64(1.0)]
+T_1x2 1 N 8 max|A-GPG| 4.4e-16 diag signs [np.float64(1.0)]
+T_1x2 2 N 36 max|A-GPG| 6.1e-16 diag signs [np.float64(1.0)]
+T_2x2 1 N 32 max|A-GPG| 2.1e-16 diag signs [np.float64(1.0)]
