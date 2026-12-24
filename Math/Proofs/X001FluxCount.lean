@@ -12,7 +12,8 @@ space of dimension `V_a = sum_b N_{ab}^b`, and the number of single-violation st
 
     sum_{a != 0} (sum_b N_{ab}^b)^2 = C(k+1, 3),
 
-from the truncated Clebsch-Gordan rule `SU2k.Admissible` (the repository's own definition of the fusion rules),
+from the rule `SU2k.Admissible` (the repository's own definition of the fusion rules, which
+`SU2kFusionRules.lean` proves equal to the truncated Clebsch-Gordan rule),
 by first showing `V_a = k + 1 - a` for `a` even and `V_a = 0` for `a` odd. -/
 
 namespace SU2k
