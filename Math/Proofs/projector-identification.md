@@ -1,6 +1,6 @@
 # Identification of the repository's projectors with the Turaev-Viro cylinder operator (issue #37)
 
-**Status: DRAFT, not adversarially reviewed, therefore not `proved`.** No evidence class and no frozen statement is changed. The note
+**Status: DRAFT. Round-1 adversarial review (`Math/reviews/PROJID-r1.md`, PR #51: accept with fixes, no error found) applied; the fixes themselves have not been re-reviewed, and (C1), (C2) are open, so this is not `proved`.** No evidence class and no frozen statement is changed. The note
 derives, term by term, how the D-003 amplitude `P_T` and the D-004 amplitude `P_v` are the Turaev-Viro (TV) cylinder operator
 `Z(T x I)` and its tent factors in the normalisation of one cited construction, states every convention mapping and the origin of the
 Frobenius-Schur (FS) phases, and says precisely which links are cited, which are proved here, which are only checked, and which are open.
@@ -16,34 +16,37 @@ boundary vertices carry D^-1, interior vertices D^-2, boundary edges v, interior
 1. **(proved here, elementary)** G^{ijm}_{kln} = i^{-(sum of the six twice-spins)} {ijm;kln}, i.e. exactly the repository's tetrahedron symbol
    `tau = tet_phase * sixj`. The i^{-sum j} phase is therefore the combination of the sign (-1)^{i+j+k+l} of (A8) and the phases of
    1/(v_m v_n); both are FS data. (Section 3.)
-2. **(proved here for the torus triangulations used, plus exact checks)** For the staircase triangulation of T x I (D-003), the TV amplitude
-   `A = Z_TV(T x I)` of (E1) satisfies `A[x,y] = g(x) h(y) P_T[x,y]` with `g, h = +-1` functions of the boundary colouring only (`h = g` in all computed cases); the
+2. **(proved here for closed triangulated surfaces satisfying (a) every vertex has even degree and (b) each edge is the long edge of both of its triangles or of neither; this includes the torus triangulations used; plus exact checks)** For the staircase triangulation of T x I (D-003), the TV amplitude
+   `A = Z_TV(T x I)` of (E1) satisfies `A[x,y] = g(x) h(y) P_T[x,y]` with `g, h` functions of the boundary colouring only, `+-1` after normalising one constant on each connected component of the support graph of the term-wise amplitude (`h = g` in all computed cases, not proved); the
    weights `w_t`, the sign (-1)^t and the phases i^{-sum j} contribute only this diagonal gauge. (Section 4.)
 3. **(proved here, algebra)** The D-004 amplitude is, entry by entry, the TV amplitude of the 3-ball `B_v = join({v v'}, link(v))` times the
    DG factor D^n / prod_l v_l, up to the diagonal gauge eps_v(x) eps_v(y), eps_v(x) = (-1)^{sum_{e at v} floor(x_e/2)} (the difference between the
-   principal square root used for the boundary weights in D-004 and the DG branch). With the DG branch the ordered product of the tent factors
-   equals `A` exactly (checked, no gauge). (Section 5.)
+   principal square root used for the boundary weights in D-004 and the DG branch). One global gauge `E(x) = (-1)^{sum_{all e} floor(x_e/2)}` serves every vertex, so
+   `prod_v P_v = E A(M_stack) E` (proved, algebra and gluing), and `A(M_stack)` equals the staircase `A` (cited invariance, subject to (C2); checked). (Section 5.)
 4. **(cited + checked)** Therefore `P_T` is, up to a diagonal +-1 change of basis, the projector `A_N = Z_TV(N x I)` of BK10 Thm 4.4(3), whose image
-   is `Z_TV(N)` (Thm 4.4(4)); its rank is dim Z_TV(T^2) = (k+1)^2 by the M-004 chain. The product of the repository's tents has the same
-   trace; its identification with `A` by a +-1 gauge is verified in all cases computed but not proved. (Section 6.)
+   is `Z_TV(N)` (Thm 4.4(4)); its rank is dim Z_TV(T^2) = (k+1)^2 by the M-004 chain. The product of the repository's tents is `E A E`; that its
+   rank is that of the common image of the `P_v` uses their commutation (`M-005-commuting-tents.md`, draft). (Section 6.)
 
-What is **not** derived from the cited texts (Section 7): (C1) that the categorical tetrahedron amplitude of BK10/BW, in a suitable basis
-of the one-dimensional triangle spaces, is DG's G (DG asserts it; BK10 and BW remark it; I could not check it against the categorical
-definition); (C2) the passage from simplicial/polytope decompositions to the singular Delta-complexes `T_min`, `T_{LxxLy}`; (C3) for the
-tent product, a proof (as opposed to verification) that `prod P_v` is gauge-equivalent to `A`.
+What is **not** derived from the cited texts (Section 7): (C1) that one choice of basis vectors in the one-dimensional triangle spaces makes
+the categorical tetrahedron amplitudes of BK10/BW all equal to DG's G simultaneously, with face pairing 1 (DG asserts the formula; BK10 and BW
+remark it; I could not check it against the categorical definition); (C2) the application of the cited theorems to the singular complexes,
+namely `T_min` and the lattices with `Lx <= 2` or `Ly <= 2` (for `Lx, Ly >= 3` the staircase and the tent stack are simplicial). The former
+item (C3), the tent product, is now proved (Section 5). Also open, but not needed for the rank: `h = g` in Theorem I.
 Section 8 sets out the alternative of recording the identification as a modelling input.
 
 ## 1. Sources actually read in this session
 
 All from the arXiv PDFs, text extracted and, where a formula was garbled, the page rendered and read as an image.
 
-* **BK10** B. Balsam, A. Kirillov Jr., *Turaev-Viro invariants as an extended TQFT*, arXiv:1004.1533v3. Read: Introduction, Section 4.
+* **BK10** B. Balsam, A. Kirillov Jr., *Turaev-Viro invariants as an extended TQFT*, arXiv:1004.1533v3. Read: Introduction, Sections 1, 3 and 4.
   Def. 4.2 (p. 17-18): `Z_TV(M) = D^{-2 v(M)} sum_l Z_TV(M,l) prod_e dl(e)^{n_e}` with `v(M)` = number of internal vertices + 1/2 (number of
   vertices on the boundary) and `n_e` = 1 for an internal edge, 1/2 for a boundary edge; the remark on p. 16 that for a tetrahedron this is
   [BW1996] and "if C is the category of representations of quantum sl2, these numbers are the 6j-symbols". Thm 4.4 (p. 18): (1) gluing,
   (2) invariance under change of polytope decomposition that agrees on the boundary, (3) `A_N = Z_TV(N x I)` is a projector, (4) `Z_TV(N) = Im A_N`
-  is a PL invariant. Thm 3.4 (p. 12): any two polytope decompositions agreeing on the boundary are related by moves M1-M3 not touching the boundary.
-* **BW** J. Barrett, B. Westbury, *Invariants of piecewise-linear 3-manifolds*, arXiv:hep-th/9311155. Read: Sections 1, 3, 5. Thm 5.1 (p. 19):
+  is a PL invariant. Thm 3.4 (p. 12): any two polytope decompositions agreeing on the boundary are related by moves M1-M3 and their inverses not touching the boundary. Def. 3.1 (p. 11): a polytope
+  decomposition is a cellular decomposition "which can be obtained from a triangulation by a sequence of moves M1-M3"; the cell maps need not be injective on the boundary
+  (remark, p. 11). Section 1 (p. 2): a choice of `sqrt(d_X)` is fixed for every simple `X`, with `sqrt(d_X) = sqrt(d_{X*})`.
+* **BW** J. Barrett, B. Westbury, *Invariants of piecewise-linear 3-manifolds*, arXiv:hep-th/9311155. Read: Sections 1, 3, 5, and Def. 4.10 (p. 19: "singular manifolds", complexes in which the link of every edge is a circle and the link of every face two points). Thm 5.1 (p. 19):
   `C(M) = K^{-v} sum_l Z(M,l) prod_e dim_q(l(e))`, K the dimension of the spherical category. Prop. 5.2 (orthogonality) and the Biedenharn-Elliott
   identity (pp. 20-21) and the displayed local equality `K^{-v1} sum Z(D1) prod dim_q = K^{-v2} sum Z(D2) prod dim_q` with labels fixed on the
   common boundary (p. 21), i.e. the relative invariance. Remarks at the end of Section 5 (pp. 23-24): for U_q sl2 TV use the spherical element
@@ -76,7 +79,7 @@ Twice-spin labels n = 2j in 0..k throughout (NOTATION.md). The repository's [n],
 | quantity | repository | cited construction (DG (E1) / BK10 Def. 4.2) | relation |
 |---|---|---|---|
 | vertex weight | `D^{-2V}` in D-003 (2V boundary vertices); `D^-2` in D-004 (v and v') | D^-1 per boundary vertex, D^-2 per interior vertex; BK10: `D^{-2 v(M)}`, `v(M)` counting boundary vertices with 1/2 | identical |
-| boundary edge | `sqrt(d_n)` (D-003); `w_n = principal sqrt((-1)^n d_n)` (D-004) | `v_n = i^n sqrt(d_n)` (DG branch); BK10 `dl^{1/2}` | `v_n = eps(n) w_n`, `eps(n) = (-1)^{floor(n/2)}`; `v_n = i^n sqrt(d_n)`, `w_n = i^{[n odd]} sqrt(d_n)` |
+| boundary edge | `sqrt(d_n)` (D-003); `w_n = principal sqrt((-1)^n d_n)` (D-004) | `v_n = i^n sqrt(d_n)` (DG branch); BK10 `dl^{1/2}` | `v_n = eps(n) w_n`, `eps(n) = (-1)^{floor(n/2)}`; `v_n = i^n sqrt(d_n)`, `w_n = i^{[n odd]} sqrt(d_n)`; the branch of BK10's `dl^{1/2}` is a fixed but free choice (BK10 Section 1, p. 2), which is what permits taking DG's `v_n` |
 | interior edge | `d_n` (D-003: positive); `w_n^2 = (-1)^n d_n` (D-004) | `v_n^2 = (-1)^n d_n = dim_q`, the quantum trace (DG (3.5)); BW `dim_q` | D-004 identical; D-003 differs by `(-1)^n`, see Lemma 3 |
 | tetrahedron | `{6j}` (D-003); `tau = i^{-(sum of 6)} {6j}` (D-004) | `G = F/(v_m v_n)` | Lemma 1: `G = tau` exactly |
 | 6j argument order | `{e01 e12 e02; e23 e03 e13}` for the ordered tetrahedron `[a0,a1,a2,a3]` | `{i j m; k l n}` | `i=e01, j=e12, m=e02, k=e23, l=e03, n=e13`; `m,n` are opposite edges; no ordering convention is needed because `G` is totally symmetric (Lemma 1) |
@@ -102,7 +105,8 @@ DG (3.9b) and (3.9e) then follow from the same (S) and the 6j normalisation. `re
 **Where the FS phases come from, in the cited construction.** (i) The strands of the graphical calculus are unoriented, so a closed loop evaluates to
 `(-1)^{2j} d_j` (DG (3.5)): the FS indicator alpha_j = (-1)^{2j} of the self-dual simple object j; this is `dim_q`, the weight of an interior edge, and
 `K = sum dim_q^2 = D^2`. BW (pp. 23-24) say the same in Hopf-algebra language: TV's invariant uses the spherical element for which every simple
-module is orthogonal, with sign (-1)^{2j} on the trace. (ii) The F-symbol (A8) carries the sign `(-1)^{i+j+k+l}`. (iii) The symmetric symbol is
+module is orthogonal: they state the value of the spherical element `w` (`+1` on integer and `-1` on half-integer spin at q = 1), and I infer from `dim_q V = tr_V(w)` that the
+sign of the quantum dimension is `(-1)^{2j}`; the direct source of `v_j^2` is DG (3.5). (ii) The F-symbol (A8) carries the sign `(-1)^{i+j+k+l}`. (iii) The symmetric symbol is
 `G = F/(v_m v_n)`, and the choice `v_j = (-1)^j sqrt(d_j)` (an `i^{2j}`, not the principal root) is what makes G totally symmetric. The three together
 are `i^{-sum 2j}`. The weight `w_t^2 = (-1)^t d_t` of D-004 is (i); the principal root `w_n = i^{[n odd]} sqrt(d_n)` used by D-004 for **boundary** weights is a
 different square root of the same `v_n^2`, differing from DG's by the sign `eps(n) = (-1)^{floor(n/2)}`; that is the only place where the repository's branch and DG's differ, and it is a
@@ -138,7 +142,7 @@ So `A` is the D-003 sum with an extra sign `S_0(n)` per interior term (`n` = the
 **Lemma 2 (proved; combinatorial identity).** `S_0(n) = i^{sum_e psi_e n_e}` with `psi_e = phi_e + 2 [e interior]`, `phi_e` the number of interior faces containing e.
 (*Proof.* `(-1)^{m_f} = i^{a+b+c}` and collect the exponent of each edge.) With `c_e` the number of tetrahedra containing e, `phi_e = c_e` for an interior edge and `c_e - 1` for a boundary
 edge (the link of a boundary edge is an arc with two boundary faces). The counts in the staircase are: `c = deg(v)` for the vertical edge at v (one tetrahedron per corner at v);
-for a diagonal `delta_e`, `c = r_1 + r_2` where `r = 2` if e is a short edge (slots 0-1 or 1-2) of the triangle and `r = 3` if it is the long edge (slots 0-2) (checked by code: `phi_equals_c_...` in the results).
+for a diagonal `delta_e`, `c = r_1 + r_2` where `r = 2` if e is a short edge (slots 0-1 or 1-2) of the triangle and `r = 3` if it is the long edge (slots 0-2) (checked by code: `phi_equals_c_plus_0_interior_or_c_minus_1_boundary` in the results).
 
 **Lemma 3 (proved under (a), (b); exact checks).** Suppose (a) every vertex of T has even degree and (b) each edge is the long edge of both of its triangles or of neither
 (true for `T_min` and for `torus_lattice(Lx, Ly)`: every vertex has degree 6, the h and v edges are short in both of their triangles and the d edges are long in both; checked by code for 1 <= Lx, Ly <= 6, and `edge_roles_consistent`, `vertex_degrees_even` in the results for the five cases there). Then (i) `psi_e` is even for all interior edges, (ii)
@@ -150,15 +154,29 @@ for a diagonal `delta_e`, `c = r_1 + r_2` where `r = 2` if e is a short edge (sl
 a character of L. If n, n' in L have the same boundary residues, n - n' lies in `L_0 = {n in L: n_boundary = 0 mod 4}`. Such an n has n mod 2 = z a cocycle that vanishes on the boundary; since all
 vertices of the staircase lie on the boundary there are no relative coboundaries, so `Z^1(M,dM;Z_2) = H^1(M,dM;Z_2)`, which by the long exact sequence is `Z_2`, generated by the indicator `z_0`
 of the interior edges (it is a cocycle: every face has 0 or 2 interior edges). Hence `L_0` is generated by `2 e_j` (j interior) and the lift of `z_0` (boundary entries zero). `chi(2 e_j) = (-1)^{psi_j} = 1` by (i) and
-`chi(z_0) = i^{sum_int psi} = 1` by (ii). So chi is trivial on `L_0` and `S_0 = chi` is a function of the boundary residues, a character of the subgroup `r(L)` of `(Z/4)^{2E}`; characters of subgroups extend
-to the whole group, which is a product over x- and y-edges, whence the factorisation. ∎
+`chi(z_0) = i^{sum_int psi} = 1` by (ii). So chi is trivial on `L_0` and `S_0 = chi` is a function of the boundary residues, a character of the subgroup `r(L)` of `(Z/4)^{2E}`; a character of a subgroup extends
+to the whole group (divisibility of U(1)), which is a product over x- and y-edges, whence the factorisation. ∎
 
 *Exact checks.* `combinatorics` in the results gives, for `T_min`, `T_{2x2}`, `T_{3x2}`, `T_{3x3}`, `T_{4x2}`: the face multiplicities (each interior face in exactly two tetrahedra),
 the identity for `phi_e`, (i) and (ii), and by Z_2 linear algebra that the space of cocycles vanishing on the boundary is one-dimensional with `psi`-sum 0 mod 4. For `T_min` the claim
 was also verified exhaustively: of the 4^10 residue patterns of the ten labels, 8192 satisfy all face parities; the 256 boundary residue classes each carry a single value of `S_0` (0 violations).
 
 **Theorem I (D-003).** For T satisfying (a), (b), `A = G_1 P_T G_2` with `G_1 = diag(g)`, `G_2 = diag(h)` diagonal +-1 matrices, i.e. `P_T[x,y] = g(x) h(y) Z_TV(T x I, staircase)[x,y]`; in all computed cases `h = g`.
-*Proof.* (4.2) and Lemma 3. (Reality: `S_0` is a product of signs.) ∎
+*Proof.* (4.2) and Lemma 3 give `S_0 = g(x) h(y)` with unimodular `g, h` (4th roots of unity) on the pairs (x,y) that have at least one non-vanishing interior term. `S_0` is a product of signs, so on each connected component of
+the bipartite graph of those pairs (the support of the term-wise amplitude, not of the sum, which could in principle cancel) one constant can be moved from `g` to `h` to make both `+-1`. Outside those pairs `A = P_T = 0`. ∎
+
+*On `h = g` (open; not needed for the rank of `A`, which equals that of `P_T` because `G_1`, `G_2` are invertible, but needed to say that `P_T` is conjugate to `A` and hence itself a projector by this route).* `A` and `P_T` are symmetric in
+all computed cases, which would give `h = c g` with `c = +-1` on each component, and `c = 1` if `A[x,x] >= 0` for one `x` with `P_T[x,x] > 0` in the component. This route has not been pursued.
+
+**The hypotheses (a), (b) are needed in part.** Without (a) the D-003 formula need not be a TV amplitude, and in the sampled cases it is not a projector: the reviewer enumerated the orientable two-vertex, four-triangle
+Delta-complex tori and tested samples from each class (`review/checks/projid/check_random2v.py` and `.out`, branch `review-39-projid`, PR #51). Every sample failing (a) (degrees (1,11) and (3,9); these also fail (b)) has idempotence
+error 0.24-0.27 for k = 1, 2 and a support different from that of `A`, while `A` stays idempotent of trace `(k+1)^2`. With (a) but not (b), some samples give a projector and others do not (degrees (4,8), and some of degrees (6,6)), so (b) is
+not necessary but cannot simply be dropped. `cylinder_projector` does not check (a), (b) (now stated in its docstring) and should not be used for other T.
+
+**What the cylinder checks cannot see.** The next paragraph does not test the FS-phase convention. The reviewer found that on the staircase cylinders the principal square root, the plain Racah-Wigner symbol with weights `(-1)^n d_n` or with `d_n`,
+and the phase `i^{-sum}` with positive weights all give, up to a diagonal +-1 gauge, the same operator, idempotent with trace `(k+1)^2` (`review/checks/projid/check_stair.py` and `.out`, PR #51). The discriminating evidence is (i) the tents of
+Section 5 (plain 6j is not idempotent) and (ii) a closed manifold: for S^3, the boundary of the 4-simplex, `D^{-10} sum prod v^2 prod G` equals `Z(S^3) = 1/D^2` for k = 1, 2, 3, whereas the plain 6j gives -0.125, 0.015625, -0.00691 in
+place of 0.5, 0.25, 0.13820 (section `s3` of the results).
 
 *Computed confirmation (independent evaluator, DG branch, `tv_state_sum.py`).* For `T_min` k = 2..6, `T_{2x2}` k = 1, 2, `T_{3x2}` k = 1 (full matrices; N = 10, 20, 35, 56, 84; 32, 528; 128):
 `max | |A| - |P_T| |` between 5.6e-17 and 7.8e-16, identical supports, `A` real, the signed graph `Phi = sign(A P_T)` is balanced (every entry is `g(x) g(y)`; the support graph has 4 connected components, isolated labellings included, in every case except `T_min`, k = 2, where it has 7), `max |A - G P_T G| <= 7.8e-16` (one matrix G = diag(g), found by breadth-first search on the support and then checked on every entry), `A` idempotent to <= 1.5e-15, `trace A = (k+1)^2` to 1e-11. For `T_{2x2}`, k = 3 (N = 5600) four rows agree in modulus to 4.8e-18
@@ -185,20 +203,31 @@ The control with the plain Racah-Wigner symbol (no phase) is not idempotent (`te
 v_1, ..., v_V and let `M_stack` be the union of the V balls glued along the intermediate surfaces `Sigma_i` (the surface obtained from T by moving v_1, ..., v_i). `M_stack` is a triangulation of T x [0,1] with
 the same boundary as the staircase. Evaluating (E1) on `M_stack` gives, edge by edge: each intermediate edge (between a moved and an unmoved vertex) is created by one tent as a `y_e` (weight v) and consumed by another as an
 `x_e` (weight v), so it appears with `v^2`, the interior weight; each vertex of T appears twice (v and v') with D^-1 each, i.e. `D^{-2V}` in total, which is `D^-2` per tent. Hence
-`A(M_stack) = Z_{v_1} Z_{v_2} ... Z_{v_V}` (row convention, `A[x,z] = sum_y Z_1[x,y] Z_2[y,z]`, composition in the order of the moves) as matrices, by the gluing rule BK10 Thm 4.4(1). By BK10 Thm 4.4(2) (and Thm 3.4: the two decompositions of T x I agree on the boundary and
-are related by moves not touching it), `A(M_stack) = A(staircase)` **when the cited theorem applies to the singular Delta-complexes in question** (C2).
+`A(M_stack) = Z_{v_1} Z_{v_2} ... Z_{v_V}` (row convention, `A[x,z] = sum_y Z_1[x,y] Z_2[y,z]`, composition in the order of the moves) as matrices, by direct inspection of (E1) (the intermediate boundary labels are summed and the weights multiply; this is the gluing rule, BK10 Thm 4.4(1)). By BK10 Thm 4.4(2) (and Thm 3.4: the two decompositions of T x I agree on the boundary and
+are related by moves not touching it), `A(M_stack) = A(staircase)` **when the cited theorem applies to the complexes in question** (C2). For `Lx, Ly >= 3` the staircase and the tent stack of `torus_lattice(Lx, Ly)` are simplicial complexes (section `simplicial` of the results, for (3,3), (3,4), (4,4), (5,5); in general every
+vertex pair then spans at most one edge of T), so they are triangulations and Thm 3.4/4.4 apply directly. For `T_min` and the lattices with `Lx <= 2` or `Ly <= 2` they are singular, and BK10 Def. 3.1 asks for more than a Delta-complex: each decomposition must
+be reachable from a triangulation by the moves M1-M3. **That reachability has not been shown here.** A possible alternative route, not checked, is BW Thm 5.1, stated for oriented singular manifolds in the sense of their Def. 4.10.
+
+**Proposition IV (one global gauge; proved, algebra).** Let `E(x) = (-1)^{sum_{all edges e of T} floor(x_e/2)}` and `E = diag(E(x))`. Then `P_v = E Z_v E` for every v, and therefore `prod_v P_v = E (prod_v Z_v) E = E A(M_stack) E`, products taken in the same order.
+*Proof.* `Z_v[x,y] = 0` unless x and y agree off the edges at v. For such x, y the factors of `E(x) E(y)` belonging to edges not at v are squares of signs and cancel, so `E(x) E(y) = eps_v(x) eps_v(y)`; now use Proposition II and Proposition III, and `E^2 = 1` between consecutive factors. ∎
+Hence `prod P_v = E A(M_stack) E` holds unconditionally as an identity between (E1) amplitudes, and `prod P_v = E A E`, with A the staircase amplitude, holds as soon as `A(M_stack) = A` (BK10 Thm 4.4(2): proved for `Lx, Ly >= 3` by citation, subject to (C2) otherwise, and verified in the computed cases). This replaces the former open item (C3): the tent gauges `E_v` need not commute with anything, because they can be chosen to be the same matrix E.
 
 *Computed confirmation (exact, no gauge).* `max |Z_{v_1}...Z_{v_V} - A_staircase|` = 2.1e-16 (`T_{2x2}`, k = 1), 5.9e-17 (`T_{2x2}`, k = 2, N = 528), 6.9e-17 (`T_{3x2}`, k = 1). The `Z_v` are idempotent
-(<= 6.1e-16) and pairwise commute (<= 2.8e-16), so their product is a projector with rank = trace = (k+1)^2 (9.0000000000 at k = 2). For the repository's own product `Pi = prod P_v` (principal branch): trace 4.0000000000, 9.0000000000, 4.0000000000,
-moduli equal to `|A|` (<= 5.1e-16), identical supports, and the signed graph `sign(A Pi)` is balanced (a +-1 diagonal gauge). This last statement, `Pi = G' A G'`, is verified, not proved (C3): the tent gauges `E_v` do not commute with the other tents' moves in an obvious way. For
-rank questions the DG-branch product `prod Z_v = A` is the object with a proof via Prop. III, and its rank is the trace.
+(<= 6.1e-16) and pairwise commute (<= 2.8e-16), so their product is a projector with rank = trace = (k+1)^2 (9.0000000000 at k = 2). For the repository's own product `Pi = prod P_v` (principal branch): trace 4.0000000000, 9.0000000000, 4.0000000000, and, confirming Proposition IV with E,
+`max |P_v - E Z_v E|`, `max |Pi - E (prod Z_v) E|` and `max |Pi - E A E|` below 1e-12 (`max_Pv_minus_E_Zv_E`, `max_Pi_minus_E_Zproduct_E`, `max_Pi_minus_E_A_E`).
 
 ## 6. The rank
 
-`P_T` is related by diagonal +-1 matrices to `A` (conjugate by G in all computed cases), which is `A_N = Z_TV(N x I)` of BK10 Def. 4.2 / Thm 4.4(3) in the basis of labellings (BK10 `H(N) = sum_l H(N,l)`, with `H(C,l)` one-dimensional
+For T satisfying (a), (b), `P_T` is related by diagonal +-1 matrices to `A` (conjugate by G in all computed cases), which is `A_N = Z_TV(N x I)` of BK10 Def. 4.2 / Thm 4.4(3) in the basis of labellings (BK10 `H(N) = sum_l H(N,l)`, with `H(C,l)` one-dimensional
 for multiplicity-free SU(2)_k; a change of basis vector in each `H(C,l)` conjugates the matrix by a diagonal matrix and does not change the rank). Hence
 `rank P_T = rank A = dim Im A_N = dim Z_TV(T^2)` (Thm 4.4(4); DG (4.22)), which is `(k+1)^2` by the chain recorded in `M-004-sources.md` (Turaev-Virelizier Lemma 11.3, Müger Thm 7.10: `Z(C_k) = C_k boxtimes C_k^rev`).
-This is the identification that the rank claims of #16-#18, #24 were waiting for. The numerical agreement `trace P_T = (k+1)^2` for all computed cases is in the table above and in `results/minimal_k2_12.json`.
+This is the identification that the rank claims of #16-#18, #24 were waiting for; it is conditional on (C1), and for `T_min` and lattices with a side <= 2 also on (C2).
+
+**Which spherical structure.** (E1) uses the signed quantum dimensions `v_j^2 = (-1)^{2j} d_j` (BW p. 24), whereas step 1 of `M-004-sources.md` takes the unitary spherical structure, `d_j > 0`. These are two spherical structures on one fusion category, differing by the
+character `(-1)^{2j}` of its Z_2-grading; the state sum (E1) is that of the former. The count is unaffected: `dim C = sum d_j^2 = D^2` is the same, and the simple objects of the centre Z(C) (simple objects of C with half-braidings) depend only on the monoidal structure,
+not on the spherical one. So `dim Z_TV(T^2) = card Irr(Z(C))` ([TV10] Lemma 11.3, for either structure) is the number `(k+1)^2` computed in M-004 with the unitary one.
+
+For the product of tents, `prod P_v = E A E` (Proposition IV) has rank `rank A = (k+1)^2`; that this is the dimension of the ground space of `H = sum_v (1 - P_v)` also uses that the `P_v` are commuting projectors (`M-005-commuting-tents.md`, draft). The numerical agreement `trace P_T = (k+1)^2` for all computed cases is in the table above and in `results/minimal_k2_12.json`.
 
 ## 7. What is cited, proved, checked, open
 
@@ -207,20 +236,22 @@ This is the identification that the rank claims of #16-#18, #24 were waiting for
 | BK10 Def. 4.2, Thm 4.4 (gluing, invariance, projector, image) | cited (read) |
 | DG (E1), (3.5), (A8), (4.22), (4.25) | cited (read) |
 | `G = tau` (Lemma 1), the weight dictionary, the unsigned/branch relations | proved here (algebra), exact to 5.6e-16 on all symbols, k <= 6 |
-| (4.2) `A = D-003 sum x S_0`, Lemma 2, Lemma 3, Theorem I | proved here for T with (a), (b) (`h = g` only checked); exact checks on 5 triangulations (combinatorics) and 8 full-matrix cases |
+| (4.2) `A = D-003 sum x S_0`, Lemma 2, Lemma 3, Theorem I | proved here for T with (a), (b) (`h = g` only checked, open); exact checks on 5 triangulations (combinatorics) and 8 full-matrix cases |
 | Prop. II (D-004 = ball amplitude) | proved here (algebra); checked on 3 cases |
-| Prop. III (stack = product of tents; stack = staircase) | gluing: cited (BK10 4.4(1)); invariance: cited (4.4(2)) subject to (C2); checked exactly on 3 cases |
+| Prop. III (stack = product of tents; stack = staircase) | product: direct from (E1); invariance: cited (4.4(2)) subject to (C2); checked exactly on 3 cases |
+| Prop. IV (`prod P_v = E A(M_stack) E`) | proved here (algebra); checked on 3 cases |
+| S^3 value `1/D^2` with G (not with plain 6j) | checked, k = 1, 2, 3 |
 | (k+1)^2 | M-004 chain (cited, class unchanged) |
-| **(C1)** categorical `Z(F,l)` of a tetrahedron = G in some basis | asserted by DG (E1), remarked by BK10 p. 16 and BW pp. 23-24; **not re-derived**. Supporting, not sufficient: `tau` satisfies the axioms the invariance proof uses (S), (O), (BE) with weights `v^2` (M-005 section 2, exact for k <= 12/18), and the stack/staircase agreement above is a non-trivial consequence of them |
-| **(C2)** BK10 Thm 3.4/4.4 for Delta-complexes with loops and multiple edges (T_min, T_{2x2}) | not verified (D-010 already flags this); verified numerically as the stack = staircase equality |
-| **(C3)** `prod P_v = G' A G'` for the principal-branch tents | verified in 3 cases, not proved |
-| `S_0` argument for T not satisfying (a), (b) | not treated (the gauge is then not a character on L_0; no example needed in the repository) |
+| **(C1)** there is one choice of basis vector `e_C` in every `H(C,l)` (each oriented triangle with labelling) such that all tetrahedra, in all orientations, have amplitude G **simultaneously**, and the pairing `H(c') x H(c'') -> k` of BK10 Def. 4.2 equals 1 on the chosen pair | asserted by DG (E1), remarked by BK10 p. 16 and BW pp. 23-24 (BW: amplitudes equal under permutations, which does not fix the pairing); **not re-derived**. Supporting, not sufficient: (S), (O), (BE) for `tau` with weights `v^2` (M-005 section 2), the stack/staircase agreement and the S^3 value |
+| **(C2)** `T_min` and lattices with `Lx <= 2` or `Ly <= 2`: the staircase and tent stack are polytope decompositions in the sense of BK10 Def. 3.1 (reachable from a triangulation by M1-M3), so that Thm 3.4/4.4 apply | **not shown** (D-010 already flags the issue); stack = staircase verified numerically. Not needed for `Lx, Ly >= 3` (simplicial) |
+| `h = g` in Theorem I | open; checked in all computed cases; not needed for the rank |
+| T not satisfying (a), (b) | not treated; D-003 need not be a projector there (Section 4) |
 
 ## 8. Option for the author: record it as a modelling input
 
-If the author prefers not to rest the rank claims on (C1)-(C3), the identification can be recorded as a **modelling input**: "the TV cylinder operator of the model is defined by (4.1) (equivalently by D-003 / D-004 in the
+If the author prefers not to rest the rank claims on (C1)-(C2), the identification can be recorded as a **modelling input**: "the TV cylinder operator of the model is defined by (4.1) (equivalently by D-003 / D-004 in the
 normalisation fixed above); this is the Dittrich-Geiller (E1) state sum, which is the Turaev-Viro/Barrett-Westbury/Balsam-Kirillov construction for SU(2)_k". Support for the input that is independent of the sources: the exact identities (S), (O), (BE) of
-`tau` with weights `v^2` (M-005), Lemma 1, Theorem I and Propositions II-III (with the exact stack = staircase equality), idempotence and rank `(k+1)^2` of `A` for all computed cases. This is the author's choice;
+`tau` with weights `v^2` (M-005), Lemma 1, Theorem I and Propositions II-IV (with the exact stack = staircase equality), the S^3 value, idempotence and rank `(k+1)^2` of `A` for all computed cases. This is the author's choice;
 nothing here changes a class.
 
 ## 9. Reproduction
@@ -228,3 +259,24 @@ nothing here changes a class.
     export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
     PYTHONPATH=src python scripts/verify_projector_identification.py configs/projector_identification.json results/projector_identification.json   # about 3 minutes
     PYTHONPATH=src python -m pytest -q tests/test_projector_identification.py
+
+## Changes after review r1 (2026-12-19)
+
+Review: `Math/reviews/PROJID-r1.md` (branch `review-39-projid`, PR #51). No errors were found. No evidence class or frozen statement is changed.
+
+| finding | change |
+|---|---|
+| G1 (cylinder checks blind to the phases) | Section 4 says so and names the discriminating checks; S^3 check added to the script, results and tests |
+| G2 ((C3) provable) | Proposition IV with proof; C3 removed from the open lists; checked (`max_Pv_minus_E_Zv_E` etc.). Commutation of the `P_v`, needed to call the rank that of the ground space, is attributed to M-005 (draft) |
+| G3 (spherical structure) | Section 6, paragraph "Which spherical structure". M-004-sources.md not edited |
+| G4 ((C2) scope; Def. 3.1; BW) | (C2) restricted to `T_min` and sides <= 2; Def. 3.1 quoted and reachability stated as not shown; BW singular manifolds mentioned as unchecked route; simpliciality of staircase and tent stack computed |
+| G5 (hypotheses of Lemma 3) | stated in Section 0; Section 4 records the failures without them; precondition added to the `cylinder_projector` docstring (no code change) |
+| G6 (`h = g`, components) | Theorem I proof and Section 0 state the normalisation per component of the term-wise support; `h = g` listed as open |
+| G7 (stronger (C1)) | (C1) restated: simultaneous basis choice and face pairing 1 |
+| Citations (BK10 `sqrt(d_X)`) | added to Sections 1 and 2 |
+| N1 | Section 0 item 2 states (a), (b) |
+| N2 | identifier written out |
+| N3 | BW's statement separated from the inference; DG (3.5) named as source |
+| N4 | "divisibility of U(1)" |
+| N5 | gluing step described as direct from (E1) |
+| N6 | no change needed |
