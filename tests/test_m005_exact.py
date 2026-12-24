@@ -173,9 +173,104 @@ def test_staircase_rows_equals_full_rows():
 
 
 def test_t2x1_satisfies_even_degree_but_not_distinct_vertices():
-    """M-005 section 0 (review r1, G1): (H2) holds on T_{2x1} (degree 6 with multiplicity) but (H1) fails."""
+    """M-005 section 0 (review r1, G1): every degree of T_{2x1} is even (6 with multiplicity) but (H1) fails."""
     T = torus_lattice(2, 1)
     assert [sum((tail == v) + (head == v) for _, tail, head in T.edges) for v in range(T.n_vertices)] == [6, 6]
     assert all(len(set(t[:3])) < 3 for t in T.triangles) and T.n_triangles == 4
     with pytest.raises(ValueError):
         vertex_projectors(T, 1)
+
+
+def _simplicial_like(n_vertices, faces):
+    """Delta-complex from triangles (a, b, c) with a < b < c; repeated faces share their edges."""
+    from tvtorus.lattice import Triangulation
+
+    ids = {}
+    tris = []
+    for a, b, c in faces:
+        es = [ids.setdefault(pair, len(ids)) for pair in ((a, b), (b, c), (a, c))]
+        tris.append((a, b, c, *es))
+    edges = tuple((i, *pair) for pair, i in ids.items())
+    return Triangulation(name="test", n_vertices=n_vertices, edges=edges, triangles=tuple(tris))
+
+
+ODD_SURFACES = {
+    "tetrahedron": (4, [(0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3)]),  # all degrees 3
+    "bipyramid": (5, [(0, 1, 3), (0, 1, 4), (1, 2, 3), (1, 2, 4), (0, 2, 3), (0, 2, 4)]),  # degrees 4,4,4,3,3
+}
+
+
+def _single_label_tents(T, k, v, basis):
+    """Lambda^v_t (t = 0..k) of M-005 section 1, dense complex matrices, built from the note's formula."""
+    import itertools
+
+    from tvtorus.projectors import _vertex_star
+
+    G = SU2k(k)
+    loc, inc = _vertex_star(T, v)
+    index = {b: i for i, b in enumerate(basis)}
+    L = np.zeros((k + 1, len(basis), len(basis)), dtype=complex)
+    for i, x in enumerate(basis):
+        for new in itertools.product(range(k + 1), repeat=len(inc)):
+            y = list(x)
+            for e, s in zip(inc, new):
+                y[e] = s
+            j = index.get(tuple(y))
+            if j is None:
+                continue
+            for t in range(k + 1):
+                term = 1 + 0j
+                for e1, e2, el in loc:
+                    six = (t, y[e1], x[e1], x[el], x[e2], y[e2])
+                    val = G.sixj(*six)
+                    if val == 0:
+                        term = 0
+                        break
+                    term *= G.tet_phase(*six) * val
+                for e in inc:
+                    term *= G.edge_weight(x[e]) * G.edge_weight(y[e])
+                L[t, i, j] = term
+    return L
+
+
+@pytest.mark.parametrize("name", sorted(ODD_SURFACES))
+@pytest.mark.parametrize("k", [1, 2, 3])
+def test_odd_degree_vertices_theorems_A_B(name, k):
+    """M-005 section 1 (review r2, E1): no even-degree hypothesis is needed. Floating-point checks of Lemma R (real,
+    symmetric), Theorem A, idempotence and Theorem B on surfaces with odd-degree vertices (the exact-gauge code
+    ``ExactTents`` supports even degrees only)."""
+    from tvtorus.lattice import admissible_basis
+
+    T = _simplicial_like(*ODD_SURFACES[name])
+    degrees = [sum(v in t[:3] for t in T.triangles) for v in range(T.n_vertices)]
+    assert any(d % 2 for d in degrees)
+    B = admissible_basis(T, k)
+    G = SU2k(k)
+    Ls = [_single_label_tents(T, k, v, B) for v in range(T.n_vertices)]
+    for L in Ls:
+        assert np.abs(L.imag).max() < 1e-12
+        assert np.abs(L - L.transpose(0, 2, 1)).max() < 1e-12
+        for t in range(k + 1):
+            for u in range(k + 1):
+                rhs = sum(L[r] for r in range(k + 1) if G.admissible(t, u, r))
+                assert np.abs(L[t] @ L[u] - rhs).max() < 1e-10
+    P = [p.toarray() for p in vertex_projectors(T, k, basis=B)]
+    for p in P:
+        assert np.abs(p @ p - p).max() < 1e-10
+    for v in range(T.n_vertices):
+        for w in range(v + 1, T.n_vertices):
+            assert np.abs(P[v] @ P[w] - P[w] @ P[v]).max() < 1e-10
+            for t in range(k + 1):
+                for u in range(k + 1):
+                    assert np.abs(Ls[v][t] @ Ls[w][u] - Ls[w][u] @ Ls[v][t]).max() < 1e-10
+
+
+@pytest.mark.parametrize("k,err", [(2, 0.25), (3, 0.20)])
+def test_pseudo_surface_breaks_idempotence(k, err):
+    """M-005 section 1 (review r2, E2): two two-triangle spheres glued at a vertex satisfy 'distinct vertices, every edge
+    in two triangles' but the link of the glued vertex is two cycles, and P_v there is not idempotent."""
+    T = _simplicial_like(5, [(0, 1, 2), (0, 1, 2), (0, 3, 4), (0, 3, 4)])
+    P = [p.toarray() for p in vertex_projectors(T, k)]
+    errs = [np.abs(p @ p - p).max() for p in P]
+    assert errs[0] == pytest.approx(err, abs=0.01)
+    assert max(errs[1:]) < 1e-12
