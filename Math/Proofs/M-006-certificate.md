@@ -7,7 +7,7 @@ computer-assisted certificate for the finite computation. Code: `src/tvtorus/leg
 `scripts/certify_legacy.py`; result: `results/legacy_certificate.json` (provenance block as for all
 results); test: `tests/test_legacy_certificate.py`. Re-run:
 `PYTHONPATH=src python scripts/certify_legacy.py` (about 1 minute, <1 GB; needs `python-flint` 0.9.0,
-not in the lock files).
+pinned in the lock files).
 
 ## What exactly is certified
 
@@ -29,8 +29,11 @@ verbatim in `tvtorus.legacy`). Two objects are certified separately, for each k:
   radicand and every denominator is certified non-zero/positive (otherwise it raises). The float and real
   matrices agree to <= 5.4e-15 entrywise (reported, not used for rigour).
 
-Both objects give the same conclusions; (A) is the literal legacy output, (B) shows the conclusions are
-not rounding artefacts. Rigour of (A) is conditional only on the recorded matrix bytes; rigour of (B) rests on
+**Scope.** The three sub-claims below hold, with the same conclusions, for the *mirrored* matrix of (A) and for
+(B). For the raw (un-mirrored) matrix of (A) only non-idempotence and non-symmetry are certified: sub-claims 2
+and 3 (Rayleigh quotient, bound on H^-1) and the enclosures of the issue #41 additions are stated and computed
+for a symmetric H only. (A) is the literal legacy output; (B) shows that the conclusions are not rounding
+artefacts. Rigour of (A) is conditional only on the recorded matrix bytes; rigour of (B) rests on
 arb's guaranteed enclosures (and `arb.pi`, `arb.sin`, `arb.sqrt`).
 
 ## Sub-claim 1: not idempotent
@@ -52,11 +55,13 @@ quotient in ball arithmetic: its upper endpoint is a rigorous upper bound for la
 
 ## Sub-claim 3: no zero modes (no eigenvalue in [-1e-8, 1e-8])
 `arb_mat.inv` succeeds only if non-singularity is certified; the resulting enclosure of H^-1 gives
-||H^-1||_2 <= sqrt(||H^-1||_1 ||H^-1||_inf) =: B rigorously. For symmetric H every eigenvalue satisfies
+||H^-1||_2 <= sqrt(||H^-1||_1 ||H^-1||_inf) =: B rigorously. (For any matrix A,
+||A||_2^2 = rho(A^T A) <= ||A^T A||_1 <= ||A^T||_1 ||A||_1 = ||A||_inf ||A||_1. This is the standard bound usually
+cited to Golub and Van Loan, *Matrix Computations*; we have not read that book and give no locator.) For symmetric H every eigenvalue satisfies
 |lambda| >= 1/B. The certified lower bounds `no_zero_modes.min_abs_eigenvalue_lower_bound` lie between 3.8e-4
 (k=10) and 2.6e-2 (k=4), thus all > 1e-8 (by at least 4 orders of magnitude); they are conservative compared with
-the float minimum |E| (norm-based bounds), so the manuscript's `valLegacyMinAbsE` is not reproduced exactly;
-only the weaker rigorous statement "min |E| >= bound" is certified.
+the float minimum |E| (norm-based bounds), so these norm-based bounds do not reproduce the manuscript's `valLegacyMinAbsE`;
+they certify only "min |E| >= bound". The eigenvalue enclosures of the issue #41 additions below are much sharper.
 
 ## Caveats
 * Floats are converted to double for storage/printing; `float(ball.lower())` rounds to nearest, which is
@@ -87,6 +92,12 @@ which concern the code's output).
 **Eigenvalues.** X = the float64 `eigh` eigenvector matrix (exact as balls). S = X^T X, M = X^T H X.
 (i) Ostrowski: lambda_j(M) = theta_j lambda_j(H) with theta_j in [lambda_min(S), lambda_max(S)] within [1-eta, 1+eta],
 eta >= ||S-I||_F. (ii) Weyl: |lambda_j(M) - d_(j)| <= eps, d_(j) the j-th smallest diagonal entry of M, eps >= ||M - diag M||_F.
+Sources for the two inequalities: Weyl, |lambda_j(A+E) - lambda_j(A)| <= ||E||_2 for Hermitian A and E, as stated in
+Theorem A.7 of arXiv:2404.03885 (read); the usual textbook locator, Horn and Johnson, *Matrix Analysis*, 2nd ed.,
+Thm 4.3.1, is **unverified**. Ostrowski, for Hermitian A and nonsingular S: lambda_j(S A S^*) = theta_j lambda_j(A) with
+|theta_j - 1| controlled by ||S^* S - I||_2, as stated in Theorem 16 (App. D.3) of arXiv:1909.06841 (read; here S = X^T,
+and X X^T - I and X^T X - I have the same norm since X is square); the locator Horn and Johnson, Thm 4.5.9, is taken
+second-hand from that paper and from arXiv:2404.03885 (remark after Thm A.8). We have not read Horn and Johnson.
 Therefore lambda_j(H) in (d_(j) +- eps)/[1-eta, 1+eta] for every j, a rigorous enclosure *with the ordering*, so E5 = lambda_5 and
 E_{k+1} = lambda_{k+1} (0-based, ascending, as in `cli.py`) are enclosed individually, and min|E| over all eigenvalues is
 enclosed from both sides. (The float sort of the diagonal for choosing d_(j) is covered by an explicit slack of 4 ulp of
@@ -108,16 +119,50 @@ from `results/legacy.json`; displayed to 10 significant digits, true widths in t
 
 So min|E| is now enclosed to relative width 2e-12 (k=3) to 6e-9 (k=12) (the previous norm-based bounds were
 3.8e-4 to 2.6e-2, within a factor of about 2 to 3 of the true minima but not near-exact), hence `valLegacyMinAbsE` (the minimum over k, attained at k = 12: about
-1.0489e-31.0489e-3) is reproduced, and all |E| > 1e-8 (indeed > 1e-3). Every minimum eigenvalue is negative (certified,
+1.0489e-3) is reproduced, and all |E| > 1e-8 (indeed > 1e-3). Every minimum eigenvalue is negative (certified,
 upper endpoint < 0). The widths come from Frobenius-norm bounds and could be tightened further (e.g. by one Newton/refinement
 step of X in higher precision); they are far below the printed digits (6 significant figures).
 
 **Table III (k = 4).** The legacy code averages the squared components of the five lowest eigenvectors and takes the square of
 eigenvector 5. These are diag(P_S)/5 and diag(P_{5}), P_S the spectral (Riesz) projector of H onto the five lowest
 eigenvalues, P_{5} onto the eigenvalue index 5, which do not depend on the eigenvector basis once the eigenvalue groups are
-separated. With T = X^{-1} H X = D + E (ball inverse): if the diagonal values D_i, i in S, are separated by delta from the
-rest and 2||E||_F < delta, the Riesz projector of T satisfies ||P_T - P_D|| <= 2|S| ||E|| / (delta - 2||E||) (Kato contour
-argument, contour = boundary of the union of discs of radius delta/2 about D_S), and P_H = X P_T X^{-1}. Certified gaps:
+separated. Here "lowest five" and "index 5" refer to the ascending order of the eigenvalues of H (index 5 is the sixth
+lowest), and both the identification and the error bound need proof.
+
+*Setting.* T = X^{-1} H X = D + E (ball inverse), D = diag(T) real, E off-diagonal, ||E||_2 <= ||E||_F <= eps. T has the
+(real) spectrum of H. S is a block of consecutive indices ({0,...,4} or {5}), L the indices below it, U those above.
+Certified in ball arithmetic (`certified_table_iii` raises otherwise): D_l < D_i < D_u for all l in L, i in S, u in U, and
+delta = min |D_i - D_j| (i in S, j not in S) > 2 eps.
+
+*Counting and ordering.* For s in [0,1] let T_s = D + sE. If T_s x = z x, x != 0, and z is not some D_i, then
+x = -(D - z)^{-1} sE x, so dist(z, {D_i}) <= s ||E||_2 <= eps (Bauer-Fike with the normal matrix D). Let Gamma_S be the
+boundary of the union of the discs of radius delta/2 about the D_i, i in S. On Gamma_S, dist(z, spec D) >= delta/2 > eps,
+so no eigenvalue of any T_s lies on Gamma_S, and the number of eigenvalues inside it (the trace of the Riesz projector,
+continuous in s and integer-valued) is that at s = 0, namely |S|. These |S| eigenvalues lie within eps of D_S. The block L
+is also separated from its complement by at least delta, so the same argument gives exactly |L| eigenvalues within eps of
+D_L, and likewise |U| within eps of D_U. Since max D_L + eps < min D_S - eps and max D_S + eps < min D_U - eps, the
+eigenvalues inside Gamma_S are exactly lambda_j, j = |L|, ..., |L|+|S|-1, in ascending order: lambda_0..lambda_4 for
+S = {0..4} and lambda_5 for S = {5}. As an independent check the code also asserts that the Ostrowski-Weyl enclosures
+separate lambda_4 < lambda_5 < lambda_6 (`lambda_4_5_6` in the results file: about -0.8653, -0.4738, -0.2099).
+
+*Projector bound.* Put R_A(z) = (A - z)^{-1}. On Gamma_S, ||R_D|| <= 2/delta, and R_T - R_D = -R_D E R_T with
+||R_T|| <= ||R_D||/(1 - ||R_D|| ||E||), so ||R_T - R_D|| <= 4||E|| / (delta (delta - 2||E||)). The length of Gamma_S is at
+most |S| pi delta. With P = -(1/2 pi i) contour integral of R, and P_D = J_S (the diagonal indicator of S),
+
+    ||P_T - J_S||_2 <= (1/2 pi) |S| pi delta . 4||E||/(delta (delta - 2||E||)) = 2|S| ||E|| / (delta - 2||E||),
+
+which increases with ||E||, so eps may replace ||E||. Then P_H = X P_T X^{-1}, and every entry of P_H - X J_S X^{-1} is at
+most ||X||_2 ||P_T - J_S||_2 ||X^{-1}||_2 <= ||X||_F ||X^{-1}||_F times the bound. H is symmetric, so P_H is the orthogonal
+spectral projector; for S = {5} it has rank one, P_H = psi psi^T.
+
+*Sources.* The argument above is self-contained apart from the continuity of the Riesz projector. The contour-integral
+representation and Neumann-series expansion of spectral projectors are stated in Thm A.14 and Lemma A.15 of
+arXiv:2404.03885 (read), which attributes the former to Kato, *Perturbation Theory for Linear Operators*, Sec. I.5. The
+further locators Kato Ch. I Sec. 5.4 and Ch. II Sec. 1.4, and Bauer-Fike as Stewart and Sun, *Matrix Perturbation
+Theory*, Thm IV.3.3 (the latter seen only as quoted in Thm A.11 of the same arXiv paper), are **unverified**: we have read
+neither book.
+
+Certified gaps:
 0.3915 (lowest five vs. the rest) and 0.2640 (index 5 vs. the rest). All 35 p_vac and p_exc values are enclosed with
 width <= 1.1e-11 and contain the float64 values. The relative sign psi_i psi_ref (ref = largest amplitude; the global sign is
 arbitrary, E2) is certified for 33 of 35 states and agrees with the float64 sign for all of them; the other two, (2,0,2) and
@@ -129,8 +174,16 @@ thereby certified for the exact I - P of the float matrix; the printed *publishe
 ## 2. Platform dependence of certificate (A)
 
 The matrix bytes are produced by IEEE-754 binary64 operations (+, -, *, /, sqrt, integer-to-float conversions, Python's
-left-to-right `sum`) and by `np.sin` at arguments `i * q_angle` and `(2j+1) * q_angle` with `q_angle = np.pi/(k+2)`. The
-only operation that is not required by IEEE-754 to be correctly rounded is `sin`. `scripts/check_legacy_libm.py` records every
+left-to-right `sum`), by `np.sin` at arguments `i * q_angle` and `(2j+1) * q_angle` with `q_angle = np.pi/(k+2)`, and by
+one power: `legacy_operator` forms D = sqrt(sum(_q_dim(j,k) ** 2)) with `_q_dim` an `np.float64`, so `** 2` is NumPy's
+scalar power, which may call libm `pow`. IEEE-754 does not require either `sin` or `pow` to be correctly rounded.
+
+For `pow`, the same script compares `x ** 2` with `x * x` (the correctly rounded square, by IEEE-754 multiplication) for
+all 85 values x = `_q_dim(j,k)`, k = 3..12, 2j = 0..k: **they agree in all 85** (`pow2_differs_from_x_times_x` is empty),
+and the builtin `sum` of the squares equals a plain left-to-right loop for every k
+(`sum_of_squares_equals_left_to_right`).
+
+For `sin`, `scripts/check_legacy_libm.py` records every
 argument passed to `np.sin` while `legacy_operator` runs for k = 3..12 (both `symmetrise` values): 76 distinct arguments (the
 sqrt arguments, 868 distinct, need no check as sqrt is correctly rounded by IEEE-754). For each it compares `np.sin(scalar)`,
 `math.sin` and the NumPy array code path against mpmath's sin of the exact binary argument at 200 bits rounded to nearest:
@@ -141,15 +194,17 @@ SHA-256 is recorded in `results/legacy_certificate.json` (`matrices_identical_wi
 
 **Precise condition.** The recorded bytes are reproduced on any platform that (a) evaluates +, -, *, /, sqrt in IEEE-754
 binary64 with round-to-nearest-even and no extended precision or fused multiply-add contraction in the Python/NumPy scalar
-paths used, and (b) returns the correctly rounded double for sin at those 76 arguments. A libm with maximal error < 1 ulp is
+paths used, and (b) returns the correctly rounded double for sin at those 76 arguments, and (c) evaluates `x ** 2` as the correctly
+rounded square x * x at the 85 quantum dimensions x = `_q_dim(j,k)`. A libm with maximal error < 1 ulp is
 not enough in general; a libm correctly rounded (or with error small enough never to cross the rounding boundary at these
 arguments) is. The condition is verified on the recording platform only; the original author's platform is not examined.
 The eigenvector from `eigh` is not part of the certificate (only a witness/preconditioner), so LAPACK variation is
 irrelevant to rigour. Certificate (B) has no such dependence.
 
 **Proposed accepted residual (author to confirm; see DEVIATIONS.md):** "Certificate (A) is exact for the float64 matrices
-whose SHA-256 values are recorded; these bytes are reproduced on any IEEE-754 binary64 platform whose sin is correctly
-rounded at the 76 arguments listed in `results/legacy_libm_check.json` (verified for glibc 2.39 / NumPy 2.4.4). That the
+whose SHA-256 values are recorded; these bytes are reproduced on any IEEE-754 binary64 platform (as in (a)) whose sin is
+correctly rounded at the 76 arguments listed in `results/legacy_libm_check.json` and whose `x ** 2` equals x * x at the 85
+quantum dimensions (verified for glibc 2.39 / NumPy 2.4.4). That the
 author's original platform produced the same bytes is not verified."
 
 ## 3. Lattice tables
@@ -157,3 +212,23 @@ author's original platform produced the same bytes is not verified."
 See the PR description and DEVIATIONS.md (L-41): generated checks extended from sizes <= 4 to <= 8 (Lean `decide`,
 64 sizes); the Python mirror test now covers sizes <= 8. The correspondence between Python source text and the Lean
 transcription remains syntactic.
+
+## Changes after review r1 (2026-12-19)
+
+Review: `Math/reviews/M-006-r1.md` (PR #50), verdict accept-with-fixes. Evidence class unchanged.
+
+| Finding | Change |
+|---|---|
+| (a), (d) garbled "1.0489e-31.0489e-3" | Corrected to 1.0489e-3. |
+| (b1) `pow` omitted from the libm condition | Section 2 names `** 2`; condition (c) added, which narrows the set of platforms for which byte identity is claimed; check added to `scripts/check_legacy_libm.py` (85 values agree), results regenerated, test extended. |
+| (b2) ordering of "five lowest" / "index 5" | Proof added (section 1, "Counting and ordering"); the code now certifies the ordering of the D_i and the separation of lambda_4, lambda_5, lambda_6; results regenerated (Table III enclosures unchanged). |
+| (b3) Kato bound only sketched | Derivation written out, including the eigenvalue count and the norms used; sources stated. |
+| (b4) scope of (A) raw versus mirrored | Scope paragraph added under "What exactly is certified". |
+| (b5) sign certification | No change required. |
+| (c) locators | Given for Weyl, Ostrowski, Riesz projectors and Bauer-Fike with their provenance; norm bound proved inline. Book locators remain unverified (below). |
+| (d) `valLegacyMinAbsE`; "all \|E\| > 1e-8" | No error; the older sentence under sub-claim 3 now points to the sharper enclosures. |
+| own nit | `python-flint` is now in the lock files; the sentence saying otherwise is corrected. |
+
+**Open points.** (1) No locator in Horn-Johnson, Kato, Stewart-Sun or Golub-Van Loan has been checked against the book.
+(2) `DEVIATIONS.md` (M-006-D2 / L-41, item 2) still states the byte-identity condition without the `pow` clause (c); it
+was not edited here. (3) The original author's platform has not been examined.

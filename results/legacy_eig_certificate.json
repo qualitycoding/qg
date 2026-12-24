@@ -1,6 +1,6 @@
 {
  "provenance": {
-  "git_commit": "33574f114e3e1dbbf51178532ddfe0bee47e9202-dirty",
+  "git_commit": "cbc779cc2db7ff4d59c8028eed173985744ce301",
   "env_lock_sha256": "a3a7311c21ed81a50fdca5d8a77120eb9282eec85534cd26bf074f004e7f30a4",
   "env_matches_lock": true,
   "seeds": [],
@@ -20,7 +20,7 @@
    ],
    "prec_bits": 192
   },
-  "utc_timestamp": "2026-12-19T20:52:02Z",
+  "utc_timestamp": "2026-12-24T19:43:02Z",
   "hardware": {
    "machine": "x86_64",
    "processor": "x86_64",
@@ -314,6 +314,21 @@
    "k": 4,
    "N": 35,
    "ref_index": 20,
+   "diag_ordering_certified": true,
+   "lambda_4_5_6": [
+    [
+     -0.865322363312922,
+     -0.865322363312636
+    ],
+    [
+     -0.47383702540420464,
+     -0.47383702540398337
+    ],
+    [
+     -0.2098863361834938,
+     -0.2098863361833162
+    ]
+   ],
    "gap_lowest5_vs_rest": 0.3914853379086847,
    "gap_index5_vs_rest": 0.26395068922068926,
    "projector_error_bound_vac": 5.258242789970323e-13,
