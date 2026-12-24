@@ -1,6 +1,6 @@
 {
  "provenance": {
-  "git_commit": "695058f781ce13400f42f85bf921673daa281816",
+  "git_commit": "b4d5e13f19a423c9b2d4e2fbe3f524d0573f51e9",
   "env_lock_sha256": "a3a7311c21ed81a50fdca5d8a77120eb9282eec85534cd26bf074f004e7f30a4",
   "env_matches_lock": true,
   "seeds": [],
@@ -116,9 +116,39 @@
      5,
      5
     ]
+   ],
+   "gauge_proof": {
+    "lattice_max": 6,
+    "gluings_F": [
+     2,
+     4,
+     6
+    ]
+   },
+   "other_genus": [
+    [
+     2,
+     2,
+     1
+    ],
+    [
+     2,
+     2,
+     2
+    ],
+    [
+     4,
+     2,
+     1
+    ],
+    [
+     6,
+     -2,
+     1
+    ]
    ]
   },
-  "utc_timestamp": "2026-12-24T19:48:51Z",
+  "utc_timestamp": "2026-12-24T22:36:59Z",
   "hardware": {
    "machine": "x86_64",
    "processor": "x86_64",
@@ -230,7 +260,7 @@
     "k": 2,
     "N": 10,
     "leaves": 40,
-    "t_eval_s": 0.01,
+    "t_eval_s": 0.0,
     "max_imag_A_DG": 0.0,
     "max_modulus_diff": 3.3306690738754696e-16,
     "support_mismatch": 0,
@@ -286,7 +316,7 @@
     "k": 4,
     "N": 35,
     "leaves": 475,
-    "t_eval_s": 0.04,
+    "t_eval_s": 0.02,
     "max_imag_A_DG": 0.0,
     "max_modulus_diff": 6.661338147750939e-16,
     "support_mismatch": 0,
@@ -314,7 +344,7 @@
     "k": 5,
     "N": 56,
     "leaves": 1280,
-    "t_eval_s": 0.1,
+    "t_eval_s": 0.05,
     "max_imag_A_DG": 0.0,
     "max_modulus_diff": 7.771561172376096e-16,
     "support_mismatch": 0,
@@ -342,7 +372,7 @@
     "k": 6,
     "N": 84,
     "leaves": 3072,
-    "t_eval_s": 0.25,
+    "t_eval_s": 0.12,
     "max_imag_A_DG": 0.0,
     "max_modulus_diff": 6.661338147750939e-16,
     "support_mismatch": 0,
@@ -370,7 +400,7 @@
     "k": 1,
     "N": 32,
     "leaves": 512,
-    "t_eval_s": 0.1,
+    "t_eval_s": 0.05,
     "max_imag_A_DG": 0.0,
     "max_modulus_diff": 1.6653345369377348e-16,
     "support_mismatch": 0,
@@ -398,7 +428,7 @@
     "k": 2,
     "N": 528,
     "leaves": 161568,
-    "t_eval_s": 21.19,
+    "t_eval_s": 21.47,
     "max_imag_A_DG": 0.0,
     "max_modulus_diff": 9.71445146547012e-17,
     "support_mismatch": 0,
@@ -426,7 +456,7 @@
     "k": 1,
     "N": 128,
     "leaves": 8192,
-    "t_eval_s": 1.03,
+    "t_eval_s": 1.58,
     "max_imag_A_DG": 0.0,
     "max_modulus_diff": 5.551115123125783e-17,
     "support_mismatch": 0,
@@ -738,26 +768,104 @@
    {
     "k": 1,
     "target": 0.4999999999999999,
-    "value_DG": 0.49999999999999956,
+    "value_DG": 0.4999999999999998,
     "imag_DG": 0.0,
     "value_plain_6j": -0.12499999999999992,
-    "imag_plain_6j": 0.0
+    "imag_plain_6j": 0.0,
+    "variants": {
+     "tau/signed": [
+      0.4999999999999998,
+      0.0
+     ],
+     "tau/positive": [
+      0.4999999999999998,
+      0.0
+     ],
+     "principal_G/signed": [
+      0.4999999999999998,
+      0.0
+     ],
+     "principal_G/positive": [
+      0.4999999999999998,
+      0.0
+     ],
+     "plain_6j/signed": [
+      -0.12499999999999992,
+      0.0
+     ],
+     "plain_6j/positive": [
+      -0.12499999999999992,
+      0.0
+     ]
+    }
    },
    {
     "k": 2,
     "target": 0.24999999999999994,
     "value_DG": 0.24999999999999972,
     "imag_DG": 0.0,
-    "value_plain_6j": 0.015624999999999944,
-    "imag_plain_6j": 0.0
+    "value_plain_6j": 0.015624999999999957,
+    "imag_plain_6j": 0.0,
+    "variants": {
+     "tau/signed": [
+      0.24999999999999972,
+      0.0
+     ],
+     "tau/positive": [
+      0.24999999999999972,
+      0.0
+     ],
+     "principal_G/signed": [
+      0.24999999999999972,
+      0.0
+     ],
+     "principal_G/positive": [
+      0.24999999999999972,
+      0.0
+     ],
+     "plain_6j/signed": [
+      0.015624999999999957,
+      0.0
+     ],
+     "plain_6j/positive": [
+      0.015624999999999957,
+      0.0
+     ]
+    }
    },
    {
     "k": 3,
     "target": 0.1381966011250105,
-    "value_DG": 0.1381966011250105,
+    "value_DG": 0.1381966011250103,
     "imag_DG": 0.0,
-    "value_plain_6j": -0.0069098300562505256,
-    "imag_plain_6j": 0.0
+    "value_plain_6j": -0.006909830056250531,
+    "imag_plain_6j": 0.0,
+    "variants": {
+     "tau/signed": [
+      0.1381966011250103,
+      0.0
+     ],
+     "tau/positive": [
+      0.1381966011250103,
+      0.0
+     ],
+     "principal_G/signed": [
+      0.1381966011250103,
+      0.0
+     ],
+     "principal_G/positive": [
+      0.1381966011250103,
+      0.0
+     ],
+     "plain_6j/signed": [
+      -0.006909830056250531,
+      0.0
+     ],
+     "plain_6j/positive": [
+      -0.006909830056250531,
+      0.0
+     ]
+    }
    }
   ],
   "simplicial": [
@@ -815,6 +923,864 @@
     "staircase_simplicial": true,
     "tent_stack_simplicial": true
    }
-  ]
+  ],
+  "gauge_proof": {
+   "n_named": 37,
+   "n_glued": 81,
+   "glued_counts": {
+    "F=2,chi=2": 1,
+    "F=2,chi=0": 1,
+    "F=4,chi=2": 4,
+    "F=4,chi=0": 6,
+    "F=6,chi=2": 13,
+    "F=6,chi=0": 45,
+    "F=6,chi=-2": 11
+   },
+   "n_failures": 0,
+   "n_exhaustive_cases": 87,
+   "named": [
+    {
+     "case": "T_min",
+     "F": 2,
+     "E": 3,
+     "V": 1,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 28,
+     "positive_triangles_meet_every_edge_once": true,
+     "S0_xx_exhaustive": [
+      1
+     ],
+     "n_exhaustive": 32
+    },
+    {
+     "case": "T_1x1",
+     "F": 2,
+     "E": 3,
+     "V": 1,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 28,
+     "positive_triangles_meet_every_edge_once": true,
+     "S0_xx_exhaustive": [
+      1
+     ],
+     "n_exhaustive": 32
+    },
+    {
+     "case": "T_1x2",
+     "F": 4,
+     "E": 6,
+     "V": 2,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 56,
+     "positive_triangles_meet_every_edge_once": true,
+     "S0_xx_exhaustive": [
+      1
+     ],
+     "n_exhaustive": 512
+    },
+    {
+     "case": "T_1x3",
+     "F": 6,
+     "E": 9,
+     "V": 3,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 84,
+     "positive_triangles_meet_every_edge_once": true,
+     "S0_xx_exhaustive": [
+      1
+     ],
+     "n_exhaustive": 8192
+    },
+    {
+     "case": "T_1x4",
+     "F": 8,
+     "E": 12,
+     "V": 4,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 112,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_1x5",
+     "F": 10,
+     "E": 15,
+     "V": 5,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 140,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_1x6",
+     "F": 12,
+     "E": 18,
+     "V": 6,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 168,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_2x1",
+     "F": 4,
+     "E": 6,
+     "V": 2,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 56,
+     "positive_triangles_meet_every_edge_once": true,
+     "S0_xx_exhaustive": [
+      1
+     ],
+     "n_exhaustive": 512
+    },
+    {
+     "case": "T_2x2",
+     "F": 8,
+     "E": 12,
+     "V": 4,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 112,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_2x3",
+     "F": 12,
+     "E": 18,
+     "V": 6,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 168,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_2x4",
+     "F": 16,
+     "E": 24,
+     "V": 8,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 224,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_2x5",
+     "F": 20,
+     "E": 30,
+     "V": 10,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 280,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_2x6",
+     "F": 24,
+     "E": 36,
+     "V": 12,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 336,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_3x1",
+     "F": 6,
+     "E": 9,
+     "V": 3,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 84,
+     "positive_triangles_meet_every_edge_once": true,
+     "S0_xx_exhaustive": [
+      1
+     ],
+     "n_exhaustive": 8192
+    },
+    {
+     "case": "T_3x2",
+     "F": 12,
+     "E": 18,
+     "V": 6,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 168,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_3x3",
+     "F": 18,
+     "E": 27,
+     "V": 9,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 252,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_3x4",
+     "F": 24,
+     "E": 36,
+     "V": 12,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 336,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_3x5",
+     "F": 30,
+     "E": 45,
+     "V": 15,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 420,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_3x6",
+     "F": 36,
+     "E": 54,
+     "V": 18,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 504,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_4x1",
+     "F": 8,
+     "E": 12,
+     "V": 4,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 112,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_4x2",
+     "F": 16,
+     "E": 24,
+     "V": 8,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 224,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_4x3",
+     "F": 24,
+     "E": 36,
+     "V": 12,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 336,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_4x4",
+     "F": 32,
+     "E": 48,
+     "V": 16,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 448,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_4x5",
+     "F": 40,
+     "E": 60,
+     "V": 20,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 560,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_4x6",
+     "F": 48,
+     "E": 72,
+     "V": 24,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 672,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_5x1",
+     "F": 10,
+     "E": 15,
+     "V": 5,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 140,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_5x2",
+     "F": 20,
+     "E": 30,
+     "V": 10,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 280,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_5x3",
+     "F": 30,
+     "E": 45,
+     "V": 15,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 420,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_5x4",
+     "F": 40,
+     "E": 60,
+     "V": 20,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 560,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_5x5",
+     "F": 50,
+     "E": 75,
+     "V": 25,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 700,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_5x6",
+     "F": 60,
+     "E": 90,
+     "V": 30,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 840,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_6x1",
+     "F": 12,
+     "E": 18,
+     "V": 6,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 168,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_6x2",
+     "F": 24,
+     "E": 36,
+     "V": 12,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 336,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_6x3",
+     "F": 36,
+     "E": 54,
+     "V": 18,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 504,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_6x4",
+     "F": 48,
+     "E": 72,
+     "V": 24,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 672,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_6x5",
+     "F": 60,
+     "E": 90,
+     "V": 30,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 840,
+     "positive_triangles_meet_every_edge_once": true
+    },
+    {
+     "case": "T_6x6",
+     "F": 72,
+     "E": 108,
+     "V": 36,
+     "chi": 0,
+     "orientable": true,
+     "connected": true,
+     "condition_b": true,
+     "degrees_even": true,
+     "psi_per_edge": [
+      10
+     ],
+     "S0_xx_on_generators": [
+      1
+     ],
+     "sum_interior_psi": 1008,
+     "positive_triangles_meet_every_edge_once": true
+    }
+   ]
+  },
+  "other_genus": [
+   {
+    "case": "F2_chi2_0",
+    "k": 1,
+    "N": 4,
+    "max_imag_A_DG": 0.0,
+    "max_modulus_diff": 1.1102230246251565e-16,
+    "support_mismatch": 0,
+    "gauge_balanced": true,
+    "max_A_minus_GPG": 1.1102230246251565e-16,
+    "idem_A_DG": 1.942890293094024e-16,
+    "idem_P_T": 1.3877787807814457e-16,
+    "trace_A_DG": 0.9999999999999993,
+    "trace_P_T": 0.9999999999999994
+   },
+   {
+    "case": "F2_chi2_0",
+    "k": 2,
+    "N": 10,
+    "max_imag_A_DG": 0.0,
+    "max_modulus_diff": 9.71445146547012e-17,
+    "support_mismatch": 0,
+    "gauge_balanced": true,
+    "max_A_minus_GPG": 9.71445146547012e-17,
+    "idem_A_DG": 1.5265566588595902e-16,
+    "idem_P_T": 2.0816681711721685e-16,
+    "trace_A_DG": 0.9999999999999988,
+    "trace_P_T": 0.9999999999999986
+   },
+   {
+    "case": "F4_chi2_0",
+    "k": 1,
+    "N": 8,
+    "max_imag_A_DG": 0.0,
+    "max_modulus_diff": 9.71445146547012e-17,
+    "support_mismatch": 0,
+    "gauge_balanced": true,
+    "max_A_minus_GPG": 9.71445146547012e-17,
+    "idem_A_DG": 1.8041124150158794e-16,
+    "idem_P_T": 1.249000902703301e-16,
+    "trace_A_DG": 0.9999999999999989,
+    "trace_P_T": 0.9999999999999992
+   },
+   {
+    "case": "F6_chi-2_25",
+    "k": 1,
+    "N": 16,
+    "max_imag_A_DG": 0.0,
+    "max_modulus_diff": 8.881784197001252e-16,
+    "support_mismatch": 0,
+    "gauge_balanced": true,
+    "max_A_minus_GPG": 8.881784197001252e-16,
+    "idem_A_DG": 1.9984014443252818e-15,
+    "idem_P_T": 1.1102230246251565e-15,
+    "trace_A_DG": 15.999999999999986,
+    "trace_P_T": 15.99999999999999
+   }
+  ],
+  "rp2": {
+   "steps": {
+    "case": "RP2",
+    "F": 4,
+    "E": 6,
+    "V": 3,
+    "chi": 1,
+    "orientable": false,
+    "connected": true,
+    "condition_b": true,
+    "degrees_even": true,
+    "psi_per_edge": [
+     10
+    ],
+    "S0_xx_on_generators": [
+     -1,
+     1
+    ],
+    "sum_interior_psi": 58,
+    "S0_xx_exhaustive": [
+     -1,
+     1
+    ],
+    "n_exhaustive": 512
+   },
+   "cases": [
+    {
+     "case": "RP2",
+     "k": 1,
+     "N": 8,
+     "max_imag_A_DG": 0.0,
+     "max_modulus_diff": 0.24999999999999983,
+     "support_mismatch": 32,
+     "gauge_balanced": true,
+     "max_A_minus_GPG": 0.25000000000000006,
+     "idem_A_DG": 3.053113317719178e-16,
+     "idem_P_T": 2.220446049250313e-16,
+     "trace_A_DG": 0.9999999999999991,
+     "trace_P_T": 0.9999999999999992
+    },
+    {
+     "case": "RP2",
+     "k": 2,
+     "N": 36,
+     "max_imag_A_DG": 0.0,
+     "max_modulus_diff": 0.0883883476483183,
+     "support_mismatch": 0,
+     "gauge_balanced": true,
+     "max_A_minus_GPG": 0.0883883476483183,
+     "idem_A_DG": 2.3592239273284576e-16,
+     "idem_P_T": 3.7470027081099033e-16,
+     "trace_A_DG": 0.9999999999999986,
+     "trace_P_T": 0.9999999999999974
+    }
+   ]
+  }
  }
 }

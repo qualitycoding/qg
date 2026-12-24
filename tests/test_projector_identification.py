@@ -75,11 +75,13 @@ def test_one_global_gauge_relates_repository_tents_to_the_cylinder():
         assert r["max_Pi_minus_E_A_E"] < 1e-12
 
 
-def test_s3_value_discriminates_the_frobenius_schur_phases():
+def test_s3_value_discriminates_the_tetrahedron_phase_only():
     assert [r["k"] for r in RES["s3"]] == [1, 2, 3]
     for r in RES["s3"]:
         assert abs(r["value_DG"] - r["target"]) < 1e-12 and abs(r["imag_DG"]) < 1e-12
         assert abs(r["value_plain_6j"] - r["target"]) > 0.1  # negative control
+        for name, (re, im) in r["variants"].items():  # the interior sign and the branch of v are NOT tested by S^3
+            assert (abs(re - r["target"]) < 1e-12 and abs(im) < 1e-12) == (not name.startswith("plain"))
 
 
 def test_staircase_and_tent_stack_are_simplicial_exactly_when_both_sides_are_at_least_3():
@@ -102,12 +104,34 @@ def test_combinatorial_lemma_data():
     assert RES["residues_Tmin"]["n_violations"] == 0
 
 
+def test_h_equals_g_proof_steps_and_other_genus():
+    r = RES["gauge_proof"]
+    assert r["n_failures"] == 0 and r["n_named"] == 37 and r["n_glued"] > 0 and any("chi=-2" in key for key in r["glued_counts"])
+    assert {s["case"].split("_")[1] for s in RES["other_genus"]} == {"chi2", "chi-2"}
+    for s in RES["other_genus"]:
+        assert s["max_A_minus_GPG"] < 1e-12 and s["support_mismatch"] == 0 and s["idem_P_T"] < 1e-10
+
+
+def test_projective_plane_is_a_counterexample_without_orientability():
+    r = RES["rp2"]
+    assert not r["steps"]["orientable"] and r["steps"]["degrees_even"] and r["steps"]["condition_b"]
+    assert -1 in r["steps"]["S0_xx_exhaustive"]
+    assert all(c["max_modulus_diff"] > 0.05 for c in r["cases"])
+
+
 # ---------------------------------------------------------------------------------------- recomputation (fast)
 def test_recompute_G_equals_tau_k3():
     G = SU2k(3)
     for a in np.ndindex(*(4,) * 6):
         if G.sixj(*a) != 0:
             assert abs(ts.dg_G(G, *a) - G.tet_phase(*a) * G.sixj(*a)) < 1e-12
+
+
+def test_recompute_h_equals_g_steps():
+    vpi = _script()
+    for T in [minimal_torus(), torus_lattice(2, 3)] + vpi.surfaces_b(2):
+        r = vpi.gauge_proof_case(T)
+        assert r["psi_per_edge"] == [10] and r["S0_xx_on_generators"] == [1]
 
 
 def test_recompute_staircase_T_min_k3():
