@@ -1,0 +1,7 @@
+tet 1 P_T idem err 0.15624999999999983 tr 0.49999999999999967 | tents idem err 2.914335439641036e-16 tr 0.9999999999999978 | max||P_T|-|A|| 0.12499999999999978
+tet 2 P_T idem err 0.0322265624999999 tr 0.1874999999999995 | tents idem err 1.5265566588595902e-16 tr 0.9999999999999959 | max||P_T|-|A|| 0.031249999999999892
+bip3 1 P_T idem err 0.07031249999999992 tr 0.49999999999999944 | tents idem err 2.1510571102112408e-16 tr 0.9999999999999969 | max||P_T|-|A|| 0.06249999999999982
+parity tet 4 terms 16068 non-real phases 0
+parity bip3 3 terms 31968 non-real phases 0
+parity T22_split1 2 terms 53824 non-real phases 0
+parity T22_split2 1 terms 1536 non-real phases 0
