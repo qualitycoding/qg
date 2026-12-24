@@ -1,0 +1,24 @@
+occurrences 24 types 12 multiplicities [2] listed == recounted True
+k=1 m=3 min Delta^2=1.000e+00 max Delta^2 arg=2 max denom arg=1 max numerator arg=2 
+k=2 m=4 min Delta^2=7.071e-01 max Delta^2 arg=3 max denom arg=2 max numerator arg=3 
+k=3 m=5 min Delta^2=3.820e-01 max Delta^2 arg=4 max denom arg=3 max numerator arg=5 
+k=4 m=6 min Delta^2=1.667e-01 max Delta^2 arg=5 max denom arg=4 max numerator arg=6 
+k=5 m=7 min Delta^2=1.099e-01 max Delta^2 arg=6 max denom arg=5 max numerator arg=7 
+k=6 m=8 min Delta^2=6.566e-02 max Delta^2 arg=7 max denom arg=6 max numerator arg=9 
+k=7 m=9 min Delta^2=3.536e-02 max Delta^2 arg=8 max denom arg=7 max numerator arg=10 
+k=8 m=10 min Delta^2=1.722e-02 max Delta^2 arg=9 max denom arg=8 max numerator arg=11 
+k=9 m=11 min Delta^2=1.067e-02 max Delta^2 arg=10 max denom arg=9 max numerator arg=13 
+k=10 m=12 min Delta^2=6.194e-03 max Delta^2 arg=11 max denom arg=0 max numerator arg=0 (6j scan skipped)
+k=11 m=13 min Delta^2=3.364e-03 max Delta^2 arg=12 max denom arg=0 max numerator arg=0 (6j scan skipped)
+k=12 m=14 min Delta^2=1.710e-03 max Delta^2 arg=13 max denom arg=0 max numerator arg=0 (6j scan skipped)
+k=13 m=15 min Delta^2=1.030e-03 max Delta^2 arg=14 max denom arg=0 max numerator arg=0 (6j scan skipped)
+k=14 m=16 min Delta^2=5.913e-04 max Delta^2 arg=15 max denom arg=0 max numerator arg=0 (6j scan skipped)
+k=15 m=17 min Delta^2=3.229e-04 max Delta^2 arg=16 max denom arg=0 max numerator arg=0 (6j scan skipped)
+float k=2: max |qfact(n)|, m<=n<=2k+1: 2.45e-16
+float k=8: max |qfact(n)|, m<=n<=2k+1: 1.20e-10
+float k=15: max |qfact(n)|, m<=n<=2k+1: 8.00e+00
+certified [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+float diff recorded for [2, 3, 4, 5, 6, 7, 8] max 1.7763568394002505e-15
+k 1 C(k+3,3) 4 (k+1)^2 4
+k 2 C(k+3,3) 10 (k+1)^2 9
+k 15 C(k+3,3) 816 (k+1)^2 256

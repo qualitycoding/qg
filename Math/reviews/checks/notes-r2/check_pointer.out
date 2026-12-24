@@ -1,0 +1,13 @@
+k=1 principal: (3.9b)3rd fail 0/8; (3.9e) fail 0/4
+k=1 DG: (3.9b)3rd fail 0/8; (3.9e) fail 0/4
+k=2 principal: (3.9b)3rd fail 12/36; (3.9e) fail 3/10
+k=2 DG: (3.9b)3rd fail 0/36; (3.9e) fail 0/10
+k=3 principal: (3.9b)3rd fail 32/120; (3.9e) fail 4/20
+k=3 DG: (3.9b)3rd fail 0/120; (3.9e) fail 0/20
+k=4 principal: (3.9b)3rd fail 136/329; (3.9e) fail 13/35
+k=4 DG: (3.9b)3rd fail 0/329; (3.9e) fail 0/35
+k=5 principal: (3.9b)3rd fail 288/784; (3.9e) fail 16/56
+k=5 DG: (3.9b)3rd fail 0/784; (3.9e) fail 0/56
+k=6 principal: (3.9b)3rd fail 744/1676; (3.9e) fail 34/84
+k=6 DG: (3.9b)3rd fail 0/1676; (3.9e) fail 0/84
+closure of four column/upper-lower slot permutations: 24
