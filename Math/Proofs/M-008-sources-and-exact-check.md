@@ -18,6 +18,7 @@ Appendix A (SU(2)_k data), read in full from the PDF text:
 - (A8): F^{ijm}_{kln} = (−1)^{i+j+k+l} √([2m+1][2n+1]) {i j m; k l n}.
 - (3.9b) tetrahedral symmetry and (3.9c) orthogonality Σ_n F^{ijm}_{kln} F^{ijp}_{kln} = δ_mp (for the F-symbols, §3.2), (3.9d) reality; (3.9f) pentagon (Biedenharn–Elliott). The 6j-level statement (O) follows from (3.9c)+(A8): the sign (−1)^{i+j+k+l} is the same in both factors, and √(d_m d_p) = d_m when m=p; using the 6j symmetry {a b x; c d f} = {c b f; a d x} (swap upper/lower in columns 1 and 3) the sum over x becomes a sum over the sixth slot, so (3.9c) is exactly (O). `scripts/check_dg_F_relations.py` (float, k=5, `results/m008_dg_F_check_k5.json`) confirms (3.9c) with F from (A8): 784 cases, 0 failures at 1e-12.
 - Locator caveats (honest): (3.9e) (normalisation, source of (V)) as extracted from the PDF text reads F^{ii0}_{jjk} = v_k/(v_i v_j) δ_ijk. Evaluated with (A8) and the repository's principal-branch v_j, the moduli agree in all 56 admissible cases at k=5 but the sign differs in 16 of them (same JSON, `norm_sign_fail`), so I do **not** cite (3.9e) for the sign in (V); its modulus 1/√(d_i d_j)·√d_k is consistent. The third relation of (3.9b) (with the v_m v_n/(v_j v_l) factor) did not reproduce under my reading of the garbled PDF extraction (288 of 784 failures; the first two relations F^{ijm}_{kln}=F^{jim}_{lkn}=F^{lkm}_{jin} do reproduce, 784/784, so (S) is consistent with the source); I could not resolve whether this is my index reading or a source-side phase. The sign in (V) is therefore established only by the exact check in §2.
+- *Pointer added 2026-12-24 (the results above are left as recorded).* Draft PR #46 (`projector-identification.md`, §3) attributes the (3.9b)/(3.9e) mismatch to the use of the principal square root for v_j: with DG's v_j = (−1)^j √d_j both relations hold for k ≤ 6. Review PROJID-r1 (PR #51) confirms this, including the failure counts 288 of 784 and 16 of 56 at k = 5. PR #46 is not merged.
 
 **Secondary (spherical-category level, open access):**
 - Barrett–Westbury, "Invariants of piecewise-linear 3-manifolds", arXiv:hep-th/9311155: Proposition 5.2 (Orthogonality; the identity Σ_{e13} dim_q(e02) dim_q(e13) Z(0123)Z(−0123) …, stated for the state-sum tensors of a spherical category) and the Biedenharn–Elliott identity; the Remarks after it state that these are the quantum analogues of the classical identities "as proved in (Reshetikhin and Kirillov [1988])". Normalisation there is categorical (Z(σ) tetrahedron amplitudes), so mapping to the repo's 6j requires (A8)-type factors; I did not carry that out.
@@ -43,8 +44,22 @@ Reproduce: `PYTHONPATH=src python scripts/verify_m008_exact.py 18 results/m008_e
 
 **Scope.** This is a case-by-case exact verification (a finite computation in a number field) for each listed k, not a proof for general k. It removes floating-point error as a source of doubt for those k; it does not change the evidence class. The 6j *definition* (the q-Racah formula) is the repository's, taken as given and matched to (A6) of the source above.
 
-## 3. Proof of (D) for all k ≥ 1
-θ = π/(k+2). sin²(nθ) = (1−cos 2nθ)/2. Σ_{n=0}^{k+1} cos(2nθ) = Re Σ_{n=0}^{k+1} ω^n with ω = e^{2πi/(k+2)} ≠ 1 a (k+2)-th root of unity, so the geometric sum is (1−ω^{k+2})/(1−ω) = 0. Hence Σ_{n=0}^{k+1} sin²(nθ) = (k+2)/2; the n=0 term is 0 and d_j² = sin²((2j+1)θ)/sin²θ over 2j+1 = 1..k+1, so D² = Σ_j d_j² = (k+2)/(2 sin²θ). ∎ (This is an elementary proof; it has not been through the adversarial review that `proved` requires.)
+## 3. Proof of (D) for all k ≥ 0
+D is defined by D² := Σ_{j} d_j², the sum over the labels j = 0, ½, …, k/2 (the same as DG (A4), since v_j⁴ = d_j²). θ = π/(k+2), so sin θ ≠ 0. sin²(nθ) = (1−cos 2nθ)/2. Σ_{n=0}^{k+1} cos(2nθ) = Re Σ_{n=0}^{k+1} ω^n with ω = e^{2πi/(k+2)} ≠ 1 a (k+2)-th root of unity, so the geometric sum is (1−ω^{k+2})/(1−ω) = 0. Hence Σ_{n=0}^{k+1} sin²(nθ) = (k+2)/2; the n=0 term is 0 and d_j² = sin²((2j+1)θ)/sin²θ over 2j+1 = 1..k+1, so D² = Σ_j d_j² = (k+2)/(2 sin²θ). ∎ (This is an elementary proof. Review M-008-r1, round 1, accepted it; the evidence class is nevertheless unchanged, which is the author's decision. Since (D) is thus an identity of real numbers for every k, the exact check of (D) in §2 is a consequence of it, not independent evidence.)
 
 ## 4. Open
 General-k proofs of (S), (O) (both follow from standard Uq(sl₂) representation theory / skein theory, e.g. via the spherical-category statements of Barrett–Westbury Prop. 5.2, once the gauge relating the repository's 6j to a spherical-category tetrahedron amplitude is written out) and (V) are not provided. Obtaining KR89/CFS95, or a carefully mapped TV92 §7, remains open.
+
+## Changes after review r1 (2026-12-24)
+
+Review: `Math/reviews/M-008-r1.md` (branch `review-39-be-d2`, PR #49), section 3 and the reductions of section 2; verdict accept, no errors or gaps affecting correctness. No evidence class is changed.
+
+| finding | change |
+|---|---|
+| Nit (i), range of k | §3 now states k ≥ 0. |
+| Nit (ii) | sin θ ≠ 0 stated. |
+| Nit (iii) | D² := Σ d_j² stated as the definition. |
+| Nit (iv) | Closing parenthesis updated. |
+| Nit (v) | §3 says that the §2 check of (D) is a consequence. |
+| Review §2 (generation of the tetrahedral group, not re-proved in §2) | The review verified that the four generators give all 24 elements (`review/checks/be-d2/gens.py` on the review branch); §2 text left as recorded. |
+| Review §3 (PR #46) | Dated pointer added in §1; the exact-check results are not rewritten. |
