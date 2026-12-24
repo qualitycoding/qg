@@ -25,6 +25,9 @@ def test_eigenvalue_enclosures_small_k(k):
 def test_table_iii_k4():
     t = certified_table_iii(4, prec=128)
     assert t["all_float_inside_enclosure"] and t["signs_agree_with_float"]
+    assert t["diag_ordering_certified"]
+    l4, l5, l6 = t["lambda_4_5_6"]
+    assert l4[1] < l5[0] and l5[1] < l6[0]
     assert t["max_enclosure_width"] < 1e-9 and t["signs_certified"] >= 30
     # the probabilities are those of the committed legacy values (4 d.p. as printed)
     assert sum(r["p_exc"][0] for r in t["rows"]) == pytest.approx(1.0, abs=1e-9)
@@ -52,6 +55,12 @@ def test_libm_check_committed_and_recomputed():
     for k in range(3, 13):
         assert d["matrices_identical_with_correctly_rounded_sin"][str(k)]
         assert d["matrices_identical_with_correctly_rounded_sin"][f"{k}_sha256_sym"] == cert[k]["float_sym_sha256"]
+    # pow(x, 2) on the quantum dimensions (recorded and recomputed)
+    assert d["n_squares_checked"] == 85 and d["pow2_differs_from_x_times_x"] == []
+    assert d["sum_of_squares_equals_left_to_right"]
+    from tvtorus import legacy as _leg
+    squares = [_leg._q_dim(i / 2.0, k) for k in range(3, 13) for i in range(k + 1)]
+    assert len(squares) == 85 and all(x ** 2 == x * x for x in squares)
     # recompute on this platform for the arguments of small k
     import mpmath
     import numpy as np

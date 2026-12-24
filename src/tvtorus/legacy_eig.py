@@ -15,7 +15,9 @@ Hence lambda_j(H) in (d_(j) +- eps) / [1-eta, 1+eta] for every j (sorted ascendi
 Spectral projectors (Riesz, Kato).  T = X^{-1} H X (ball inverse) = D + E, D = diag(T), E off-diagonal.  For an
 index set S whose D-values are separated from the others by gap delta > 2 ||E||_2, the Riesz projector of T for
 the eigenvalues near D_S satisfies ||P_T - P_D|| <= 2|S| ||E|| / (delta - 2||E||)  (contour = boundary of the union of
-discs of radius delta/2 about D_S, resolvent Neumann series).  P_H = X P_T X^{-1}, so entries of the spectral
+discs of radius delta/2 about D_S, resolvent Neumann series).  To identify *which* eigenvalues these are (ordering),
+the D-values of S must also be certified to lie above all D-values of smaller index and below all of larger index
+(S contiguous): each eigenvalue is within ||E|| of some D_i and the disc counts are preserved along D + sE.  P_H = X P_T X^{-1}, so entries of the spectral
 projector of H onto the S-eigenspace are enclosed by (X J_S X^{-1})_ij +- ||X||_F ||X^{-1}||_F * bound.
 """
 from __future__ import annotations
@@ -133,6 +135,13 @@ def certified_table_iii(k: int = 4, prec: int = 192) -> dict:
         gap = min(abs(D[i] - D[j]).lower() for i in Sset for j in range(N) if j not in Sset)
         if not (gap > 2 * eps):
             raise ArithmeticError(f"spectral gap {gap} not certified > 2*eps={eps}")
+        # ordering: S is a contiguous block of indices; its D-values lie above those below it and below those above it
+        lo_i, hi_i = min(Sset), max(Sset)
+        if Sset != set(range(lo_i, hi_i + 1)):
+            raise ValueError("index set must be contiguous")
+        if not (all(D[i] < D[j] for i in range(lo_i) for j in Sset)
+                and all(D[i] < D[j] for i in Sset for j in range(hi_i + 1, N))):
+            raise ArithmeticError(f"ordering of the diagonal values not certified for index set {sorted(Sset)}")
         err = 2 * len(Sset) * eps / (gap - 2 * eps)
         JY = arb_mat(N, N, [Y[i, j] if i in Sset else arb(0) for i in range(N) for j in range(N)])
         P = X * JY
@@ -141,6 +150,10 @@ def certified_table_iii(k: int = 4, prec: int = 192) -> dict:
 
     P5, s5, gap5, err5 = projector(range(5))      # lowest five eigenvalues (as the legacy code averages them)
     P6, s6, gap6, err6 = projector([5])            # the 'excited' eigenvector, index 5
+    # independent cross-check of the ordering: the Ostrowski + Weyl enclosures separate lambda_4 < lambda_5 < lambda_6
+    lam = certified_eigenvalues(Pf, V, prec)["lam"]
+    if not (lam[4] < lam[5] and lam[5] < lam[6]):
+        raise ArithmeticError("eigenvalue enclosures do not separate lambda_4, lambda_5, lambda_6")
     basis = legacy_basis(k)
     psi5 = V[:, 5]
     ref = int(np.argmax(np.abs(psi5)))
@@ -154,7 +167,8 @@ def certified_table_iii(k: int = 4, prec: int = 192) -> dict:
         rows.append({"state": list(st), "p_vac": _iv(pv), "p_exc": _iv(pe), "rel_sign_vs_ref": sgn,
                      "p_vac_float": float(np.sum(V[i, 0:5] ** 2) / 5), "p_exc_float": float(psi5[i] ** 2),
                      "rel_sign_float": int(np.sign(psi5[i] * psi5[ref]))})
-    return {"k": k, "N": N, "ref_index": ref, "gap_lowest5_vs_rest": gap5, "gap_index5_vs_rest": gap6,
+    return {"k": k, "N": N, "ref_index": ref, "diag_ordering_certified": True,
+            "lambda_4_5_6": [_iv(lam[4]), _iv(lam[5]), _iv(lam[6])], "gap_lowest5_vs_rest": gap5, "gap_index5_vs_rest": gap6,
             "projector_error_bound_vac": err5, "projector_error_bound_exc": err6, "eps_T_offdiag_fro": float(eps),
             "rows": rows,
             "all_float_inside_enclosure": all(r["p_vac"][0] <= r["p_vac_float"] <= r["p_vac"][1]

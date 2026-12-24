@@ -1,7 +1,10 @@
 """Issue #41 (M-006 residual 2): is every np.sin evaluation of the legacy operator (k = 3..12) correctly rounded?
 
-Records every argument passed to np.sin (and checks np.sqrt, division) while ``legacy_operator`` runs, then compares
+Records every argument passed to np.sin (and counts np.sqrt arguments) while ``legacy_operator`` runs, then compares
 np.sin / math.sin with mpmath's sin of the *exact* binary argument at 200 bits, rounded to nearest double.
+The operator also evaluates ``_q_dim(j, k) ** 2`` (pow, not required by IEEE-754 to be correctly rounded): for all 85
+(k, j) the value is compared with x*x (the correctly rounded square), and the builtin ``sum`` of those squares with a
+plain left-to-right loop.
 Writes results/legacy_libm_check.json.  Usage: PYTHONPATH=src python scripts/check_legacy_libm.py
 """
 import math
@@ -92,7 +95,21 @@ def main():
             np.sin = orig
         byte_identical[str(k)] = bool(a.tobytes() == b.tobytes() and ar.tobytes() == br.tobytes())
         byte_identical[str(k) + "_sha256_sym"] = hashlib.sha256(np.ascontiguousarray(b).tobytes()).hexdigest()
-    res = {"matrices_identical_with_correctly_rounded_sin": byte_identical,
+    # pow: D = sqrt(sum(_q_dim(j, k) ** 2)) in legacy_operator
+    pow_bad, n_squares, sum_left_to_right = [], 0, True
+    for k in range(3, 13):
+        dims = [legacy._q_dim(i / 2.0, k) for i in range(k + 1)]
+        for i, d in enumerate(dims):
+            n_squares += 1
+            if d ** 2 != d * d:
+                pow_bad.append([k, i / 2.0])
+        acc = 0.0
+        for d in dims:
+            acc = acc + d * d
+        sum_left_to_right &= bool(sum(d ** 2 for d in dims) == acc)
+    res = {"n_squares_checked": n_squares, "pow2_differs_from_x_times_x": pow_bad,
+           "sum_of_squares_equals_left_to_right": sum_left_to_right,
+           "matrices_identical_with_correctly_rounded_sin": byte_identical,
            "n_distinct_sin_arguments": len(all_args), "args_per_k": {str(k): len(v) for k, v in per_k.items()},
            "np_sin_not_correctly_rounded": bad_np, "math_sin_not_correctly_rounded": bad_math,
            "np_sin_array_path_not_correctly_rounded": arr_bad,
