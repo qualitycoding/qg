@@ -1,13 +1,13 @@
 {
  "provenance": {
-  "git_commit": "a3741d17127454de8cdb6cd19b86ac7c10ac40ed",
+  "git_commit": "1c7d5de00c9b73d153f899c3f165fa2987198213",
   "env_lock_sha256": "a3a7311c21ed81a50fdca5d8a77120eb9282eec85534cd26bf074f004e7f30a4",
   "env_matches_lock": true,
   "seeds": [],
   "params": {
    "kmax": 5
   },
-  "utc_timestamp": "2026-12-24T19:42:49Z",
+  "utc_timestamp": "2026-12-24T22:33:12Z",
   "hardware": {
    "machine": "x86_64",
    "processor": "x86_64",
@@ -72,6 +72,22 @@
     }
    },
    "stated_maps_of_BE-gauge_section_2_verified": true,
+   "raw_pentagon_section_5.4_to_BER": {
+    "count": 12,
+    "example": {
+     "j12": "a",
+     "j13": "p",
+     "j14": "b",
+     "j15": "r",
+     "j23": "d",
+     "j25": "e",
+     "j34": "c",
+     "j35": "q",
+     "j45": "f",
+     "j24": "x"
+    },
+    "bookkeeping_verified": true
+   },
    "TV_is_TW_with_points_d,a,b,c,e=1,2,3,4,5": true
   },
   "float_checks": [
