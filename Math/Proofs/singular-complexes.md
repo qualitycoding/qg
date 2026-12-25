@@ -1,10 +1,10 @@
 # Singular staircase and tent-stack complexes: open point (C2) of the projector identification (issue #37)
 
-**Status: DRAFT, 2026-12-25. Reviewed in rounds 1 and 2 (`Math/reviews/SINGULAR-r1.md`; `SINGULAR-r2.md`, PR #73: no broken step in
-Theorem B, accept with fixes). The r2 fixes, and the additions made after reading Turaev-Viro (3.1, 3.6, Section 4), have not
-been re-reviewed. Per review r2, (C2) is closed in draft for the uses
-in `projector-identification.md`, by Theorem B, subject to the conditions listed below. Nothing here is `proved`. No evidence class, frozen
-statement, notation, manuscript or Lean file is changed, and `projector-identification.md` is not edited.**
+**Status: DRAFT, 2026-12-25. Reviewed in rounds 1, 2 and 3 (`Math/reviews/SINGULAR-r1.md`, `SINGULAR-r2.md`, `SINGULAR-r3.md`, PR #75). Round 3
+accepts Theorem B, including the edge move with n = 2, and answers "Yes" to whether (C2) is closed for the uses in
+`projector-identification.md`, subject to the conditions listed below; it asked for wording fixes only, applied here and not re-reviewed. Nothing
+here is `proved`: that is the author's decision. No evidence class, frozen statement, notation, manuscript or Lean file is changed, and
+`projector-identification.md` is not edited.**
 
 **Conditions of the closure of (C2).**
 
@@ -13,8 +13,8 @@ statement, notation, manuscript or Lean file is changed, and `projector-identifi
 2. **Standard PL facts:** a PL homeomorphism is simplicial for suitable subdivisions (argument given in 3.1), PL collar absorption (3.3), and two
    triangulations of the torus are PL homeomorphic (3.5.4).
 3. **The identities at the level k** (orthogonality, tetrahedral symmetry, 2-3 identity). Symmetry holds for every k (`BE-gauge.md`
-   section 2), so on `main` the closure is computer-assisted for 1 <= k <= 17. PR #65 would remove this limit, **subject to the author's
-   decision** (3.1, "The level").
+   section 2). The closure is computer-assisted for 1 <= k <= 17; `BE-specialisation.md` (merged from PR #65) removes this limit, **subject to
+   the author's decision** (3.1, "The level").
 
 Subject: (C2) of `projector-identification.md`: do the cited theorems (Balsam-Kirillov, arXiv:1004.1533, Thm 3.4 and 4.4) apply to the staircase
 and tent-stack complexes that are not simplicial (`T_min`, lattices with a side <= 2)? What this note offers:
@@ -155,7 +155,8 @@ is proved by hand for all k in `BE-gauge.md` section 2.
 **The level.** On `main`: (O) is exact for k <= 18 (M-008) and (TV-BE) exact for k <= 17 (`BE-gauge.md` section 6), so everything in this note
 that uses them is computer-assisted for k <= 17. For k >= 18, (TV-BE) rests on the cited identity (BE-R), whose conversion to the repository's
 gauge `BE-gauge.md` section 5 records as **open**; for k >= 19, (O) is also only cited.
-PR #65 (`BE-specialisation.md`, branch `research-be-specialisation`, not merged; accepted in review `BE-SPEC-r2.md`, PR #71) gives hand proofs
+`BE-specialisation.md` (merged from PR #65; accepted in review `BE-SPEC-r2.md` at commit 4c6b6e5, that review's optional wording points applied
+afterwards) gives hand proofs
 of (BE-R) (its Theorem B) and of orthogonality (its Theorem O, section 5a) for every k >= 1, citing one classical theorem, Sears' transformation
 of a terminating balanced 4phi3 (DLMF 17.9.14). (TV-BE) then follows from (BE-R) by the phase algebra of `BE-gauge.md` sections 2 and 4. **If
 the author accepts that note**, (O), symmetry and (TV-BE) are available for every k >= 1, the limit k <= 17 is lifted, and the dependence on the
@@ -174,8 +175,11 @@ cone over its boundary by *internal* such operations). (i) One may assume that o
 the cells not in Q of the cell complex of intersections of simplices. (ii) Induction on dim P. On each n-simplex A of X, A.1.A and A.1.B take
 Y|A to the cone over its boundary, without touching the boundary of A; the result is Z. (iii) By induction the triangulation which Z induces on
 the (n-1)-skeleton of X is taken to X's, identically on Q, and because Z is a cone on every A these moves extend to P. I found no gap that
-matters; two steps are left implicit: in (ii), n-simplices A lying in Q must be skipped (Y = X there already), and after (iii) each remaining A
-is still a cone, removed by one inverse star move along A. Neither occurs or is a difficulty for Q the boundary of a 3-manifold.
+matters; three steps are left implicit: in (ii), n-simplices A lying in Q must be skipped (Y = X there already), and after (iii) each remaining A
+is still a cone, removed by one inverse star move along A; neither occurs or is a difficulty for Q the boundary of a 3-manifold. Third (review r3,
+W1), the induction in (iii) must keep every simplex of X a subcomplex, that is, every intermediate triangulation must refine X, so that the cone
+over the boundary of A stays defined; the moves constructed in the proof have this property.
+Reduction (i) is not needed in step 3 of 3.4, where one triangulation already subdivides the other.
 The same statement is quoted as Theorem 2.14 of Banagl-Friedman, arXiv:math/0408156 (Algebr. Geom. Topol. 4 (2004), p. 535), who label it 3.1.A;
 in the article 3.1.A is the absolute version.
 
@@ -276,7 +280,7 @@ covered by a 1-3 attachment and every edge of N removed by a 2-2 attachment.
 a triangulation with boundary K, of `M ∪ W`, which is M (3.3). It is reached by star moves on interior cells in decreasing dimension (all
 tetrahedra, then triangles, then edges), which are the sequences of 3.2; for these cells of a Delta-complex the tetrahedra involved are distinct
 at the stage where they are used. An interior edge of degree d in `D^_i` has degree 2d once all tetrahedra and triangles have been starred, so
-an edge of degree 1 (folded tetrahedra have them) gives n = 2; the edge sequence of 3.2 then has no 2-3 move and is valid as it stands. So
+an edge of degree 1 (folded tetrahedra have them) gives n = 2, and n = 1 never occurs at an edge move; the edge sequence of 3.2 then has no 2-3 move and is valid as it stands. So
 `Z(E_i) = Z(D^_i)`. Since the subdivision is defined cell by cell, `E_i = X_i ∪_S C`, where `X_i` is a
 subdivision of `D_i`, C is a subdivision of W and `S = X_i ∩ C` is a subdivision of N, with **C and S the same for i = 1, 2**; and `S ∩ K`
 consists of vertices.
@@ -304,9 +308,9 @@ the boundary.)
    (resp. edge) give `D^-2` (resp. `v^2`), and the glued labels are summed.
 2. **Projector, singular boundary included.** For a closed Delta surface N (e.g. `T_min`) let `A_N = Z(C)`, C any Delta structure on `N x I`
    with N on both ends, **the two ends being identified with N by the identity**, that is by `x -> (x,0)` and `x -> (x,1)`. This cannot be
-   dropped: with another combinatorial identification of an end with N the structure does not satisfy the hypothesis of Theorem B, and the
-   statement is false (mapping cylinder). For example, on the torus, gluing the upper end by a Dehn twist gives an operator other than `A_N`
-   (numerically, review r2, `Math/reviews/checks/singular-r2/mcg.py` on PR #73; not reproduced in this note's code). One such C exists even if the triangles of N carry no compatible vertex order: in each prism (triangle) x I, cone every square
+   dropped: an identification of an end with N that is not isotopic to the identity need not give `A_N` (mapping cylinder). For example, on the
+   torus, a Dehn twist at the upper end gives another operator. (An automorphism isotopic to the identity, such as a translation of a lattice torus,
+   does give `A_N`: review r3, E1.) (Dehn twist: numerically, review r2, `Math/reviews/checks/singular-r2/mcg.py` on PR #73; not reproduced in this note's code). One such C exists even if the triangles of N carry no compatible vertex order: in each prism (triangle) x I, cone every square
    face from its centre, then cone the boundary of the prism from its centre (the subdivision of a square does not depend on the direction of its
    edge). By Theorem B it does not depend on C, and by gluing and Theorem B `A_N^2 = A_N` (`C ∪_N C` is another such C).
 3. **Reduction to a triangulation.** For K obtained from N by 1-3 and 2-2 moves, `A_K = Phi A_N Phi^T` (glue the layers to both ends and apply
@@ -396,11 +400,12 @@ such data: `w_n = v_n`, `w = D`, and (***) is (FUS), since the parities give `w_
 
 ## 6. Open / not shown
 
-* The fixes after round 2 and the additions from Turaev-Viro are **not reviewed**.
-* (RA) is cited; its statement and proof were read, the theorems of Newman and Alexander it rests on were not.
+* The wording fixes after round 3 are not re-reviewed.
+* (RA) is cited; its statement and proof were read, the theorems of Newman and Alexander it rests on were not. Review r3 sketches a replacement
+  resting on Lickorish, arXiv:math/9911256, Theorems 3.6 and 4.5, instead; it is not independently reviewed and not used here.
 * The collar-skeleton route of Section 4 is a sketch.
-* The identities at level k: computer-assisted for k <= 17 on `main`; for all k only through cited statements (with the open gauge step of
-  `BE-gauge.md` section 5) or through PR #65, not merged (3.1, "The level").
+* The identities at level k: computer-assisted for k <= 17; for all k through `BE-specialisation.md` (a reviewed draft resting on Sears' theorem), if the
+  author accepts it (3.1, "The level").
 * (C1) is untouched, so the categorical amplitude of BK10 is still not identified with (E1) here.
 * Whether Lemma A holds without (S) is not settled here (not needed for (C2)).
 * The proof of BK10 Lemma 3.5 for general polytope decompositions (non-simplicial cells) is not supplied; only Delta-complexes are treated.
@@ -461,3 +466,15 @@ The article was supplied by the author (it is not committed).
 | Theorem 1.4.A | New 3.6: it is Theorem B for triangulations; Theorem B adds singular complexes, boundary included. |
 | Theorem 2.2.A, section 2.3 | New 3.6: gluing and idempotence are theirs for triangulated surfaces. |
 | A.2.5.A, 6.4.B/C | Section 4: A.2.5.A says nothing relative to the boundary; 6.4 is relative, and a sketched (unreviewed) argument would give a second route. |
+
+## Changes after review r3 (2026-12-25)
+
+Verdict accept-with-fixes (wording); no broken step.
+
+| finding | change |
+|---|---|
+| E1 (converse claim in 3.5.2 false in general) | 3.5.2: restricted to identifications not isotopic to the identity; the example kept. |
+| W1 (third implicit step in Turaev-Viro's Appendix 1) | 3.1 (RA). Also: reduction (i) is not needed here. |
+| W2 (which head of PR #65 was accepted) | 3.1 "The level"; PR #65 is now merged. |
+| n = 1 | 3.4 step 2: never occurs at an edge move. |
+| Replacement for Newman and Alexander | Recorded in Section 6 as an unreviewed option. |
