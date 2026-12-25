@@ -1,0 +1,5 @@
+Lemma4 cases 26 max err 1.7821247089078754e-14 control(sign flipped) 30.032391699484865
+clasp n 2 {'lowfirst': 0.0, 'highfirst': 0.0}
+clasp n 3 {'lowfirst': 1.1102230246251565e-16, 'highfirst': 1.1102230246251565e-16}
+clasp n 4 {'lowfirst': 4.785690408113505e-16, 'highfirst': 4.785690408113505e-16}
+clasp n 5 {'lowfirst': 3.5455334124650784e-13, 'highfirst': 3.5455334124650784e-13}
