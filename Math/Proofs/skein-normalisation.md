@@ -1,7 +1,8 @@
 # The Temperley-Lieb normalisation: Biedenharn-Elliott for all k, and point (C1), at once (issues #38 and #37)
 
-**Status: DRAFT. It has had no adversarial review.** No evidence class, frozen statement, notation entry, manuscript sentence or Lean
-file is changed. Nothing here is to be read as `proved` until reviewed.
+**Status: DRAFT. Reviewed in round 1** (`Math/reviews/SKEIN-r1.md`, PR #68: accept with minor fixes); **the fixes and the reading of
+Masbaum-Vogel added on 2026-12-25 have not been re-reviewed.** No evidence class, frozen statement, notation entry, manuscript sentence or
+Lean file is changed. Nothing here is to be read as `proved`.
 
 ## 0. Result
 
@@ -12,26 +13,27 @@ Let k >= 1, q = exp(i pi/(k+2)), A a square root of q, and C = C_k the Temperley
   and `dim f_n = Delta_n = (-1)^n [n+1] = w_n^2`.
 * **Theorem A.** With `sqrt(theta(abc)) := i^{(a+b+c)/2} |theta(abc)|^{1/2}` and each trivalent vertex divided by it, the tetrahedron
   network is `G = Tet / prod_{4 faces} sqrt(theta) = i^{-(sum of six labels)} {6j} = tau`, the repository's symbol and DG's G.
-* **Theorems B, C (all k).** The recoupling identity, orthogonality, (TV-BE) and (BE-R) of `BE-gauge.md` section 0 hold for **every** label
-  tuple and every k >= 1.
+* **Theorems B, C (all k).** (TV-BE) and (BE-R) of `BE-gauge.md` section 0 hold for **every** label tuple and every k >= 1. The recoupling
+  identity holds for all a, b, c, d; orthogonality ((TV-O) of `M-005-commuting-tents.md`) holds for all a, b, c, d, j, j' with (a,d,j),
+  (b,c,j), (a,d,j'), (b,c,j') level-admissible. It is false without that restriction (j = j' with an inadmissible triple gives 0, not 1).
 * **Theorem D ((C1) of `projector-identification.md`).** In C, in the sense of Balsam-Kirillov, one vector per oriented labelled triangle
   makes every tetrahedron, in either orientation, have amplitude G, and every face pairing equal 1. So their Def. 4.2 is DG (E1) for C.
 
-Cited inputs: the Jones-Wenzl recursion, the closed formulae for the theta and tetrahedron networks over Q(A) (Section 1), and, for the
-application to TQFT, the theorems of Balsam-Kirillov, Mueger and Turaev-Virelizier. **No 6j formula, gauge or pentagon identity is taken
+Cited inputs: the Jones-Wenzl recursion, the closed formulae for the theta and tetrahedron networks over Q(A) (Masbaum-Vogel, Theorems 1
+and 2), and, for the application to TQFT, the theorems of Balsam-Kirillov and Mueger. **No 6j formula, gauge or pentagon identity is taken
 from the literature**: the pentagon holds because C is a monoidal category.
 
 ## 1. Sources and how they were read
 
 | key | source | how read | used for |
 |---|---|---|---|
-| MV | G. Masbaum, P. Vogel, *3-valent graphs and the Kauffman bracket*, Pacific J. Math. 164 (1994) 361-381, https://msp.org/pjm/1994/164-2/pjm-v164-n2-p07-p.pdf | **WebFetch extract only** (the host is blocked for download; the extract is garbled in displayed formulae). Legible: [n] = (A^{2n}-A^{-2n})/(A^2-A^{-2}); coefficients in Q(A), A an indeterminate (p. 361); admissibility (p. 363); Theorem 1 (theta) and Theorem 2 (tetrahedron, with its four admissible triples (A,B,E), (B,D,F), (E,D,C), (A,C,F) and b_1, b_2, b_3) on pp. 363-365. The closed formulae themselves were **not** legible | hypotheses of the formulae; attribution |
-| Cos | F. Costantino, *Integrality of Kauffman brackets of trivalent graphs*, arXiv:0908.0542v2 | PDF text: Section 2 (loop value -[2], Prop. 2.10), eq. (15) p. 11 (theta), the renormalisation at the start of Section 3 (p. 12), Examples 3.5-3.7 pp. 14 (renormalised unknot, theta, tetrahedron; he obtains them from the standard formulae, without re-proof) | **the formulae (F2), (F3) as used** |
+| MV | G. Masbaum, P. Vogel, *3-valent graphs and the Kauffman bracket*, Pacific J. Math. 164 (1994) 361-381, https://msp.org/pjm/1994/164-2/pjm-v164-n2-p07-p.pdf | **READ** 2026-12-25: rendered pages 361-379 of the publisher's PDF, as images. Loop value p. 361; Wenzl recursion, [n], vertex, admissibility p. 362; theta and tetrahedron networks p. 363; **Theorem 1 and Theorem 2, p. 364**; evaluation of graphs and recoupling formula pp. 366-368; proofs pp. 370-379 | **primary source of (F2), (F3)** |
+| Cos | F. Costantino, *Integrality of Kauffman brackets of trivalent graphs*, arXiv:0908.0542v2 | PDF text: Section 2 (loop value -[2], Prop. 2.10), eq. (15) p. 12 (theta), the renormalisation at the start of Section 3 (p. 12), Examples 3.5-3.7 pp. 14 (renormalised unknot, theta, tetrahedron; he obtains them from the standard formulae, without re-proof) | secondary source for (F2), (F3) |
 | FNWW | M. Freedman, C. Nayak, K. Walker, Z. Wang, *On picture (2+1)-TQFTs*, arXiv:0806.1926 | PDF text: Theorem 2.15 p. 9 (Jones-Wenzl), Lemma 3.4, (3.5), Lemma 3.6, Lemma 3.7, Theorem 3.9 (pp. 19-24) | Jones-Wenzl; Hopf link; modularity |
 | Chen | J. Chen, *The Temperley-Lieb categories and skein modules* (thesis), arXiv:1502.06845 | PDF text: Lemma 5.2.2 p. 40 (negligible morphisms form a tensor ideal). Note that his loop value is +[2]; only the loop-value-independent lemma is used | the quotient |
-| BK10 | B. Balsam, A. Kirillov Jr., arXiv:1004.1533v3 | PDF text: Section 1 (pp. 2-5: sqrt(d_X), (1.2)-(1.7), Theorem 1.4), (4.1) p. 15, pp. 16-18 (definition of Z(F,l), Def. 4.2, Theorem 4.4) | Section 7 |
+| BK10 | B. Balsam, A. Kirillov Jr., arXiv:1004.1533v3 | PDF text: Section 1 (pp. 2-5: sqrt(d_X), (1.2)-(1.7), Theorem 1.4), (4.1) p. 15, pp. 16-18 (definition of Z(F,l), Def. 4.2, Theorem 4.4); Theorem 2.1 p. 6, Theorem 7.3 p. 26, Theorem 8.5 p. 31, Example 8.6 pp. 33-34 | Sections 7, 8 |
 | DG | B. Dittrich, M. Geiller, arXiv:1604.05195 | as recorded in `projector-identification.md` section 1; not re-read here | (E1), v_j, G |
-| TV10 | arXiv:1006.3501 | PDF text: Theorem 11.1 and Lemma 11.3 | torus dimension |
+| TV10 | arXiv:1006.3501 | PDF text: Theorem 11.1 and Lemma 11.3 | cross-reference only (Section 8) |
 | Mue | arXiv:math/0111205v1 | PDF text: Theorem 7.10, Corollary 7.11 | Z(C) |
 | ILZ | K. Iohara, G. Lehrer, R. Zhang, arXiv:1707.01196 | PDF text: Section 8 opening, Prop. 8.1 | relation to U_q sl2 (not used in any proof) |
 
@@ -54,10 +56,11 @@ involves only planar diagrams, hence only delta, hence only q + 1/q; the choice 
 with f_n = id + (other diagrams), f_n U_i = U_i f_n = 0, tr f_n = Delta_n, f_n unique with these properties. Its denominators are
 [1], ..., [n] up to sign. Uniqueness implies that f_n is invariant under reflection in a horizontal or vertical line and under rotation by pi.
 
-**(F2), (F3)** For admissible (a,b,c) (triangle inequality and a+b+c even) let Y_{abc} be the vertex: the disc with three clusters of a, b, c
+**(F2), (F3)** (MV Theorems 1 and 2, p. 364.) For admissible (a,b,c) (triangle inequality and a+b+c even) let Y_{abc} be the vertex: the disc with three clusters of a, b, c
 points on its boundary, f_a, f_b, f_c inserted, joined by the only crossingless matching with no arc from a cluster to itself. It may be read
-as a morphism c -> a x b or 0 -> a x b x c; bending it is an isotopy. Put s = (a+b+c)/2. Over Q(A) (MV Thm 1, Thm 2; in the form below:
-Cos (15) and Ex. 3.7 with the renormalisation of his Section 3):
+as a morphism c -> a x b or 0 -> a x b x c; bending it is an isotopy. It is MV's 3-valent vertex (p. 362), and their [n] (pp. 362, 364) is
+[n] at q = A^2. Put s = (a+b+c)/2, so MV's internal colours are s-a, s-b, s-c. Over Q(A) (MV Theorem 1 for (F2), Theorem 2 for (F3); the
+same forms follow from Cos (15) and Ex. 3.7 with the renormalisation of his Section 3):
 
     theta(abc) = (-1)^s [s+1]! [s-a]! [s-b]! [s-c]! / ([a]! [b]! [c]!)                                        (F2)
 
@@ -65,12 +68,27 @@ Cos (15) and Ex. 3.7 with the renormalisation of his Section 3):
 
 Here Tet is the planar network on the complete graph on four vertices whose edges carry six labels and whose vertices are four admissible
 triples; a_i are the half-sums of those triples, b_j the half-sums of the labels of two of the three pairs of opposite edges,
-I! = prod_{i,j} [b_j - a_i]!, E! = the product of [e]! over the six labels e.
+I! = prod_{i,j} [b_j - a_i]!, E! = the product of [e]! over the six labels e. MV write the six labels as an array (A B E; D C F) with
+vertex triples (A,B,E), (B,D,F), (E,D,C), (A,C,F) (figure p. 363), opposite pairs (A,D), (E,F), (B,C), and a_1, ..., a_4, b_1, b_2, b_3 as
+printed on p. 364; (F3) is their Theorem 2 term by term.
+
+**What was checked in MV's proofs** (section 3, pp. 370-379). They use Wenzl's recursion, the augmentation property of f_n, and the loop
+values <k> = (-1)^k [k+1], which p. 366 quotes from BHMV (they are tr f_k = Delta_k of (F1)). Theorem 1 is an induction on one internal
+colour (Lemmas 1-3). Theorem 2: a Wenzl expansion gives a recursion for the normalised coefficient (Lemmas 2, 4); the case
+max a_i = min b_j reduces to Theorem 1; the recursion gives an S_4 x S_3 symmetry (implicitly by induction on sum a_i), then a simpler
+recursion, and a double induction on sum a_i and min b_j - max a_i finishes. No step was found to be wrong. Limits of this check:
+(i) the diagram identities (Lemmas 1, 2, 4 and the expansion on pp. 375-376) were followed by reading the figures, not re-derived;
+(ii) the printed proofs leave some verifications to the reader. `scripts/check_mv_proof.py` checks the algebra (Lemma 3, both recursions for
+the sum, the boundary cases, the passage from diagram coefficients to the recursion in a_i, b_j) in exact arithmetic at q = 3 and q = 5/7 on
+a finite range (`results/mv_proof_check.json`, `tests/test_mv_proof.py`): evidence, not a proof. (F2), (F3) remain **cited** from MV.
 
 ## 3. Specialisation from generic A to the root of unity
 
 **Lemma 1.** For labels <= k and level-admissible vertices (a+b+c <= 2k) the identities (F2), (F3) hold at our A. (F2) holds at A for all
 admissible a, b, c <= k.
+
+MV state Theorems 1 and 2 only over Q(A), with A an indeterminate (p. 361), for colours admissible by parity and triangle inequality;
+they say nothing about roots of unity or a level. The specialisation is therefore this note's own step.
 
 *Proof.* A network with all edge labels <= k is obtained by inserting f_n, n <= k, into a planar graph and evaluating loops. By (F1) the
 coefficients of these f_n are rational functions of A with no pole at our A, and loops give polynomials in delta. So the network value over
@@ -147,7 +165,13 @@ for which both vertices exist. By Proposition 2 each family is a basis of Hom(d,
 *Proof.* L_i* L_{i'} = delta_{ii'} id_d/(Delta_i Delta_d). If R_j = sum_i M_{ij} L_i, then L_i* R_j = M_{ij} id_d/(Delta_i Delta_d), and taking
 traces M_{ij}/Delta_i = tr(L_i* R_j). That closed diagram is the planar tetrahedron with vertex triples (abi), (icd), (bcj), (adj) (edges a, b,
 c, d, i, j, opposite pairs (a,c), (b,d), (i,j)), each vertex divided by its sqrt(theta): it is G{abi; cdj} by Theorem A. Likewise
-L_i = sum_j N_{ji} R_j with N_{ji}/Delta_j = tr(R_j* L_i), the mirror image of the same diagram, hence the same G. M N = 1 is the second identity. ∎
+L_i = sum_j N_{ji} R_j with N_{ji}/Delta_j = tr(R_j* L_i), the mirror image of the same diagram, hence the same G. M N = 1 is the second identity,
+for j, j' among those for which the vertices of R_j, R_j' exist. ∎
+
+*Comparison with MV.* The recoupling formula of MV p. 368 (with a graphical proof cited there to Kauffman, not given) has coefficient
+<i> Tet / (<i,a,d><i,b,c>) in their labelling, summed over the i with both new triples admissible (range as stated on p. 367). After
+relabelling the four legs it is Theorem B with the vertex normalisation removed. It is an identity over Q(A); at the root of unity the range
+is level-admissible i, which Theorem B gets from Proposition 2 and does not take from MV.
 
 **Theorem C.** For all labels a, b, c, d, e, x, y, p, q in 0..k:
 
@@ -181,7 +205,7 @@ S_L - S_R = 2m - 2(U+V) - 4r, so (-1)^r i^{S_L - S_R} = (-1)^m. Thus **(BE-R)** 
     sum_x (-1)^{(S9+x)/2} [x+1] {abx;cdp}{cdx;efq}{efx;bar} = {qpr;aed}{qpr;bfc}     for all labels and all k.
 
 (This is the computation of `BE-gauge.md` section 4, re-done; its draft status is not relied on.) Consequently, by the equivalences of
-`BE-gauge.md` sections 2 and 3 (draft), DG (3.9f) with (A8) and Taylor-Woodward (5) with their (6)-(7) as printed also hold for all k. The
+`BE-gauge.md` section 2 (draft), DG (3.9f) with (A8) and Taylor-Woodward (5) with their (6)-(7) as printed also hold for all k. The
 "gap" of its section 5 is not filled but **bypassed**: nothing here identifies an associator of U_q sl2 with a printed 6j.
 
 ## 7. Theorem D: point (C1)
@@ -214,7 +238,8 @@ A it is G of F. Reversing the orientation of F replaces Gamma by its mirror imag
 (iv) The contraction of e_{c'} x e_{c''} over an interior face is 1 by (ii). Insert (iii) into BK10 Def. 4.2: interior edges have weight
 d = v^2, boundary edges sqrt(d) = v, and D^{-2v(M)} is D^{-2} per interior and D^{-1} per boundary vertex. ∎
 
-So **(C1) is established (in draft) for C**: all tetrahedra, all orientations, amplitude G, pairing 1, simultaneously. BK10 Thm 4.4 then
+So **(C1) is established (in draft) for C** (in BK10's formulation; `projector-identification.md` states (C1) for BK10/BW, and BK10 p. 16
+says its number for a tetrahedron is BW's; BW's text was not used here): all tetrahedra, all orientations, amplitude G, pairing 1, simultaneously. BK10 Thm 4.4 then
 applies to the matrices (4.1) of `projector-identification.md` in the basis (x) e_C. **(C2) (singular complexes) is untouched.** DG's own F is
 recovered by rescaling the trees: with R'_j = v_j R_j, L'_i = v_i L_i, Theorem B reads R'_j = sum_i (v_i v_j G) L'_i.
 
@@ -222,19 +247,30 @@ recovered by rescaling the trees: with R'_j = v_j R_j, L'_i = v_i L_i, Theorem B
 
 * **Data.** C has labels 0..k, the repository's fusion rules, 6j symbols G = tau, loop values w_n^2 = (-1)^n d_n, dim C = sum d_n^2 = D^2: all the
   data of the repository's state sum and of DG, with DG's signed dimensions. In this sense C *is* "SU(2)_k with the spherical structure of DG".
-* **Relation to M-004-sources.md.** Its step 1 takes the pivotal structure with dim f_n = [n+1] > 0. That is the same monoidal category with the
-  pivotal structure twisted by the parity character (-1)^n (parity is a grading of C, as diagrams need an even number of points).
+* **Relation to M-004-sources.md.** Its step 1 takes a category with simples 0..k and dim f_n = [n+1] > 0, and does not say that it is a
+  Temperley-Lieb category. **Granting that identification, which is cited (next bullet) and not shown here**, it is the monoidal category C
+  with the pivotal structure twisted by the parity character (-1)^n (parity is a grading of C, as diagrams need an even number of points).
 * **Relation to Rep U_q(sl2).** It is standard that TL with loop value -[2] is the monoidal category of U_q sl2-tensor powers of the
-  2-dimensional module with a sign-twisted pivotal structure (Cos Prop. 2.10 for Kauffman brackets at generic q), and that the quotient at a root
-  of unity is Andersen's fusion category of tilting modules (ILZ section 8). This is **cited only and used nowhere above**: Theorems A-D
-  concern C.
+  2-dimensional module with a sign-twisted pivotal structure (compare Cos Prop. 2.10, which says that operators can be chosen so that closed
+  diagrams evaluate to Kauffman brackets), and that the quotient at a root of unity is Andersen's fusion category of tilting modules (ILZ
+  section 8). This is **cited only and used nowhere in Theorems A-D or the torus count below**, which concern C.
 * **Torus.** Give C the braiding c = A id + A^{-1} (cup cap). The Hopf link is S~_{mn} = (-1)^{m+n} [(m+1)(n+1)] (FNWW (3.5)). Since
   sum_{l=0}^{k} sin((m+1)(l+1)pi/(k+2)) sin((l+1)(n+1)pi/(k+2)) = delta_{mn} (k+2)/2, S~^2 = D^2 I: S~ is invertible (FNWW Lemma 3.6(1),
   Thm 3.9, for A a primitive 4r-th root, which is our case). So C is modular, for either A, **with its signed spherical structure**, and
-  Mueger Thm 7.10 gives Z(C) = C x C^rev, with (k+1)^2 simple objects; TV10 Lemma 11.3 (spherical fusion, algebraically closed field,
-  dim C = D^2 != 0: all hold) gives dim |T^2|_C = (k+1)^2. BK10's introduction attributes to Turaev's book, for modular C,
-  Z_TV = Z_RT x Z_RT-bar, which gives the same count for BK10's own theory (book not read). The identification of TV10's state space with
-  BK10's is cited, as in M-004. So **the M-004 count holds for exactly the category of Theorem D**.
+  Mueger Thm 7.10 gives Z(C) = C x C^rev, with (k+1)^2 simple objects.
+* **Torus dimension, inside BK10** (argument added 2026-12-25; not re-reviewed). BK10's extended theory gives the count for BK10's own state
+  space, from four of its statements: (1) Theorem 2.1 (from Mueger): Z(C) is modular, in particular semisimple with finitely many simples.
+  (2) Example 8.6: for the sphere with n embedded disks coloured Y_1, ..., Y_n in Z(C), the state space is Hom_{Z(C)}(1, Y_1 x ... x Y_n).
+  (3) Theorem 8.5: if N' is obtained from N by removing two disks D_a, D_b and joining the boundary circles by a cylinder, then
+  Z(N') = (+)_{Z in Irr Z(C)} Z(N, Z, Z*). (4) Theorem 4.4(4): the state space does not depend on the polytope decomposition.
+  Take N the sphere with two disks, so N' is the torus. For simple Z, Hom_{Z(C)}(1, Z x Z*) has dimension 1, so
+  **dim Z_TV(T^2) = card Irr Z(C) = (k+1)^2.** No statement from Turaev's book and no comparison of the TV10 and BK10 state spaces is used.
+  What is cited is BK10's Sections 6-9, which were not re-proved (their Theorem 8.4, on which the extended theory rests, leaves details to
+  the reader, and BK10 calls its own programme a partial proof of the TV = RT of Z(C) conjecture).
+* **The TV10 route, not needed.** TV10 Lemma 11.3 (spherical fusion, algebraically closed field, dim C = D^2 != 0: all hold) gives only
+  dim |T^2|_C = dim tau_{Z(C)}(T^2). The further step dim tau_{Z(C)}(T^2) = card Irr Z(C) is quoted by TV10, in the proof of Lemma 13.3,
+  from Turaev's book (**not read**; `M-004-sources.md` step 4). So **the M-004 count holds for exactly the category of Theorem D**, by the BK10
+  route above.
 * **Caveat on roots.** For k+2 = r odd and A a primitive 2r-th or r-th root (so A^2 a primitive r-th root), S~ is singular (FNWW Lemma
   3.6(3)). That is excluded by A^2 = q = exp(i pi/r). "A^2 = q up to convention" must not be read as allowing A^4 = q or A^2 = -q without
   re-checking.
@@ -256,13 +292,12 @@ against the tolerance 1e-9, so the script is not suitable for larger k in double
 
 ## 10. Open / not shown
 
-1. **No adversarial review.**
-2. (F2), (F3) are cited, not re-proved. MV's displayed formulae were not legible in the extract; (F2), (F3) are used as printed by Cos, who
-   states that they are renormalisations of the standard formulae and does not re-derive them (the standard proofs are in MV and Kauffman-Lins,
-   the latter not accessed). The diagram computations of Section 9 confirm them only for small k. This is the weakest step: a reviewer should
-   compare (F2), (F3) with a rendered copy of MV Theorems 1 and 2 (or Kauffman-Lins chapter 9).
+1. **Reviewed in round 1 only**; the changes of 2026-12-25 are not re-reviewed.
+2. (F2), (F3) are cited from MV Theorems 1 and 2 (read; Section 2 records what was checked in their proofs and what was not: the diagram
+   identities of section 3 were not re-derived). Kauffman-Lins, Lickorish, BHMV were not accessed.
 3. (C2), the application of BK10 to `T_min` and lattices with a side <= 2, is untouched.
-4. BK10 Theorem 1.4 and Theorem 4.4, Mueger 7.10, TV10 11.3 are cited; the identification of TV10's and BK10's state spaces is cited.
+4. BK10 Theorems 1.4, 4.4, 7.3, 8.5 and Example 8.6, and Mueger 7.10, are cited. The repository's M-004 is phrased through TV10; identifying
+   TV10's state space with BK10's remains cited there, but the torus count of Section 8 does not use it.
 5. No statement about the U_q sl2 associator is proved (Section 8).
 6. The D-003 cylinder to `Z_TV(T x I)` link (Theorem I of `projector-identification.md`) is not re-checked here.
 
@@ -278,3 +313,17 @@ against the tolerance 1e-9, so the script is not suitable for larger k in double
     add that C is modular with the signed structure.
   * `BE-gauge.md`: status line, scope, (B), sections 5.3 and 5.4 (the open points (a)-(d) are no longer needed for (TV-BE)), section 7.
   * `M-004-sources.md` gap 2 (identification of the repository's 6j gauge with the category): could cite Theorem A.
+  * `M-004-sources.md` step 4 (Turaev's book, unread): the BK10 route of Section 8 gives the torus count without it, for BK10's state space.
+
+## Changes after review r1 (2026-12-25)
+
+| finding | change |
+|---|---|
+| E1 (orthogonality over-stated) | Section 0: restricted to level-admissible (a,d,j), (b,c,j), (a,d,j'), (b,c,j'), called (TV-O) of M-005; BE-gauge section 0 cited for (TV-BE), (BE-R) only; same restriction stated in the proof of Theorem B |
+| G1 (torus count step through Turaev's book) | Section 8: new direct argument from BK10 (Theorem 2.1, Example 8.6, Theorem 8.5, Theorem 4.4(4)); the TV10 route and its unread step are named and not relied on |
+| G2 (identification with M-004's category) | Section 8: now stated as granted from a cited fact, not shown |
+| C1, final list item 2 (primary proof unread) | MV read as rendered pages; now primary for (F2), (F3), with locators, a record of the check of its proofs, the comparison of its recoupling formula with Theorem B, and `scripts/check_mv_proof.py` |
+| N1 | Section 6 cites BE-gauge section 2 only |
+| N2 | Section 8: Cos Prop. 2.10 parenthesis reworded |
+| N3 | Section 7: says that only BK10's formulation is treated |
+| N4 | (15) is on p. 12 |

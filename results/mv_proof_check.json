@@ -1,0 +1,27 @@
+{
+ "nmax": 8,
+ "checks": {
+  "3": {
+   "lemma3": 4913,
+   "theorem1": 729,
+   "lemma4": 648,
+   "diagram_recursion": 10400,
+   "ab_recursion": 13691,
+   "equal_case": 803,
+   "trihedron_case": 705,
+   "simple_recursion": 13691,
+   "final_formula": 13682
+  },
+  "5/7": {
+   "lemma3": 4913,
+   "theorem1": 729,
+   "lemma4": 648,
+   "diagram_recursion": 10400,
+   "ab_recursion": 13691,
+   "equal_case": 803,
+   "trihedron_case": 705,
+   "simple_recursion": 13691,
+   "final_formula": 13682
+  }
+ }
+}
