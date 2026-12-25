@@ -1,0 +1,9 @@
+TVO k=1 done, worst 4.4e-16
+TVO k=2 done, worst 8.9e-16
+TVO k=3 done, worst 8.9e-16
+TVO k=4 done, worst 1.8e-15
+TVO k=5 done, worst 1.8e-15
+TVO k=6 done, worst 1.8e-15
+TVO k=7 done, worst 1.8e-15
+TVO k=8 done, worst 1.8e-15
+counts {'BEr0': 2957, 'TVO': 978404, 'LC': 9172} worst {'BEr0': 1.7763568394002505e-15, 'TVO': np.float64(1.7763568394002505e-15), 'LC': 1.7763568394002505e-15} negative control (delta without admissibility) detected 113466
