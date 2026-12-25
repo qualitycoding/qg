@@ -1,0 +1,154 @@
+{
+ "provenance": {
+  "git_commit": "be5d4255f7c9b8581662e85a02a08d3513c229e2",
+  "env_lock_sha256": "a3a7311c21ed81a50fdca5d8a77120eb9282eec85534cd26bf074f004e7f30a4",
+  "env_matches_lock": true,
+  "seeds": [],
+  "params": {
+   "k_lo": 1,
+   "k_hi": 12
+  },
+  "utc_timestamp": "2026-12-19T20:57:15Z",
+  "hardware": {
+   "machine": "x86_64",
+   "processor": "x86_64",
+   "cpu_count": 2,
+   "omp_num_threads": "1",
+   "openblas_num_threads": "1"
+  },
+  "tvtorus_version": "0.1.0",
+  "software": {
+   "python": "3.11.18",
+   "numpy": "2.4.4",
+   "scipy": "1.17.1",
+   "mpmath": "1.3.0",
+   "blas": "scipy-openblas"
+  }
+ },
+ "payload": {
+  "BE_orbits": [
+   {
+    "k": 1,
+    "orbit_representatives": 6,
+    "tuples_covered": 16,
+    "nontrivial_representatives": 6,
+    "failures": 0,
+    "failure_examples": [],
+    "field_degree": 1,
+    "seconds": 0.0
+   },
+   {
+    "k": 2,
+    "orbit_representatives": 31,
+    "tuples_covered": 136,
+    "nontrivial_representatives": 31,
+    "failures": 0,
+    "failure_examples": [],
+    "field_degree": 2,
+    "seconds": 0.0
+   },
+   {
+    "k": 3,
+    "orbit_representatives": 129,
+    "tuples_covered": 800,
+    "nontrivial_representatives": 129,
+    "failures": 0,
+    "failure_examples": [],
+    "field_degree": 2,
+    "seconds": 0.0
+   },
+   {
+    "k": 4,
+    "orbit_representatives": 472,
+    "tuples_covered": 3611,
+    "nontrivial_representatives": 472,
+    "failures": 0,
+    "failure_examples": [],
+    "field_degree": 2,
+    "seconds": 0.1
+   },
+   {
+    "k": 5,
+    "orbit_representatives": 1515,
+    "tuples_covered": 13328,
+    "nontrivial_representatives": 1515,
+    "failures": 0,
+    "failure_examples": [],
+    "field_degree": 3,
+    "seconds": 0.2
+   },
+   {
+    "k": 6,
+    "orbit_representatives": 4374,
+    "tuples_covered": 42048,
+    "nontrivial_representatives": 4374,
+    "failures": 0,
+    "failure_examples": [],
+    "field_degree": 4,
+    "seconds": 0.7
+   },
+   {
+    "k": 7,
+    "orbit_representatives": 11467,
+    "tuples_covered": 117072,
+    "nontrivial_representatives": 11467,
+    "failures": 0,
+    "failure_examples": [],
+    "field_degree": 3,
+    "seconds": 1.9
+   },
+   {
+    "k": 8,
+    "orbit_representatives": 27705,
+    "tuples_covered": 294525,
+    "nontrivial_representatives": 27705,
+    "failures": 0,
+    "failure_examples": [],
+    "field_degree": 4,
+    "seconds": 5.4
+   },
+   {
+    "k": 9,
+    "orbit_representatives": 62295,
+    "tuples_covered": 681472,
+    "nontrivial_representatives": 62295,
+    "failures": 0,
+    "failure_examples": [],
+    "field_degree": 5,
+    "seconds": 12.0
+   },
+   {
+    "k": 10,
+    "orbit_representatives": 131681,
+    "tuples_covered": 1470040,
+    "nontrivial_representatives": 131681,
+    "failures": 0,
+    "failure_examples": [],
+    "field_degree": 4,
+    "seconds": 28.3
+   },
+   {
+    "k": 11,
+    "orbit_representatives": 263670,
+    "tuples_covered": 2987920,
+    "nontrivial_representatives": 263670,
+    "failures": 0,
+    "failure_examples": [],
+    "field_degree": 6,
+    "seconds": 56.6
+   },
+   {
+    "k": 12,
+    "orbit_representatives": 503608,
+    "tuples_covered": 5770583,
+    "nontrivial_representatives": 503608,
+    "failures": 0,
+    "failure_examples": [],
+    "field_degree": 6,
+    "seconds": 107.2
+   }
+  ],
+  "python_flint": "0.9.0",
+  "all_ok": true
+ }
+}

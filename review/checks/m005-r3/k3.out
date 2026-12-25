@@ -1,0 +1,1 @@
+T22_split1 k=3 note deg=[7, 6, 7, 7, 3] N=40000 p=1073742361 fail={'thmA': 0, 'idem': 0, 'thmB': 0, 'comm': 0, 'sym': 0} 154s

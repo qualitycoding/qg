@@ -1,0 +1,7 @@
+T22_split1 k=1 note deg=[7, 6, 7, 7, 3] N=64 p=1073741833 fail={'thmA': 0, 'idem': 0, 'thmB': 0, 'comm': 0, 'sym': 0} 0s
+T22_split2 k=1 note deg=[8, 7, 7, 8, 3, 3] N=128 p=1073741833 fail={'thmA': 0, 'idem': 0, 'thmB': 0, 'comm': 0, 'sym': 0} 0s
+T32_split1 k=1 note deg=[7, 6, 7, 7, 6, 6, 3] N=256 p=1073741833 fail={'thmA': 0, 'idem': 0, 'thmB': 0, 'comm': 0, 'sym': 0} 0s
+T33_split1 k=1 note deg=[7, 6, 6, 7, 7, 6, 6, 6, 6, 3] N=2048 p=1073741833 fail={'thmA': 0, 'idem': 0, 'thmB': 0, 'comm': 0, 'sym': 0} 2s
+T22_split1 k=2 note deg=[7, 6, 7, 7, 3] N=2080 p=1073741857 fail={'thmA': 0, 'idem': 0, 'thmB': 0, 'comm': 0, 'sym': 0} 2s
+T22_split2 k=2 note deg=[8, 7, 7, 8, 3, 3] N=8256 p=1073741857 fail={'thmA': 0, 'idem': 0, 'thmB': 0, 'comm': 0, 'sym': 0} 17s
+T32_split1 k=2 note deg=[7, 6, 7, 7, 6, 6, 3] N=32896 p=1073741857 fail={'thmA': 0, 'idem': 0, 'thmB': 0, 'comm': 0, 'sym': 0} 66s

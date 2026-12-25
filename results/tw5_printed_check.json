@@ -1,0 +1,71 @@
+{
+ "provenance": {
+  "git_commit": "1c7d5de00c9b73d153f899c3f165fa2987198213",
+  "env_lock_sha256": "a3a7311c21ed81a50fdca5d8a77120eb9282eec85534cd26bf074f004e7f30a4",
+  "env_matches_lock": true,
+  "seeds": [
+   20261224
+  ],
+  "params": {
+   "samples": 20000,
+   "tolerance": 1e-09
+  },
+  "utc_timestamp": "2026-12-24T22:33:06Z",
+  "hardware": {
+   "machine": "x86_64",
+   "processor": "x86_64",
+   "cpu_count": 2,
+   "omp_num_threads": "1",
+   "openblas_num_threads": "1"
+  },
+  "tvtorus_version": "0.1.0",
+  "software": {
+   "python": "3.11.18",
+   "numpy": "2.4.4",
+   "scipy": "1.17.1",
+   "mpmath": "1.3.0",
+   "blas": "scipy-openblas"
+  }
+ },
+ "payload": {
+  "checks": [
+   {
+    "k": 3,
+    "mode": "all",
+    "tuples": 800,
+    "max_abs_diff_printed": 5.551115123125783e-16,
+    "max_abs_diff_other_phase": 0.9717365435132919,
+    "max_abs_rhs": 1.0,
+    "ok": true
+   },
+   {
+    "k": 6,
+    "mode": "all",
+    "tuples": 42048,
+    "max_abs_diff_printed": 8.881784197001252e-16,
+    "max_abs_diff_other_phase": 1.4713206314684735,
+    "max_abs_rhs": 1.0,
+    "ok": true
+   },
+   {
+    "k": 11,
+    "mode": "sampled",
+    "tuples": 20000,
+    "max_abs_diff_printed": 1.3322676295501878e-15,
+    "max_abs_diff_other_phase": 0.7568035000354294,
+    "max_abs_rhs": 1.0,
+    "ok": true
+   },
+   {
+    "k": 16,
+    "mode": "sampled",
+    "tuples": 20000,
+    "max_abs_diff_printed": 7.771561172376096e-16,
+    "max_abs_diff_other_phase": 1.425080076266414,
+    "max_abs_rhs": 0.999999999999999,
+    "ok": true
+   }
+  ],
+  "all_ok": true
+ }
+}
