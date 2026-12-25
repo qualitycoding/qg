@@ -1,9 +1,9 @@
 # The Temperley-Lieb normalisation: Biedenharn-Elliott for all k, and point (C1), at once (issues #38 and #37)
 
-**Status: DRAFT. Reviewed in rounds 1 and 2** (`Math/reviews/SKEIN-r1.md`, PR #68; `SKEIN-r2.md`, PR #72: accept with minor fixes, Sections
-2-7 found sound). **The fixes after round 2 have not been re-reviewed, and Section 8 (the torus count) is new mathematics, written on
-2026-12-25 and not reviewed at all.** No evidence class, frozen statement, notation entry, manuscript sentence or
-Lean file is changed. Nothing here is to be read as `proved`.
+**Status: DRAFT for the author's decision. Reviewed in rounds 1, 2 and 3** (`Math/reviews/SKEIN-r1.md`, `SKEIN-r2.md`, `SKEIN-r3.md`, PR #74).
+Round 3 reviewed Section 8 (the torus count) as a new proof: accept with minor fixes, no error found, idempotence proved without circularity. **The
+round-3 fixes, in particular the short paragraph 8.8 (passage from A to `P_{T_min}`, taken from the review), have not been re-reviewed.** No
+evidence class, frozen statement, notation entry, manuscript sentence or Lean file is changed. Nothing here is to be read as `proved`.
 
 ## 0. Result
 
@@ -269,7 +269,7 @@ recovered by rescaling the trees: with R'_j = v_j R_j, L'_i = v_i L_i, Theorem B
   since sum_{l=0}^{k} sin((m+1)(l+1)pi/(k+2)) sin((l+1)(n+1)pi/(k+2)) = delta_{mn} (k+2)/2, S^2 = D^2 I. So C is modular **with its signed
   spherical structure**, for either A (and by Mueger Thm 7.10 Z(C) = C x C^rev; not used below).
 
-**Subsections 8.1-8.7 are new (2026-12-25) and not reviewed.**
+**Subsections 8.1-8.7 were written on 2026-12-25 and reviewed in round 3; 8.8 was added after that review.**
 
 ### 8.1 What is to be computed
 
@@ -282,7 +282,8 @@ A^2 = A and rank A = trace A = (k+1)^2.**
 
 For (x,a,u) and (a',x,u) admissible let E^{x,u}_{a'a} := v_{a'x}^u v_{xa}^{u*} : x X a -> u -> a' X x (here X is the tensor product and v, v* are
 the normalised vertices of Section 6). These form a basis of Hom(x X a, a' X x). Let T be the direct sum over a, a', x of Hom(x X a, a' X x),
-with the product, for t : x X a -> a' X x and t' : y X a' -> a'' X y,
+with the product, for t : x X a -> a' X x and t' : y X a' -> a'' X y (and t'.t = 0 if the middle labels a' differ; the tube algebra T is not
+to be confused with a triangulation T),
 
     M := (t' X 1_x)(1_y X t),      t' . t := sum_z Delta_z (1_{a''} X v_{yx}^{z*}) M (v_{yx}^z X 1_a),   the z-th term in Hom(z X a, a'' X z).
 
@@ -398,7 +399,7 @@ their symbol (15), (sqrt -1)^{-2(sum)} {..}^{RW}, has the same Delta factors and
 (sqrt -1)^{2i} [2i+1]^{1/2} is v_n; w^2 = 2r/|q_0 - q_0^{-1}|^2 = D^2. Their state sums (3)-(5) (pp. 869-870) are (E1). (`w_i` is DG's branch
 `dg_v`; the repository's `edge_weight` is the principal root and differs by a sign for some n, which only w^2 sees on interior edges.
 Numerically: `scripts/check_tv92_data.py`, `results/tv92_data_check.json`.) TV92 Theorem 7.2 takes (*), (**) (pp. 867-868) from
-Kirillov-Reshetikhin; here they are Theorems B, C, and (***) is (FUS) of M-005.
+Kirillov-Reshetikhin; here they are Theorems B, C. (***) is proved in TV92 itself ((17)-(18), with Lemma 1.1.A); it is also (FUS) of M-005.
 
 **The space.** For a triangulated closed surface F, TV92 (pp. 870-872) let Phi_{id_F} : C(F) -> C(F) be the state sum of F x [0,1] and define
 Q(F) = C(F)/Ker Phi_{id_F}. So on a triangulated torus K (e.g. the lattices with Lx, Ly >= 3, whose staircase is simplicial) **the
@@ -410,8 +411,10 @@ matters only for comparison with Balsam-Kirillov's formulation. By TV92 1.4.A an
 closed complex W obtained from K x I by identifying its ends. W is a Delta-complex structure on T^3, not necessarily a triangulation. So is
 the complex W_min obtained in the same way from the staircase of `T_min`, whose state sum is trace A = (k+1)^2 (Theorem E). The union of the
 barycentric stars of the edges of either complex is a simple 2-polyhedron X, a simple 2-skeleton of T^3 in the sense of TV92 6.1 (p. 884);
-the local picture is that of a triangulation, and its strata are open cells, so TV92's formula (6) (p. 879) for |X| is the state sum of the
-complex term by term (the count of Lemma 5.1.A, p. 883). By TV92 4.4.A-C with 6.2.A (pp. 880-885), |X| is the same for all simple
+the complement of X is the disjoint union of the open stars of the vertices, each an open cone on a 2-sphere because W is a closed manifold, so X
+is a simple spine of T^3 with open balls removed, as that definition asks; its strata are open cells, so TV92's formula (6) (p. 879) for |X| is the state sum of the
+complex term by term (the count of Lemma 5.1.A, p. 883). The initial data are irreducible, as Lemma 4.4.C requires (TV92 Theorem 7.2, p. 889).
+By TV92 4.4.A-C with 6.2.A (pp. 880-885), |X| is the same for all simple
 2-skeletons. Hence both state sums are |T^3|, and **dim Q(T^2) = |T^3| = (k+1)^2.** ∎
 
 So the count for triangulated tori uses TV92 and Theorem E; it does not use `singular-complexes.md`. The Matveev-Piergallini theorem (TV92
@@ -426,7 +429,28 @@ So the count for triangulated tori uses TV92 and Theorem E; it does not use `sin
   with both ends N. rank = trace needs A_N idempotent, for which this note has no argument of its own: it is `singular-complexes.md` section
   3.5 (draft on PR #66, reviewed in SINGULAR-r2: accept with fixes; it rests on the relative Alexander theorem, TV92 Theorem 3.2.A). TV92 Section 6.4 on collar spines may give it directly; not read, not claimed.
 * The repository's projector P_T is related to A by Theorem I of `projector-identification.md` (A = G P_T G, G diagonal +-1; a reviewed
-  draft), under that theorem's hypotheses.
+  draft). `T_min` and the lattices satisfy its hypotheses (closed, connected, orientable, (b)); for `T_min` see 8.8.
+
+### 8.8 The repository's projector at `T_min`, for every k
+
+(Added after review r3, G1; the argument is the reviewer's.) Theorem E is about the (E1) matrix A. The operator of D-003, `P = P_{T_min}`, has
+positive dimensions and plain 6j symbols.
+
+**Corollary E'.** For every k >= 1, `P_{T_min}` is a real symmetric idempotent of rank (k+1)^2.
+
+*Proof.* `T_min` is closed, connected and orientable, and satisfies (b) of `projector-identification.md`: the edge c = e_3 is the long edge of both
+triangles, a = e_1 and b = e_2 of neither. So Theorem I of that note gives A = G P G with G diagonal, entries +-1. Hence P^2 = P and rank P =
+rank A = (k+1)^2 by Theorem E. P is real, as its entries are sums of products of real numbers. *Symmetry.* Take the triangles as U = (a,b,c) and L = (b,a,c)
+in the order (e_{01}, e_{12}, e_{02}). The map (vertex i, level l) -> (2-i, 1-l), exchanging U and L, sends the edge ij of U to the edge
+(2-j)(2-i) of L, which has the same name (a = U_{01} -> L_{12} = a, b = U_{12} -> L_{01} = b, c -> c). So it exchanges the bottom and the top copy of each edge.
+A diagonal runs from level 0 at i to level 1 at j with i < j, and is sent to the diagonal from 2-j to 2-i, of the same name; the vertical
+edge goes to itself. It is therefore an automorphism of the staircase, permuting its six tetrahedra. G is invariant under all 24 symmetries of the
+tetrahedron and the interior labels keep their weights, so A(x,y) = A(y,x), and P = G A G is symmetric. ∎
+
+With M-001 (Lean), spec(1 - P_{T_min}) = {0, 1} whenever (k+1)^2 is less than the number of admissible labellings, i.e. for k >= 2; for k = 1 both equal 4 and
+P is the identity. This is M-007 for every k >= 2, not only the certified range, **subject to the author's decision** on the cited inputs of 8.7. The frozen
+statement of M-007 (k = 2..12) is not changed. Numerical checks of A = G P G, A = A^T, A^2 = A and the rank for k = 1..6, and an exact check of the
+automorphism, are in the review's `A_check.py` (PR #74, `review/checks/skein-r3/`).
 
 ## 9. Independent checks (numerical, not part of the proofs)
 
@@ -455,13 +479,13 @@ basis; Ě without its change of basis gives rank below (k+1)^2; the wrong crossi
 
 ## 10. Open / not shown
 
-1. **Sections 2-7 reviewed in rounds 1 and 2; the round-2 fixes are not re-reviewed, and Section 8.1-8.7 is not reviewed.**
+1. **Sections 2-7 reviewed in rounds 1 and 2, Section 8.1-8.7 in round 3; the round-3 fixes, with 8.8, are not re-reviewed.**
 2. (F2), (F3) are cited from MV Theorems 1 and 2 (read; Section 2 records what was checked in their proofs and what was not: the diagram
    identities of section 3 were not re-derived). Kauffman-Lins, Lickorish, BHMV were not accessed.
 3. (C2), the application of **BK10** to `T_min` and lattices with a side <= 2, is untouched. The rank at `T_min` no longer needs it (Theorem
    E). For the other non-simplicial lattices Section 8.7 uses `singular-complexes.md` (a draft on its own branch, PR #66).
 4. Cited inputs that remain: MV Theorems 1, 2 and the Wenzl recursion; invariance of the Kauffman bracket under Reidemeister II and III and
-   its Hopf link (FNWW (3.5)); for Section 8.6, TV92 1.4.A, 2.2.A, 4.4.A-C, 5.1.A, 6.2.A (the last resting on Matveev-Piergallini, TV92
+   its Hopf link (FNWW (3.5)); for Section 8.6, TV92 1.4.A, 2.1.A, 2.2.A, 4.2, 4.4.A-C, 5.1.A, 6.2.A, 7.2 (6.2.A resting on Matveev-Piergallini, TV92
    6.2.B); for Theorem D's consequences in BK10's formulation, BK10 Theorem 1.4 and, for BK10 Theorem 4.4(2)-(4), Theorem 3.4 with Lemmas 3.5,
    3.6 (incomplete as printed, Section 7). The torus count uses no statement of BK10, Mueger, TV10 or Turaev's book.
 5. No statement about the U_q sl2 associator is proved (Section 8).
@@ -503,3 +527,17 @@ basis; Ě without its change of basis gives rank below (k+1)^2; the wrong crossi
 | G1 (torus count rested on BK10 Lemmas 3.5, 3.6 without saying so) | the BK10 argument is removed. New Section 8: a direct computation (the tube algebra of C), giving A^2 = A and rank A = (k+1)^2 at `T_min` from Theorems A-C and the braiding, then dim Q(T^2) through Turaev-Viro 1992. The reviewer's proposed route (trace = Z(T^3), evaluated through BK10 4.3 and 8.5) was not needed and is not written up. The dependence of BK10 4.4(2)-(4) on the two lemmas is now stated in Section 7 and Section 10 item 4. **New mathematics, not reviewed** |
 | N1 ("the M-004 count holds for exactly the category of Theorem D") | sentence removed; the count is now stated for TV92's space Q(T^2) and for the matrix A, which involve no category |
 | N2 (Theorem 2.1, Theorem 3.4 missing from the cited inputs) | Section 10 item 4 rewritten; Theorem 2.1 is no longer an input of anything here, Theorem 3.4 is listed |
+
+## Changes after review r3 (2026-12-25)
+
+Verdict accept with minor fixes; no error found.
+
+| finding | change |
+|---|---|
+| G1 (A versus the repository's `P_{T_min}`, symmetry) | New 8.8, from the review's argument. Not re-reviewed. |
+| G2 (hypotheses of TV92 6.1 and 4.4.C) | 8.6: complement of X is a union of open balls; irreducibility cited from Theorem 7.2. |
+| N1 | 8.2: product zero for different middle labels; T named. |
+| N2 | 8.6: (***) credited to TV92. |
+| N3 | Section 10 item 4. |
+| N4 | 8.7, last bullet. |
+| N5 | Status line, Section 8 header, Section 10 item 1. |
