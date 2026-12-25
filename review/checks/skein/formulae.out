@@ -1,0 +1,17 @@
+theta generic A, labels <= 7 : 154 ok
+tet generic A, labels <= 5 : 1479 ok 106.6440863609314
+tet generic A, random sample with max label 7 : 6 of 3676 ok
+k=1 A=z^1 (order 4r): theta 4 ok (0 zero, exactly s>k); tet 8 ok 0
+k=1 A=z^7 (order 4r): theta 4 ok (0 zero, exactly s>k); tet 8 ok 0
+k=2 A=z^1 (order 4r): theta 11 ok (1 zero, exactly s>k); tet 36 ok 0
+k=2 A=z^9 (order 4r): theta 11 ok (1 zero, exactly s>k); tet 36 ok 0
+k=3 A=z^1 (order 4r): theta 23 ok (3 zero, exactly s>k); tet 120 ok 0
+k=3 A=z^11 (order 4r): theta 23 ok (3 zero, exactly s>k); tet 120 ok 0
+k=4 A=z^1 (order 4r): theta 42 ok (7 zero, exactly s>k); tet 329 ok 1
+k=4 A=z^13 (order 4r): theta 42 ok (7 zero, exactly s>k); tet 329 ok 1
+k=5 A=z^1 (order 4r): theta 69 ok (13 zero, exactly s>k); tet 784 ok 10
+k=5 A=z^15 (order 4r): theta 69 ok (13 zero, exactly s>k); tet 784 ok 19
+k=6 A=z^1 (order 4r): theta 106 ok (22 zero, exactly s>k); tet 142 ok 55
+k=6 A=z^17 (order 4r): theta 106 ok (22 zero, exactly s>k); tet 156 ok 91
+k=7 A=z^1 (order 4r): theta 154 ok (34 zero, exactly s>k); tet 6 ok 172
+k=7 A=z^19 (order 4r): theta 154 ok (34 zero, exactly s>k); tet 9 ok 257
