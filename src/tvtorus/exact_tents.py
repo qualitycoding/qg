@@ -6,7 +6,8 @@ sum of the six labels).  Every inc(v)-edge lies in exactly two star triangles, s
   P_v(x,y) = Gamma_v(x) Gamma_v(y) Qhat_v(x,y),
   Gamma_v(x)^2 = M_v(x) := prod_j Delta^2(l_j, x_{e1_j}, x_{e2_j}) * prod_{e in inc(v)} d_{x_e},
   Qhat_v(x,y) = D^{-2} sum_t w_t^2 i^{E} prod_{e in inc(v)} Delta^2(t,y_e,x_e) prod_j T_j,
-  E = sum_j (-S_j) + sum_e ([x_e odd] + [y_e odd])  (mod 4), which is even whenever the vertex degree is even.
+  E = sum_j (-S_j) + sum_e ([x_e odd] + [y_e odd])  (mod 4), which is even for every vertex degree
+(Lemma R of Math/Proofs/M-005-commuting-tents.md); it is asserted term by term.
 All of Qhat_v, M_v lie in K_k.  With the global diagonal matrix  G(x) = prod_{triangles} sqrt(Delta^2(x_tri)) prod_{edges}
 sqrt(d_{x_e})  one gets  Ptilde_v := G^{-1} P_v G,  Ptilde_v(x,y) = Qhat_v(x,y) M_v(y)  (entries in K_k; similar to P_v, so
 idempotence, commutation and traces of products are the same statements for Ptilde_v).
@@ -118,8 +119,6 @@ class ExactTents:
         self.N = len(self.basis)
         self.star = [_vertex_star(T, v) for v in range(T.n_vertices)]
         for v, (loc, inc) in enumerate(self.star):
-            if len(loc) % 2:
-                raise ValueError(f"vertex {v} has odd degree {len(loc)}: outside the hypotheses of the exact gauge")
             cnt = defaultdict(int)
             for (e1, e2, _el) in loc:
                 cnt[e1] += 1
@@ -139,7 +138,7 @@ class ExactTents:
 
     def qhat_terms(self, v: int, x, y):
         """List over t of the signed K_k element  s_t * prod_e Delta^2(t,y_e,x_e) prod_j T_j  (zero terms omitted):
-        Lambda-tilde_t(x,y) / M_v(y) up to the common factor.  The phase i^E is real for even degree."""
+        Lambda-tilde_t(x,y) / M_v(y) up to the common factor.  The phase i^E is real (Lemma R)."""
         F = self.F
         loc, inc = self.star[v]
         odd = sum(x[e] % 2 + y[e] % 2 for e in inc)
@@ -162,7 +161,7 @@ class ExactTents:
                 coef = F.mul(coef, F.D2face(t, y[e], x[e]))
             E = (-Ssum + odd) % 4
             if E % 2:
-                raise AssertionError("non-real phase: odd-degree vertex or parity violation")
+                raise AssertionError("non-real phase: parity violation")
             out[t] = coef if E == 0 else -coef
         return out
 
