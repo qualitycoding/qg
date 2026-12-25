@@ -76,3 +76,59 @@ def test_libm_check_committed_and_recomputed():
     assert seen
     for x in set(seen):
         assert math.sin(x) == float(mpmath.sin(mpmath.mpf(x)))
+
+
+def test_table_iii_published_rows_certified():
+    """Review M-006-r2, gap 1: for all six published Table III rows both endpoints of both enclosures (committed and
+    recomputed) round to the printed 4 d.p. value, and the certified relative signs match the printed ones up to one global
+    sign.  The row (2,2,0) has printed p_exc = 0.0000 and no certifiable sign."""
+    pub = json.loads((ROOT / "tests" / "fixtures" / "legacy_published.json").read_text())["table_III_k4"]
+    committed = json.loads((ROOT / "results" / "legacy_eig_certificate.json").read_text())["payload"]["table_iii_k4"]
+    assert len(pub) == 6
+    for table in (committed, certified_table_iii(4, prec=128)):
+        rows = {tuple(r["state"]): r for r in table["rows"]}
+        rel, unsigned = set(), []
+        for p in pub:
+            r = rows[tuple(p["state"])]
+            for key in ("p_vac", "p_exc"):
+                lo, hi = r[key]
+                assert round(lo, 4) == p[key] == round(hi, 4)
+            if r["rel_sign_vs_ref"] is None:
+                unsigned.append((tuple(p["state"]), p["p_exc"]))
+            else:
+                rel.add(r["rel_sign_vs_ref"] * {"+": 1, "-": -1}[p["sign"]])
+        assert len(rel) == 1
+        assert unsigned == [((2.0, 2.0, 0.0), 0.0)]
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_riesz_bound_for_non_symmetric_perturbation(seed):
+    """The argument of M-006-certificate.md section 1 applies to T = X^{-1} H X = D + E, which is not symmetric. Numerical
+    sanity check (not part of the proof) of the eigenvalue count in the discs and of 2|S| ||E|| / (delta - 2||E||)."""
+    import numpy as np
+
+    rng = np.random.default_rng(seed)
+    n = 9
+    H = np.diag(np.arange(n, dtype=float))
+    X = np.eye(n) + 0.004 * rng.standard_normal((n, n))
+    T = np.linalg.solve(X, H @ X)
+    D = np.diag(np.diag(T))
+    E = T - D
+    assert np.abs(E - E.T).max() > 1e-3
+    eps = np.linalg.norm(E, 2)
+    d = np.diag(T)
+    lam, Y = np.linalg.eig(T)
+    checked = 0
+    for S in ([0], [3], [0, 1, 2, 3, 4]):
+        order = np.argsort(d)
+        idx = order[S]
+        delta = min(abs(d[i] - d[j]) for i in idx for j in range(n) if j not in idx)
+        if delta <= 2 * eps:
+            continue
+        inside = np.array([min(abs(z - d[i]) for i in idx) < delta / 2 for z in lam])
+        assert inside.sum() == len(S)
+        P = Y @ np.diag(inside.astype(float)) @ np.linalg.inv(Y)
+        J = np.diag([1.0 if i in idx else 0.0 for i in range(n)])
+        assert np.linalg.norm(P - J, 2) <= 2 * len(S) * eps / (delta - 2 * eps)
+        checked += 1
+    assert checked

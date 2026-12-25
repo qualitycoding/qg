@@ -5,7 +5,7 @@
 
 **Status after this note.** Evidence class unchanged (numerically-supported). New evidence: (i) open-access sources whose conventions match
 the repository's, with locators from text actually read; (ii) an exact algebraic verification of (S), (O), (V), (D) for every k = 1..KMAX
-(KMAX = 18, `results/m008_exact.json`); (iii) a complete proof of (D) for all k. (S), (O), (V) are *not* proved for general k here.
+(KMAX = 18, `results/m008_exact.json`); (iii) a complete proof of (D) for all k. (S), (O), (V) are *not* proved for general k here. *(Pointer added 2026-12-24: a proof of (S) for all k is pending in draft PR #47, `Math/Proofs/BE-gauge.md` section 2; it is not merged, this note does not rely on it, and nothing here changes.)*
 
 ## 1. Sources (all read in this session; see "not accessed")
 
@@ -48,7 +48,7 @@ Reproduce: `PYTHONPATH=src python scripts/verify_m008_exact.py 18 results/m008_e
 D is defined by D² := Σ_{j} d_j², the sum over the labels j = 0, ½, …, k/2 (the same as DG (A4), since v_j⁴ = d_j²). θ = π/(k+2), so sin θ ≠ 0. sin²(nθ) = (1−cos 2nθ)/2. Σ_{n=0}^{k+1} cos(2nθ) = Re Σ_{n=0}^{k+1} ω^n with ω = e^{2πi/(k+2)} ≠ 1 a (k+2)-th root of unity, so the geometric sum is (1−ω^{k+2})/(1−ω) = 0. Hence Σ_{n=0}^{k+1} sin²(nθ) = (k+2)/2; the n=0 term is 0 and d_j² = sin²((2j+1)θ)/sin²θ over 2j+1 = 1..k+1, so D² = Σ_j d_j² = (k+2)/(2 sin²θ). ∎ (This is an elementary proof. Review M-008-r1, round 1, accepted it; the evidence class is nevertheless unchanged, which is the author's decision. Since (D) is thus an identity of real numbers for every k, the exact check of (D) in §2 is a consequence of it, not independent evidence.)
 
 ## 4. Open
-General-k proofs of (S), (O) (both follow from standard Uq(sl₂) representation theory / skein theory, e.g. via the spherical-category statements of Barrett–Westbury Prop. 5.2, once the gauge relating the repository's 6j to a spherical-category tetrahedron amplitude is written out) and (V) are not provided. Obtaining KR89/CFS95, or a carefully mapped TV92 §7, remains open.
+General-k proofs of (S), (O) (both follow from standard Uq(sl₂) representation theory / skein theory, e.g. via the spherical-category statements of Barrett–Westbury Prop. 5.2, once the gauge relating the repository's 6j to a spherical-category tetrahedron amplitude is written out) and (V) are not provided. Obtaining KR89/CFS95, or a carefully mapped TV92 §7, remains open. *(Pointer added 2026-12-24: a proof of (S) for all k is pending in draft PR #47, `Math/Proofs/BE-gauge.md` section 2; it is not merged, this note does not rely on it, and nothing here changes.)*
 
 ## Locator re-attempt, issue #40 (2026-12-19; additive)
 

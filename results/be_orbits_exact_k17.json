@@ -1,0 +1,44 @@
+{
+ "provenance": {
+  "git_commit": "be5d4255f7c9b8581662e85a02a08d3513c229e2",
+  "env_lock_sha256": "a3a7311c21ed81a50fdca5d8a77120eb9282eec85534cd26bf074f004e7f30a4",
+  "env_matches_lock": true,
+  "seeds": [],
+  "params": {
+   "k_lo": 17,
+   "k_hi": 17
+  },
+  "utc_timestamp": "2026-12-19T22:03:52Z",
+  "hardware": {
+   "machine": "x86_64",
+   "processor": "x86_64",
+   "cpu_count": 2,
+   "omp_num_threads": "1",
+   "openblas_num_threads": "1"
+  },
+  "tvtorus_version": "0.1.0",
+  "software": {
+   "python": "3.11.18",
+   "numpy": "2.4.4",
+   "scipy": "1.17.1",
+   "mpmath": "1.3.0",
+   "blas": "scipy-openblas"
+  }
+ },
+ "payload": {
+  "BE_orbits": [
+   {
+    "k": 17,
+    "orbit_representatives": 7463764,
+    "tuples_covered": 87904944,
+    "nontrivial_representatives": 7463764,
+    "failures": 0,
+    "failure_examples": [],
+    "field_degree": 9,
+    "seconds": 1826.4
+   }
+  ],
+  "python_flint": "0.9.0",
+  "all_ok": true
+ }
+}

@@ -1,0 +1,8 @@
+tet 1 N 8 idem 0 fusion 0 comm 0 loopcomm 0  trPi=1 Pi^2=Pi:True 0s
+tet 2 N 36 idem 0 fusion 0 comm 0 loopcomm 0  trPi=1 Pi^2=Pi:True 0s
+tet 3 N 120 idem 0 fusion 0 comm 0 loopcomm 0  trPi=1 Pi^2=Pi:True 1s
+tet 4 N 329 idem 0 fusion 0 comm 0 loopcomm not run  trPi=1 Pi^2=Pi:True 2s
+bip3 1 N 16 idem 0 fusion 0 comm 0 loopcomm 0  trPi=1 Pi^2=Pi:True 0s
+bip3 2 N 136 idem 0 fusion 0 comm 0 loopcomm 0  trPi=1 Pi^2=Pi:True 1s
+T22_split1 1 N 64 idem 0 fusion 0 comm 0 loopcomm 0  trPi=4 Pi^2=Pi:True 0s
+T22_split1 2 N 2080 idem 0 fusion 0 comm 0 loopcomm not run  10s

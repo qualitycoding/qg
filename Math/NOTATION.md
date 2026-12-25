@@ -18,8 +18,8 @@
 | T_min | One-vertex torus Δ-complex: triangles U (01=a, 12=b, 02=c) and L (01=b, 12=a, 02=c). F = 2 triangles, E = 3 edges, V = 1 vertex. |
 | T_{Lx×Ly} | Torus lattice with vertices (x,y) mod (Lx,Ly); edges h:(x,y)→(x+1,y), v:(x,y)→(x,y+1), d:(x,y)→(x+1,y+1); triangles [(x,y),(x+1,y),(x+1,y+1)] and [(x,y),(x,y+1),(x+1,y+1)]. F = 2LxLy, E = 3LxLy, V = LxLy. |
 | 𝓗_T | Span of admissible labellings of triangulation T (all triangles admissible); orthonormal basis |ℓ⟩; N_T = dim 𝓗_T. |
-| P_T | TV cylinder projector: amplitude of the staircase triangulation of T×[0,1] (D-003). |
-| 𝓗_TV(T²) | TV state space of the torus, realised on any triangulation T as im P_T ⊂ 𝓗_T; its dimension is independent of T. |
+| P_T | TV cylinder operator: amplitude of the staircase triangulation of T×[0,1] (D-003). Called a projector only for the triangulations used here, T_min and T_{Lx×Ly}; it is **not** a projector on every triangulated torus (counterexample: T_min with one triangle split 1→3, `results/ambient_general_T.json`). |
+| 𝓗_TV(T²) | TV state space of the torus: the image in 𝓗_T of the TV cylinder operator of T×[0,1]; its dimension is independent of T. For T = T_min and T = T_{Lx×Ly} it is realised here as im P_T ⊂ 𝓗_T; this realisation does not extend to an arbitrary triangulation T (see P_T). |
 | v, v′ | In T×[0,1]: v is a vertex of the bottom copy T×{0}, v′ the corresponding vertex of the top copy T×{1}. |
 | P_v | Local TV vertex projector at vertex v (tent amplitude, D-004). |
 | H_min | I − P_{T_min} on 𝓗_{T_min}. |

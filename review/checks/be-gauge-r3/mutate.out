@@ -1,0 +1,7 @@
+be control no-sign neutered: exit 1 | all_ok False
+be control no-phase neutered: exit 1 | all_ok False
+be control no-sign-r neutered: exit 1 | all_ok False
+be identity corrupted: exit 1 | all_ok False
+tw control neutered: exit 1 | all_ok False
+tw identity corrupted: exit 1 | all_ok False
+be raw bookkeeping corrupted: exit 1 | AssertionError

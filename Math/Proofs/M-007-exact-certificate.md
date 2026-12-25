@@ -1,6 +1,6 @@
 # M-007 premise: exact-arithmetic certificate that P_{T_min} is a symmetric idempotent of rank (k+1)²
 
-**Status.** Computer-assisted exact certificate, one per k (range: see `results/pmin_exact_certificate.json`). This is *not* a general-k proof and has not passed adversarial proof review; the evidence class of M-007 is unchanged (see "What this does and does not establish"). The exact checks run for k = 2..15; the floating-point cross-check tying the exact matrix to the repository's `cylinder_projector` covers k = 2..8 only.
+**Status.** Computer-assisted exact certificate, one per k (range: see `results/pmin_exact_certificate.json`). This is *not* a general-k proof. The note has had three rounds of adversarial review (`Math/reviews/M-007-r1.md`, `M-007-r2.md`, `M-007-r3.md`; rounds 2 and 3: accept; the two optional round-2 nits are applied); the evidence class of M-007 is unchanged (see "What this does and does not establish"). The exact checks run for k = 2..15; the floating-point cross-check tying the exact matrix to the repository's `cylinder_projector` covers k = 2..8 only.
 
 **Question (issue #16).** M-007 combines M-001 (Lean-checked: for a symmetric idempotent P, spec(I − P) ⊂ {0,1}) with the premise that P = P_{T_min}, built from q-6j symbols at q = e^{iπ/(k+2)}, is a symmetric idempotent of rank (k+1)². Until now the premise was checked only in binary64 (error < 1e-10). Here it is checked *exactly*.
 
@@ -37,7 +37,7 @@ Entries of R and W are computed in K as rational polynomials in c reduced mod Ψ
 
 Since P = S R S = S (RW) S⁻¹, P is similar to RW; (2) says (RW)² = RW, hence P² = S R W R S = S R S = P. For an idempotent over a field of characteristic 0, rank = trace, so rank P = tr(RW) = (k+1)² by (3) (equivalently tr P = tr(RS²) = tr(RW)). The rank statement is made for the standard real embedding, which is the one in which S is defined. Because (1)–(3) are identities in K, they hold in every Galois-conjugate embedding too (not needed for M-001, which uses only the standard real embedding).
 
-Controls: (a) negative control — perturbing one entry of R by 1 makes the exact check fail (recorded per k); (b) consistency — the exact R, mapped through c ↦ 2cos(π/m) and conjugated by S, agrees with the float64 `cylinder_projector` (max |difference| recorded in the results file, at most 1.8e-15, for k = 2..8; the float projector was not recomputed for k = 9..15, where the identification of the exact R with the repository's formula rests on the same code being used for all k); this guards against transcription errors between the exact re-implementation and the repository code; (c) `R_sha256` fingerprints each exact R.
+Controls: (a) negative control — perturbing one entry of R by 1 makes the exact check fail (recorded per k); (b) consistency — the exact R, mapped through c ↦ 2cos(π/m) and mapped to S R S (a congruence), agrees with the float64 `cylinder_projector` (max |difference| recorded in the results file, at most 1.8e-15, for k = 2..8; the float projector was not recomputed for k = 9..15, where the identification of the exact R with the repository's formula rests on the same code being used for all k); this guards against transcription errors between the exact re-implementation and the repository code; (c) `R_sha256` fingerprints each exact R.
 
 ## 4. Rigour and trust base
 
@@ -50,7 +50,7 @@ Controls: (a) negative control — perturbing one entry of R by 1 makes the exac
 
 Does: for each certified k (2..15), P_{T_min} (the exact re-implementation of the D-003 formula, cross-checked against the repository's float code for k = 2..8) is a symmetric idempotent of rank exactly (k+1)². With M-001 this gives spec(H_min) = {0 (mult (k+1)²), 1 (mult C(k+3,3) − (k+1)²)} and gap exactly 1 for that k, with no floating-point tolerance in the premise (C(k+3,3) > (k+1)² for k ≥ 2, so both eigenvalues occur; at k = 1, which is not among the certified k, the two numbers are both 4).
 
-Does not: (i) prove it for all k (that needs the quantum-group 6j machinery in general — orthogonality/Biedenharn–Elliott-type identities for q-6j symbols, formalised or cited); (ii) show the D-003 formula is the Turaev–Viro amplitude of the staircase cylinder (M-004/M-005 content); (iii) satisfy the "adversarial proof review" requirement of the `proved` class; (iv) formalise anything in Lean.
+Does not: (i) prove it for all k (that needs the quantum-group 6j machinery in general — orthogonality/Biedenharn–Elliott-type identities for q-6j symbols, formalised or cited); (ii) show the D-003 formula is the Turaev–Viro amplitude of the staircase cylinder (M-004/M-005 content); (iii) by itself change the class (reviews r1 and r2 of this note exist; whether they meet the "adversarial proof review" requirement of the `proved` class is the author's decision); (iv) formalise anything in Lean.
 
 ## 6. Reproduction
 
@@ -75,3 +75,16 @@ Review: `Math/reviews/M-007-r1.md` (branch `review-39-certs`, PR #50). The revie
 | (c) rank remark | §3: one-line trace identity added. |
 | Nit (e), k = 1 | §5: stated. |
 | Nit (e), embedding | §3: stated. |
+
+## Changes after review r2 (2026-12-24)
+
+Review: `Math/reviews/M-007-r2.md` (accept). No evidence class is changed.
+
+| finding | change |
+|---|---|
+| Nit 1 (status and section 5 (iii) on review) | Both now point to r1 and r2. |
+| Nit 2 ("conjugated by S" is a congruence) | Section 3 (b) reworded. |
+
+## Changes after review r3 (2026-12-25)
+
+Review: `Math/reviews/M-007-r3.md` (PR #61): accept, no errors, gaps or nits. Only the status line was updated.
