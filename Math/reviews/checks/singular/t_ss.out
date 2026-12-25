@@ -1,0 +1,9 @@
+k 1 max |2-3 defect|, |identity (I)-1|: (np.float64(4.440892098500626e-16), np.float64(2.220446049250313e-16))  plain 6j 2-3 defect: 1.9999999999999996
+k 2 max |2-3 defect|, |identity (I)-1|: (np.float64(5.551115123125783e-16), np.float64(7.771561172376096e-16))  plain 6j 2-3 defect: 1.6817928305074283
+k 3 max |2-3 defect|, |identity (I)-1|: (np.float64(5.551115123125783e-16), np.float64(4.440892098500626e-16))  plain 6j 2-3 defect: 1.9999999999999996
+k 4 max |2-3 defect|, |identity (I)-1|: (np.float64(1.7763568394002505e-15), np.float64(9.992007221626409e-16))  plain 6j 2-3 defect: 1.519671371303185
+closed k=1: 39 Delta manifolds (non-orientable 1, violating S 39) max|Z(D)-Z(sd D)|=4.3e-15; plain-6j control 4.33e-15; values [0.25, 0.5, 1.0]; compared by #tets {1: 27, 2: 2}, out of budget 10
+closed k=2: 39 Delta manifolds (non-orientable 1, violating S 39) max|Z(D)-Z(sd D)|=2.2e-15; plain-6j control 0.25; values [0.0625, 0.25]; compared by #tets {1: 10, 2: 1}, out of budget 28
+closed k=3: 39 Delta manifolds (non-orientable 1, violating S 39) max|Z(D)-Z(sd D)|=0.0e+00; plain-6j control 0; values []; compared by #tets {}, out of budget 39
+Tmin k=1: 28 structures, max spread 2.2e-15; |A^2-A|=3.1e-15; trace 4.000000 rank 4
+  negative control (interior vertex D^-1 instead of D^-2) spread 3.66
