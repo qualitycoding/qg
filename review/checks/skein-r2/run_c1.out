@@ -1,0 +1,8 @@
+1 1 tets 8 F3=2.5e-16 F3mirror=2.5e-16 tau=6.8e-16 F2=2.5e-16 pair=4.6e-16 control_noPlanar=2.5e-16 control_absroot=1.4e+00
+1 7 tets 8 F3=3.1e-16 F3mirror=3.1e-16 tau=3.1e-16 F2=3.1e-16 pair=5.0e-16 control_noPlanar=3.1e-16 control_absroot=1.4e+00
+2 1 tets 36 F3=1.1e-16 F3mirror=1.1e-16 tau=8.9e-16 F2=2.2e-16 pair=2.2e-16 control_noPlanar=3.4e+00 control_absroot=2.0e+00
+2 9 tets 36 F3=6.3e-16 F3mirror=6.3e-16 tau=9.2e-16 F2=6.3e-16 pair=6.3e-16 control_noPlanar=3.4e+00 control_absroot=2.0e+00
+3 1 tets 120 F3=3.9e-15 F3mirror=4.2e-15 tau=3.1e-15 F2=1.0e-14 pair=1.0e-14 control_noPlanar=4.2e+00 control_absroot=1.6e+00
+3 11 tets 120 F3=3.2e-15 F3mirror=3.4e-15 tau=8.3e-15 F2=2.1e-14 pair=2.1e-14 control_noPlanar=4.2e+00 control_absroot=1.6e+00
+4 1 tets 329 F3=6.7e-14 F3mirror=9.0e-14 tau=6.7e-14 F2=1.3e-13 pair=1.3e-13 control_noPlanar=7.5e+00 control_absroot=1.4e+00
+4 13 tets 329 F3=5.7e-13 F3mirror=5.7e-13 tau=4.0e-13 F2=2.4e-12 pair=2.4e-12 control_noPlanar=7.5e+00 control_absroot=1.4e+00

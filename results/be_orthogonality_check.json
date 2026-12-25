@@ -1,0 +1,111 @@
+{
+ "provenance": {
+  "git_commit": "380f39f2672e793f3d8fa596e31a1d280cb5fed7",
+  "env_lock_sha256": "a3a7311c21ed81a50fdca5d8a77120eb9282eec85534cd26bf074f004e7f30a4",
+  "env_matches_lock": true,
+  "seeds": [],
+  "params": {
+   "kmax": 8
+  },
+  "utc_timestamp": "2026-12-25T17:13:53Z",
+  "hardware": {
+   "machine": "x86_64",
+   "processor": "x86_64",
+   "cpu_count": 2,
+   "omp_num_threads": "1",
+   "openblas_num_threads": "1"
+  },
+  "tvtorus_version": "0.1.0",
+  "software": {
+   "python": "3.11.18",
+   "numpy": "2.4.4",
+   "scipy": "1.17.1",
+   "mpmath": "1.3.0",
+   "blas": "scipy-openblas"
+  }
+ },
+ "payload": {
+  "script": "scripts/check_be_orthogonality.py",
+  "checks": {
+   "special_value": {
+    "labels_max": 12,
+    "triples": 616,
+    "control_no_sign_detected": 303
+   },
+   "level_k1": {
+    "admissible_tuples": 8,
+    "admissible_p_ne_q": 0,
+    "control_unit_weight_detected": 0,
+    "control_d_for_w2_detected": 4,
+    "sign_cases": 8,
+    "inadmissible_tuples": 56,
+    "inadmissible_with_p_equal_q": 24
+   },
+   "level_k2": {
+    "admissible_tuples": 36,
+    "admissible_p_ne_q": 2,
+    "control_unit_weight_detected": 16,
+    "control_d_for_w2_detected": 16,
+    "sign_cases": 36,
+    "inadmissible_tuples": 693,
+    "inadmissible_with_p_equal_q": 209
+   },
+   "level_k3": {
+    "admissible_tuples": 120,
+    "admissible_p_ne_q": 16,
+    "control_unit_weight_detected": 96,
+    "control_d_for_w2_detected": 52,
+    "sign_cases": 120,
+    "inadmissible_tuples": 3976,
+    "inadmissible_with_p_equal_q": 920
+   },
+   "level_k4": {
+    "admissible_tuples": 329,
+    "admissible_p_ne_q": 70,
+    "control_unit_weight_detected": 260,
+    "control_d_for_w2_detected": 128,
+    "sign_cases": 329,
+    "inadmissible_tuples": 15296,
+    "inadmissible_with_p_equal_q": 2866
+   },
+   "level_k5": {
+    "admissible_tuples": 784,
+    "admissible_p_ne_q": 224,
+    "control_unit_weight_detected": 744,
+    "control_d_for_w2_detected": 280,
+    "sign_cases": 784,
+    "inadmissible_tuples": 45872,
+    "inadmissible_with_p_equal_q": 7216
+   },
+   "level_k6": {
+    "admissible_tuples": 1680,
+    "admissible_p_ne_q": 588,
+    "control_unit_weight_detected": 1464,
+    "control_d_for_w2_detected": 544,
+    "sign_cases": 1680,
+    "inadmissible_tuples": 115969,
+    "inadmissible_with_p_equal_q": 15715
+   },
+   "level_k7": {
+    "admissible_tuples": 3312,
+    "admissible_p_ne_q": 1344,
+    "control_unit_weight_detected": 3256,
+    "control_d_for_w2_detected": 984,
+    "sign_cases": 3312,
+    "inadmissible_tuples": 258832,
+    "inadmissible_with_p_equal_q": 30800
+   },
+   "level_k8": {
+    "admissible_tuples": 6105,
+    "admissible_p_ne_q": 2772,
+    "control_unit_weight_detected": 5549,
+    "control_d_for_w2_detected": 1664,
+    "sign_cases": 6105,
+    "inadmissible_tuples": 525336,
+    "inadmissible_with_p_equal_q": 55716
+   }
+  },
+  "n_failures": 0,
+  "first_failures": []
+ }
+}

@@ -1,0 +1,15 @@
+k=1 dimH=4 idem=1.3e-15 trace=4.000000 |A-A^T|=0.0e+00
+  Phi^T Phi-1 <= 1.8e-15; classes M found: 2292; structures with M=I: 8; spread of Z within one +-M: 4.4e-16
+  M with Z_M = A: 37 [(1, 0, 0, 1), (3, -4, 4, -5), (1, 0, 4, 1), (5, -4, 4, -3), (1, 4, 0, 1), (1, 0, -4, 1)]
+  composition defect over 691344 pairs: 3.1e-15
+  Dehn twist: max|Z_T - A| = 1.000
+k=2 dimH=10 idem=2.7e-15 trace=9.000000 |A-A^T|=8.3e-17
+  Phi^T Phi-1 <= 6.2e-15; classes M found: 2292; structures with M=I: 8; spread of Z within one +-M: 8.9e-16
+  M with Z_M = A: 7 [(1, 0, 0, 1), (5, 8, 8, 13), (3, -8, 8, -21), (13, 8, 8, 5), (21, -8, 8, -3), (5, -8, -8, 13)]
+  composition defect over 691344 pairs: 8.9e-15
+  Dehn twist: max|Z_T - A| = 2.000
+k=3 dimH=20 idem=1.2e-15 trace=16.000000 |A-A^T|=2.8e-16
+  Phi^T Phi-1 <= 3.1e-15; classes M found: 2292; structures with M=I: 8; spread of Z within one +-M: 4.4e-16
+  M with Z_M = A: 1 [(1, 0, 0, 1)]
+  composition defect over 691344 pairs: 3.4e-15
+  Dehn twist: max|Z_T - A| = 1.618
