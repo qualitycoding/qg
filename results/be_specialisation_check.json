@@ -1,0 +1,195 @@
+{
+ "provenance": {
+  "git_commit": "448ce1dfdd8ba202601cd338f943203c6e1e4b19",
+  "env_lock_sha256": "a3a7311c21ed81a50fdca5d8a77120eb9282eec85534cd26bf074f004e7f30a4",
+  "env_matches_lock": true,
+  "seeds": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "params": {
+   "quick": false
+  },
+  "utc_timestamp": "2026-12-25T15:13:38Z",
+  "hardware": {
+   "machine": "x86_64",
+   "processor": "x86_64",
+   "cpu_count": 2,
+   "omp_num_threads": "1",
+   "openblas_num_threads": "1"
+  },
+  "tvtorus_version": "0.1.0",
+  "software": {
+   "python": "3.11.18",
+   "numpy": "2.4.4",
+   "scipy": "1.17.1",
+   "mpmath": "1.3.0",
+   "blas": "scipy-openblas"
+  }
+ },
+ "payload": {
+  "script": "scripts/check_be_specialisation.py",
+  "quick": false,
+  "checks": {
+   "C_generic": {
+    "labels_max": 3,
+    "tuples": 1618,
+    "middle_face_not_classical": 123,
+    "control_no_phase_detected": 50
+   },
+   "recursion": {
+    "labels_max": 8,
+    "tuples": 11693,
+    "control_flipped_sign_detected": 9277
+   },
+   "theorem_R": {
+    "labels_max": 5,
+    "tuples": 1479,
+    "v": "1.37",
+    "dps": 60,
+    "max_relative_difference": "2.06e-60",
+    "control_no_vertex_factors_detected": 1369
+   },
+   "level_k1": {
+    "tuples": 16,
+    "delta_faces": 51,
+    "terms_V0": 16,
+    "middle_other": 16,
+    "terms_V3": 1,
+    "fixed_points": 1,
+    "mode": "all",
+    "seed": 0
+   },
+   "level_k2": {
+    "tuples": 136,
+    "delta_faces": 489,
+    "terms_V0": 144,
+    "middle_other": 135,
+    "terms_V1": 6,
+    "terms_V2": 3,
+    "middle_violates_level": 1,
+    "terms_V3": 10,
+    "fixed_points": 8,
+    "pair_members": 2,
+    "control_wrong_pair_sign_detected": 2,
+    "reflections": 2,
+    "control_no_Dbar_detected": 2,
+    "control_wrong_partner_detected": 1,
+    "mode": "all",
+    "seed": 0
+   },
+   "level_k3": {
+    "tuples": 800,
+    "delta_faces": 3294,
+    "terms_V0": 928,
+    "middle_other": 788,
+    "terms_V1": 72,
+    "middle_violates_level": 12,
+    "terms_V2": 30,
+    "terms_V3": 68,
+    "fixed_points": 50,
+    "pair_members": 18,
+    "control_wrong_pair_sign_detected": 18,
+    "reflections": 10,
+    "control_no_Dbar_detected": 10,
+    "control_wrong_partner_detected": 9,
+    "mode": "all",
+    "seed": 0
+   },
+   "level_k4": {
+    "tuples": 3611,
+    "delta_faces": 16965,
+    "terms_V0": 4641,
+    "middle_other": 3535,
+    "terms_V1": 480,
+    "middle_violates_level": 76,
+    "terms_V2": 192,
+    "terms_V3": 342,
+    "fixed_points": 224,
+    "pair_members": 118,
+    "control_wrong_pair_sign_detected": 118,
+    "reflections": 36,
+    "control_no_Dbar_detected": 36,
+    "control_wrong_partner_detected": 60,
+    "mode": "all",
+    "seed": 0
+   },
+   "level_k5": {
+    "tuples": 600,
+    "delta_faces": 3111,
+    "terms_V0": 842,
+    "middle_other": 590,
+    "terms_V1": 107,
+    "terms_V2": 42,
+    "terms_V3": 46,
+    "fixed_points": 30,
+    "pair_members": 16,
+    "control_wrong_pair_sign_detected": 16,
+    "reflections": 30,
+    "control_no_Dbar_detected": 30,
+    "control_wrong_partner_detected": 8,
+    "middle_violates_level": 10,
+    "mode": "random sample",
+    "seed": 0
+   },
+   "level_k6": {
+    "tuples": 600,
+    "delta_faces": 3372,
+    "terms_V0": 867,
+    "terms_V1": 115,
+    "middle_other": 582,
+    "middle_violates_level": 18,
+    "terms_V3": 100,
+    "fixed_points": 36,
+    "terms_V2": 42,
+    "pair_members": 64,
+    "control_wrong_pair_sign_detected": 64,
+    "reflections": 90,
+    "control_no_Dbar_detected": 90,
+    "control_wrong_partner_detected": 38,
+    "mode": "random sample",
+    "seed": 0
+   },
+   "level_k7": {
+    "tuples": 600,
+    "delta_faces": 3447,
+    "terms_V0": 848,
+    "middle_other": 591,
+    "terms_V2": 46,
+    "terms_V3": 168,
+    "pair_members": 122,
+    "control_wrong_pair_sign_detected": 122,
+    "reflections": 192,
+    "control_no_Dbar_detected": 192,
+    "fixed_points": 46,
+    "control_wrong_partner_detected": 80,
+    "terms_V1": 87,
+    "middle_violates_level": 9,
+    "mode": "random sample",
+    "seed": 0
+   },
+   "level_k8": {
+    "tuples": 600,
+    "delta_faces": 3120,
+    "terms_V0": 806,
+    "middle_other": 591,
+    "terms_V1": 81,
+    "terms_V3": 119,
+    "pair_members": 88,
+    "control_wrong_pair_sign_detected": 88,
+    "reflections": 172,
+    "control_no_Dbar_detected": 172,
+    "control_wrong_partner_detected": 66,
+    "terms_V2": 34,
+    "fixed_points": 31,
+    "middle_violates_level": 9,
+    "mode": "random sample",
+    "seed": 0
+   }
+  },
+  "n_failures": 0,
+  "first_failures": []
+ }
+}
