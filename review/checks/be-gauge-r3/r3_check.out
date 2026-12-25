@@ -1,0 +1,21 @@
+raw pentagon as (3.9f) with F^{ijm}_{kln} = M(slots permuted by sigma): solutions 0
+5.4 k=1: tuples=16 (LHS face (13,35,15) inadmissible: 0) resid_plain=4.4e-16 resid_random_ordered_gauge=5.1e-16 ctl_no_sign=2.000 ctl_swapped_slot=1.000
+5.4 k=2: tuples=136 (LHS face (13,35,15) inadmissible: 4) resid_plain=1.1e-15 resid_random_ordered_gauge=1.1e-15 ctl_no_sign=1.682 ctl_swapped_slot=1.000
+5.4 k=3: tuples=800 (LHS face (13,35,15) inadmissible: 48) resid_plain=1.3e-15 resid_random_ordered_gauge=1.2e-15 ctl_no_sign=2.000 ctl_swapped_slot=1.000
+5.4 k=4: tuples=3611 (LHS face (13,35,15) inadmissible: 304) resid_plain=1.3e-15 resid_random_ordered_gauge=3.0e-15 ctl_no_sign=1.520 ctl_swapped_slot=1.000
+5.4 k=5: tuples=13328 (LHS face (13,35,15) inadmissible: 1360) resid_plain=2.7e-15 resid_random_ordered_gauge=1.6e-14 ctl_no_sign=2.000 ctl_swapped_slot=1.000
+5.4 k=6: tuples=42048 (LHS face (13,35,15) inadmissible: 4840) resid_plain=6.2e-15 resid_random_ordered_gauge=8.9e-15 ctl_no_sign=1.471 ctl_swapped_slot=1.000
+S k=1: sextuples=8 (with a 0/k/level-boundary label 8) max24=0.0e+00 control_one_column_flip=1.000
+S k=2: sextuples=36 (with a 0/k/level-boundary label 36) max24=0.0e+00 control_one_column_flip=1.000
+S k=3: sextuples=120 (with a 0/k/level-boundary label 115) max24=1.1e-41 control_one_column_flip=1.000
+S k=4: sextuples=329 (with a 0/k/level-boundary label 277) max24=1.1e-41 control_one_column_flip=1.000
+S k=5: sextuples=784 (with a 0/k/level-boundary label 565) max24=2.3e-41 control_one_column_flip=1.000
+S k=6: sextuples=1680 (with a 0/k/level-boundary label 1035) max24=1.1e-41 control_one_column_flip=1.000
+S k=7: sextuples=3312 (with a 0/k/level-boundary label 1758) max24=2.3e-41 control_one_column_flip=1.000
+S k=8: sextuples=6105 (with a 0/k/level-boundary label 2822) max24=1.7e-41 control_one_column_flip=1.000
+S k=9: sextuples=10648 (with a 0/k/level-boundary label 4334) max24=2.3e-41 control_one_column_flip=1.000
+S k=3: all 4096 sextuples, zero/nonzero mismatches 0
+S k=6: all 117649 sextuples, zero/nonzero mismatches 0
+S k=19: 300 boundary-biased nonzero samples, max24=1.1e-41
+S k=30: 300 boundary-biased nonzero samples, max24=2.3e-41
+S k=61: 300 boundary-biased nonzero samples, max24=1.6e-41

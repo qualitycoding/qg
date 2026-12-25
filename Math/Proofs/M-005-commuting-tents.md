@@ -1,31 +1,38 @@
 # M-005: idempotence and commutation of the tent projectors on larger triangulations, and what is known of the rank (draft, issue #17)
 
-**Status: DRAFT, therefore not `proved`.** Round 1 of adversarial review (issue #39, `Math/reviews/M-005-r1.md`, draft PR #52)
-returned accept-with-fixes (minor); the fixes are applied here (last section) and have not been re-reviewed. Nothing here changes the
+**Status: DRAFT, therefore not `proved`.** Three rounds of adversarial review (issue #39, `Math/reviews/M-005-r1.md`,
+`Math/reviews/M-005-r2.md`, `Math/reviews/M-005-r3.md`) returned accept-with-fixes (minor, or wording); all three sets of fixes
+are applied here (last three sections), and the round-3 fixes have not been re-reviewed. Nothing here changes the
 evidence class of M-005 (numerically-supported); promotion is the author's decision. Sections 1-5 are an algebraic proof from four local
 identities, for part of the frozen statement M-005 only (scope: section 0); section 6 records what is and is not established about the rank;
 section 7 relates the result to Levin-Wen and Kirillov and records a negative finding about a naive identification with Levin-Wen.
 
 ## 0. Result in one paragraph
 
-Let T be a closed Delta-complex surface in which every triangle has three distinct vertices and every vertex has even degree
-(all `torus_lattice(Lx, Ly)` with Lx, Ly >= 2 qualify: degree 6). For every vertex v put
+Let T be a closed Delta-complex surface in which every triangle has three distinct vertices
+(all `torus_lattice(Lx, Ly)` with Lx, Ly >= 2 qualify). For every vertex v put
 Lambda^v_t (t = 0..k) for the TV amplitude of the single-label tent (D-004 without the sum over t), so that
 P_v = D^{-2} sum_t w_t^2 Lambda^v_t. Then (Theorem A) Lambda^v_t Lambda^v_u = sum_r N_{tu}^r Lambda^v_r, hence P_v is a real symmetric
 idempotent; and (Theorem B) Lambda^v_t Lambda^w_u = Lambda^w_u Lambda^v_t for all t, u and all v, w, hence the P_v commute, **on every such T, including the multi-edge
 adjacencies of T_{2x2} and T_{3x2}**. The proof uses only the tetrahedral symmetry, the 2-3 identity (Biedenharn-Elliott), the bubble
 identity (orthogonality) and the fusion-dimension identity of the repository's q-6j symbols. These are cited in general and verified
-**exactly** in Q(2cos(pi/(k+2))) for k <= 12 (BE) and k <= 18 (O); for those k the argument is a complete computer-assisted proof,
-for larger k it is conditional on the cited form of BE (see also the pending draft noted in section 2).
+**exactly** in Q(2cos(pi/(k+2))) for k <= 12 (BE) and k <= 18 (tetrahedral symmetry and orthogonality); for k <= 12 the argument is
+a complete computer-assisted proof; for k > 12 it is conditional on the cited form of BE, and for k > 18 also on the cited
+orthogonality (M-008). Tetrahedral symmetry needs no citation: it follows for all k from the Racah formula (section 2; see also
+the pending draft noted there).
 
-**Scope.** The proof covers **only** the D-004 vertex tents on closed Delta-complex surfaces satisfying (H1) and (H2) of section 1, and gives
+**Scope.** The proof covers **only** the D-004 vertex tents on closed Delta-complex surfaces satisfying (H1) of section 1, and gives
 only that they are commuting real symmetric idempotents. It does **not** cover:
 
 * the staircase projector P_T, on any triangulation;
-* T_min, T_{Lx x 1} or T_{1 x Ly}, where (H1) fails. Counterexample to reading the hypothesis as (H2) alone: `torus_lattice(2, 1)` has every
-  vertex of even degree (6, counted with multiplicity), but each of its four triangles has a repeated vertex, and the tent construction
-  (`_vertex_star`) raises `ValueError`;
-* the rank (k+1)^2 (section 6), or the agreement of the tents with the staircase projector up to a diagonal gauge.
+* T_min, T_{Lx x 1} or T_{1 x Ly}, where (H1) fails (for example, each of the four triangles of `torus_lattice(2, 1)` has a
+  repeated vertex, and the tent construction `_vertex_star` raises `ValueError`);
+* the rank (k+1)^2 (section 6), or the agreement of the tents with the staircase projector up to a diagonal gauge. That
+  agreement cannot hold on all of this class: at odd degree it fails. On the boundary of the tetrahedron and on a triangular
+  bipyramid at k = 1, `cylinder_projector` (default, symmetrised output) is not idempotent (max |P_T^2 - P_T| = 0.156 and 0.070,
+  trace 0.50) while the tent product is (trace 1), and their entrywise moduli differ, so no diagonal gauge relates them
+  (`test_staircase_is_not_gauge_equivalent_to_tents_at_odd_degree`; `review/checks/m005-r3/cyl.out`, PR #63). The agreement
+  quoted in section 6 is on degree-6 tori.
 
 M-005 in `Math/STATEMENTS.md` covers, besides tents on T_{2x2} and T_{3x3}, the staircase projector, the rank and the diagonal-gauge
 agreement. This note does not prove those parts, so M-005 as a whole stays numerically-supported (the exact finite cases are listed in
@@ -34,11 +41,14 @@ sections 6 and 8).
 ## 1. Setting
 
 * T: a finite Delta-complex triangulating a closed surface; **(H1)** every triangle has three distinct vertices (so no loop edges
-  and `_vertex_star` applies); every edge lies in exactly two triangles. **(H2)** every vertex has even degree n_v (= number of triangles at v =
-  number of edges at v).
+  and `_vertex_star` applies); every edge lies in exactly two triangles. The degree n_v of a vertex is the number of triangles at v,
+  which equals the number of edges at v; it may be odd (earlier versions also assumed (H2), every degree even, which no step uses).
   (The two counts agree because, by (H1), every triangle at v has two edges at v, and every edge at v lies in two triangles at v.)
 * For a vertex v: `inc(v)` its n edges e_1..e_n, `star(v)` its n triangles D_1..D_n, `link(v)` the edges l_j opposite v in D_j. Each e in
-  inc(v) lies in exactly two star triangles; D_j has the two inc-edges e_j, e_{j+1} and the other two vertices h_j, h_{j+1} (indices cyclic along each cycle of the incidence graph; the proof never needs a single cycle).
+  inc(v) lies in exactly two star triangles; D_j has the two inc-edges e_j, e_{j+1} and the other two vertices h_j, h_{j+1}. Because T triangulates a closed *surface*, the link of v is a single circle, so the indices j
+  are cyclic in one cycle. **The proof of Theorem A needs this** (at "all r_j equal one r"). It is not implied by (H1): on two
+  two-triangle spheres glued at one vertex (distinct vertices in each triangle, every edge in two triangles; not a surface) P_v at the
+  glued vertex is not idempotent (max |P_v^2 - P_v| = 0.25 at k = 2, 0.20 at k = 3; `test_pseudo_surface_breaks_idempotence`).
 * Labels n in {0..k} are twice-spins; (a,b,c) is *admissible* iff |a-b| <= c <= a+b, a+b+c even, a+b+c <= 2k; N_{tu}^r = 1 iff (t,u,r)
   admissible, else 0 (the SU(2)_k fusion rule, `SU2k.admissible`). d_n = [n+1], D^2 = sum d_n^2, **w_n^2 = (-1)^n d_n**, w_n = principal root = i^{[n odd]} sqrt(d_n).
 * **Tetrahedron symbol.** tau(j1..j6) := i^{-(j1+...+j6)} {j1 j2 j3; j4 j5 j6} (the repository's `tet_phase * sixj`). Columns are pairs of opposite
@@ -54,7 +64,9 @@ sections 6 and 8).
 
 ## 2. The four local identities (all labels in 0..k; 6j symbols zero on inadmissible data)
 
-* **(S)** tau is invariant under the 24 tetrahedral symmetries. (M-008; exact for k <= 18 in PR #31; source Dittrich-Geiller arXiv:1604.05195 (3.9b), p. 16.)
+* **(S)** tau is invariant under the 24 tetrahedral symmetries. (For all k this follows from the Racah formula: the proof is
+  written out in draft PR #47, `Math/Proofs/BE-gauge.md` section 2, "(S), for all k". Also exact for k <= 18 in PR #31 (M-008);
+  source Dittrich-Geiller arXiv:1604.05195 (3.9b), p. 16.)
 * **(TV-BE)** (2-3 move). For five points a,b,c,d,e and labels on the nine edges other than de:
   tau[abcd] tau[abce] = sum_r w_r^2 tau[abde] tau[bcde] tau[acde]   (r = label of de).
 * **(TV-O)** (bubble). If (a,d,f),(c,b,f),(a,d,g),(c,b,g) are admissible then
@@ -76,28 +88,32 @@ which is the pentagon of Dittrich-Geiller (3.9f), p. 16, written in 6j form via 
 **Lemma S**: the relative phase (-1)^r i^{S_L - S_R(r)} equals (-1)^{(S9+r)/2} for all label patterns satisfying the face parities. It depends on the labels mod 4 only
 and is verified exhaustively over all 4^10 residue patterns (`check_PH` in `scripts/verify_m005_local_exact.py`).
 
-*Pending, not relied upon here:* `Math/Proofs/BE-gauge.md` (draft PR #47, issue #38, not merged; read at commit 48dac28) writes out the conversion of
+*Pending, not relied upon here:* `Math/Proofs/BE-gauge.md` (draft PR #47, issue #38, not merged; round 1 read at commit 48dac28,
+since revised, head 1f80042 on 2026-12-25) writes out the conversion of
 Dittrich-Geiller (3.9f) with (A8) to (BE-R) (its sections 2-3), replaces Lemma S by a hand proof (section 4) and reports the exact check of
 (TV-BE) on every label tuple up to k = 17 (section 6). It leaves open one point of citation (its section 5.3): that (3.9f), equivalently
 Taylor-Woodward eq. (5), holds for the repository's 6j at level k is cited, not derived. Its round-1 review (draft PR #49) accepts the
-conversion and the orbit reduction with minor fixes, did not rerun the full k = 13..17 enumeration, and found its Lemma G (in the gauge
-argument of section 5) false as stated. Until that note is merged, the exact range claimed here remains k <= 12.
+conversion and the orbit reduction with minor fixes and did not rerun the full k = 13..17 enumeration; its Lemma G (in the gauge
+argument of section 5), false as stated at 48dac28, has been revised, and the round-2 review (`Math/reviews/BE-GAUGE-r2.md`) returned
+accept-with-fixes (wording). Until that note is merged, the exact range claimed here remains k <= 12.
 
 *Exact verification* (`scripts/verify_m005_local_exact.py`, python-flint, field K_k = Q(2cos(pi/(k+2))), no square roots evaluated: radical parts of the two sides are asserted equal and the K_k coefficients compared):
-(TV-BE) for **all** label 9-tuples with k <= 12 (a nonzero term needs six faces, abd, abe, bcd, bce, acd, ace, admissible, so the enumeration runs over exactly the tuples satisfying them; all other tuples give 0 = 0; instance counts per k are in the JSON, 5,770,583 at k = 12), (TV-O) for all admissible data with k <= 18, (FUS) for k <= 18, Lemma S. Negative controls (a wrong weight or a flipped phase are rejected) are in `tests/test_m005_exact.py`.
+(TV-BE) for **all** label 9-tuples with k <= 12 (a nonzero term needs six faces, abd, abe, bcd, bce, acd, ace, admissible, so the enumeration runs over exactly the tuples satisfying them; all other tuples give 0 = 0; instance counts per k are in the JSON, 5,770,583 at k = 12), (TV-O) for all admissible data with k <= 18, (FUS) for k <= 18, Lemma S. Negative controls in `tests/test_m005_exact.py` use a wrong weight (d_n^2 in place of w_n^2), which is rejected. There is no
+flipped-phase control (an earlier version wrongly said so), and replacing i^{-sum j} by i^{+sum j} could not serve as one: it conjugates
+both sides, whose relative phase is +-1 (round-2 review of the BE-gauge note, `Math/reviews/BE-GAUGE-r2.md`, N4).
 
 ## 3. Lemmas on a single tent
 
 **Lemma A (locality; proved).** (i) Lambda^v_t(x,y) depends only on x restricted to inc(v) u link(v) and on y restricted to inc(v). (ii) P_v is block diagonal over the labelling of E - inc(v). (iii) The sum over intermediate states y in a product of two tent operators may be taken over **all** y in {0..k}^{inc(v)}, because the faces (y_{e_j}, y_{e_{j+1}}, x_{l_j}) are faces of the tetrahedra, so inadmissible y give zero. (Proof: the six-j symbols involve only the labels listed, and every triangle containing an edge of inc(v) is in star(v).)
 
-**Lemma R (real and symmetric; proved).** Under (H1),(H2) every Lambda^v_t(x,y) is real, and Lambda^v_t(x,y) = Lambda^v_t(y,x).
-*Proof.* Phases: sum_j S_j = n t + 2 sum_e (x_e+y_e) + sum_j l_j, so the phase of a term is i^{-nt} (-1)^{sum_e(x_e+y_e)} i^{-sum_j l_j} i^{nu(x)+nu(y)}, nu(x) = #{e in inc(v): x_e odd} (from w_n = i^{[n odd]} sqrt(d_n), where d_n > 0 because 0 <= n <= k gives n+1 < k+2). For nonzero terms the faces give (P1) t = x_e + y_e mod 2 for every e in inc(v), and summing the faces (l_j, x_{e_j}, x_{e_{j+1}}) gives (P2) sum_j l_j even. With n even, i^{-nt} = (-1)^{nt/2} and i^{-sum l} = (-1)^{sum l/2} are real; by (P1) the parity pattern of y equals that of x (t even) or its complement (t odd), so nu(x)+nu(y) = 2 nu(x) or n, even. Hence the term is real. (So "take the real part" in D-004 is vacuous under (H2).) Symmetry: exchanging x and y exchanges columns 2 and 3 of the six-j, a tetrahedral symmetry (S); weights and phases are symmetric. ∎
+**Lemma R (real and symmetric; proved).** Under (H1) every Lambda^v_t(x,y) is real, and Lambda^v_t(x,y) = Lambda^v_t(y,x).
+*Proof.* Phases: sum_j S_j = n t + 2 sum_e (x_e+y_e) + sum_j l_j, so the phase of a term is i^{-nt} (-1)^{sum_e(x_e+y_e)} i^{-sum_j l_j} i^{nu(x)+nu(y)}, nu(x) = #{e in inc(v): x_e odd} (from w_n = i^{[n odd]} sqrt(d_n), where d_n > 0 because 0 <= n <= k gives n+1 < k+2). For nonzero terms the faces give (P1) t = x_e + y_e mod 2 for every e in inc(v), and summing the faces (l_j, x_{e_j}, x_{e_{j+1}}) gives (P2) sum_j l_j even. The factor i^{-sum l} = (-1)^{sum l/2} is real by (P2). If t is even, (P1) gives y_e = x_e mod 2, so nu(x)+nu(y) = 2 nu(x) is even, and nt is even; both i^{-nt} and i^{nu(x)+nu(y)} are real. If t is odd, (P1) gives y_e = 1 - x_e mod 2, so nu(y) = n - nu(x) and i^{-nt} i^{nu(x)+nu(y)} = i^{-n(t-1)}, which is real because t-1 is even. Hence the term is real for every degree n. (So "take the real part" in D-004 is vacuous under (H1).) Symmetry: exchanging x and y exchanges columns 2 and 3 of the six-j, a tetrahedral symmetry (S); weights and phases are symmetric. ∎
 
 **Lemma B (non-adjacent tents commute; proved).** If v and w are not joined by an edge, inc(w) is disjoint from inc(v) u link(v) and vice versa, so by Lemma A the two products have the same matrix elements. (Also a special case of Theorem B with no shared triangle.)
 
 ## 4. Theorem A (fusion) and idempotence
 
-**Theorem A.** Under (H1),(H2), for every vertex v and all t, u: Lambda^v_t Lambda^v_u = sum_r N_{tu}^r Lambda^v_r.
+**Theorem A.** Under (H1), for every vertex v and all t, u: Lambda^v_t Lambda^v_u = sum_r N_{tu}^r Lambda^v_r.
 
 *Proof.* Fix x, z (z = x off inc(v), link labels l_j = x_{l_j} = z_{l_j}); write a_j = x_{e_j}, b_j = y_{e_j}, c_j = z_{e_j}. By Lemma A(iii),
 (Lambda_t Lambda_u)(x,z) = sum_{b in {0..k}^n} prod_j [ tau[v,v',h_j,h_{j+1}] tau[v',v'',h_j,h_{j+1}] ] prod_j w_{a_j} w_{b_j}^2 w_{c_j},
@@ -112,15 +128,18 @@ sum_b = delta_{r_{j-1} r_j} chi_j(r) / w_r^2, chi_j(r) = [(t,u,r) and (r,a_j,c_j
 (Lambda_t Lambda_u)(x,z) = sum_r N_{tu}^r prod_j Y_j(r) prod_j w_{a_j} w_{c_j} = sum_r N_{tu}^r Lambda_r(x,z). ∎
 
 **Corollary (idempotence).** P_v = D^{-2} sum_t w_t^2 Lambda_t is real symmetric (Lemma R) and
-P_v^2 = D^{-4} sum_r (sum_{t,u} w_t^2 w_u^2 N_{tu}^r) Lambda_r = D^{-4} sum_r D^2 w_r^2 Lambda_r = P_v by (FUS). So each P_v is an orthogonal projector, on every T satisfying (H1),(H2).
+P_v^2 = D^{-4} sum_r (sum_{t,u} w_t^2 w_u^2 N_{tu}^r) Lambda_r = D^{-4} sum_r D^2 w_r^2 Lambda_r = P_v by (FUS). So each P_v is an orthogonal projector, on every T satisfying (H1) (vertices of odd degree included: checked exactly on the boundary
+of the tetrahedron, k = 1, 2, and on T_{2x2} with one triangle split in three, k = 1, `test_exact_tents_odd_degree`; in floating
+point on the tetrahedron and a triangular bipyramid, k = 1, 2, 3, `test_odd_degree_vertices_theorems_A_B`).
 
-*Remark (what the proof does and does not discriminate).* The argument is per label t: Theorem A holds for each (t,u), and (FUS) holds with d_t in place of w_t^2 (N != 0 forces t+u = r mod 2). Hence P'_v = D^{-2} sum_t d_t Lambda^v_t is also a commuting family of projectors (checked exactly: `test_sign_of_w_squared_does_not_matter_for_theorems_A_B`; for T_{2x2}, k=1,2 its product also has trace (k+1)^2). So idempotence and commutation are insensitive to the sign (-1)^t in the weight w_t^2 of the sum over t (not to the signs in the edge weights w_n, which enter (TV-BE) and (TV-O)); the quantity that matters is the phase i^{-sum j} (without it the BE sign in Lemma S fails and the operator is the T-038 control, not a projector).
+*Remark (what the proof does and does not discriminate).* The argument is per label t: Theorem A holds for each (t,u), and (FUS) holds with d_t in place of w_t^2 (N != 0 forces t+u = r mod 2). Hence P'_v = D^{-2} sum_t d_t Lambda^v_t is also a commuting family of projectors (checked exactly: `test_sign_of_w_squared_does_not_matter_for_theorems_A_B`; for T_{2x2}, k=1,2 its product also has trace (k+1)^2). So idempotence and commutation are insensitive to the sign (-1)^t in the weight w_t^2 of the sum over t (not to the signs in the edge weights w_n, which enter (TV-BE) and (TV-O)); the quantity that matters is the phase i^{-sum j} (without the phases the BE sign in Lemma S fails; the T-038 control, which omits the phases and also replaces w_x by sqrt(d_x), is not a
+projector).
 
 The operators B^s_v := (-1)^s Lambda^v_s satisfy B^s B^t = sum_r N_{st}^r B^r too (N != 0 forces s+t = r mod 2) and P_v = sum_s (d_s/D^2) B^s_v: this is Levin-Wen's relation (C3) with their a_s = d_s / sum d^2 (section 7).
 
 ## 5. Theorem B (commutation), including multi-edge adjacency
 
-**Theorem B.** Under (H1),(H2), for all vertices v != w and all t, u: Lambda^v_t Lambda^w_u = Lambda^w_u Lambda^v_t. Hence [P_v, P_w] = 0.
+**Theorem B.** Under (H1), for all vertices v != w and all t, u: Lambda^v_t Lambda^w_u = Lambda^w_u Lambda^v_t. Hence [P_v, P_w] = 0.
 
 *Proof.* Let S = inc(v) n inc(w) (the shared edges, |S| >= 0). A triangle containing both v and w has exactly one v-w edge, so the triangles of star(v) n star(w) are exactly the 2|S| triangles D_s, D'_s (s in S) on the two sides of the shared edges, and no triangle serves two s.
 Compare (Lambda^v_t Lambda^w_u)(x,z) = sum_y Lambda^v_t(x,y) Lambda^w_u(y,z) with the other order; z - x is supported on inc(v) u inc(w).
@@ -139,19 +158,20 @@ In E the edges y = v'w and m = vw' are opposite, and the faces containing m, (v,
 
 The proof never assumes |S| = 1, and it does not assume that D_s, D'_s have distinct third vertices or share no further edge: all labels are parameters of an identity that holds for arbitrary labels, so multi-edge adjacency needs no separate treatment.
 
-**Corollary.** For every T with (H1),(H2) and every k for which the local identities hold, the family {P_v} is a commuting family of real symmetric idempotents, so Pi = prod_v P_v is an orthogonal projector with rank(Pi) = tr(Pi). In particular Lemma 2's hypothesis (commuting tents) holds for all torus_lattice(Lx, Ly), Lx, Ly >= 2, for k <= 12, and for all k given the cited form of (BE-R).
+**Corollary.** For every T with (H1) and every k for which the local identities hold, the family {P_v} is a commuting family of real symmetric idempotents, so Pi = prod_v P_v is an orthogonal projector with rank(Pi) = tr(Pi). In particular Lemma 2's hypothesis (commuting tents) holds for all torus_lattice(Lx, Ly), Lx, Ly >= 2, for k <= 12; for 12 < k <= 18 given the cited form of (BE-R); and for k > 18 given also the cited orthogonality (M-008);
+tetrahedral symmetry holds for all k (section 2).
 
 ## 6. Rank
 
-Rank(Pi) = (k+1)^2 is **not** proved here. It reduces to M-004 (dim Z_TV(T^2) = (k+1)^2, whose cited chain is PR #26, still numerically-supported) together with the identification of Pi with the TV cylinder operator Z(T x I): Kirillov arXiv:1106.6033 defines Z_TV(Sigma) as the image of Z(Sigma x I) (Section 4, p. 11, immediately before Theorem 5.1) and proves that there is a canonical isomorphism H^string(Sigma) ≃ Z_TV(Sigma) (Theorem 5.1, p. 11; an isomorphism, not an equality) and that the B_p are commuting projectors with image H^string(Sigma) (Theorem 3.9 (1)-(3), p. 9; Theorem 7.3, p. 22, for surfaces with boundary). That Pi equals the TV cylinder operator needs TV invariance relative to the boundary (not verified here); it is supported by the exact/numerical agreement of Pi with the staircase projector up to a +-1 diagonal gauge (`results/m005_staircase_fast.json`, `results/m005_staircase_rows.json`). tr(Pi) = (k+1)^2 is verified exactly for T_{2x2} (k=1,2), T_{3x2} (k=1), T_{3x3} (k=1) in K_k, and numerically for the cases of `results/m005_tents_blocked*.json`.
+Rank(Pi) = (k+1)^2 is **not** proved here. It reduces to M-004 (dim Z_TV(T^2) = (k+1)^2, whose cited chain is PR #26, still numerically-supported) together with the identification of Pi with the TV cylinder operator Z(T x I): Kirillov arXiv:1106.6033 defines Z_TV(Sigma) as the image of Z(Sigma x I) (Section 4, p. 11, immediately before Theorem 5.1) and proves that there is a canonical isomorphism H^string(Sigma) ≃ Z_TV(Sigma) (Theorem 5.1, p. 11, for closed oriented surfaces; an isomorphism, not an equality) and that the B_p are commuting projectors with image isomorphic to H^string(Sigma) (Theorem 3.9 (1)-(3), p. 9; Theorem 7.3, p. 22, for surfaces with boundary). That Pi equals the TV cylinder operator needs TV invariance relative to the boundary (not verified here); it is supported by the exact/numerical agreement of Pi with the staircase projector up to a +-1 diagonal gauge (`results/m005_staircase_fast.json`, `results/m005_staircase_rows.json`). tr(Pi) = (k+1)^2 is verified exactly for T_{2x2} (k=1,2), T_{3x2} (k=1), T_{3x3} (k=1) in K_k, and numerically for the cases of `results/m005_tents_blocked*.json`.
 
 ## 7. Relation to Levin-Wen and Kirillov
 
-Read from the PDFs (arXiv listing versions): Levin-Wen cond-mat/0404617: Eq. (8) (F-symbol axioms: tetrahedral symmetry with the factors v_m v_n / (v_j v_l), v_i = sqrt(d_i) **positive**, and the pentagon), p. 6; Eq. (10) B_p = sum_s a_s B_p^s with a_s = d_s / sum d_i^2, Eq. (13) B_p^s as a product of six F-symbols, Eq. (14) (unitarity) and Sec. IV.B items 1-3, p. 7; Eq. (C2), (C3) B_p^{s2} B_p^{s1} = sum_k delta_{k* s2 s1} B_p^k and the remark that B_p is a projector for a_s = d_s / sum d^2, together with the commutation argument for adjacent plaquettes (Fig. 18), p. 19. Kirillov: Theorem 3.9 (p. 9), Theorem 5.1 (p. 11), Theorem 7.3 (p. 22). Dittrich-Geiller: (3.9a)-(3.9f) p. 16 and (A3)-(A8) (appendix A, p. 58).
+Read from the PDFs (arXiv listing versions): Levin-Wen cond-mat/0404617: Eq. (8) (F-symbol axioms: tetrahedral symmetry with the factors v_m v_n / (v_j v_l), v_i = sqrt(d_i) **positive**, and the pentagon), p. 6; Eq. (10) B_p = sum_s a_s B_p^s with a_s = d_s / sum d_i^2, Eq. (13) B_p^s as a product of six F-symbols, Eq. (14) (unitarity) and Sec. IV.B items 1-3, p. 7; Eq. (C2), (C3) B_p^{s2} B_p^{s1} = sum_k delta_{k* s2 s1} B_p^k and the remark that B_p is a projector for a_s = d_s / sum d^2, together with the commutation argument for adjacent plaquettes (Fig. 18), p. 19. Kirillov: Theorem 3.9 (p. 9), Theorem 5.1 (p. 11), Theorem 7.3 (p. 22). Dittrich-Geiller: (3.9a)-(3.9f) p. 16 and (A3)-(A8) (appendix A, p. 58; v_j^2 = (-1)^{2j} d_j is stated in the prose after (A3), which itself defines [n]).
 
 **What is established.** Theorem A says that the single-label tents (-1)^s Lambda^v_s are a representation of the SU(2)_k fusion algebra and P_v is the corresponding Levin-Wen projector with a_s = d_s / D^2; Theorem B is the commutation property of Sec. IV.B item 1 (their Appendix C argument, which is the graphical form of the 2-3 and bubble identities used above). No appeal to Levin-Wen or Kirillov is needed for idempotence or commutation.
 
-**A false identification, recorded so that it is not reintroduced.** An earlier version of this note asserted that the D-004 amplitude equals the product of six F-symbols of Levin-Wen Eq. (13) up to a common diagonal gauge, with F the Dittrich-Geiller symbols (A8). This is **false**. For SU(2) each factor of Eq. (13) with F = (-1)^{i+j+k+l} sqrt(d_m d_n) {ijm;kln} is, up to sign, the same tetrahedron and weight sqrt(d d') as in D-004, so the moduli agree entrywise (<= 6.7e-16) but, for degree 6, the signs combine to (-1)^{n s + sum_e(x_e+y_e) + sum_l x_l} = 1: the operator obtained is exactly the negative-control operator of T-038 (no phase, positive weights), which is **not** idempotent (idempotence error 0.50 for T_{2x2} k=2, 1.0 for T_{3x2} k=1, 0.72 for T_{2x2} k=3), while P_v is; the entrywise sign ratio takes both values in near equal numbers, and a +-1 diagonal gauge G (G^2 = 1) cannot turn a non-idempotent operator into an idempotent one (`scripts/m005_lw_gauge_check.py`, `results/m005_lw_gauge_check.json`). Reason: Levin-Wen's axiom (8) takes v_i = sqrt(d_i) real, whereas the SU(2)_k symbols have v_j^2 = (-1)^{2j} d_j (Dittrich-Geiller (A3)), i.e. the Frobenius-Schur twist for half-integer spins that D-010 already flags. The TV phases i^{-sum j} and the edge weights w_x of D-004 are exactly what repairs this. The sign (-1)^t in the weight w_t^2 of the sum over t is **not** needed for that: by the Remark of section 4, d_t in place of w_t^2 also gives commuting projectors. Its role is in matching Levin-Wen's form P_v = sum_s (d_s/D^2) B^s_v with B^s_v = (-1)^s Lambda^v_s. A factor-by-factor identification with Eq. (13) therefore needs an FS-corrected F; it is not needed for any statement above and is **not** carried out.
+**A false identification, recorded so that it is not reintroduced.** An earlier version of this note asserted that the D-004 amplitude equals the product of six F-symbols of Levin-Wen Eq. (13) up to a common diagonal gauge, with F the Dittrich-Geiller symbols (A8). This is **false**. For SU(2) each factor of Eq. (13) with F = (-1)^{i+j+k+l} sqrt(d_m d_n) {ijm;kln} is, up to sign, the same tetrahedron and weight sqrt(d d') as in D-004, so the moduli agree entrywise (<= 6.7e-16) but, for degree 6, the signs combine to (-1)^{n s + sum_e(x_e+y_e) + sum_l x_l} = 1: the operator obtained is exactly the negative-control operator of T-038 (no phase, positive weights), which is **not** idempotent (idempotence error 0.50 for T_{2x2} k=2, 1.0 for T_{3x2} k=1, 0.72 for T_{2x2} k=3), while P_v is; the entrywise sign ratio takes both values in near equal numbers, and a +-1 diagonal gauge G (G^2 = 1) cannot turn a non-idempotent operator into an idempotent one (`scripts/m005_lw_gauge_check.py`, `results/m005_lw_gauge_check.json`). Reason: Levin-Wen's axiom (8) takes v_i = sqrt(d_i) real, whereas the SU(2)_k symbols have v_j^2 = (-1)^{2j} d_j (Dittrich-Geiller, sentence following (A3)), i.e. the Frobenius-Schur twist for half-integer spins that D-010 already flags. The TV phases i^{-sum j} and the edge weights w_x of D-004 are exactly what repairs this. The sign (-1)^t in the weight w_t^2 of the sum over t is **not** needed for that: by the Remark of section 4, d_t in place of w_t^2 also gives commuting projectors. Its role is in matching Levin-Wen's form P_v = sum_s (d_s/D^2) B^s_v with B^s_v = (-1)^s Lambda^v_s. A factor-by-factor identification with Eq. (13) therefore needs an FS-corrected F; it is not needed for any statement above and is **not** carried out.
 
 ## 8. Computed evidence for the reductions (not part of the proof)
 
@@ -162,15 +182,18 @@ Read from the PDFs (arXiv listing versions): Levin-Wen cond-mat/0404617: Eq. (8)
 
 ## 9. Open points for the reviewer
 
-1. (TV-BE) for k > 12 rests, within this note, on (BE-R) (cited, conversion from DG (3.9f) not written out) and Lemma S (exhaustive mod-4 check). Pending: `Math/Proofs/BE-gauge.md` (draft PR #47; section 2) supplies the conversion and an exact check to k = 17; for k > 17 the statement stays conditional on the cited identity, whose derivation in the repository's gauge has not been read.
-2. (H2): odd-degree vertices are outside the proof (the D-004 amplitude is then complex and "take the real part" is an extra step).
+1. For k > 18 the argument also rests on the cited orthogonality (M-008, exact for k <= 18 only). (S) needs no citation (section 2).
+   (TV-BE) for k > 12 rests, within this note, on (BE-R) (cited, conversion from DG (3.9f) not written out) and Lemma S (exhaustive mod-4 check). Pending: `Math/Proofs/BE-gauge.md` (draft PR #47; section 2) supplies, once merged, the conversion and an exact check to k = 17; for k > 17 the statement would stay conditional on the cited identity, whose derivation in the repository's gauge has not been read.
+2. (Closed by review r2: odd-degree vertices need no separate treatment; Lemma R.) `src/tvtorus/exact_tents.py` accepts every
+   degree since review r3; the committed result files of section 8 are for even degrees only, and the odd-degree exact checks are
+   the small cases of `test_exact_tents_odd_degree`.
 3. Rank, section 6: M-004 and the identification Pi = Z(T x I).
 4. Lemma A(iii) and the face bookkeeping in Theorem A / (LC) (which labels are shared, which are summed) are the places where an off-by-one in the combinatorics would hide; the exact checks of section 8 test them on T_{2x2}, T_{3x2}, T_{3x3}.
 5. The exact arithmetic (`src/tvtorus/exact_k.py`, `scripts/verify_m005_local_exact.py`), on which "complete computer-assisted proof for k <= 12" rests, was not audited line by line in round 1. The reviewer's independent floating-point code covered (TV-BE) exhaustively for k <= 4 and only by random sampling at k = 5; k = 5..12 rest on the exact run.
 6. Page locators: Dittrich-Geiller p. 16 and p. 58 (A3), (A8) could not be checked by the M-005 reviewer (text without page markers, appendix cut off). The Levin-Wen locators, Barrett-Westbury Prop. 5.2 and TV92 (**) were not checked in round 1.
 7. Rank and staircase parts of M-005, and T_min, T_{Lx x 1}, T_{1 x Ly}: outside this proof (section 0).
 
-## Changes after review r1 (2026-12-19)
+## Changes after review r1 (2026-12-24)
 
 | Finding (`Math/reviews/M-005-r1.md`) | Change |
 |---|---|
@@ -187,3 +210,31 @@ Read from the PDFs (arXiv listing versions): Levin-Wen cond-mat/0404617: Eq. (8)
 | Nit 3 (n counts edges and triangles) | One-line argument added in section 1. |
 | Nit 4 (clash on z) | Label of vw' in the proof of (LC) renamed m; z is only the final labelling and its values. |
 | Nit 5 (d_n > 0) | Stated in Lemma R. |
+
+## Changes after review r2 (2026-12-24)
+
+Review: `Math/reviews/M-005-r2.md`, plus finding N4 of `Math/reviews/BE-GAUGE-r2.md`. No evidence class is changed. (The heading of the
+round-1 change log was also misdated 2026-12-19 and is corrected.)
+
+| Finding | Change |
+|---|---|
+| E1 (amplitude is real for every degree; (H2) unnecessary) | Lemma R proof extended to odd degree; (H2) dropped from the hypotheses of Lemma R, Theorems A and B and the corollaries (it was used nowhere else in this note); section 9 point 2 rewritten. This widens the class of surfaces covered and has not been re-reviewed. New float test on odd-degree surfaces. |
+| E2 ("never needs a single cycle" is false) | Section 1 corrected: Theorem A uses the single-cycle link of a surface vertex; pseudo-surface counterexample committed as a test. |
+| G1 (conditions for k > 18) | Sections 0, 5 (corollary) and 9 point 1. |
+| N1 (BE-gauge "once merged") | Section 9 point 1. |
+| N2 (pinned commit of PR #47) | Section 2 updated to the revised head and the round-2 review. |
+| N3 (v_j^2 is in the prose after (A3)) | Section 7. |
+| N4 (image isomorphic; oriented surfaces) | Section 6. |
+| N5 ("without the phases") | Section 4 Remark. |
+| N6 (status line) | Updated. |
+| BE-GAUGE-r2 N4 (no flipped-phase control exists) | Section 2 corrected; no such control added, since the obvious one cannot fail. |
+
+## Changes after review r3 (2026-12-25)
+
+| Finding (`Math/reviews/M-005-r3.md`, PR #63) | Change |
+|---|---|
+| N1 ((S) said to be cited for k > 18) | Sections 0, 2, 5 and 9: (S) follows from the Racah formula for all k (PR #47, `BE-gauge.md` section 2); for k > 18 the cited inputs are BE and orthogonality. |
+| N2 (stale pinned head) | Section 2: `1f80042`. |
+| N3 (agreement with P_T at odd degree) | Section 0, Scope: it cannot hold on all of the class; test added. |
+| N4 (even-degree guard) | Guard and docstring remark lifted in `src/tvtorus/exact_tents.py` (the per-term real-phase assertion is kept); `test_exact_tents_odd_degree` added; "floating point" wording in sections 4 and 9 replaced. |
+| N5 (`DEVIATIONS.md` says even vertex degrees) | Dated line appended to `DEVIATIONS.md`. |

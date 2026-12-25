@@ -30,7 +30,7 @@ from the literature**: the pentagon holds because C is a monoidal category.
 | FNWW | M. Freedman, C. Nayak, K. Walker, Z. Wang, *On picture (2+1)-TQFTs*, arXiv:0806.1926 | PDF text: Theorem 2.15 p. 9 (Jones-Wenzl), Lemma 3.4, (3.5), Lemma 3.6, Lemma 3.7, Theorem 3.9 (pp. 19-24) | Jones-Wenzl; Hopf link; modularity |
 | Chen | J. Chen, *The Temperley-Lieb categories and skein modules* (thesis), arXiv:1502.06845 | PDF text: Lemma 5.2.2 p. 40 (negligible morphisms form a tensor ideal). Note that his loop value is +[2]; only the loop-value-independent lemma is used | the quotient |
 | BK10 | B. Balsam, A. Kirillov Jr., arXiv:1004.1533v3 | PDF text: Section 1 (pp. 2-5: sqrt(d_X), (1.2)-(1.7), Theorem 1.4), (4.1) p. 15, pp. 16-18 (definition of Z(F,l), Def. 4.2, Theorem 4.4) | Section 7 |
-| DG | B. Dittrich, M. Geiller, arXiv:1604.05195 | as recorded in `projector-identification.md` section 1 (PR #46); not re-read here | (E1), v_j, G |
+| DG | B. Dittrich, M. Geiller, arXiv:1604.05195 | as recorded in `projector-identification.md` section 1; not re-read here | (E1), v_j, G |
 | TV10 | arXiv:1006.3501 | PDF text: Theorem 11.1 and Lemma 11.3 | torus dimension |
 | Mue | arXiv:math/0111205v1 | PDF text: Theorem 7.10, Corollary 7.11 | Z(C) |
 | ILZ | K. Iohara, G. Lehrer, R. Zhang, arXiv:1707.01196 | PDF text: Section 8 opening, Prop. 8.1 | relation to U_q sl2 (not used in any proof) |
@@ -271,10 +271,10 @@ against the tolerance 1e-9, so the script is not suitable for larger k in double
 * (BE)/(TV-BE), and orthogonality (TV-O), hold for all k by Theorems B, C: M-005's conditional step on the cited (BE-R) for k >= 18 and cited
   orthogonality for k >= 19 (`BE-gauge.md` section 7) could be replaced by a reference to this note **after review**. No class is changed here.
 * (C1) could be struck from the conditions on the rank claims **after review**; (C2) remains.
-* Edits the notes on the open PR branches would need (not made):
-  * `projector-identification.md` (PR #46): status line and Section 0 ("(C1), (C2) are open"), item 4, the sentence in Section 1 on the missing
+* Edits that the notes merged from PR #46 and PR #47 would need (not made here):
+  * `projector-identification.md`: status line and Section 0 ("(C1), (C2) are open"), item 4, the sentence in Section 1 on the missing
     categorical definition, Section 2 "Face and theta normalisation" (the statement that theta factors enter only through G should cite Theorem
     A), Sections 3-6 wherever "conditional on (C1)" appears, the (C1) row of Section 7, and Section 8. Section 6 "Which spherical structure" can
     add that C is modular with the signed structure.
-  * `BE-gauge.md` (PR #47): status line, scope, (B), sections 5.3 and 5.4 (the open points (a)-(d) are no longer needed for (TV-BE)), section 7.
+  * `BE-gauge.md`: status line, scope, (B), sections 5.3 and 5.4 (the open points (a)-(d) are no longer needed for (TV-BE)), section 7.
   * `M-004-sources.md` gap 2 (identification of the repository's 6j gauge with the category): could cite Theorem A.
