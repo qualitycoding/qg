@@ -1,0 +1,8 @@
+tet 1 tr prod P_v = [1, 0] (k+1)^2 = 4 sphere expects 1
+tet 2 tr prod P_v = [1, 0] (k+1)^2 = 9 sphere expects 1
+tet 3 tr prod P_v = [1, 0] (k+1)^2 = 16 sphere expects 1
+bip3 2 tr prod P_v = [1, 0] (k+1)^2 = 9 sphere expects 1
+T22_split1 1 tr prod P_v = [4, 0] (k+1)^2 = 4 sphere expects 1
+T22_split1 2 tr prod P_v = [9, 0] (k+1)^2 = 9 sphere expects 1
+T32_split1 1 tr prod P_v = [4, 0] (k+1)^2 = 4 sphere expects 1
+T22_split2 1 tr prod P_v = [4, 0] (k+1)^2 = 4 sphere expects 1

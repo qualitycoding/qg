@@ -1,0 +1,18 @@
+tet k=2 posw deg=[3, 3, 3, 3] N=36 p=1073741857 fail={'thmA': 36, 'idem': 4, 'thmB': 24, 'comm': 6, 'sym': 0} 0s
+bip3 k=3 posw deg=[4, 4, 4, 3, 3] N=800 p=1073742361 fail={'thmA': 80, 'idem': 5, 'thmB': 72, 'comm': 9, 'sym': 0} 1s
+T22_split1 k=1 posw deg=[7, 6, 7, 7, 3] N=64 p=1073741833 fail={'thmA': 16, 'idem': 4, 'thmB': 6, 'comm': 3, 'sym': 0} 0s
+T22_split1 k=2 posw deg=[7, 6, 7, 7, 3] N=2080 p=1073741857 fail={'thmA': 36, 'idem': 4, 'thmB': 12, 'comm': 3, 'sym': 0} 2s
+tet k=2 nophase deg=[3, 3, 3, 3] N=36 p=1073741857 fail={'thmA': 36, 'idem': 4, 'thmB': 42, 'comm': 6, 'sym': 0} 0s
+bip3 k=3 nophase deg=[4, 4, 4, 3, 3] N=800 p=1073742361 fail={'thmA': 80, 'idem': 5, 'thmB': 126, 'comm': 9, 'sym': 0} 1s
+T22_split1 k=1 nophase deg=[7, 6, 7, 7, 3] N=64 p=1073741833 fail={'thmA': 20, 'idem': 5, 'thmB': 18, 'comm': 9, 'sym': 0} 0s
+T22_split1 k=2 nophase deg=[7, 6, 7, 7, 3] N=2080 p=1073741857 fail={'thmA': 45, 'idem': 5, 'thmB': 63, 'comm': 9, 'sym': 0} 3s
+pseudo k 2 v 0 {'thmA': 1, 'idem': 1, 'thmB': 0, 'comm': 0, 'sym': 0}
+pseudo k 2 v 1 {'thmA': 0, 'idem': 0, 'thmB': 0, 'comm': 0, 'sym': 0}
+pseudo k 2 v 2 {'thmA': 0, 'idem': 0, 'thmB': 0, 'comm': 0, 'sym': 0}
+pseudo k 2 v 3 {'thmA': 0, 'idem': 0, 'thmB': 0, 'comm': 0, 'sym': 0}
+pseudo k 2 v 4 {'thmA': 0, 'idem': 0, 'thmB': 0, 'comm': 0, 'sym': 0}
+pseudo k 3 v 0 {'thmA': 4, 'idem': 1, 'thmB': 0, 'comm': 0, 'sym': 0}
+pseudo k 3 v 1 {'thmA': 0, 'idem': 0, 'thmB': 0, 'comm': 0, 'sym': 0}
+pseudo k 3 v 2 {'thmA': 0, 'idem': 0, 'thmB': 0, 'comm': 0, 'sym': 0}
+pseudo k 3 v 3 {'thmA': 0, 'idem': 0, 'thmB': 0, 'comm': 0, 'sym': 0}
+pseudo k 3 v 4 {'thmA': 0, 'idem': 0, 'thmB': 0, 'comm': 0, 'sym': 0}
