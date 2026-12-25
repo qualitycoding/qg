@@ -59,7 +59,7 @@ C1. **Sears, DLMF 17.9.14, first equality.** The statement used is correct.
 
 ## Independent checks
 
-All code is my own, in `Math/reviews/checks/be-spec/`. Nothing from the author's script is reused. Only the end-to-end float comparison imports
+All code is my own, in `review/checks/be-spec/`. Nothing from the author's script is reused. Only the end-to-end float comparison imports
 repository code (`SU2k.sixj`, `SU2k.qint`).
 
 * `generic_v.py` (exact arithmetic: a random point of F_p, p = 2^61-1; also the rational point v = 7/3): section 1 relations; Theorem R
