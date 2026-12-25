@@ -1,0 +1,7 @@
+Lemma T: n=37514 b=0: 315 coincident: 6698 failures=0 control detected=31063
+(C): n=4000 r=0: 1356 middle inadmissible: 1160 failures=0
+Sears as used: n=15625 failures=0
+face 1 Q_i - T_j is a difference of faces [4, 3, 2]
+face 2 Q_i - T_j is a difference of faces [3, 4, 1]
+face 3 Q_i - T_j is a difference of faces [2, 1, 4]
+face 4 Q_i - T_j is a difference of faces [1, 2, 3]

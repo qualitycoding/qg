@@ -1,0 +1,23 @@
+O exhaustive k=1 tuples=8 p!=q=0 control(unit weight) fails=0
+O exhaustive k=2 tuples=36 p!=q=2 control(unit weight) fails=16
+O exhaustive k=3 tuples=120 p!=q=16 control(unit weight) fails=96
+O exhaustive k=4 tuples=329 p!=q=70 control(unit weight) fails=260
+O exhaustive k=5 tuples=784 p!=q=224 control(unit weight) fails=744
+O exhaustive k=6 tuples=1680 p!=q=588 control(unit weight) fails=1464
+O exhaustive k=7 tuples=3312 p!=q=1344 control(unit weight) fails=3256
+O exhaustive k=8 tuples=6105 p!=q=2772 control(unit weight) fails=5549
+O exhaustive k=9 tuples=10648 p!=q=5280 control(unit weight) fails=10576
+O exhaustive k=10 tuples=17732 p!=q=9438 control(unit weight) fails=16578
+O exhaustive k=11 tuples=28392 p!=q=16016 control(unit weight) fails=28304
+O exhaustive k=12 tuples=43953 p!=q=26026 control(unit weight) fails=41721
+O sampled k=13 n=800 with a+b>k and c+d>k: 165
+O sampled k=17 n=800 with a+b>k and c+d>k: 169
+O sampled k=18 n=800 with a+b>k and c+d>k: 193
+O sampled k=19 n=800 with a+b>k and c+d>k: 160
+O sampled k=20 n=800 with a+b>k and c+d>k: 209
+O sampled k=25 n=800 with a+b>k and c+d>k: 171
+O sampled k=30 n=800 with a+b>k and c+d>k: 204
+O sampled k=41 n=800 with a+b>k and c+d>k: 142
+O sampled k=64 n=800 with a+b>k and c+d>k: 201
+special value triples 46375
+failures: 0 []
