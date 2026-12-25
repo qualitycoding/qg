@@ -1,15 +1,19 @@
 # Singular staircase and tent-stack complexes: open point (C2) of the projector identification (issue #37)
 
-**Status: DRAFT, 2026-12-25. No adversarial review. No evidence class, frozen statement, notation, manuscript or Lean file is changed.**
+**Status: DRAFT, 2026-12-25. Reviewed in round 1 (`Math/reviews/SINGULAR-r1.md`: accept with fixes); the fixes, which include a new
+argument in the proof of Theorem B (Section 3.4), have not been re-reviewed. (C2) is therefore OPEN until that review, and nothing here is
+`proved`. No evidence class, frozen statement, notation, manuscript or Lean file is changed.**
 Subject: (C2) of `projector-identification.md`: do the cited theorems (Balsam-Kirillov, arXiv:1004.1533, Thm 3.4 and 4.4) apply to the staircase
-and tent-stack complexes that are not simplicial (`T_min`, lattices with a side <= 2)? Two answers, independent of each other:
+and tent-stack complexes that are not simplicial (`T_min`, lattices with a side <= 2)? What this note offers:
 
-* **Theorem A** (Section 2). Every Delta-complex structure on a compact PL 3-manifold (or surface) in which no triangle has two sides on the
-  same edge **is** a polytope decomposition in the sense of BK10 Def. 3.1. All complexes of (C2) satisfy the condition. So BK10 Thm 4.4 applies to
-  them as stated.
-* **Theorem B** (Section 3). For the (E1) state sum (the amplitude with `tau`), relative invariance, gluing, idempotence and independence of the
-  rank hold for **arbitrary** Delta-complexes, singular boundary included, by reduction to triangulations. It uses only orthogonality, the 2-3
-  identity and the relative Pachner theorem, i.e. what the simplicial case already needs. It does not use (C1), BK10's Def. 3.1, or BK10 Lemma 3.5.
+* **Theorem B** (Section 3), on which a closure of (C2) would rest. For the (E1) state sum (the amplitude with `tau`), relative invariance, gluing,
+  idempotence and independence of the rank hold for **arbitrary** Delta-complexes, singular boundary included, by reduction to triangulations.
+  It uses orthogonality, the tetrahedral symmetry, the 2-3 identity and two results of PL topology (the relative Alexander theorem of
+  Turaev-Viro; subdivisions making a PL map simplicial). It does not use (C1), BK10's Def. 3.1 or BK10 Lemma 3.5.
+* **Theorem A** (Section 2). It only verifies a **hypothesis** of BK10's theorems: every Delta-complex structure on a compact PL 3-manifold (or
+  surface) in which no triangle has two sides on the same edge is a polytope decomposition in the sense of BK10 Def. 3.1, and the complexes of
+  (C2) satisfy the condition. It does not close (C2) by itself: for manifolds with boundary, BK10 Thm 4.4(2)-(4) rest on BK10 Lemma 3.5, whose
+  printed proof is incomplete (Section 2, end).
 
 Evidence: `src/tvtorus/delta_moves.py`, `scripts/verify_singular_complexes.py`, `configs/singular_complexes.json`,
 `results/singular_complexes.json`, `tests/test_singular_complexes.py`. The code is independent of `projectors.py` and `tv_state_sum.py`.
@@ -101,16 +105,22 @@ by moves M1-M3, and `sd^2 D` is a triangulation of M (Lemma 0). ∎
 prism face is a bottom or top copy of such a triangle, or has sides among `x_e` (or `y_e`), one vertical edge and `delta_e`, or has sides
 `x_{e1}, delta_{e2}, delta_{e3}` or `delta_{e1}, y_{e2}, delta_{e3}` with e2 != e3, resp. e1 != e3: three distinct edges. In a tent over v
 (three distinct vertices per star triangle) a face is a cap (a copy of a triangle of T) or has sides `t_v, x_e, y_e`. So the staircase, the
-tent stack and the surfaces themselves are polytope decompositions, and **BK10 Thm 4.4 (1)-(4) applies to them as stated**.
+tent stack and the surfaces themselves are polytope decompositions, so **the hypothesis of BK10 Thm 4.4 (1)-(4) holds for them**. The
+conclusions of (2)-(4) are then only as complete as BK10's proof of them (below).
 
-**(S) cannot be dropped from Lemma A.** For the one-tetrahedron S^3 with face pairings (01) and (23), a triangle has two sides on one edge, and
-M1 at its midpoint is not allowed (leaves not distinct). This does not show that such a D is not a polytope decomposition by some other route.
+**About (S).** The order of moves used in Lemma A needs (S). Whether the lemma itself needs it is not settled here. The one-tetrahedron S^3
+with face pairings (01) and (23) violates (S), and the order above fails on it at M1 (leaves not distinct); this does not show that it is not a
+polytope decomposition. The round-1 review (E2) reports another sequence of moves, each satisfying the hypotheses of M1-M3, from its barycentric
+subdivision to it (not reproduced in this note's code).
 
 **A remark on BK10's proof of Thm 3.4** (the source of 4.4(2), on manifolds with boundary). Lemma 3.5 states the case where the boundary
 decomposition N is a triangulation, for any two polytope decompositions M1, M2 coinciding with N on the boundary, and its proof is one line:
-the relative version of Pachner moves [Cas1995]. Casali's theorem is about triangulations; M1, M2 are by definition coarsenings of
+the relative version of Pachner moves [Cas1995] (and Lemma 3.6, the other half of Thm 3.4(2), is proved there for one case, the others
+"left to the reader"). Casali's theorem is about triangulations; M1, M2 are by definition coarsenings of
 triangulations whose boundary may be finer than N (as `sd^2 D` is above). The reduction of M_i to a triangulation by moves fixing `dM` is not
-written there. I do not claim that the statement is false. Theorem B supplies what is needed for Delta-complexes without relying on it.
+written there. Section 5 of
+BK10 proves Thm 4.4 from Thm 3.4. I do not claim that any of these statements is false. Theorem B supplies what is needed for the (E1) sum on
+Delta-complexes without relying on them.
 
 ## 3. Theorem B
 
@@ -127,12 +137,28 @@ written there. I do not claim that the statement is false. Theorem B supplies wh
 Used at level k: **(O)** orthogonality `sum_x d_x d_f {a b x; c d f}{a b x; c d g} = delta_fg`; **(TV-BE)** the 2-3 identity
 `tau[abcd] tau[abce] = sum_r w_r^2 tau[abde] tau[bcde] tau[acde]`, for all labels (`BE-gauge.md`); **(FUS)**
 `sum_{p,q: N_pq^c = 1} d_p d_q = d_c D^2` (proved, `M-005-commuting-tents.md` section 2). Status: (O) exact for k <= 18 (M-008), (TV-BE) exact
-for k <= 17 (`BE-gauge.md`); both cited for all k.
+for k <= 17 (`BE-gauge.md`); both cited for all k. The tetrahedral symmetry of
+`tau` is used as well (exact for k <= 18, M-008; cited for all k).
 
-**(RP), cited.** Two triangulations of a compact PL 3-manifold with the same triangulation K of the boundary (the two identifications with M
-agreeing on the boundary) are related by bistellar moves 1-4, 4-1, 2-3, 3-2 that leave K unchanged. Source: M. R. Casali, Geom. Dedicata 56
-(1995) 257-262. Read only: the abstract (institutional record, unimore.unifind.cineca.it/resource/item/16529) and a partial, garbled extract of
-the main theorem (academia.edu/12586294, via WebFetch); not the proof. It is the same citation BK10 Lemma 3.5 uses, in the form used there.
+**(RA), cited: the relative Alexander theorem.** Turaev-Viro, Topology 31 (1992), Section 3.2, Theorem 3.2.A (proof in their Appendix 1):
+for a dimensionally homogeneous polyhedron P with a subpolyhedron Q, any two triangulations of P coinciding on Q are related by Alexander moves
+and their inverses which do not change the triangulation of Q. An *Alexander move* (their 3.1) is the star subdivision along a simplex E: the
+star of E is replaced by the cone, centred at a point b of E, over the boundary of the star. Access: the article's ScienceDirect page
+(sciencedirect.com/science/article/pii/004093839290015A), read through a fetching tool that returns summaries with short quotations, not page by
+page; page numbers were not seen. The same statement is quoted in full as Theorem 2.14 of Banagl-Friedman, arXiv:math/0408156 (Algebr. Geom.
+Topol. 4 (2004), p. 535; read), who label it Theorem 3.1.A.
+
+*How it is read here.* "Triangulation of P" is taken in the narrowest sense: a simplicial complex whose simplices are straight and whose union is
+the set P (this is what the intersection of simplices used in their Appendix 1 presupposes). "Coinciding on Q": both have the same subcomplex on
+Q. Two abstract triangulations of one PL manifold are in general **not** two such triangulations of one set, so (RA) cannot be applied to them
+directly; step 3 of 3.4 deals with this. A move on a simplex E lying in Q of positive dimension puts a new vertex in Q, so the moves of (RA) are
+along simplices not in Q (a move on a vertex changes nothing).
+
+**(SM), cited.** For a PL map between compact polyhedra there are triangulations (subdivisions of any given ones) making it simplicial
+(Rourke-Sanderson, Theorem 2.14, as cited by Banagl-Friedman in the proof of their Theorem 2.12; the book was not read).
+
+Casali, Geom. Dedicata 56 (1995) 257-262 (abstract and a partial extract only), the source of BK10 Lemma 3.5 and of the first draft of this note,
+is background and is no longer used.
 
 **Identity (I).** For admissible (a,b,c): `D^-2 sum_{p,q,r} d_p d_q d_r {a b c; p q r}^2 = 1`.
 *Proof.* (O) and tetrahedral symmetry give `sum_r d_r {a b c; p q r}^2 = 1/d_c` if (p,q,c) is admissible and 0 otherwise (apply (O) with
@@ -148,6 +174,25 @@ ma, mb, mc, md): (TV-BE) with apexes d, m over abc sums out delta to `tau[abcd] 
 `tau[abcd] D^-2 sum w_alpha^2 w_beta^2 w_gamma^2 tau[abcm]^2`, and `w^2 w^2 w^2 tau[abcm]^2 = d_alpha d_beta d_gamma {..}^2` (the face sum
 ab+ac+bc is even), so the factor is 1 by (I); if `abc` is inadmissible both sides are 0. ∎
 
+**Star moves on interior simplices.** Let T be a triangulation of a compact PL 3-manifold with boundary subcomplex K, E a simplex of T **not in
+K**, and `sigma_E T` the star subdivision. Then `Z(T) = Z(sigma_E T)`, with the same boundary labels. The vertices of E, and simplices of the
+link of E, may well lie in K; only E itself may not. Since E is not in K, its open interior lies in the interior of M, so its link is a sphere.
+
+* E a vertex: `sigma_E T` is T with the vertex renamed.
+* E a tetrahedron: `sigma_E T` is obtained by one 1-4 move.
+* E a triangle abc, in the two tetrahedra abcN, abcS (N != S): a 1-4 move on abcN with new vertex O, then a 2-3 move across abc, between Oabc and
+  abcS (Barrett-Westbury, hep-th/9311155, Lemma 4.8, p. 18; stated there for closed manifolds, the move is local).
+* E an edge uw, in the tetrahedra `uw p_i p_{i+1}` (i mod n, n >= 3): a 1-4 move on `uw p_0 p_1` with new vertex m; then for j = 1, ..., n-2 a 2-3
+  move across `uw p_j`, between `uw m p_j` and `uw p_j p_{j+1}`; then a 3-2 move removing uw from `uw m p_{n-1}`, `uw p_{n-1} p_0`, `uw p_0 m`.
+  The result is the 2n tetrahedra `m u p_i p_{i+1}`, `m w p_i p_{i+1}` (Barrett-Westbury Lemma 4.9, p. 18; the range "j = 2, ..., n" printed
+  there should end at n-1, as their own count of 2p+1 tetrahedra shows).
+
+Each step is a move of 3.2 on a Delta-complex. *Weights.* A cell carries `D^-1` or `v` if it lies in `dM` and `D^-2` or `v^2` if it does not, and
+the moves leave `dM` as it is. So cells on the boundary of the ball being replaced keep their weights and labels, whether or not they lie in
+`dM`. Cells inside the ball lie inside M: they carry `D^-2`, `v^2` and are summed, as in the identities of 3.2. Every edge created contains the
+new vertex (O or m), so no new edge joins two boundary vertices; the only edge destroyed is E = uw, which is interior and was summed with `v^2`.
+The new vertex gets `D^-2` (from the 1-4 move). ∎
+
 ### 3.3 Boundary layers are real isometries
 
 Attach a tetrahedron t to D along one boundary triangle (a 1-3 move on the surface N = dD) or along the two triangles at a boundary edge e
@@ -161,52 +206,83 @@ real, and `Phi^T Phi = 1` on H(N): by (I), resp. by (O). Phi depends only on the
 
 Geometrically each attachment is a pinched collar: the tetrahedron is the region between the graphs of two functions `h <= h'` on |N|, equal
 outside the open triangle (resp. quadrilateral) concerned. Hence after any sequence W of such moves, `M ∪ W = M ∪ {0 <= t <= h(x)}` is PL
-homeomorphic to M (absorb into a collar of `dM` by rescaling `-1 <= t <= h(x)` fibrewise), the new boundary (the graph of h) being identified
-with N by projection. This holds although h vanishes at some points (the vertices of N are never lifted).
+homeomorphic to M (PL collar absorption: the interval `-1 <= t <= h(x)` of a collar of `dM` is carried onto `-1 <= t <= 0` piecewise linearly on
+a fine enough subdivision; the fibrewise rescaling itself is not PL), the new boundary (the graph of h) being identified with N by projection.
+This holds although h vanishes at some points (the vertices of N are never lifted).
 
 ### 3.4 The theorem
 
+**The boundary layers.** For a Delta surface N, `sd N` is obtained by: a 1-3 move in every triangle; then, for every edge e of N, a 1-3 move in
+**one** of the two triangles now lying on e, followed by the 2-2 move removing e. *Proof.* After the first step the two triangles on e are
+distinct (also if both came from one triangle of N): `(x y c)` and `(x y c')`, where x, y are the ends of e (possibly equal) and c, c' the new
+vertices. The 1-3 move in `(x y c)` with new vertex m gives `(x y m)`, `(x c m)`, `(y c m)`; e now lies on `(x y m)` and `(x y c')`, and the 2-2
+move replaces them by `(x m c')`, `(y m c')`. The four triangles around m are those of `sd N` around the midpoint of e, and the operations for
+different edges involve disjoint triangles. ∎ (`Surface.barycentric`; test: (V, E, F) = (V+E+F, 2E+6F, 6F) and isomorphism with `sd N`.)
+
 **Theorem B.** Let D1, D2 be Delta-complex structures on a compact PL 3-manifold M inducing the same structure N on `dM` (same identification
-on the boundary). At every k for which (O) and (TV-BE) hold, and given (RP), `Z(D1) = Z(D2)`. No condition (S), no orientability.
+on the boundary). At every k for which (O), the tetrahedral symmetry of tau and (TV-BE) hold, and given (RA) and (SM), `Z(D1) = Z(D2)`. No
+condition (S), no orientability.
 
-*Proof.* Let K = `sd^2 N`, a triangulation of `dM` (Lemma 0). `sd` of a surface is a sequence of 1-3 and 2-2 moves: a 1-3 move in every
-triangle, then a flip of every old edge (after the first step its two triangles are distinct). Attach the corresponding tetrahedra W to both
-D_i: `D^_i = D_i ∪ W` has boundary K, and `Z(D^_i) = Phi Z(D_i)` with the **same** Phi (3.3). Next subdivide the interior of `D^_i`
-barycentrically, leaving K alone, using only moves of 3.2:
+*Proof.*
 
-* each tetrahedron: one 1-4 move (stellar subdivision);
-* then each interior triangle of `D^_i`: a 1-4 move in the tetrahedron on one side, then a 2-3 move across the triangle (Barrett-Westbury,
-  hep-th/9311155, Lemma 4.8, p. 18); the tetrahedra on the two sides are distinct at this stage;
-* then each interior edge, lying in n >= 2 tetrahedra which are now distinct: one 1-4 move, n-2 moves 2-3, one 3-2 move (Barrett-Westbury,
-  Lemma 4.9, p. 18; the range "j = 2, ..., n" printed there should end at n-1, as their own count of 2p+1 tetrahedra shows).
+**Step 1: layers.** Let W be the tetrahedra of the 1-3 and 2-2 attachments performing `sd` twice on N, and `D^_i = D_i ∪ W`. W and the way it
+is attached depend only on N. The boundary of `D^_i` is `K`, a copy of `sd^2 N` (a triangulation, Lemma 0), and `Z(D^_i) = Phi Z(D_i)` with the
+**same** real isometry Phi (3.3). Moreover N, now a surface inside `D^_i`, meets K **only in the vertices of N**: every triangle of N has been
+covered by a 1-3 attachment and every edge of N removed by a 2-2 attachment.
 
-Do this twice. By Lemma 0 the result `E_i` is a triangulation, with boundary K, of `M ∪ W = M` (3.3), and `Z(E_i) = Z(D^_i)` (3.2). By (RP)
-and 3.2, `Z(E_1) = Z(E_2)`. So `Phi Z(D1) = Phi Z(D2)`, and `Phi^T Phi = 1` gives `Z(D1) = Z(D2)`. ∎
+**Step 2: subdivision.** Let `E_i` be obtained from `D^_i` by the barycentric subdivision of the cells not in K, done twice. By Lemma 0 it is
+a triangulation with boundary K, of `M ∪ W`, which is M (3.3). It is reached by star moves on interior cells in decreasing dimension (all
+tetrahedra, then triangles, then edges), which are the sequences of 3.2; for these cells of a Delta-complex the tetrahedra involved are distinct
+at the stage where they are used. So `Z(E_i) = Z(D^_i)`. Since the subdivision is defined cell by cell, `E_i = X_i ∪_S C`, where `X_i` is a
+subdivision of `D_i`, C is a subdivision of W and `S = X_i ∩ C` is a subdivision of N, with **C and S the same for i = 1, 2**; and `S ∩ K`
+consists of vertices.
+
+**Step 3: comparison.** `E_1` and `E_2` are abstract triangulations; (RA) needs two triangulations of one set. Since D1, D2 induce the same
+structure on `dM`, there is a PL homeomorphism `f: |D_1| -> |D_2|` (compose the two homeomorphisms with M) which is the identity on `|N|`. By
+(SM) there are subdivisions `J_i` of `X_i` such that `f: J_1 -> J_2` is a simplicial isomorphism. As f is the identity on `|S| = |N|`, `J_1` and
+`J_2` induce the same subdivision S' of S. Now subdivide C so that it induces S' on S and is unchanged on K: take S' on S and K on K (they agree
+on `S ∩ K`, which consists of vertices), then go up the skeleta of C, replacing each simplex not in `S ∪ K` by the cone from its barycentre over
+its already subdivided boundary. Call the result C'. Then `L_i = J_i ∪_{S'} C'` is a subdivision of `E_i` with boundary K, and `f ∪ id` is a
+simplicial isomorphism `L_1 -> L_2` which is the identity on K. Hence `Z(L_1) = Z(L_2)`.
+
+Finally `E_i` and `L_i` are two triangulations of the one set `|E_i|` which coincide on `Q = |K| = d|E_i|`. By (RA) they are related by star
+subdivisions on simplices not in K, and their inverses, so `Z(E_i) = Z(L_i)` by 3.2 ("star moves"; an inverse move needs nothing more, the
+statement being an equality).
+
+Altogether `Phi Z(D1) = Z(E_1) = Z(L_1) = Z(L_2) = Z(E_2) = Phi Z(D2)`, and `Phi^T Phi = 1` gives `Z(D1) = Z(D2)`. ∎
+
+(The layers do two jobs: they make the boundary simplicial, and they push N into the interior, so that `J_i` may subdivide it without touching
+the boundary.)
 
 ### 3.5 Consequences
 
 1. **Gluing** holds for any Delta-complexes by inspection of the definition: the two factors `D^-1` (resp. `v`) on a glued boundary vertex
    (resp. edge) give `D^-2` (resp. `v^2`), and the glued labels are summed.
 2. **Projector, singular boundary included.** For a closed Delta surface N (e.g. `T_min`) let `A_N = Z(C)`, C any Delta structure on `N x I`
-   with N on both ends. By Theorem B it does not depend on C, and by gluing and Theorem B `A_N^2 = A_N` (`C ∪_N C` is another such C).
+   with N on both ends. One exists even if the triangles of N carry no compatible vertex order: in each prism (triangle) x I, cone every square
+   face from its centre, then cone the boundary of the prism from its centre (the subdivision of a square does not depend on the direction of its
+   edge). By Theorem B it does not depend on C, and by gluing and Theorem B `A_N^2 = A_N` (`C ∪_N C` is another such C).
 3. **Reduction to a triangulation.** For K obtained from N by 1-3 and 2-2 moves, `A_K = Phi A_N Phi^T` (glue the layers to both ends and apply
-   Theorem B). Hence `A_N = Phi^T A_K Phi`, `rank A_N = rank A_K`, `trace A_N = trace A_K`. With K = `sd^2 N` simplicial: **the rank of
+   Theorem B). Hence `A_N = Phi^T A_K Phi`, `rank A_N = rank A_K`, `trace A_N = trace A_K`. With K = `sd^2 N` simplicial (3.4): **the rank of
    the projector of a singular surface equals that of a triangulation of it**.
-4. **D-003.** By Theorem I of `projector-identification.md` (algebraic; singular complexes included), `P_T = G A_T G` for T connected, closed,
-   orientable with (b). So `P_T` is a projector for `T_min` and every lattice, with a rank independent of T (that of `A_K` for a simplicial
-   torus K). This needs neither (C1) nor any topological statement about singular complexes.
-5. **Tents.** For the lattices with a side equal to 2 (where the stack exists), `A(M_stack) = A_T` by Theorem B (both are Delta structures on
+4. **Independence of the surface.** Any two triangulations of the torus are PL homeomorphic, hence related by the two-dimensional Pachner moves
+   1-3, 2-2, 3-1 and simplicial isomorphisms (Lickorish, arXiv:math/9911256, Theorem 5.9 and the moves shown after Definition 2.3, read). 1-3 and
+   2-2 preserve `rank A` by 3, 3-1 is the inverse of 1-3, and an isomorphism only relabels. With 3, `rank A_N` is the same for every Delta
+   structure N on the torus.
+5. **D-003.** By Theorem I of `projector-identification.md` (algebraic; singular complexes included), `P_T = G A_T G` for T connected, closed,
+   orientable with (b). So `P_T` is a projector for `T_min` and every lattice, with a rank independent of T (by 4). This needs neither (C1) nor any topological statement about singular complexes.
+6. **Tents.** For the lattices with a side equal to 2 (where the stack exists), `A(M_stack) = A_T` by Theorem B (both are Delta structures on
    `T x I` fibred over T with the same ends), so Proposition IV gives `prod_v P_v = E A_T E`.
 
-What (C2) does **not** touch: the value `(k+1)^2 = rank A_K` still rests on the identification of `A_K` for a triangulation with the
-categorical `Z_TV` (BK10 Thm 4.4(4), M-004), hence on (C1).
+What this does **not** touch: the value `(k+1)^2 = rank A_K` still rests on the identification of `A_K` for a triangulation with the
+categorical `Z_TV`, hence on (C1), and on BK10 Thm 4.4(4) (M-004) as published.
 
 ## 4. The other routes considered
 
 * **Barrett-Westbury Def. 4.10 / Thm 5.1** (PDF text: Section 4 and the start of Section 5). Their "singular manifolds" are closed. They are
   characterised there as face pairings of tetrahedra, but the proof of Thm 5.1 works with a "closed simplicial manifold", and no version with
   boundary is stated beyond the local equality on p. 21. So it does not cover `T x I`, and it was not used.
-* **Algebraic route**: it is Theorem B (layers built from 1-3 and 2-2 moves as isometries), with interior moves and (RP) for the part that is
+* **Algebraic route**: it is Theorem B (layers built from 1-3 and 2-2 moves as isometries), with interior moves and (RA) for the part that is
   not boundary.
 
 ## 5. Computational checks (`results/singular_complexes.json`; floating point; no part of the proofs except the shelling)
@@ -214,9 +290,17 @@ categorical `Z_TV` (BK10 Thm 4.4(4), M-004), hence on (C1).
 * **Theorem A.** A separate implementation performs the moves of Lemma A on `sd D` and asserts at every move the hypotheses of M1-M3
   (regularity, adjacency, the open-book condition), that the merged cell has the Euler characteristic of a ball, and at the end that the cells
   are exactly those of D: `sd D -> D` and `sd^2 D -> sd D` for D = `T_min` staircase, `sd D -> D` for the staircases `T_{1x1}, T_{1x2},
-  T_{2x2}, T_{2x3}` and tent stacks `T_{2x2}, T_{2x3}`. Negative control: the one-tetrahedron S^3 is refused at M1.
+  T_{2x2}, T_{2x3}` and tent stacks `T_{2x2}, T_{2x3}`. Negative control: on the one-tetrahedron S^3 this order of moves is refused at M1.
 * **Theorem B, interior.** `T_min` staircase, 6 -> 104 tetrahedra by 1-4, 2-3, 3-2 moves only, the manifold conditions checked after every
   move; `Z` unchanged at k = 1, 2 on 9 boundary entries (boundary `T_min` stays singular). Control: with the plain 6j the value changes.
+* **Theorem B, single star moves.** On the `T_min` staircase (10 interior triangles, 4 interior edges, degrees 4 and 6) and on a staircase over
+  a 7-vertex torus (70 and 28, degrees 4, 5, 6; simplicial, and the result is compared tetrahedron by tetrahedron with the star subdivision),
+  each interior triangle and edge is star-subdivided on its own by the sequences of 3.2, with the manifold conditions checked after every move.
+  All vertices lie on the boundary. `Z` is unchanged on 16 boundary entries, k = 1, 2, to 1e-10 of the largest entry. Control: with the plain 6j,
+  some triangle move and some edge move change `Z`.
+* **Theorem B, barycentric layers.** `T_min -> sd T_min` by the layers of 3.4: (V, E, F) = (6, 18, 12), `Phi^T Phi = 1`, and 16 entries of the
+  staircase on `sd T_min` agree with `Phi A_{Tmin} Phi^T`, k = 1, 2. (Tests compare the surface with `sd N` for `T_min`, two further tori, the
+  tetrahedron and a two-triangle sphere violating (S); the first draft's sequence is a failing control.)
 * **One-vertex S^3** (violates (S)): `Z = 1/D^2` before and after one interior subdivision (k = 1, 2); two rounds give a triangulation
   (combinatorial check).
 * **Theorem B, layers.** 28 surface moves take `T_min` to the 7-vertex triangulated torus K (simplicial). `Phi^T Phi = 1`. At k = 1 the whole
@@ -227,20 +311,21 @@ categorical `Z_TV` (BK10 Thm 4.4(4), M-004), hence on (C1).
 
 ## 6. Open / not shown
 
-* No adversarial review.
-* (RP) is cited from an abstract and a partial extract; the exact form stated in 3.1 (in particular that the identification of the boundary is
-  preserved) should be checked against Casali's text. It is the only topological input of Theorem B and, I judge, its weakest point.
-* (O), (TV-BE): exact only for k <= 18, k <= 17; cited beyond.
+* The fixes after round 1, including Step 3 of 3.4 and the paragraph on star moves, are **not reviewed**.
+* (RA) is cited; Turaev-Viro's article was read only through a summarising fetch tool (the statement also as quoted by Banagl-Friedman); their
+  Appendix 1 was not checked. (SM) is cited at second hand (standard PL topology).
+* (O), symmetry, (TV-BE): exact only for k <= 18, 18, 17; cited beyond.
 * (C1) is untouched, so the categorical amplitude of BK10 is still not identified with (E1) here.
-* Lemma A without (S) is open (not needed). The reduction step missing from BK10 Lemma 3.5 for general polytope decompositions (non-simplicial
-  cells) is not supplied; only Delta-complexes are treated.
+* Whether Lemma A holds without (S) is not settled here (not needed for (C2)).
+* The proof of BK10 Lemma 3.5 for general polytope decompositions (non-simplicial cells) is not supplied; only Delta-complexes are treated.
 * The numerics reach k = 2 only; no state sum was evaluated on a twice-subdivided complex.
 
 ## 7. Proposed consequences (author to decide)
 
-* (C2) can be recorded as closed (draft, pending review). Edits that `projector-identification.md` would need, none made here: status line
+* (C2) is **open** until Theorem B has been re-reviewed. If it passes, (C2) can be recorded as closed for the (E1) sum on the strength of
+  Theorem B (not of Theorem A), at the k of 6. Edits that `projector-identification.md` would need, none made here: status line
   ("(C1), (C2) are open"); Section 0 item 4 and item 3 ("and, for singular complexes, (C2)"); the end of Proposition III ("That reachability has
-  not been shown here", and the BW sentences, to be replaced by a pointer to Theorems A and B); Section 6 ("also on (C2)"); the (C2) row of the
+  not been shown here", and the BW sentences, to be replaced by a pointer to Theorem B); Section 6 ("also on (C2)"); the (C2) row of the
   table in Section 7; the paragraph of Section 7 on what is not derived; Section 8.
 * `M-005-commuting-tents.md` and `DEVIATIONS.md` D-010 (singularity of `T_min`) could cite this note.
 * No change of evidence class is proposed on the strength of this note alone.
@@ -248,5 +333,21 @@ categorical `Z_TV` (BK10 Thm 4.4(4), M-004), hence on (C1).
 ## 8. Reproduction
 
     export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-    PYTHONPATH=src python scripts/verify_singular_complexes.py configs/singular_complexes.json results/singular_complexes.json  # about 4 min, < 2.5 GB
+    PYTHONPATH=src python scripts/verify_singular_complexes.py configs/singular_complexes.json results/singular_complexes.json  # about 5 min, < 2.5 GB
     PYTHONPATH=src python -m pytest -q tests/test_singular_complexes.py                                                         # seconds
+
+## Changes after review r1 (2026-12-25)
+
+| finding | change |
+|---|---|
+| E1 (surface moves did not give `sd N`) | 3.4 "The boundary layers": corrected sequence, with proof; `Surface.barycentric` corrected; tests on (V, E, F), isomorphism with `sd N` and a failing control; new check with Phi for `sd T_min`. |
+| E2 ("(S) cannot be dropped") | Claim removed; Section 2 "About (S)". |
+| G1 (Theorem A alone does not close (C2)) | Header, Section 2 and Section 7: closure would rest on Theorem B; A verifies a hypothesis only. |
+| G2 ((RP) not what Casali is reported to say) | (RP) removed. (RA) = Turaev-Viro 3.2.A, with star moves proved in 3.2. The reviewer's proposed direct application to two abstract triangulations was not adopted as it stood: **new**, not reviewed, Step 3 of 3.4 (common set, via (SM) and the layers). |
+| G3 (rank independent of T) | 3.5.4: Pachner in dimension 2, Lickorish Thm 5.9. |
+| N1 | Tetrahedral symmetry added to 3.1 and Theorem B. |
+| N2 | 3.3: "PL collar absorption". |
+| N3 | 3.5.2: coned prisms. |
+| N4 | See E1. |
+
+Also new: checks of single star moves on interior triangles and edges, with a control (Section 5).

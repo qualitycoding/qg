@@ -152,7 +152,7 @@
    ]
   ]
  },
- "git_commit": "842559bb0f5b379b893f79c04d7a748de5969dbc",
+ "git_commit": "cdaa92ff36576fbe0bf8d6b9972ddc2b2ced1b32",
  "theorem_A_moves": {
   "sd D -> D, D = T_min staircase": {
    "M1": 30,
@@ -247,6 +247,74 @@
    "1/D^2": 0.24999999999999994
   }
  },
+ "theorem_B_star_moves": {
+  "T_min staircase (singular)": {
+   "interior_triangles": 10,
+   "interior_edges": 4,
+   "edge_degrees": [
+    4,
+    6
+   ],
+   "k=1": {
+    "max_abs_difference_triangles": 8.881784197001252e-16,
+    "max_abs_difference_edges": 9.992007221626409e-16,
+    "largest_value": 0.9999999999999993,
+    "control_plain_6j_triangles": 1.999999999999997,
+    "control_plain_6j_edges": 0.9999999999999991
+   },
+   "k=2": {
+    "max_abs_difference_triangles": 1.5543122344752192e-15,
+    "max_abs_difference_edges": 1.9984014443252818e-15,
+    "largest_value": 0.999999999999998,
+    "control_plain_6j_triangles": 0.999999999999998,
+    "control_plain_6j_edges": 0.9999999999999981
+   }
+  },
+  "7-vertex torus staircase (simplicial)": {
+   "interior_triangles": 70,
+   "interior_edges": 28,
+   "edge_degrees": [
+    4,
+    5,
+    6
+   ],
+   "k=1": {
+    "max_abs_difference_triangles": 1.5612511283791264e-17,
+    "max_abs_difference_edges": 2.0816681711721685e-17,
+    "largest_value": 0.015624999999999934,
+    "control_plain_6j_triangles": 0.031249999999999816,
+    "control_plain_6j_edges": 0.031249999999999816
+   },
+   "k=2": {
+    "max_abs_difference_triangles": 4.336808689942018e-19,
+    "max_abs_difference_edges": 5.421010862427522e-19,
+    "largest_value": 0.00024414062499999642,
+    "control_plain_6j_triangles": 0.00024414062499999648,
+    "control_plain_6j_edges": 0.0004882812499999924
+   }
+  }
+ },
+ "theorem_B_barycentric_layers": {
+  "V_E_F": [
+   6,
+   18,
+   12
+  ],
+  "tetrahedra_layered": 22,
+  "tetrahedra_staircase_on_sdN": 36,
+  "k=1": {
+   "rows_of_Phi_nonzero": 128,
+   "max_PhiT_Phi_minus_1": 3.4416913763379853e-15,
+   "max_A_sdN_minus_Phi_A_PhiT": 9.020562075079397e-17,
+   "largest_entry_compared": 0.031249999999999886
+  },
+  "k=2": {
+   "rows_of_Phi_nonzero": 7696,
+   "max_PhiT_Phi_minus_1": 4.9960036108132044e-15,
+   "max_A_sdN_minus_Phi_A_PhiT": 1.7780915628762273e-17,
+   "largest_entry_compared": 0.002071601898007442
+  }
+ },
  "theorem_B_layers": {
   "tetrahedra_layered_complex": 62,
   "tetrahedra_staircase_on_K": 42,
@@ -274,7 +342,7 @@
    "max_AK2_minus_AK": 1.1796119636642288e-16,
    "trace_AK": 3.9999999999999725,
    "relative_difference": 5.551115123125791e-15,
-   "seconds": 182.0
+   "seconds": 178.4
   },
   "k=2": {
    "dim_H_Tmin": 10,
@@ -293,7 +361,7 @@
    "max_layered_minus_Phi_A_PhiT": 7.047314121155779e-19,
    "largest_entry_compared": 0.0003662109374999952,
    "relative_difference": 5.6251299914342e-15,
-   "seconds": 22.8
+   "seconds": 18.6
   }
  }
 }
