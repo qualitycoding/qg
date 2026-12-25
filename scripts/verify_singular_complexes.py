@@ -204,6 +204,72 @@ def star_move_checks(cfg):
     return out
 
 
+def degree2_edge_checks(cfg):
+    """The edge sequence with n = 2 (one 1-4, no 2-3, one 3-2; review SINGULAR-r2, G1) on a Delta-complex.
+
+    D = one tetrahedron with face 0 glued to face 1 (a ball).  After the 1-4 moves and the triangle stars its edge of
+    degree 1 has degree 2; that edge alone is then starred and Z compared on every labelling of the boundary."""
+    D0 = Complex()
+    t = D0.add()
+    D0.join(t, 0, t, {0: 1, 1: 0, 2: 2, 3: 3})
+    D0.check_manifold()
+    cl, bd = D0.cells(), D0.boundary_cells()
+    for s_ in itertools.combinations(SLOTS, 2):  # track the boundary edges through the moves
+        if cl[(t, frozenset(s_))] in bd:
+            D0.markers.setdefault(("bd", cl[(t, frozenset(s_))]), (t, frozenset(s_)))
+    face = next(frozenset(s_) for s_ in itertools.combinations(SLOTS, 3) if cl[(t, frozenset(s_))] not in bd)
+
+    def degrees(X):
+        cl, bd, occ = X.cells(), X.boundary_cells(), defaultdict(list)
+        for tt in X.glue:
+            for s_ in itertools.combinations(SLOTS, 2):
+                if cl[(tt, frozenset(s_))] not in bd:
+                    occ[cl[(tt, frozenset(s_))]].append((tt, frozenset(s_)))
+        return occ
+
+    D1 = D0.copy()
+    D1.markers["F"] = (t, face)
+    D1.move14(t)
+    D1.subdivide_face("F", Complex.check_manifold)
+    two = [occ for occ in degrees(D1).values() if len(occ) == 2]
+    require(len(two) == 1, "one interior edge of degree 2")
+    D2 = D1.copy()
+    D2.markers["E"] = two[0][0]
+    before_cells = set(D1.cells()[(tt, frozenset([i]))] for tt in D1.glue for i in SLOTS)
+    D2.subdivide_edge("E", Complex.check_manifold)
+    D2.check_manifold()
+    require(len(D2.glue) - len(D1.glue) == 2, "number of tetrahedra of the edge move, n = 2")
+    cl = D2.cells()
+    nverts = len(set(cl[(tt, frozenset([i]))] for tt in D2.glue for i in SLOTS))
+    require(nverts == len(before_cells) + 1, "one new vertex")
+
+    out = {"tetrahedra": [len(D0.glue), len(D1.glue), len(D2.glue)], "edge_degree": 2}
+    keys = sorted(k_ for k_ in D0.markers if k_[0] == "bd")
+    out["boundary_edges"] = len(keys)
+    for k in cfg["levels"]:
+        G = SU2k(k)
+        row = {}
+        for plain, tag in ((False, "max_abs_difference"), (True, "control_plain_6j")):
+            TAU = tau_array(G, plain=plain)
+
+            def values(X):
+                cl = X.cells()
+                return np.array([state_sum(X, G, TAU, {cl[X.markers[k_]]: x for k_, x in zip(keys, xs)}, sparse=True)
+                                 for xs in itertools.product(range(k + 1), repeat=len(keys))])
+
+            v0, v1, v2 = values(D0), values(D1), values(D2)
+            row[f"{tag}_edge_move"] = float(np.abs(v2 - v1).max())
+            if not plain:
+                row["max_abs_difference_D_to_D1"] = float(np.abs(v1 - v0).max())
+                row["largest_value"] = float(np.abs(v0).max())
+        big = row["largest_value"]
+        require(big > 0 and max(row["max_abs_difference_edge_move"], row["max_abs_difference_D_to_D1"]) < 1e-10 * big,
+                f"degree-2 edge move {row}")
+        require(row["control_plain_6j_edge_move"] > 1e-3 * big, f"degree-2 control {row}")
+        out[f"k={k}"] = row
+    return out
+
+
 def vertex_names(X):
     """Name each vertex of a cylinder complex by the marked boundary edges at it (empty for an interior vertex)."""
     cl = X.cells()
@@ -404,6 +470,8 @@ def main(cfg_path, out_path):
     print("interior done", flush=True)
     res["theorem_B_closed_one_vertex_S3"] = one_vertex_sphere(s3, cfg["levels"])
     res["theorem_B_star_moves"] = star_move_checks(cfg)
+    res["theorem_B_degree2_edge_move"] = degree2_edge_checks(cfg)
+    print("degree 2", res["theorem_B_degree2_edge_move"], flush=True)
     res["theorem_B_barycentric_layers"] = barycentric_layer_checks(cfg)
     res["theorem_B_layers"] = layer_checks(cfg)
     json.dump(res, open(out_path, "w"), indent=1)

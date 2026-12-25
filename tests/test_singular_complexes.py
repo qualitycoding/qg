@@ -1,6 +1,8 @@
 """Quick checks for Math/Proofs/singular-complexes.md (open point (C2)); the full run is
 scripts/verify_singular_complexes.py."""
+import importlib.util
 import itertools
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -178,3 +180,13 @@ def test_one_star_move_on_an_interior_simplex_with_boundary_vertices(dim):
 
         diff = abs(value(X) - value(Y))
         assert diff > 1e-3 if plain else diff < 1e-10
+
+
+def test_edge_move_with_n_equal_2():
+    """Review SINGULAR-r2, G1: the edge sequence with no 2-3 move, with its negative control (inside the function)."""
+    path = Path(__file__).resolve().parents[1] / "scripts" / "verify_singular_complexes.py"
+    spec = importlib.util.spec_from_file_location("verify_singular_complexes", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    out = mod.degree2_edge_checks({"levels": [1, 2]})
+    assert out["edge_degree"] == 2 and out["tetrahedra"][2] - out["tetrahedra"][1] == 2
