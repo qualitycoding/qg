@@ -66,3 +66,37 @@ def test_specialisation_small_levels():
     assert c["control_wrong_pair_sign_detected"] > 0
     assert c["control_wrong_partner_detected"] > 0
     assert c["control_no_Dbar_detected"] > 0
+
+
+def test_orthogonality_against_repository_sixj():
+    """(TV-O) in float64 with the repository's sixj, tet_phase and edge_weight, k <= 4."""
+    for k in range(1, 5):
+        alg = SU2k(k)
+
+        def tau(a, b, x, c, d, f):
+            return alg.tet_phase(a, b, x, c, d, f) * alg.sixj(a, b, x, c, d, f)
+
+        seen = 0
+        for a, b, c, d, f, g in itertools.product(range(k + 1), repeat=6):
+            if not all(alg.admissible(*t) for t in ((a, d, f), (c, b, f), (a, d, g), (c, b, g))):
+                continue
+            total = sum(alg.edge_weight(x) ** 2 * tau(a, b, x, c, d, f) * tau(a, b, x, c, d, g)
+                        for x in alg.labels)
+            want = 1 / alg.edge_weight(f) ** 2 if f == g else 0
+            assert abs(total - want) < 1e-9
+            seen += 1
+        assert seen > 0
+
+
+def test_orthogonality_exact_small_levels():
+    spec = importlib.util.spec_from_file_location(
+        "check_be_orthogonality", _PATH.with_name("check_be_orthogonality.py"))
+    o = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(o)
+    fails, counts = [], {}
+    o.check_special_value(4, fails, counts)
+    for k in (1, 2, 3):
+        o.check_level(k, fails, counts)
+    assert fails == []
+    assert counts["level_k3"]["control_unit_weight_detected"] > 0
+    assert counts["level_k3"]["control_d_for_w2_detected"] > 0

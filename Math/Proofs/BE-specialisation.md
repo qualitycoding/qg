@@ -1,11 +1,11 @@
-# The Biedenharn-Elliott identity for every level k, by specialisation from generic v (draft, issue #38)
+# The Biedenharn-Elliott identity and orthogonality for every level k, by specialisation from generic v (draft, issue #38)
 
-**Status: DRAFT. It has had no adversarial review. Nothing here is marked `proved`; no evidence class, statement, manuscript or Lean file is changed.**
+**Status: DRAFT. Reviewed in round 1 (`Math/reviews/BE-SPEC-r1.md`, draft PR #69, accept-with-fixes for wording, at commit 62905c6). The fixes and the new section 5a (orthogonality) have not been re-reviewed. Nothing here is marked `proved`; no evidence class, statement, manuscript or Lean file is changed.**
 
-**What is claimed.** (BE-R) of `BE-gauge.md` (branch of PR #47), the Biedenharn-Elliott identity for the repository's 6j (`SU2k.sixj`), holds for **every** level k >= 0 and every label tuple. The proof is by hand:
+**What is claimed.** (BE-R) of `BE-gauge.md` (on `main`, merged from PR #47), the Biedenharn-Elliott identity for the repository's 6j (`SU2k.sixj`), holds for **every** level k >= 1 and every label tuple. (At k = 0 the only label is 0 and the identity is trivial, but `SU2k(0)` raises `ValueError`, so there is no repository 6j to speak of.) Section 5a (new) deduces the orthogonality relation for the same symbols. The proof is by hand:
 
 * **Theorem A** (sections 1-2). The identity, with its radicals cleared, holds over Q(v) for a formal variable v. Self-contained: U_q(sl_2) coupling vectors, a few one-line coefficient computations and a telescoping two-term recursion. No Racah formula, pentagon or q-summation theorem is cited.
-* **Theorem B** (sections 3-5). Setting v = exp(i pi/(k+2)) gives (BE-R). One classical theorem is cited: Sears' transformation of a terminating balanced 4phi3 (DLMF 17.9.14).
+* **Theorem B** (sections 3-5). Setting v = exp(i pi/(k+2)) gives (BE-R). One classical theorem is cited: Sears' transformation of a terminating balanced 4phi3 (DLMF 17.9.14; Koekoek-Swarttouw (0.6.29)).
 
 It does not use the skein-theoretic (Temperley-Lieb) route, nor any work on it.
 
@@ -19,7 +19,7 @@ The 6j symbol {j1 j2 j3; j4 j5 j6} has the faces (j1 j2 j3), (j1 j5 j6), (j4 j2 
 
 R{...} = sum_z (-1)^z [z+1]! / ( prod_{faces} [z - T]! prod_{i=1}^{3} [Q_i - z]! ),
 
-T = half the sum of a face, Q1 = (j1+j2+j4+j5)/2, Q2 = (j1+j3+j4+j6)/2, Q3 = (j2+j3+j5+j6)/2 (the order of the Q_i is immaterial). R := 0 if a face is not admissible (for a triangle violation this is automatic: the numbers Q_i - T are the triangle differences, so the range of z is empty). Each Q_i - T being a triangle difference also gives: R depends only on the set of four faces, so it has all 24 tetrahedral symmetries. The repository's symbol (`src/tvtorus/qgroup.py`) is sqrt(D D D D) R at v0 = exp(i pi/(k+2)), zero unless the four faces are level-k admissible.
+T = half the sum of a face, Q1 = (j1+j2+j4+j5)/2, Q2 = (j1+j3+j4+j6)/2, Q3 = (j2+j3+j5+j6)/2 (the order of the Q_i is immaterial). R := 0 if a face is not admissible (for a triangle violation this is automatic: the numbers Q_i - T are the triangle differences, so the range of z is empty). R has all 24 tetrahedral symmetries: a symmetry of the tetrahedron permutes the four half-sums T among themselves and the three numbers Q_i among themselves, and the summand is symmetric in each of these two groups. The repository's symbol (`src/tvtorus/qgroup.py`) is sqrt(D D D D) R at v0 = exp(i pi/(k+2)), zero unless the four faces are level-k admissible.
 
 Nine labels a, b, p, c, d, e, f, q, r. The **common faces** are (adp), (cbp), (cfq), (edq), (ear), (bfr); the **x-faces** are X = (abx), Y = (cdx), Z = (efx); the **middle face** is (qpr). S9 = a+b+p+c+d+e+f+q+r. Define for every classically admissible x (all of X, Y, Z admissible)
 
@@ -92,7 +92,7 @@ L_h = ((1 b)_h c)_{g+1}; the basis R_{g'} = (1 (bc)_{g'}) has g' = g, and g' = g
 
 with C^{1,g+2}_{g+1}(0,1)/C^{1,g+2}_{g+1}(1,0) = -v^{g+2}/[g+2], and L_h[0,0,m] = C^{b+1,c}_{g+1}(0,m)[b]!, L_h[1,0,m-1] = C^{b+1,c}_{g+1}(1,m-1)[b]! for h = b+1; L_h[0,0,m] = 0, L_h[1,0,m-1] = -v^{-b}[b]! C^{b-1,c}_{g+1}(0,m-1) for h = b-1. E3- follows at once; E3+ by [b+1][g+2] - [c-m+1][m] = [b-m+1][b+c-m+2] (g = b+c-2m). For m = 0 the formula for E3+ still holds and h = b-1 is not admissible.
 
-**2.4. Lemma T (two-term recursion).** For n = (a+d-g)/2 >= 1, x = (b+e-a)/2, y = (b+g-c)/2, w = (c+g-b)/2, s = (a+b+e)/2:
+**2.4. Lemma T (two-term recursion).** Suppose the four faces (abe), (ecd), (bcg), (agd) of {abe; cdg} are admissible and n = (a+d-g)/2 >= 1. Then, with x = (b+e-a)/2, y = (b+g-c)/2, w = (c+g-b)/2, s = (a+b+e)/2:
 
 [n][b+1] R{abe; cdg} = [x+1][y+1] R{a-1,b+1,e; c d g+1} + [s+1][w+1] R{a-1,b-1,e; c d g+1}.
 
@@ -114,7 +114,7 @@ Both br and h are Laurent polynomials in t = v^z. In h the two t^{±4} coefficie
 * z = q3+1: br = -[x+1][y+1][q3-s+2][q3+1-sg] and h = [q3-s+2][q3+1-sigma][q3+1-sg][q3+1-sc]; q3 - sigma = x, q3 - sc = y.
 * z = q1: q1 - sg = n, q1 - sigma = m = (b+c-g)/2, q1 - sc = n1 = (a+b-e)/2, and br + h = [n][q1-s+1] ([b+1][b-n1-m+1] - [b-n1+1][b-m+1] + [m][n1]) = 0 by the elementary identity for q-integers.
 
-(When two of the three points coincide, read the argument with v^{a}, ..., v^{g} as independent variables: the three evaluations are identities in them, and the 3x3 Vandermonde determinant is not identically zero.) ∎
+(Coincident points. s-1 differs from the other two, since q1 - s = (c+d-e)/2 >= 0 and q3 - s = (d+g-a)/2 >= 0. The only possible coincidence is q1 = q3+1, that is a+c = e+g+2; it occurs, for example at (a,b,e,c,d,g) = (3,2,1,3,2,3). To cover it, take independent indeterminates al_l standing for v^{l/2}, l = a,b,c,d,e,g. Every v^m with m one of n, x, y, w, s, sigma, sg, sc, q1, q2, q3 is a Laurent monomial in them, and the three evaluations are identities in these indeterminates, since they use only linear relations among the labels. There the points t = v^{s-1}, v^{q3+1}, v^{q1} have pairwise distinct squares, so the 3x3 Vandermonde determinant is non-zero and br + h vanishes identically; then put al_l = v^{l/2}.) ∎
 
 **2.5. Induction step** (a >= 1, n >= 1; n = 0 is 2.2). Apply Lemma P with (al, be, ga, de) = (a-1, 1, b, c), p = a, q = e, rho = d, s = g, t = g+1. All six tree faces are admissible (n >= 1 gives (a-1, g+1, d)). Hence
 
@@ -138,7 +138,7 @@ eps = (al+be+ga+de+q+x+t-p-s-rho)/2. Now rename (a,b,p,c,d,e,f,q,r) := (al, q, p
 
 ## 3. Orders at v0
 
-Now k >= 0, h = k+2, N = k+1 = h-1, v0 = exp(i pi/h), labels in 0..k, **the common faces level-k admissible**. "ord" is the order of vanishing at v0. [n] has a simple zero if h divides n (n >= 1) and is non-zero otherwise, so ord [n]! = floor(n/h). Also [n](v0) = sin(n pi/h)/sin(pi/h), [h-j] = [j] and [h+j] = -[j] at v0; hence [j]! [N-j]! = [N]! for 0 <= j <= N.
+Now k >= 1, h = k+2, N = k+1 = h-1, v0 = exp(i pi/h), labels in 0..k, **the common faces level-k admissible**. "ord" is the order of vanishing at v0. [n] has a simple zero if h divides n (n >= 1) and is non-zero otherwise, so ord [n]! = floor(n/h). Also [n](v0) = sin(n pi/h)/sin(pi/h), [h-j] = [j] and [h+j] = -[j] at v0; hence [j]! [N-j]! = [N]! for 0 <= j <= N.
 
 Call an x-face *violated* at x if it is admissible but not level-k admissible, and V(x) the number of violated faces.
 
@@ -175,6 +175,7 @@ For x' one checks: t1' = t1 + N - x, t4' = t4 + N - x, so A' = A; B2' = B2, B3' 
 
 **Sears.** DLMF 17.9.14 (first equality), read at https://dlmf.nist.gov/17.9#iii (WebFetch extract of the TeX): for def = abc q^{1-n},
 4phi3(q^{-n},a,b,c; d,e,f; q,q) = (e/a, f/a; q)_n / (e,f; q)_n a^n 4phi3(q^{-n}, a, d/b, d/c; d, a q^{1-n}/e, a q^{1-n}/f; q,q).
+Second source, read as a rendered page: Koekoek and Swarttouw, arXiv:math/9602214, formula (0.6.29), printed page 18 (PDF page 20), with the same right-hand side; the condition def = abc q^{1-n} is printed after (0.6.30), which closes the same display (PDF sha256 `eb03e2b52815b63eb65d3de0865a898380f7e7ce393ac7371ba11a22f3c31a71`).
 With q = v^2 and integer parameters, (v^{2al}; v^2)_n = (v^{-1} - v)^n v^{n al + n(n-1)/2} (al)_n; all powers of v cancel by the balance condition, leaving, for integers N0 >= 0 and d+e+f = a+b+c-N0+1,
 
 F(-N0,a,b,c; d,e,f) = (e-a)_{N0} (f-a)_{N0} / ((e)_{N0} (f)_{N0}) F(-N0, a, d-b, d-c; d, a+1-N0-e, a+1-N0-f).
@@ -201,7 +202,7 @@ K'/(K kappa) = [u]![v']![w']! [u_Y]![v'_Y]![w'_Y]! / ([N]!^2 [sig]! [sig_Y]!) = 
 
 ## 5. Theorem B: (BE-R) at level k
 
-All labels in 0..k. If a common face is not level-k admissible, (BE-R) reads 0 = 0 (section 0). Otherwise evaluate (C) (Theorem A) at v0.
+k >= 1, all labels in 0..k. If a common face is not level-k admissible, (BE-R) reads 0 = 0 (section 0). Otherwise evaluate (C) (Theorem A) at v0.
 
 * Left: every T(x) is regular at v0 (Lemma O4). The sum of the limits is the sum of the level-k terms (V = 0, Lemma O5), plus zeros (V = 1, 2), plus the sum over X3, which is 0.
 * Right, (qpr) level-k admissible: the level-k product.
@@ -209,6 +210,38 @@ All labels in 0..k. If a common face is not level-k admissible, (BE-R) reads 0 =
 * Right, (qpr) not classically admissible: 0 on both readings.
 
 Hence sum over level-admissible x of T(x)(v0) = the level-k right side of (C); multiplying by the six positive sqrt(D) gives **(BE-R) for every k and every label tuple.** ∎
+
+## 5a. Orthogonality for every k (new on 2026-12-25; not reviewed)
+
+**Theorem O.** Let k >= 1 and let (adp), (cbp), (adq), (cbq) be level-k admissible. Then, for the repository's 6j,
+
+**(O)**   sum_x [x+1][p+1] {abx; cdp}{abx; cdq} = delta_pq.
+
+This is (O) of M-008 with (f,g) = (p,q). It follows from Theorem B by setting r = 0 in (BE-R).
+
+**Special value.** For (abx) level-k admissible, {abx; ba0} = (-1)^{(a+b+x)/2} / sqrt([a+1][b+1]).
+
+*Proof.* The faces are (abx), (aa0), (bb0), (bax), all level-k admissible (a, b <= k). Put s = (a+b+x)/2. The half-sums are s, a, b, s, and Q = (a+b, s, s). So z runs from max(s,a,b) = s to min(a+b, s) = s: there is one term,
+R{abx; ba0} = (-1)^s [s+1]! / ([s-a]! [s-b]! [a+b-s]!) = (-1)^s / D(abx).
+The square root in front is sqrt(D(abx)^2 D(aa0) D(bb0)), with D(aa0) = [a]!/[a+1]! = 1/[a+1]. All q-integers involved have argument <= k+1, so they are positive at v0 (argument k+1 gives [1]). ∎
+
+**Proof of (O).** In (BE-R) put r = 0. The faces (ear) = (ea0) and (bfr) = (bf0) are common faces; take e = a and f = b, which makes them admissible. The common faces are then (adp), (cbp), (cbq), (adq), (aa0), (bb0): the hypotheses of the theorem. By the tetrahedral symmetry of the 6j, {cdx; abq} = {abx; cdq} (exchange upper and lower entries in the first two columns). The third factor is {abx; ba0}. In the middle face (qpr) = (qp0), and admissibility forces q = p.
+
+*Sign.* Here S9 = 2a+2b+c+d+p+q. The sign (-1)^{(S9+x)/2} times (-1)^{(a+b+x)/2} has exponent (3a+3b+c+d+p+q)/2 + x. When the summand can be non-zero, x = a+b mod 2, so the sign does not depend on x and comes out of the sum. Thus
+
+(-1)^{(3a+3b+c+d+p+q)/2 + a+b} / sqrt([a+1][b+1])  sum_x [x+1] {abx; cdp}{abx; cdq} = {qp0; aad}{qp0; bbc}.
+
+*q != p.* (qp0) is not admissible, so the right side is 0, and so is the sum. This is the third case of section 5.
+
+*q = p.* (pp0) is level-k admissible. By symmetry {pp0; aad} = {pad; ap0} (exchange upper and lower entries in the last two columns), and the special value gives (-1)^{(p+a+d)/2}/sqrt([p+1][a+1]). Likewise {pp0; bbc} = (-1)^{(p+b+c)/2}/sqrt([p+1][b+1]). The right side is therefore (-1)^{p+(a+b+c+d)/2} / ([p+1] sqrt([a+1][b+1])). The exponent on the left is (5a+5b+c+d)/2 + p, which differs from that on the right by 2a+2b. Cancelling, sum_x [x+1] {abx; cdp}^2 = 1/[p+1]. ∎
+
+**Inadmissible tuples.** If one of (adp), (cbp), (adq), (cbq) is not level-k admissible, every term of the sum contains a vanishing symbol, so the sum is 0 whether or not p = q. The hypothesis is therefore needed for the delta_pq form, exactly as in (O) and (TV-O).
+
+**(TV-O).** M-005 section 2 obtains (TV-O),
+sum_x w_x^2 tau(a,b,x; c,d,f) tau(a,b,x; c,d,g) = delta_fg / w_f^2 (on the same admissible data),
+from (O) by phase algebra valid for every k. So (TV-O) holds for every k >= 1 given (O).
+
+**What Theorem O rests on.** Theorem B, hence Theorem A and Sears' transformation. None of these uses orthogonality, so there is no circle. (O) is a classical relation (Kirillov-Reshetikhin); no novelty is claimed.
 
 ## 6. Checks
 
@@ -223,18 +256,34 @@ Hence sum over level-admissible x of T(x)(v0) = the level-k right side of (C); m
 
 The test also compares sqrt(prod D) R at v0 with `SU2k.sixj` (k = 3, all admissible labels).
 
+Section 5a: `scripts/check_be_orthogonality.py OUT.json` (results: `results/be_orthogonality_check.json`, 0 failures; same exact arithmetic). The special value over Q(v), all admissible (a,b,x) with labels <= 12 (616); (O), (TV-O) with the phases, and the sign of the reduction, every admissible (a,b,c,d,p,q) for k = 1..8. Negative controls detected: special value without its sign; [x+1] replaced by 1 (from k = 2; at k = 1 both weights equal 1); d_x in place of w_x^2 = (-1)^x d_x. The tests also check (TV-O) in float64 with `SU2k.sixj`, `tet_phase` and `edge_weight` for k <= 4.
+
 The checks are finite and are not part of the proof.
 
 ## Open / not shown
 
-* **No adversarial review.** The hand algebra of 2.3, 2.5 and 4 is where an error would most likely be; 2.3 and 2.5 are covered by the Theorem R check only through their conclusion.
-* Sears' transformation is cited, not reproved. DLMF was read through a WebFetch extract, not a rendered page; only the first equality is used.
+* **Review.** One round (r1), which found no error or gap in sections 0-5 and checked 2.3 and 2.5 separately. The r1 fixes and section 5a are not re-reviewed.
+* Sears' transformation is cited, not reproved; only the first equality is used. DLMF was read through a WebFetch extract; Koekoek-Swarttouw (0.6.29) was read as a rendered page.
 * The semisimplicity facts of section 1 are standard and argued briefly.
 * Theorem R and Theorem B are classical results (Kirillov-Reshetikhin, Turaev-Viro); no novelty is claimed. The point is a proof whose hypotheses and conventions can be read in one place.
-* Not shown here: the orthogonality relation behind (TV-O), which `BE-gauge.md` still takes as cited for k >= 19.
+* `BE-gauge.md` section 7 and M-005 still take orthogonality as cited for k >= 19. Section 5a would supply it after review; those notes are not edited here.
 
 ## Proposed consequences (author to decide)
 
-* The "cited statement" of `BE-gauge.md` section 5 ((BE-R) for all k) could be replaced by Theorem B, after review. With sections 2 and 4 of that note, (TV-BE) would then hold for all k without the gauge argument; its open points 5.3(b),(c) (and (d)) would not be needed for this purpose.
-* Edits needed on the PR #47 branch (not made here): in `BE-gauge.md`, a pointer from the status line, section 0 "(B)", section 5.3 and section 7 to this note.
-* M-005 Theorems A, B would depend, for k >= 19, on the cited orthogonality relation only (and on Sears' theorem, classical). No class change is made or requested before review.
+* The "cited statement" of `BE-gauge.md` section 5 ((BE-R) for all k) could be replaced by Theorem B, after review. With sections 2 and 4 of that note, (TV-BE) would then hold for all k without the gauge argument; its open points in section 5 would not be needed for this purpose.
+* Possible edits to `BE-gauge.md`, now on `main` (not made here): a pointer from the status line, section 0 "(B)", section 5.3 and section 7 to this note.
+* M-005 Theorems A, B use (S), (TV-BE), (TV-O) and (FUS). (FUS) is proved in M-005 and (S) in `BE-gauge.md` section 2; (TV-BE) would follow from Theorem B with `BE-gauge.md` sections 2 and 4, and (TV-O) from section 5a. The dependence for k >= 19 on the cited (BE-R) and the cited orthogonality relation (D-G (3.9c)) would then be replaced by a dependence on Sears' transformation alone, as cited input from the q-series literature; the notes' own arguments would carry the rest. M-005 is not edited, and no class change is made or requested before review.
+
+## Changes after review r1 (2026-12-25)
+
+| finding | change |
+|---|---|
+| Errors, gaps | none reported |
+| C1 (second source for Sears) | Section 4 gives Koekoek-Swarttouw arXiv:math/9602214 (0.6.29), read as a rendered page; "Open / not shown" adjusted. |
+| N1 (coincident points) | 2.4: indeterminates for v^{l/2}; the only possible coincidence q1 = q3+1 stated with the example. |
+| N2 (hypothesis of Lemma T) | Admissibility of the four faces added. |
+| N3 (face sets) | Section 0: the "depends only on the set of four faces" clause is removed and the 24 symmetries are justified directly from the permutation of the T and of the Q_i. The reason suggested in the review is not used: Q_i - T_j are one triangle difference from each of the other three faces, not the three differences of face j (Q1 - T(j1 j2 j3) = (j4+j5-j3)/2). Nothing else in the note used the removed clause. |
+| N4 (PR #47) | References updated; `main` merged into the branch. |
+| N5 (k = 0) | Claim restricted to k >= 1, with the reason. |
+
+New mathematics, not requested by the review and not reviewed: section 5a (orthogonality).
