@@ -40,7 +40,8 @@ def symmetry_perms():
             sigma = dict(zip("abc", abc))
             sigma["d"], sigma["e"] = de
             perms.append(_perm_of_points(sigma))
-    assert len(set(perms)) == 12
+    if len(set(perms)) != 12:
+        raise RuntimeError("symmetry group does not have 12 elements")
     return perms
 
 
@@ -125,7 +126,8 @@ def be_instance(F: KField, x):
         el, odd = reduce_faces(F, fc)
         if ph0 is None:
             ph0, odd0 = ph, odd
-        assert odd == odd0, "radical parts differ"
+        if odd != odd0:
+            raise RuntimeError("radical parts differ")
         term = F.mul(F.mul(coef, el), F.w2(r))
         total = total + (term if real_sign(ph - ph0) == 1 else -term)
     return F.red(lhs_val), F.red(total)

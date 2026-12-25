@@ -75,7 +75,14 @@ def raw_pentagon_bookkeeping():
 STATED = {
     "DG": dict(zip("ijklmpqrsn", "adcbprfeqx")),
     "TW": {"j12": "a", "j13": "d", "j14": "e", "j23": "p", "j24": "r", "j25": "b", "j34": "q", "j35": "c", "j45": "f", "j15": "x"},
+    "RAW": {"j12": "a", "j13": "p", "j14": "b", "j15": "r", "j23": "d", "j25": "e", "j34": "c", "j35": "q", "j45": "f", "j24": "x"},
 }
+
+
+def require(cond, what):
+    """Explicit check: unlike ``assert`` it also runs under ``python -O``."""
+    if not cond:
+        raise RuntimeError(f"check failed: {what}")
 
 
 def maps_faces(m, src_L, src_R):
@@ -108,17 +115,19 @@ def run(kmax):
     for name, (L, R, s) in forms.items():
         bs = find_bijections(L, R, s, BER_L, BER_R, "x")
         out["bijections"][name + "_to_BER"] = {"count": len(bs), "example": bs[0] if bs else None}
-        assert bs, name
-    assert maps_faces(STATED["DG"], DG_L, DG_R) and maps_faces(STATED["TW"], TW_L, TW_R)
+        require(bs, f"face bijection {name} -> BER")
+    require(maps_faces(STATED["DG"], DG_L, DG_R) and maps_faces(STATED["TW"], TW_L, TW_R), "stated maps of section 2")
     out["bijections"]["stated_maps_of_BE-gauge_section_2_verified"] = True
-    assert raw_pentagon_bookkeeping()
+    bookkeeping = raw_pentagon_bookkeeping()
+    require(bookkeeping, "raw pentagon bookkeeping (section 5.4)")
+    require(maps_faces(STATED["RAW"], RAW_SUM, RAW_PAIR), "stated relabelling of section 5.4")
     raw = find_bijections(RAW_SUM, RAW_PAIR, "j24", BER_L, BER_R, "x")
-    assert raw
-    out["bijections"]["raw_pentagon_section_5.4_to_BER"] = {"count": len(raw), "example": raw[0], "bookkeeping_verified": True}
+    require(raw, "face bijection raw pentagon -> BER")
+    out["bijections"]["raw_pentagon_section_5.4_to_BER"] = {"count": len(raw), "example": raw[0], "bookkeeping_verified": bookkeeping}
     # the TV points (d,a,b,c,e) = Taylor-Woodward points (1,2,3,4,5)
     tvtw = {"ab": "j23", "ac": "j24", "bc": "j34", "ad": "j12", "bd": "j13", "cd": "j14", "ae": "j25", "be": "j35", "ce": "j45", "r": "j15"}
-    assert {faces(*[tvtw[x] for x in t]) for t in TV_L} == {faces(*t) for t in TW_L}
-    assert {faces(*[tvtw[x] for x in t]) for t in TV_R} == {faces(*t) for t in TW_R}
+    require({faces(*[tvtw[x] for x in t]) for t in TV_L} == {faces(*t) for t in TW_L}, "TV is TW, side L")
+    require({faces(*[tvtw[x] for x in t]) for t in TV_R} == {faces(*t) for t in TW_R}, "TV is TW, side R")
     out["bijections"]["TV_is_TW_with_points_d,a,b,c,e=1,2,3,4,5"] = True
 
     for k in range(1, kmax + 1):
