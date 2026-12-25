@@ -1,0 +1,4 @@
+ball, faces 0~1 round 1 tets 10 edge-move degrees {2: 1} simplicial False
+ball, faces 0~1 round 2 tets 216 edge-move degrees {2: 1, 8: 9, 10: 2, 4: 2} simplicial False
+S^3, 0~1 and 2~3 round 1 tets 24 edge-move degrees {2: 2, 8: 1} simplicial False
+S^3, 0~1 and 2~3 round 2 tets 576 edge-move degrees {2: 2, 8: 19, 12: 8, 4: 4, 16: 2} simplicial True
