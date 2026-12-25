@@ -237,8 +237,8 @@ def _single_label_tents(T, k, v, basis):
 @pytest.mark.parametrize("k", [1, 2, 3])
 def test_odd_degree_vertices_theorems_A_B(name, k):
     """M-005 section 1 (review r2, E1): no even-degree hypothesis is needed. Floating-point checks of Lemma R (real,
-    symmetric), Theorem A, idempotence and Theorem B on surfaces with odd-degree vertices (the exact-gauge code
-    ``ExactTents`` supports even degrees only)."""
+    symmetric), Theorem A, idempotence and Theorem B on surfaces with odd-degree vertices (exact checks:
+    ``test_exact_tents_odd_degree``)."""
     from tvtorus.lattice import admissible_basis
 
     T = _simplicial_like(*ODD_SURFACES[name])
@@ -274,3 +274,59 @@ def test_pseudo_surface_breaks_idempotence(k, err):
     errs = [np.abs(p @ p - p).max() for p in P]
     assert errs[0] == pytest.approx(err, abs=0.01)
     assert max(errs[1:]) < 1e-12
+
+
+def _split_triangle(T, i):
+    """Replace triangle i = (a, b, c; ab, bc, ac) of T by three triangles around a new vertex n (1 -> 3 move)."""
+    from tvtorus.lattice import Triangulation
+
+    a, b, c, ab, bc, ac = T.triangles[i]
+    n, m = T.n_vertices, T.n_edges
+    an, bn, cn = m, m + 1, m + 2
+    edges = T.edges + ((an, a, n), (bn, b, n), (cn, c, n))
+    new = ((a, b, n, ab, bn, an), (b, c, n, bc, cn, bn), (a, c, n, ac, cn, an))
+    return Triangulation(name="split", n_vertices=n + 1, edges=edges, triangles=T.triangles[:i] + new + T.triangles[i + 1:])
+
+
+@pytest.mark.parametrize("name,k", [("tetrahedron", 1), ("tetrahedron", 2), ("split_torus", 1)])
+def test_exact_tents_odd_degree(name, k):
+    """M-005 (review r3, N4): exact checks on surfaces with odd-degree vertices: block idempotence, Theorem A, both forms
+    of commutation for every pair, and the exact trace and idempotence of the product."""
+    pytest.importorskip("flint")
+    from tvtorus.exact_tents import ExactTents
+
+    if name == "tetrahedron":
+        T, trace = _simplicial_like(*ODD_SURFACES[name]), 1
+    else:
+        T, trace = _split_triangle(torus_lattice(2, 2), 0), (k + 1) ** 2
+    assert any(sum(v in t[:3] for t in T.triangles) % 2 for v in range(T.n_vertices))
+    ET = ExactTents(T, k)
+    for v in range(T.n_vertices):
+        assert ET.check_idempotent_exact(v)["failures"] == 0
+        assert ET.check_fusion_exact(v)["failures"] == 0
+    for v in range(T.n_vertices):
+        for w in range(v + 1, T.n_vertices):
+            assert ET.check_commute_exact(v, w)["failures"] == 0
+            assert ET.check_loop_commute_exact(v, w)["failures"] == 0
+    P = ET.exact_rank_of_product()
+    assert P.trace() == trace
+    assert (P * P).equals(P)
+
+
+@pytest.mark.parametrize("name,k,err,trace", [("tetrahedron", 1, 0.156, 0.50), ("bipyramid", 1, 0.070, 0.50)])
+def test_staircase_is_not_gauge_equivalent_to_tents_at_odd_degree(name, k, err, trace):
+    """M-005 section 0 (review r3, N3): on these odd-degree surfaces the D-003 P_T is not idempotent while the tent
+    product is, and their entrywise moduli differ, so no diagonal +-1 gauge relates them."""
+    from tvtorus.projectors import cylinder_projector
+    from tvtorus.lattice import admissible_basis
+
+    T = _simplicial_like(*ODD_SURFACES[name])
+    B = admissible_basis(T, k)
+    P = np.asarray(cylinder_projector(T, k, basis=B))  # default: symmetrised
+    Pi = np.eye(len(B))
+    for p in vertex_projectors(T, k, basis=B):
+        Pi = Pi @ p.toarray()
+    assert np.abs(P @ P - P).max() == pytest.approx(err, abs=1e-3)
+    assert np.trace(P) == pytest.approx(trace, abs=5e-3)
+    assert np.abs(Pi @ Pi - Pi).max() < 1e-12 and np.trace(Pi) == pytest.approx(1, abs=1e-12)
+    assert np.abs(np.abs(P) - np.abs(Pi)).max() > 0.01

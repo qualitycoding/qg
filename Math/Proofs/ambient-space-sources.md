@@ -1,6 +1,6 @@
 # Ambient space of the TV cylinder projector: sources and chained argument (issue #24)
 
-**Status of this note.** It records locators and a reduction; it does not change any evidence class. Everything marked READ was extracted from the full text on 2026-12-18 (arXiv PDFs via `pdftotext`; TV92 via the author's page, through WebFetch, which returns a model-mediated extract, not raw text, so TV92 quotations are second-hand and should be re-checked against the PDF). Everything marked NOT READ was inaccessible or not examined.
+**Status of this note.** It records locators and a reduction; it does not change any evidence class. It has been reviewed in three rounds (`Math/reviews/AMBIENT-r1.md`, `-r2.md`, `-r3.md`; accept-with-fixes); the round-3 wording fixes have not been re-reviewed. Everything marked READ was extracted from the full text on 2026-12-18 (arXiv PDFs via `pdftotext`; TV92 via the author's page, through WebFetch, which returns a model-mediated extract, not raw text, so TV92 quotations are second-hand and should be re-checked against the PDF). Everything marked NOT READ was inaccessible or not examined.
 
 ## 0. The statement to be justified
 
@@ -8,7 +8,7 @@
 
 Two sub-claims: (A1) the *ambient* space on which the cylinder acts is the span of admissible colourings of the edges; (A2) the TV state space is the image (equivalently coimage) of that operator. The repo's P_T acts on `admissible_basis(T,k)`; the question is whether restricting to admissible labellings, rather than all labellings, loses anything.
 
-**Scope of (A) for the repository's formula (review AMBIENT-r2).** The cited theorems concern the cylinder operator A_N = Z_TV(Σ×I), a projector for every decomposition. The D-003 formula P_T is **not** a symmetric idempotent on every torus Δ-complex (Step 3), so (A) with this P_T is not claimed for general T: it is restricted to triangulations on which P_T is a symmetric idempotent (computed cases below), and nothing here proves which those are.
+**Scope of (A) for the repository's formula (review AMBIENT-r2).** The cited theorems concern the cylinder operator A_N = Z_TV(Σ×I), a projector for every decomposition. The D-003 formula P_T is **not** a symmetric idempotent on every torus Δ-complex (Step 3), so (A) with this P_T is not claimed for general T: it is restricted at most to triangulations on which P_T is a symmetric idempotent (computed cases below), and nothing here proves which those are.
 
 ## 1. Chained argument
 
@@ -34,7 +34,7 @@ What is known about that premise on main:
 - For T_min, `M-007-exact-certificate.md` certifies exactly that P_{T_min} is a symmetric idempotent of rank (k+1)², for the certified k only (M-001 is the conditional spectral lemma for such a P and does not itself prove the premise).
 - For lattices the evidence is numerical: `results/lattice_staircase.json` (T_{2×1}, k = 1, 2; T_{2×2}, k = 1), `results/m005_staircase_fast.json` (also T_{2×1} up to k = 6, T_{3×1} at k = 2, T_{3×2} at k = 1, T_{2×2} at k = 2) and `results/m005_staircase_fast_k78.json` (T_{2×1}, k = 7, 8).
 
-Draft PR #46 (`projector-identification.md`, head `524096b`, not merged; review PROJID-r1, PR #51, accept-with-fixes, was of the earlier commit `2824ffc` and the fixes are not re-reviewed) proposes, for T satisfying (a) every vertex has even degree and (b) each edge is the long edge of both of its triangles or of neither (the hypotheses of its sign lemma, Lemma 3), and modulo its own open inputs, that P_T = G₁ A G₂ with A the Turaev–Viro cylinder amplitude and G₁, G₂ diagonal ±1. The counterexample above violates (a), and that draft's section 4 reports further failures. Idempotence of P_T does not follow from this alone: with A a symmetric projector, P_T² = P_T holds iff G₂G₁ is the identity on the image of A (G₁ = G₂ is sufficient; that draft records it as computed, not proved). What is **open** is therefore idempotence of P_T for triangulations satisfying (a), (b) beyond the computed ones (and for triangulations with (a) but not (b), where the draft reports mixed outcomes). The draft is pending and nothing here relies on it for a class.
+Draft PR #46 (`projector-identification.md`, head `e9061b6`, not merged) has been reviewed twice since its first version: PROJID-r2 (PR #57) reviewed `524096b` and found its Theorem I false as then stated, without connectedness and orientability; the draft at `e9061b6` applies that review, and PROJID-r3 (PR #64) accepts it with wording fixes. Theorem I now assumes T closed, connected, orientable and satisfying (b) each edge is the long edge of both of its triangles or of neither; (a) every vertex has even degree follows from (b). It proves h = g, so that P_T = G A G with A the Turaev–Viro cylinder amplitude and G a single diagonal ±1 matrix. The counterexample above violates (a), hence (b). Idempotence of P_T for tori satisfying (b) then follows only conditionally on the draft's open inputs: (C1) (identification of the categorical tetrahedron amplitudes with Dittrich–Geiller's G) and, for singular complexes, (C2) (applicability of the cited theorems). It is therefore **open** on main beyond the computed cases (and for triangulations not satisfying (b); the draft's section 4 reports further failures). The draft is pending and nothing here relies on it for a class.
 
 **Step 4 (restriction to admissible labellings loses nothing).** KKR work on all labellings, the repo on admissible ones. The operator on the full label space is meant here as the same D-003 formula with the q-6j symbol **extended by zero**: by convention it is zero off admissible triads (NOTATION; `SU2k.sixj` returns 0 explicitly). This is a definition, matching Hom(1, V_a⊗V_b⊗V_c) = 0; it does not follow from the Racah formula, whose factorials are undefined for some inadmissible triads. Argument: in the D-003 amplitude, every boundary triangle of the staircase T×[0,1] occurs as a face of a tetrahedron whose 6j symbol vanishes unless all four of its triads are admissible; in particular {x_01 x_12 x_02; …} (bottom triangle) and {t y_01 δ_01; y_12 δ_02 y_02} (top triangle, triad (y_12,y_01,y_02)) vanish unless the bottom, respectively top, triangle is admissible (NOTATION: 6j "zero unless all four triads admissible"). So, by that convention, each term of the sum vanishes: rows P_T[x,·] with x inadmissible (bottom-triangle factor) and columns P_T[·,y] with y inadmissible (top-triangle factor) are zero, and therefore im P_T ⊂ 𝓗_T for the extended operator. This observation is mine, from the repo's formula, not from a cited source. `tests/test_ambient_space.py` (§3) calls the repository's own `sixj`, so it cannot test the convention; it checks that the code implements the zero extension and that idempotence and rank are the same on the full space. It is the analogue for the repo's formula of KKR §6.6/Eq. (79), where the vertex projection Q_v = Σ δ_{ijk}|ijk⟩⟨ijk| (the "fusion rules at v") is a separate projection of the Levin–Wen Hamiltonian.
 
@@ -57,10 +57,11 @@ Draft PR #46 (`projector-identification.md`, head `524096b`, not merged; review 
 
 ## 3. Numerical consistency checks (new, not frozen)
 
-`tests/test_ambient_space.py` (run: `PYTHONPATH=src python -m pytest -q tests/test_ambient_space.py`; 10 passed):
+`tests/test_ambient_space.py` (run: `PYTHONPATH=src python -m pytest -q tests/test_ambient_space.py`; 12 passed):
 - dim of the enumerated admissible basis equals `count_formula(F,k)` (= N_T) for T_min at k=1,2,3, T_{2×1} at k=1,2, T_{2×2} at k=1 (the frozen T-020..T-022 already cover several of these; included for self-containment);
 - for T_min at k=1,2,3 and T_{2×1} at k=1, the D-003 amplitude is evaluated on the *full* label space (all (k+1)^E labellings, inadmissible ones included): every row and column of an inadmissible labelling is exactly 0.0, the admissible block equals the projector built on `admissible_basis` (to 1e-12), the full operator is idempotent (1e-10), and its rank equals that of the admissible block.
-These support Step 4 as an implementation check (they use the repository's `sixj`, so the zero-off-admissible convention is an input, not something tested); they do not test the identification of P_T with the cited operator (item 3 above).
+- for T_min with one triangle split 1→3 (the split torus of Step 3) at k=1,2, the D-003 P_T is neither symmetric nor idempotent and its trace is not (k+1)² (`test_cylinder_formula_is_not_a_projector_on_split_minimal_torus`).
+The first two support Step 4 as an implementation check (they use the repository's `sixj`, so the zero-off-admissible convention is an input, not something tested); they do not test the identification of P_T with the cited operator (item 3 above).
 
 ## 4. Summary of what remains an input
 
@@ -70,7 +71,7 @@ These support Step 4 as an implementation check (they use the repository's `sixj
 - NOT READ: Turaev's book, ch. VII (cited by TV-V §9.4 as [Tu, VII.3]); Barrett–Westbury 1996 (cited by BK10 as [BW1996], the source for "this definition coincides with the one in [BW1996]"); Robert 1995; any source proving SU(2)_k is spherical fusion; the BK10 identification with TV92 beyond BK10's own sentence.
 - NOT PROVED on main: the term-by-term identification of the repo's P_T (D-003) with the cited cylinder operator (convention item 3); draft PR #46 addresses it and is pending.
 - FALSE for general torus Δ-complexes: idempotence and symmetry of the D-003 P_T (Step 3, counterexample).
-- OPEN: idempotence of P_T for triangulations satisfying the hypotheses of draft PR #46 (every vertex of even degree; the long-edge condition) beyond the computed cases, and for T_min beyond the k certified in M-007.
+- OPEN: idempotence of P_T for triangulations satisfying the hypotheses of draft PR #46 (connected, orientable, the long-edge condition (b)) beyond the computed cases (the draft derives it only conditionally on (C1), and (C2) for singular complexes), and for T_min beyond the k certified in M-007.
 - Pointer, not used for any class: TV-V Theorem 11.2 (|Σ|_C ≅ τ_{Z(C)}(Σ)) and Lemma 11.3 (equal dimensions, only Σ=T² needed for Thm 11.1) are the route to dim Z_TV(T²) = rank Z(C); for modular C, Z(C) ≃ C⊠C̄ (KKR §6.1, citing Müger) would give (k+1)². The Müger step was not read, and M-004 is not addressed here.
 
 ## Locator verification, issue #40 (2026-12-19; additive; no class change)
@@ -104,3 +105,15 @@ Review: `Math/reviews/AMBIENT-r2.md`. No evidence class is changed.
 | Nit 1 (commit reviewed by PROJID-r1) | Step 3 names `2824ffc` and `524096b`. |
 | Nit 2 (lattice evidence incomplete) | Step 3 lists the further committed cases. |
 | Nit 3 (G1 = G2 sufficient, not necessary) | Step 3: the condition is G₂G₁ = 1 on the image of A. |
+
+## Changes after review r3 (2026-12-25)
+
+Review: `Math/reviews/AMBIENT-r3.md` (PR #61), accept-with-fixes (minor). No evidence class is changed.
+
+| finding | change |
+|---|---|
+| Error 1 (review status of PR #46) | Step 3 rewritten: PROJID-r2, PROJID-r3 and head `e9061b6`; hypotheses, h = g, and idempotence conditional on (C1), (C2). Section 4 OPEN bullet matched. |
+| Error 2 (test count) | Section 3: 12 passed; split-torus test listed. |
+| Gap 1 (`Math/NOTATION.md` row 𝓗_TV(T²)) | Resolved after the review by commit `9b3e69f` (NOTATION-D1 in `DEVIATIONS.md`): the rows now restrict the realisation as im P_T to T_min and T_{Lx×Ly}. |
+| Nit 1 (section 0) | "restricted at most to". |
+| PROJID-r3 W5 (`Math/reviews/PROJID-r3.md`, PR #64; description of the draft out of date) | Step 3 now carries a dated description (2026-12-25) of the draft at `e9061b6`. |

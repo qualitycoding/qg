@@ -5,10 +5,10 @@ Object certified: H = I - P_leg with P_leg the mirrored float64 matrix returned 
 not rounded to float as ``legacy_hamiltonian`` does, a difference of <= 1.2e-16 per entry that is invisible at the
 digits the erratum prints).  Everything is python-flint ``arb`` ball arithmetic.
 
-Eigenvalues (Ostrowski + Weyl).  X = floating-point eigenvector matrix (converted exactly).  With S = X^T X,
+Eigenvalues (Ostrowski + Weyl).  X = floating-point eigenvector matrix (converted exactly).  With G = X^T X,
 M = X^T H X (both symmetric, enclosed as ball matrices):
-  * Ostrowski: lambda_j(M) = theta_j lambda_j(H) with theta_j in [lambda_min(S), lambda_max(S)] contained in
-    [1 - eta, 1 + eta], eta >= ||S - I||_2 (bounded by the Frobenius norm);
+  * Ostrowski: lambda_j(M) = theta_j lambda_j(H) with theta_j in [lambda_min(G), lambda_max(G)] contained in
+    [1 - eta, 1 + eta], eta >= ||G - I||_2 (bounded by the Frobenius norm);
   * Weyl: |lambda_j(M) - d_(j)| <= eps, d = diag(M) sorted, eps >= ||M - diag(M)||_2 (Frobenius bound).
 Hence lambda_j(H) in (d_(j) +- eps) / [1-eta, 1+eta] for every j (sorted ascending), valid for any X with eta < 1.
 

@@ -5,7 +5,8 @@ Statement (frozen, `Math/STATEMENTS.md`): for k = 3,...,12, P_leg is not idempot
 [-1e-8, 1e-8]. Evidence class **unchanged** (numerically-supported); this note records a rigorous
 computer-assisted certificate for the finite computation. Code: `src/tvtorus/legacy_cert.py`; driver:
 `scripts/certify_legacy.py`; result: `results/legacy_certificate.json` (provenance block as for all
-results); test: `tests/test_legacy_certificate.py`. Re-run:
+results); test: `tests/test_legacy_certificate.py`. The note has been reviewed in three rounds
+(`Math/reviews/M-006-r1.md`, `-r2.md`, `-r3.md`; the last accept); the round-3 wording fixes have not been re-reviewed. Re-run:
 `PYTHONPATH=src python scripts/certify_legacy.py` (about 1 minute, <1 GB; needs `python-flint` 0.9.0,
 pinned in the lock files).
 
@@ -120,7 +121,7 @@ from `results/legacy.json`; displayed to 10 significant digits, true widths in t
 
 The largest width over all k and all eigenvalues is 7.8e-11 (k = 9).
 
-So min|E| is now enclosed to relative width 1.0e-12 (k=3) to 6e-9 (k=12) (the previous norm-based bounds were
+So min|E| is now enclosed to relative width 1.0e-12 (k=3) to 6.12e-9 (k=12) (the previous norm-based bounds were
 3.8e-4 to 2.6e-2, smaller than the true minima by factors from 1.6 (k=3) to 3.4 (k=11)), hence `valLegacyMinAbsE` (the minimum over k, attained at k = 12: about
 1.0489e-3) is reproduced, and all |E| > 1e-8 (indeed > 1e-3). Every minimum eigenvalue is negative (certified,
 upper endpoint < 0). The widths come from Frobenius-norm bounds and could be tightened further (e.g. by one Newton/refinement
@@ -261,3 +262,13 @@ Review: `Math/reviews/M-006-r2.md`, accept-with-fixes. Evidence class unchanged.
 | (d4) S used for three things | The Gram matrix is now G, the matrix in Ostrowski's theorem B; S is only the index set. |
 | (d5) `sum` condition | Added to "Precise condition". |
 | (d6) date | Corrected. |
+
+## Changes after review r3 (2026-12-25)
+
+Review: `Math/reviews/M-006-r3.md` (PR #61), accept with two optional nits. Evidence class unchanged. No certificate code logic
+or result file changed.
+
+| Finding | Change |
+|---|---|
+| Nit 1 (relative width bound) | 6.12e-9 (committed maximum 6.117e-9) here and in `DEVIATIONS.md` L-41. |
+| Nit 2 (`legacy_eig.py` docstring, S = X^T X) | Renamed G = X^T X in the docstring, as in section 1. |

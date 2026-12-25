@@ -1,8 +1,8 @@
 # M-005: idempotence and commutation of the tent projectors on larger triangulations, and what is known of the rank (draft, issue #17)
 
-**Status: DRAFT, therefore not `proved`.** Two rounds of adversarial review (issue #39, `Math/reviews/M-005-r1.md`,
-`Math/reviews/M-005-r2.md`) returned accept-with-fixes (minor); both sets of fixes are applied here (last two sections), and the
-round-2 fixes, which include dropping the even-degree hypothesis, have not been re-reviewed. Nothing here changes the
+**Status: DRAFT, therefore not `proved`.** Three rounds of adversarial review (issue #39, `Math/reviews/M-005-r1.md`,
+`Math/reviews/M-005-r2.md`, `Math/reviews/M-005-r3.md`) returned accept-with-fixes (minor, or wording); all three sets of fixes
+are applied here (last three sections), and the round-3 fixes have not been re-reviewed. Nothing here changes the
 evidence class of M-005 (numerically-supported); promotion is the author's decision. Sections 1-5 are an algebraic proof from four local
 identities, for part of the frozen statement M-005 only (scope: section 0); section 6 records what is and is not established about the rank;
 section 7 relates the result to Levin-Wen and Kirillov and records a negative finding about a naive identification with Levin-Wen.
@@ -18,7 +18,8 @@ adjacencies of T_{2x2} and T_{3x2}**. The proof uses only the tetrahedral symmet
 identity (orthogonality) and the fusion-dimension identity of the repository's q-6j symbols. These are cited in general and verified
 **exactly** in Q(2cos(pi/(k+2))) for k <= 12 (BE) and k <= 18 (tetrahedral symmetry and orthogonality); for k <= 12 the argument is
 a complete computer-assisted proof; for k > 12 it is conditional on the cited form of BE, and for k > 18 also on the cited
-tetrahedral symmetry and orthogonality (M-008) (see also the pending draft noted in section 2).
+orthogonality (M-008). Tetrahedral symmetry needs no citation: it follows for all k from the Racah formula (section 2; see also
+the pending draft noted there).
 
 **Scope.** The proof covers **only** the D-004 vertex tents on closed Delta-complex surfaces satisfying (H1) of section 1, and gives
 only that they are commuting real symmetric idempotents. It does **not** cover:
@@ -26,7 +27,12 @@ only that they are commuting real symmetric idempotents. It does **not** cover:
 * the staircase projector P_T, on any triangulation;
 * T_min, T_{Lx x 1} or T_{1 x Ly}, where (H1) fails (for example, each of the four triangles of `torus_lattice(2, 1)` has a
   repeated vertex, and the tent construction `_vertex_star` raises `ValueError`);
-* the rank (k+1)^2 (section 6), or the agreement of the tents with the staircase projector up to a diagonal gauge.
+* the rank (k+1)^2 (section 6), or the agreement of the tents with the staircase projector up to a diagonal gauge. That
+  agreement cannot hold on all of this class: at odd degree it fails. On the boundary of the tetrahedron and on a triangular
+  bipyramid at k = 1, `cylinder_projector` (default, symmetrised output) is not idempotent (max |P_T^2 - P_T| = 0.156 and 0.070,
+  trace 0.50) while the tent product is (trace 1), and their entrywise moduli differ, so no diagonal gauge relates them
+  (`test_staircase_is_not_gauge_equivalent_to_tents_at_odd_degree`; `review/checks/m005-r3/cyl.out`, PR #63). The agreement
+  quoted in section 6 is on degree-6 tori.
 
 M-005 in `Math/STATEMENTS.md` covers, besides tents on T_{2x2} and T_{3x3}, the staircase projector, the rank and the diagonal-gauge
 agreement. This note does not prove those parts, so M-005 as a whole stays numerically-supported (the exact finite cases are listed in
@@ -58,7 +64,9 @@ sections 6 and 8).
 
 ## 2. The four local identities (all labels in 0..k; 6j symbols zero on inadmissible data)
 
-* **(S)** tau is invariant under the 24 tetrahedral symmetries. (M-008; exact for k <= 18 in PR #31; source Dittrich-Geiller arXiv:1604.05195 (3.9b), p. 16.)
+* **(S)** tau is invariant under the 24 tetrahedral symmetries. (For all k this follows from the Racah formula: the proof is
+  written out in draft PR #47, `Math/Proofs/BE-gauge.md` section 2, "(S), for all k". Also exact for k <= 18 in PR #31 (M-008);
+  source Dittrich-Geiller arXiv:1604.05195 (3.9b), p. 16.)
 * **(TV-BE)** (2-3 move). For five points a,b,c,d,e and labels on the nine edges other than de:
   tau[abcd] tau[abce] = sum_r w_r^2 tau[abde] tau[bcde] tau[acde]   (r = label of de).
 * **(TV-O)** (bubble). If (a,d,f),(c,b,f),(a,d,g),(c,b,g) are admissible then
@@ -81,7 +89,7 @@ which is the pentagon of Dittrich-Geiller (3.9f), p. 16, written in 6j form via 
 and is verified exhaustively over all 4^10 residue patterns (`check_PH` in `scripts/verify_m005_local_exact.py`).
 
 *Pending, not relied upon here:* `Math/Proofs/BE-gauge.md` (draft PR #47, issue #38, not merged; round 1 read at commit 48dac28,
-since revised, head ea1e9a4 on 2026-12-24) writes out the conversion of
+since revised, head 1f80042 on 2026-12-25) writes out the conversion of
 Dittrich-Geiller (3.9f) with (A8) to (BE-R) (its sections 2-3), replaces Lemma S by a hand proof (section 4) and reports the exact check of
 (TV-BE) on every label tuple up to k = 17 (section 6). It leaves open one point of citation (its section 5.3): that (3.9f), equivalently
 Taylor-Woodward eq. (5), holds for the repository's 6j at level k is cited, not derived. Its round-1 review (draft PR #49) accepts the
@@ -120,8 +128,9 @@ sum_b = delta_{r_{j-1} r_j} chi_j(r) / w_r^2, chi_j(r) = [(t,u,r) and (r,a_j,c_j
 (Lambda_t Lambda_u)(x,z) = sum_r N_{tu}^r prod_j Y_j(r) prod_j w_{a_j} w_{c_j} = sum_r N_{tu}^r Lambda_r(x,z). ∎
 
 **Corollary (idempotence).** P_v = D^{-2} sum_t w_t^2 Lambda_t is real symmetric (Lemma R) and
-P_v^2 = D^{-4} sum_r (sum_{t,u} w_t^2 w_u^2 N_{tu}^r) Lambda_r = D^{-4} sum_r D^2 w_r^2 Lambda_r = P_v by (FUS). So each P_v is an orthogonal projector, on every T satisfying (H1) (vertices of odd degree included: checked in floating point
-on the boundary of the tetrahedron and on a triangular bipyramid, k = 1, 2, 3, `test_odd_degree_vertices_theorems_A_B`).
+P_v^2 = D^{-4} sum_r (sum_{t,u} w_t^2 w_u^2 N_{tu}^r) Lambda_r = D^{-4} sum_r D^2 w_r^2 Lambda_r = P_v by (FUS). So each P_v is an orthogonal projector, on every T satisfying (H1) (vertices of odd degree included: checked exactly on the boundary
+of the tetrahedron, k = 1, 2, and on T_{2x2} with one triangle split in three, k = 1, `test_exact_tents_odd_degree`; in floating
+point on the tetrahedron and a triangular bipyramid, k = 1, 2, 3, `test_odd_degree_vertices_theorems_A_B`).
 
 *Remark (what the proof does and does not discriminate).* The argument is per label t: Theorem A holds for each (t,u), and (FUS) holds with d_t in place of w_t^2 (N != 0 forces t+u = r mod 2). Hence P'_v = D^{-2} sum_t d_t Lambda^v_t is also a commuting family of projectors (checked exactly: `test_sign_of_w_squared_does_not_matter_for_theorems_A_B`; for T_{2x2}, k=1,2 its product also has trace (k+1)^2). So idempotence and commutation are insensitive to the sign (-1)^t in the weight w_t^2 of the sum over t (not to the signs in the edge weights w_n, which enter (TV-BE) and (TV-O)); the quantity that matters is the phase i^{-sum j} (without the phases the BE sign in Lemma S fails; the T-038 control, which omits the phases and also replaces w_x by sqrt(d_x), is not a
 projector).
@@ -149,8 +158,8 @@ In E the edges y = v'w and m = vw' are opposite, and the faces containing m, (v,
 
 The proof never assumes |S| = 1, and it does not assume that D_s, D'_s have distinct third vertices or share no further edge: all labels are parameters of an identity that holds for arbitrary labels, so multi-edge adjacency needs no separate treatment.
 
-**Corollary.** For every T with (H1) and every k for which the local identities hold, the family {P_v} is a commuting family of real symmetric idempotents, so Pi = prod_v P_v is an orthogonal projector with rank(Pi) = tr(Pi). In particular Lemma 2's hypothesis (commuting tents) holds for all torus_lattice(Lx, Ly), Lx, Ly >= 2, for k <= 12; for 12 < k <= 18 given the cited form of (BE-R); and for k > 18 given also the cited tetrahedral symmetry and
-orthogonality (M-008).
+**Corollary.** For every T with (H1) and every k for which the local identities hold, the family {P_v} is a commuting family of real symmetric idempotents, so Pi = prod_v P_v is an orthogonal projector with rank(Pi) = tr(Pi). In particular Lemma 2's hypothesis (commuting tents) holds for all torus_lattice(Lx, Ly), Lx, Ly >= 2, for k <= 12; for 12 < k <= 18 given the cited form of (BE-R); and for k > 18 given also the cited orthogonality (M-008);
+tetrahedral symmetry holds for all k (section 2).
 
 ## 6. Rank
 
@@ -173,10 +182,11 @@ Read from the PDFs (arXiv listing versions): Levin-Wen cond-mat/0404617: Eq. (8)
 
 ## 9. Open points for the reviewer
 
-1. For k > 18 the argument also rests on the cited tetrahedral symmetry and orthogonality (M-008, exact for k <= 18 only).
+1. For k > 18 the argument also rests on the cited orthogonality (M-008, exact for k <= 18 only). (S) needs no citation (section 2).
    (TV-BE) for k > 12 rests, within this note, on (BE-R) (cited, conversion from DG (3.9f) not written out) and Lemma S (exhaustive mod-4 check). Pending: `Math/Proofs/BE-gauge.md` (draft PR #47; section 2) supplies, once merged, the conversion and an exact check to k = 17; for k > 17 the statement would stay conditional on the cited identity, whose derivation in the repository's gauge has not been read.
-2. (Closed by review r2: odd-degree vertices need no separate treatment; Lemma R.) `src/tvtorus/exact_tents.py` still supports even
-   degrees only, so the exact checks of section 8 do not cover odd degrees; the checks for those are in floating point.
+2. (Closed by review r2: odd-degree vertices need no separate treatment; Lemma R.) `src/tvtorus/exact_tents.py` accepts every
+   degree since review r3; the committed result files of section 8 are for even degrees only, and the odd-degree exact checks are
+   the small cases of `test_exact_tents_odd_degree`.
 3. Rank, section 6: M-004 and the identification Pi = Z(T x I).
 4. Lemma A(iii) and the face bookkeeping in Theorem A / (LC) (which labels are shared, which are summed) are the places where an off-by-one in the combinatorics would hide; the exact checks of section 8 test them on T_{2x2}, T_{3x2}, T_{3x3}.
 5. The exact arithmetic (`src/tvtorus/exact_k.py`, `scripts/verify_m005_local_exact.py`), on which "complete computer-assisted proof for k <= 12" rests, was not audited line by line in round 1. The reviewer's independent floating-point code covered (TV-BE) exhaustively for k <= 4 and only by random sampling at k = 5; k = 5..12 rest on the exact run.
@@ -218,3 +228,13 @@ round-1 change log was also misdated 2026-12-19 and is corrected.)
 | N5 ("without the phases") | Section 4 Remark. |
 | N6 (status line) | Updated. |
 | BE-GAUGE-r2 N4 (no flipped-phase control exists) | Section 2 corrected; no such control added, since the obvious one cannot fail. |
+
+## Changes after review r3 (2026-12-25)
+
+| Finding (`Math/reviews/M-005-r3.md`, PR #63) | Change |
+|---|---|
+| N1 ((S) said to be cited for k > 18) | Sections 0, 2, 5 and 9: (S) follows from the Racah formula for all k (PR #47, `BE-gauge.md` section 2); for k > 18 the cited inputs are BE and orthogonality. |
+| N2 (stale pinned head) | Section 2: `1f80042`. |
+| N3 (agreement with P_T at odd degree) | Section 0, Scope: it cannot hold on all of the class; test added. |
+| N4 (even-degree guard) | Guard and docstring remark lifted in `src/tvtorus/exact_tents.py` (the per-term real-phase assertion is kept); `test_exact_tents_odd_degree` added; "floating point" wording in sections 4 and 9 replaced. |
+| N5 (`DEVIATIONS.md` says even vertex degrees) | Dated line appended to `DEVIATIONS.md`. |

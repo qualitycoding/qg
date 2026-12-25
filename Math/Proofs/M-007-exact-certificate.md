@@ -1,6 +1,6 @@
 # M-007 premise: exact-arithmetic certificate that P_{T_min} is a symmetric idempotent of rank (k+1)²
 
-**Status.** Computer-assisted exact certificate, one per k (range: see `results/pmin_exact_certificate.json`). This is *not* a general-k proof. The note has had two rounds of adversarial review (`Math/reviews/M-007-r1.md`, `M-007-r2.md`; round 2: accept, two optional nits, applied here); the evidence class of M-007 is unchanged (see "What this does and does not establish"). The exact checks run for k = 2..15; the floating-point cross-check tying the exact matrix to the repository's `cylinder_projector` covers k = 2..8 only.
+**Status.** Computer-assisted exact certificate, one per k (range: see `results/pmin_exact_certificate.json`). This is *not* a general-k proof. The note has had three rounds of adversarial review (`Math/reviews/M-007-r1.md`, `M-007-r2.md`, `M-007-r3.md`; rounds 2 and 3: accept; the two optional round-2 nits are applied); the evidence class of M-007 is unchanged (see "What this does and does not establish"). The exact checks run for k = 2..15; the floating-point cross-check tying the exact matrix to the repository's `cylinder_projector` covers k = 2..8 only.
 
 **Question (issue #16).** M-007 combines M-001 (Lean-checked: for a symmetric idempotent P, spec(I − P) ⊂ {0,1}) with the premise that P = P_{T_min}, built from q-6j symbols at q = e^{iπ/(k+2)}, is a symmetric idempotent of rank (k+1)². Until now the premise was checked only in binary64 (error < 1e-10). Here it is checked *exactly*.
 
@@ -84,3 +84,7 @@ Review: `Math/reviews/M-007-r2.md` (accept). No evidence class is changed.
 |---|---|
 | Nit 1 (status and section 5 (iii) on review) | Both now point to r1 and r2. |
 | Nit 2 ("conjugated by S" is a congruence) | Section 3 (b) reworded. |
+
+## Changes after review r3 (2026-12-25)
+
+Review: `Math/reviews/M-007-r3.md` (PR #61): accept, no errors, gaps or nits. Only the status line was updated.
