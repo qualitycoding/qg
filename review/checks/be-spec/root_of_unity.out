@@ -1,0 +1,40 @@
+done exhaustive-range k 0
+done exhaustive-range k 1
+done exhaustive-range k 2
+done exhaustive-range k 3
+done exhaustive-range k 4
+done k 9
+done k 10
+done k 11
+done k 12
+done k 13
+done k 16
+done k 21
+done k 30
+checks:
+  (BE-R) radicals cleared: 52153 tested, 0 mismatches
+  (BE-R) repo sixj float: 2482 tested, 0 mismatches
+  (C) at v0 (limit of totals): 52153 tested, 0 mismatches
+  D* formula: 203836 tested, 0 mismatches
+  Lemma D: 203836 tested, 0 mismatches
+  Lemma I: 28909 tested, 0 mismatches
+  Lemma I face: 203836 tested, 0 mismatches
+  Lemma Pair: 28909 tested, 0 mismatches
+  Lemma RF sum1: 33910 tested, 0 mismatches
+  Lemma RF sum2: 33934 tested, 0 mismatches
+  Lemma RF sum3: 34074 tested, 0 mismatches
+  O1 ord D: 370092 tested, 0 mismatches
+  O2 term order = [z>=N]: 192850 tested, 0 mismatches
+  O3 ord R>=0: 206186 tested, 0 mismatches
+  O3 ord R>=1: 163906 tested, 0 mismatches
+  O4 orders: 123364 tested, 0 mismatches
+  O5 V=0 iff level admissible: 52153 tested, 0 mismatches
+  X3 sum zero: 52153 tested, 0 mismatches
+  control: RF without Dbar: 101918 tested, 75065 mismatches
+  control: T(x')=+T(x): 19958 tested, 19958 mismatches
+  control: drop sign (S9+x)/2: 49467 tested, 27161 mismatches
+  control: include only half of X3: 5730 tested, 5730 mismatches
+  fixed point T=0: 8951 tested, 0 mismatches
+  middle violated: ord D=-1, R>=1: 489 tested, 0 mismatches
+  middle violated: rhs->0: 489 tested, 0 mismatches
+coverage: {'RF with x>N': 56790, 'fixed point x=N': 8951, 'middle inadmissible': 2031, 'middle violated': 489, 'middle violated with level terms': 489, 'nonzero X3 term': 19958, 'nonzero rhs': 49467, 'pattern(0, 0, 0)': 63461, 'pattern(0, 0, 1)': 5208, 'pattern(0, 1, 0)': 5264, 'pattern(0, 1, 1)': 5025, 'pattern(1, 0, 0)': 5331, 'pattern(1, 0, 1)': 5165, 'pattern(1, 1, 0)': 5001, 'pattern(1, 1, 1)': 28909, 'tuples': 52153, 'tuples with X3': 12897, 'tuples with nonzero X3 pairs': 5730}
