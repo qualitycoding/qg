@@ -196,8 +196,9 @@ def star_move_checks(cfg):
                 if not plain:
                     row["largest_value"] = float(np.abs(before).max())
             res[f"k={k}"] = row
-            require(max(row["max_abs_difference_triangles"], row["max_abs_difference_edges"]) < 1e-10, f"star {row}")
-            require(min(row["control_plain_6j_triangles"], row["control_plain_6j_edges"]) > 1e-3, f"control {row}")
+            big = row["largest_value"]  # of order D^-(number of boundary vertices): compare relatively
+            require(max(row["max_abs_difference_triangles"], row["max_abs_difference_edges"]) < 1e-10 * big, f"star {row}")
+            require(min(row["control_plain_6j_triangles"], row["control_plain_6j_edges"]) > 1e-3 * big, f"control {row}")
         out[name] = res
         print(name, res, flush=True)
     return out
