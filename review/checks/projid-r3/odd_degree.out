@@ -1,0 +1,4 @@
+bdry_tetrahedron k 1 N 8 degrees [3, 3, 3, 3] max idem Pv 3.3e-16 |Pi-EAE| 6.9e-17 idem A 3.3e-16 trA 1.000000 idem P_T 0.156 trP_T 0.500000 | |A|-|P_T| | 0.125
+bdry_tetrahedron k 2 N 36 degrees [3, 3, 3, 3] max idem Pv 5.6e-16 |Pi-EAE| 4.2e-17 idem A 1.3e-16 trA 1.000000 idem P_T 0.032 trP_T 0.187500 | |A|-|P_T| | 0.031
+bdry_tetrahedron k 3 N 120 degrees [3, 3, 3, 3] max idem Pv 1.7e-16 |Pi-EAE| 1.9e-17 idem A 2.4e-17 trA 1.000000 idem P_T 0.007 trP_T 0.143530 | |A|-|P_T| | 0.011
+T2x2_split k 1 N 64 degrees [7, 6, 7, 7, 3] max idem Pv 7.2e-16 |Pi-EAE| 7.6e-17 idem A 3.8e-16 trA 4.000000 idem P_T 0.078 trP_T 2.000000 | |A|-|P_T| | 0.062
