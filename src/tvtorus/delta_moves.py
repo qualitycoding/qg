@@ -621,11 +621,16 @@ class Surface:
         self.history.append(("22", (eux, ewx, ewy, euy), edge, f))
 
     def barycentric(self, X):
+        """Barycentric subdivision sd N by boundary layers: 1-3 in every triangle; then, for each old edge, 1-3 in one of
+        its two adjacent triangles (the new vertex is the midpoint) followed by the flip of the old edge."""
         nf = len(self.tri)
         old = list(dict.fromkeys(e for v, es in self.tri for e in es))
         for i in range(nf):
             self.move13(X, i)
         for e in old:
+            # the 1-3 children keep their old edge as e01, and so does the child that keeps the index i
+            i = next(i for i, (v, es) in enumerate(self.tri) if es[0] == e)
+            self.move13(X, i)
             self.move22(X, e)
 
     def is_simplicial(self):
@@ -638,15 +643,19 @@ class Surface:
                     return False
         return len({_fs(*v) for v, e in self.tri}) == len(self.tri)
 
-    def ordered_simplicial(self):
-        """Triangles of a simplicial surface re-ordered by vertex id (a legitimate Delta structure for the staircase)."""
-        assert self.is_simplicial()
+    def ordered(self):
+        """Triangles of a surface without loop edges, re-ordered by vertex id (a Delta structure for the staircase)."""
         out = []
         for v, e in self.tri:
+            assert len(set(v)) == 3, "a triangle has a repeated vertex"
             ev = {_fs(v[a], v[b]): eid for (a, b), eid in zip(((0, 1), (1, 2), (0, 2)), e)}
             a, b, c = sorted(v)
             out.append((a, b, c, ev[_fs(a, b)], ev[_fs(b, c)], ev[_fs(a, c)]))
         return out
+
+    def ordered_simplicial(self):
+        assert self.is_simplicial()
+        return self.ordered()
 
 
 def admissible(triangles, k):

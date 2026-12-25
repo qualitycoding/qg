@@ -6,11 +6,13 @@ Exit status 1 if a check or a negative control does not behave as stated.
 """
 from __future__ import annotations
 
+import itertools
 import json
 import math
 import subprocess
 import sys
 import time
+from collections import defaultdict
 
 import numpy as np
 
@@ -140,6 +142,141 @@ def one_vertex_sphere(S3, levels):
     return out
 
 
+def star_move_checks(cfg):
+    """Stellar subdivision of single interior triangles and edges (the moves of Theorem B, section 3.4), one at a time.
+
+    All vertices of a staircase lie on the boundary, so every case has a simplex with boundary vertices only."""
+    out = {}
+    X, b, t = staircase(TRI)
+    S = Surface(TRI, [b, t])
+    for kind, arg in cfg["K7_moves"]:
+        (S.move13 if kind == "13" else S.move22)(X, arg)
+    Kt = S.ordered_simplicial()
+    for name, tri in (("T_min staircase (singular)", TRI), ("7-vertex torus staircase (simplicial)", Kt)):
+        X0, b, t = staircase(tri)
+        S = Surface(tri, [b, t])
+        S.mark(X0)
+        cl, bd = X0.cells(), X0.boundary_cells()
+        cells = {}
+        for tt in X0.glue:
+            for r in (3, 2):
+                for s_ in itertools.combinations(SLOTS, r):
+                    cid = cl[(tt, frozenset(s_))]
+                    if cid not in bd:
+                        cells.setdefault((r, cid), (tt, frozenset(s_)))
+        cases = []
+        for (r, cid), loc in cells.items():
+            X = X0.copy()
+            X.markers["E"] = loc
+            degree = sum(1 for tt in X0.glue if any(cl[(tt, frozenset(s_))] == cid
+                                                     for s_ in itertools.combinations(SLOTS, r)))
+            (X.subdivide_face if r == 3 else X.subdivide_edge)("E", Complex.check_manifold)
+            require(len(X.glue) - len(X0.glue) == (4 if r == 3 else degree), "number of tetrahedra of the star move")
+            if X0.is_simplicial():
+                require(X.is_simplicial() and vertex_sets(X) == starred(X0, loc), "result is the star subdivision")
+            cases.append((r, degree, X))
+        res = {"interior_triangles": sum(r == 3 for r, _, _ in cases), "interior_edges": sum(r == 2 for r, _, _ in cases),
+               "edge_degrees": sorted({n for r, n, _ in cases if r == 2})}
+        for k in cfg["levels"]:
+            G = SU2k(k)
+            basis = admissible(tri, k)
+            pick = [basis[i] for i in np.linspace(0, len(basis) - 1, 4).astype(int)]
+            row = {}
+            for plain, tag in ((False, "max_abs_difference"), (True, "control_plain_6j")):
+                TAU = tau_array(G, plain=plain)
+
+                def values(Y):
+                    eb, et = S.marked_edge_cells(Y, 0), S.marked_edge_cells(Y, 1)
+                    return np.array([state_sum(Y, G, TAU, {**{eb[e]: x[e] for e in eb}, **{et[e]: y[e] for e in et}},
+                                               sparse=True) for x in pick for y in pick])
+
+                before = values(X0)
+                for r, label in ((3, "triangles"), (2, "edges")):
+                    row[f"{tag}_{label}"] = max(float(np.abs(values(X) - before).max()) for q, _, X in cases if q == r)
+                if not plain:
+                    row["largest_value"] = float(np.abs(before).max())
+            res[f"k={k}"] = row
+            require(max(row["max_abs_difference_triangles"], row["max_abs_difference_edges"]) < 1e-10, f"star {row}")
+            require(min(row["control_plain_6j_triangles"], row["control_plain_6j_edges"]) > 1e-3, f"control {row}")
+        out[name] = res
+        print(name, res, flush=True)
+    return out
+
+
+def vertex_names(X):
+    """Name each vertex of a cylinder complex by the marked boundary edges at it (empty for an interior vertex)."""
+    cl = X.cells()
+    names = defaultdict(set)
+    for k_, (t, s) in X.markers.items():
+        if k_ != "E":
+            for i in s:
+                names[cl[(t, frozenset([i]))]].add(k_)
+    return {cl[(t, frozenset([i]))]: frozenset(names[cl[(t, frozenset([i]))]]) for t in X.glue for i in SLOTS}
+
+
+def vertex_sets(X):
+    cl, nm = X.cells(), vertex_names(X)
+    return {frozenset(nm[cl[(t, frozenset([i]))]] for i in SLOTS) for t in X.glue}
+
+
+def starred(X, loc):
+    """Vertex sets of the stellar subdivision of the simplicial complex X at the simplex loc (new vertex: empty name)."""
+    cl, nm = X.cells(), vertex_names(X)
+    t, s = loc
+    E = frozenset(nm[cl[(t, frozenset([i]))]] for i in s)
+    out = set()
+    for tet in vertex_sets(X):
+        if E <= tet:
+            out.update((tet - {v}) | {frozenset()} for v in E)
+        else:
+            out.add(tet)
+    return out
+
+
+def barycentric_layer_checks(cfg):
+    """sd T_min by boundary layers: Phi is an isometry and A_{sd N} = Phi A_N Phi^T on sampled entries."""
+    X, b, t = staircase(TRI)
+    S = Surface(TRI, [b, t])
+    S.barycentric(X)
+    X.check_manifold()
+    Kt = S.ordered()
+    Xk, bk, tk = staircase(Kt)
+    Sk = Surface(Kt, [bk, tk])
+    Xk.check_manifold()
+    kb, kt = Sk.edge_cells(Xk, 0), Sk.edge_cells(Xk, 1)
+    edges = sorted(kb)
+    out = {"V_E_F": [len({v for vs, _ in S.tri for v in vs}), len({e for _, es in S.tri for e in es}), len(S.tri)],
+           "tetrahedra_layered": len(X.glue), "tetrahedra_staircase_on_sdN": len(Xk.glue)}
+    require(out["V_E_F"] == [6, 18, 12], "(V, E, F) of sd T_min")
+    for k in cfg["levels"]:
+        G = SU2k(k)
+        TAU = tau_array(G)
+        A, basis = amplitude_min(G, TAU)
+        cols = phi_columns(G, TAU, TRI, S.history)
+        keys = sorted({kk for _, st in cols for kk in st})
+        pos = {kk: i for i, kk in enumerate(keys)}
+        Phi = np.zeros((len(keys), len(basis)), complex)
+        for j, (_, st) in enumerate(cols):
+            for kk, amp in st.items():
+                Phi[pos[kk], j] = amp
+        PA = Phi @ A
+        diff = big = 0.0
+        for i in np.linspace(0, len(keys) - 1, 4).astype(int):
+            x = dict(keys[i])
+            row = PA[i] @ Phi.T
+            for j in np.argsort(-np.abs(row), kind="stable")[:4]:
+                y = dict(keys[j])
+                val = state_sum(Xk, G, TAU, {**{kb[e]: x[e] for e in edges}, **{kt[e]: y[e] for e in edges}},
+                                sparse=True)
+                diff, big = max(diff, float(abs(val - row[j]))), max(big, float(abs(val)))
+        r = {"rows_of_Phi_nonzero": len(keys), "max_PhiT_Phi_minus_1": float(np.abs(Phi.T @ Phi - np.eye(len(basis))).max()),
+             "max_A_sdN_minus_Phi_A_PhiT": diff, "largest_entry_compared": big}
+        require(r["max_PhiT_Phi_minus_1"] < 1e-10 and diff < 1e-9 * big, f"sd layers {r}")
+        out[f"k={k}"] = r
+        print("sd", k, r, flush=True)
+    return out
+
+
 def layer_checks(cfg):
     """T_min -> 7-vertex torus by boundary layers on both ends of T_min x I; compare with the simplicial staircase."""
     out = {}
@@ -265,6 +402,8 @@ def main(cfg_path, out_path):
     res["theorem_B_interior"] = interior_checks(cfg["levels"])
     print("interior done", flush=True)
     res["theorem_B_closed_one_vertex_S3"] = one_vertex_sphere(s3, cfg["levels"])
+    res["theorem_B_star_moves"] = star_move_checks(cfg)
+    res["theorem_B_barycentric_layers"] = barycentric_layer_checks(cfg)
     res["theorem_B_layers"] = layer_checks(cfg)
     json.dump(res, open(out_path, "w"), indent=1)
     print("all checks passed")
