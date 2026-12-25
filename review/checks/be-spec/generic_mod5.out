@@ -1,0 +1,38 @@
+FAIL control: Theorem R without nu (mismatches expected) (0, 0, 2, 2, 2, 0)
+FAIL control: Theorem R without nu (mismatches expected) (0, 0, 3, 3, 3, 0)
+FAIL control: Theorem R without nu (mismatches expected) (0, 0, 4, 4, 4, 0)
+FAIL control: Lemma T flipped sign (mismatches expected) (1, 1, 1, 1, 0, 0)
+FAIL control: Lemma T flipped sign (mismatches expected) (1, 1, 2, 2, 0, 1)
+FAIL control: Lemma T flipped sign (mismatches expected) (1, 1, 3, 3, 0, 2)
+FAIL control: Sears without kappa (mismatches expected) None
+FAIL control: Sears without kappa (mismatches expected) None
+FAIL control: Sears without kappa (mismatches expected) None
+checks:
+  (C): 1319 tested, 0 mismatches
+  (C) middle face inadmissible: 181 tested, 0 mismatches
+  2.1: 69 tested, 0 mismatches
+  2.2 closed: 640 tested, 0 mismatches
+  2.2 ratio: 640 tested, 0 mismatches
+  2.2 tau=E, I=m+a-n1: 640 tested, 0 mismatches
+  2.5 E2+E3+P/E1: 2585 tested, 0 mismatches
+  2.5 E2-E3-P/E1: 1486 tested, 0 mismatches
+  2.5 P_{b+1}/P: 2585 tested, 0 mismatches
+  2.5 P_{b-1}/P: 1486 tested, 0 mismatches
+  E1: 468 tested, 0 mismatches
+  E2+: 91 tested, 0 mismatches
+  E2+ absent is zero: 15 tested, 0 mismatches
+  E2-: 70 tested, 0 mismatches
+  E3+: 112 tested, 0 mismatches
+  E3-: 70 tested, 0 mismatches
+  Lemma P: 7996 tested, 0 mismatches
+  Lemma T: 2823 tested, 0 mismatches
+  Sears as used: 4096 tested, 0 mismatches
+  T T*h = G_z - G_{z+1}: 2823 tested, 0 mismatches
+  T br+h=0 at z in -3..q3+6: 2823 tested, 0 mismatches
+  Theorem R: 2261 tested, 0 mismatches
+  control: Lemma T flipped sign (mismatches expected): 2823 tested, 1486 mismatches
+  control: Sears without kappa (mismatches expected): 4096 tested, 2304 mismatches
+  control: Theorem R without nu (mismatches expected): 2261 tested, 2151 mismatches
+  sec1 E F^m Phi: 350 tested, 0 mismatches
+  sec1 E Phi=0: 91 tested, 0 mismatches
+  sec1 F^{e+1}Phi=0: 91 tested, 0 mismatches
