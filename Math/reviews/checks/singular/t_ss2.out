@@ -1,0 +1,26 @@
+Tmin k=2: |A^2-A|=6.6e-15 trace 9.000000 rank 9
+  vs (1, 0, 0): max diff 1.1e-16 on 27 rows (12 s)
+  vs (1, 1, 0): max diff 2.2e-16 on 27 rows (19 s)
+  vs (0, 1, 1): max diff 3.3e-16 on 27 rows (26 s)
+  vs (1, 1, 1): max diff 2.2e-16 on 27 rows (33 s)
+  vs ('m', 0, 0): out of budget width 17
+  vs staircase: max diff 4.1e-15 on 27 rows (34 s)
+cone-sphere(violates S) k=2: |A^2-A|=1.4e-15 trace 1.000000 rank 1
+  vs (1, 0, 0): max diff 4.2e-17 on 27 rows (45 s)
+  vs (1, 1, 0): max diff 4.2e-17 on 27 rows (51 s)
+  vs (0, 1, 1): max diff 8.3e-17 on 27 rows (57 s)
+  vs (1, 1, 1): max diff 5.6e-17 on 27 rows (62 s)
+  vs ('m', 0, 0): max diff 3.3e-16 on 27 rows (73 s)
+Tmin k=3: |A^2-A|=2.3e-15 trace 16.000000 rank 16
+  vs (1, 0, 0): max diff 2.8e-17 on 10 rows (121 s)
+  vs (1, 1, 0): max diff 5.6e-17 on 10 rows (126 s)
+  vs (0, 1, 1): max diff 1.1e-16 on 10 rows (132 s)
+  vs (1, 1, 1): max diff 1.1e-16 on 10 rows (138 s)
+  vs ('m', 0, 0): out of budget width 14
+  vs staircase: max diff 1.4e-15 on 10 rows (138 s)
+cone-sphere(violates S) k=3: |A^2-A|=5.6e-17 trace 1.000000 rank 1
+  vs (1, 0, 0): max diff 2.1e-17 on 10 rows (176 s)
+  vs (1, 1, 0): max diff 2.1e-17 on 10 rows (181 s)
+  vs (0, 1, 1): max diff 2.1e-17 on 10 rows (185 s)
+  vs (1, 1, 1): max diff 2.8e-17 on 10 rows (190 s)
+  vs ('m', 0, 0): max diff 5.6e-17 on 10 rows (200 s)

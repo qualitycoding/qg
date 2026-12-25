@@ -1,0 +1,13 @@
+Tmin staircase sd->D: OK, 316 moves (S)=True simplicial=False
+sd(Tmin staircase) sd^2->sd: OK, 7316 moves (S)=True simplicial=False
+staircase (1, 2): OK, 632 moves (S)=True simplicial=False
+staircase (1, 3): OK, 948 moves (S)=True simplicial=False
+staircase (2, 2): OK, 1264 moves (S)=True simplicial=False
+tent (2, 2): OK, 1264 moves (S)=True simplicial=False
+staircase (2, 3): OK, 1896 moves (S)=True simplicial=False
+tent (2, 3): OK, 1896 moves (S)=True simplicial=False
+staircase (4, 2): OK, 2528 moves (S)=True simplicial=False
+tent (4, 2): OK, 2528 moves (S)=True simplicial=False
+one-tet S3: V E F T 2 3 2 1
+one-tet S3, paper order: REFUSED M1 illegal (S)=False
+one-tet S3, reviewer order: OK, 52 moves (S)=False simplicial=False
