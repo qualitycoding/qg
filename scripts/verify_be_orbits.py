@@ -25,3 +25,4 @@ if __name__ == "__main__":
     doc = {"BE_orbits": rows, "python_flint": flint.__version__, "all_ok": all(r["failures"] == 0 for r in rows)}
     print("all_ok", doc["all_ok"])
     write_result(outp, doc, {"k_lo": lo, "k_hi": hi})
+    sys.exit(0 if doc["all_ok"] else 1)
