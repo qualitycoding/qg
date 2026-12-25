@@ -1,6 +1,6 @@
 # The Biedenharn-Elliott identity and orthogonality for every level k, by specialisation from generic v (draft, issue #38)
 
-**Status: DRAFT. Reviewed in round 1 (`Math/reviews/BE-SPEC-r1.md`, draft PR #69, accept-with-fixes for wording, at commit 62905c6). The fixes and the new section 5a (orthogonality) have not been re-reviewed. Nothing here is marked `proved`; no evidence class, statement, manuscript or Lean file is changed.**
+**Status: DRAFT. Reviewed in round 1 (`Math/reviews/BE-SPEC-r1.md`, merged from PR #69, accept-with-fixes for wording, at commit 62905c6). The fixes and the new section 5a (orthogonality) have not been re-reviewed. Nothing here is marked `proved`; no evidence class, statement, manuscript or Lean file is changed.**
 
 **What is claimed.** (BE-R) of `BE-gauge.md` (on `main`, merged from PR #47), the Biedenharn-Elliott identity for the repository's 6j (`SU2k.sixj`), holds for **every** level k >= 1 and every label tuple. (At k = 0 the only label is 0 and the identity is trivial, but `SU2k(0)` raises `ValueError`, so there is no repository 6j to speak of.) Section 5a (new) deduces the orthogonality relation for the same symbols. The proof is by hand:
 
