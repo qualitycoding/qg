@@ -80,7 +80,7 @@ when t+r <= k. When t+r > k the range is cut at 2k-t-r; the omitted u+1 run over
 sum_{t,u} d_t d_u N_{tu}^r = sum_t d_t^2 d_r = D^2 d_r; N_{tu}^r != 0 forces t+u = r mod 2, hence (-1)^{t+u} = (-1)^r. (Also checked exactly, `results/m005_local_identities_exact.json`.)
 
 (TV-O) follows from the Racah orthogonality (M-008 (O); Dittrich-Geiller (3.9c) with (A8)): sum_x d_x d_f {a b x; c d f}{a b x; c d g} = delta_fg. Multiplying by the phases,
-i^{-(2(a+b+c+d+x)+f+g)}, with i^{-2x} (-1)^x d_x = w_x^2 and (-1)^{a+b+c+d} = 1 (the faces (a,d,f), (c,b,f) force a+d = c+b = f mod 2), gives (TV-O) for f = g with right-hand side (-1)^f / d_f = 1/w_f^2 and, for f != g, f = g mod 2 so the phase is real and the sum vanishes.
+i^{-(2(a+b+c+d+x)+f+g)}, with i^{-2x} w_x^2 = i^{-2x} (-1)^x d_x = d_x and (-1)^{a+b+c+d} = 1 (the faces (a,d,f), (c,b,f) force a+d = c+b = f mod 2), gives (TV-O) for f = g with right-hand side (-1)^f / d_f = 1/w_f^2 and, for f != g, f = g mod 2 so the phase is real and the sum vanishes.
 
 (TV-BE) is the Biedenharn-Elliott identity in the TV gauge. The literature form for the repository's symbols is
 (BE-R)  sum_x (-1)^{(S9+x)/2} d_x {a b x; c d p}{c d x; e f q}{e f x; b a r} = {q p r; a e d}{q p r; b f c},  S9 = a+b+c+d+e+f+p+q+r (twice-spins),
