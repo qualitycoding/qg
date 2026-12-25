@@ -1,0 +1,6 @@
+1 tuples 512 nonzero lhs 16 (*) err 4.4e-16 (BE-R) err 4.4e-16 orth(admissible j) err 4.4e-16 orth failures at inadmissible j=j' 24
+2 tuples 19683 nonzero lhs 132 (*) err 4.4e-16 (BE-R) err 4.4e-16 orth(admissible j) err 1.0e-15 orth failures at inadmissible j=j' 209
+3 tuples 262144 nonzero lhs 752 (*) err 5.6e-16 (BE-R) err 4.4e-16 orth(admissible j) err 8.9e-16 orth failures at inadmissible j=j' 920
+4 tuples 1953125 nonzero lhs 3278 (*) err 1.8e-15 (BE-R) err 1.8e-15 orth(admissible j) err 2.7e-15 orth failures at inadmissible j=j' 2866
+TV-BE map ok
+BE-R map ok

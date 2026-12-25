@@ -1,0 +1,33 @@
+checks:
+  (C): 1342 tested, 0 mismatches
+  (C) middle face inadmissible: 158 tested, 0 mismatches
+  2.1: 215 tested, 0 mismatches
+  2.2 closed: 3925 tested, 0 mismatches
+  2.2 ratio: 3925 tested, 0 mismatches
+  2.2 tau=E, I=m+a-n1: 3925 tested, 0 mismatches
+  2.5 E2+E3+P/E1: 27772 tested, 0 mismatches
+  2.5 E2-E3-P/E1: 19140 tested, 0 mismatches
+  2.5 P_{b+1}/P: 27772 tested, 0 mismatches
+  2.5 P_{b-1}/P: 19140 tested, 0 mismatches
+  E1: 2115 tested, 0 mismatches
+  E2+: 285 tested, 0 mismatches
+  E2+ absent is zero: 36 tested, 0 mismatches
+  E2-: 240 tested, 0 mismatches
+  E3+: 330 tested, 0 mismatches
+  E3-: 240 tested, 0 mismatches
+  Lemma P: 7996 tested, 0 mismatches
+  Lemma T: 29488 tested, 0 mismatches
+  Sears as used: 4096 tested, 0 mismatches
+  T T*h = G_z - G_{z+1}: 29488 tested, 0 mismatches
+  T br+h=0 at z in -3..q3+6: 29488 tested, 0 mismatches
+  Theorem R: 21165 tested, 0 mismatches
+  control: Lemma T flipped sign (mismatches expected): 29488 tested, 19140 mismatches
+  control: Sears without kappa (mismatches expected): 4096 tested, 2304 mismatches
+  control: Theorem R without nu (mismatches expected): 21165 tested, 20832 mismatches
+  sec1 E F^m Phi: 1740 tested, 0 mismatches
+  sec1 E Phi=0: 285 tested, 0 mismatches
+  sec1 F^{e+1}Phi=0: 285 tested, 0 mismatches
+
+real	9m33.953s
+user	7m52.332s
+sys	0m0.135s
