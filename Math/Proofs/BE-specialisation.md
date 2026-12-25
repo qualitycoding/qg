@@ -1,6 +1,6 @@
 # The Biedenharn-Elliott identity and orthogonality for every level k, by specialisation from generic v (draft, issue #38)
 
-**Status: DRAFT. Reviewed in round 1 (`Math/reviews/BE-SPEC-r1.md`, merged from PR #69, accept-with-fixes for wording, at commit 62905c6). The fixes and the new section 5a (orthogonality) have not been re-reviewed. Nothing here is marked `proved`; no evidence class, statement, manuscript or Lean file is changed.**
+**Status: DRAFT for the author's decision. Two adversarial reviews: `Math/reviews/BE-SPEC-r1.md` (accept-with-fixes, wording; commit 62905c6) and `BE-SPEC-r2.md` (PR #71; **accept**, whole note including section 5a; commit 4c6b6e5). Only optional wording points of r2 have changed since. Nothing here is marked `proved`; no evidence class, statement, manuscript or Lean file is changed.**
 
 **What is claimed.** (BE-R) of `BE-gauge.md` (on `main`, merged from PR #47), the Biedenharn-Elliott identity for the repository's 6j (`SU2k.sixj`), holds for **every** level k >= 1 and every label tuple. (At k = 0 the only label is 0 and the identity is trivial, but `SU2k(0)` raises `ValueError`, so there is no repository 6j to speak of.) Section 5a (new) deduces the orthogonality relation for the same symbols. The proof is by hand:
 
@@ -100,7 +100,7 @@ with C^{1,g+2}_{g+1}(0,1)/C^{1,g+2}_{g+1}(1,0) = -v^{g+2}/[g+2], and L_h[0,0,m] 
 
 T_z = (-1)^z [z+1]! / ([z-s+1]! [z-sigma]! [z-sg]! [z-sc]! [q1-z]! [q2-z]! [q3+1-z]!).
 
-With the convention 1/[negative]! = 0 the z-th terms of the three sums (in the order left, plus, minus) are T_z [z-s+1][q3+1-z], T_z [z-s+1][z-sg] and T_z [q1-z][q3+1-z] (under a -> a-1, b -> b+1, g -> g+1: sg and q3 rise by 1, s, sigma, sc, q1, q2 stay; under a -> a-1, b -> b-1, g -> g+1: s and q1 drop by 1, the rest stay). Let
+For b = 0 the minus symbol carries the label b-1 = -1: a face fails the triangle inequality, its sum is empty, and the symbol is 0. With the convention 1/[negative]! = 0 the z-th terms of the three sums (in the order left, plus, minus) are T_z [z-s+1][q3+1-z], T_z [z-s+1][z-sg] and T_z [q1-z][q3+1-z] (under a -> a-1, b -> b+1, g -> g+1: sg and q3 rise by 1, s, sigma, sc, q1, q2 stay; under a -> a-1, b -> b-1, g -> g+1: s and q1 drop by 1, the rest stay). Let
 
 br(z) = [n][b+1][z-s+1][q3+1-z] - [x+1][y+1][z-s+1][z-sg] - [s+1][w+1][q1-z][q3+1-z],
 h(z) = [z+2][q1-z][q2-z][q3+1-z] + [z-s+1][z-sigma][z-sg][z-sc],
@@ -211,7 +211,7 @@ k >= 1, all labels in 0..k. If a common face is not level-k admissible, (BE-R) r
 
 Hence sum over level-admissible x of T(x)(v0) = the level-k right side of (C); multiplying by the six positive sqrt(D) gives **(BE-R) for every k and every label tuple.** ∎
 
-## 5a. Orthogonality for every k (new on 2026-12-25; not reviewed)
+## 5a. Orthogonality for every k (new on 2026-12-25; reviewed in r2)
 
 **Theorem O.** Let k >= 1 and let (adp), (cbp), (adq), (cbq) be level-k admissible. Then, for the repository's 6j,
 
@@ -239,7 +239,9 @@ The square root in front is sqrt(D(abx)^2 D(aa0) D(bb0)), with D(aa0) = [a]!/[a+
 
 **(TV-O).** M-005 section 2 obtains (TV-O),
 sum_x w_x^2 tau(a,b,x; c,d,f) tau(a,b,x; c,d,g) = delta_fg / w_f^2 (on the same admissible data),
-from (O) by phase algebra valid for every k. So (TV-O) holds for every k >= 1 given (O).
+from (O) by phase algebra valid for every k: the phases contribute i^{-2x}, i^{-(f+g)} and (-1)^{a+b+c+d} = 1, and i^{-2x} w_x^2 = i^{-2x} (-1)^x d_x = d_x, which is the weight in (O); f = g mod 2 on admissible data. So (TV-O) holds for every k >= 1 given (O).
+
+**(V) of M-008.** By a tetrahedral symmetry (exchange of the first and third columns) {a b c; 0 c b} = {c b a; b c 0}, and the special value above, with (a,b,x) replaced by (c,b,a), is statement (V) of M-008, for every k >= 1 (review r2, N4). No statement or class of M-008 is changed here.
 
 **What Theorem O rests on.** Theorem B, hence Theorem A and Sears' transformation. None of these uses orthogonality, so there is no circle. (O) is a classical relation (Kirillov-Reshetikhin); no novelty is claimed.
 
@@ -262,17 +264,17 @@ The checks are finite and are not part of the proof.
 
 ## Open / not shown
 
-* **Review.** One round (r1), which found no error or gap in sections 0-5 and checked 2.3 and 2.5 separately. The r1 fixes and section 5a are not re-reviewed.
+* **Review.** Two rounds; r2 re-derived section 5a and accepted the note. Neither found an error or gap in the proofs.
 * Sears' transformation is cited, not reproved; only the first equality is used. DLMF was read through a WebFetch extract; Koekoek-Swarttouw (0.6.29) was read as a rendered page.
 * The semisimplicity facts of section 1 are standard and argued briefly.
 * Theorem R and Theorem B are classical results (Kirillov-Reshetikhin, Turaev-Viro); no novelty is claimed. The point is a proof whose hypotheses and conventions can be read in one place.
-* `BE-gauge.md` section 7 and M-005 still take orthogonality as cited for k >= 19. Section 5a would supply it after review; those notes are not edited here.
+* `BE-gauge.md` section 7 and M-005 still take orthogonality as cited for k >= 19. Section 5a (reviewed in r2) would supply it; those statements are not edited here.
 
 ## Proposed consequences (author to decide)
 
 * The "cited statement" of `BE-gauge.md` section 5 ((BE-R) for all k) could be replaced by Theorem B, after review. With sections 2 and 4 of that note, (TV-BE) would then hold for all k without the gauge argument; its open points in section 5 would not be needed for this purpose.
 * Possible edits to `BE-gauge.md`, now on `main` (not made here): a pointer from the status line, section 0 "(B)", section 5.3 and section 7 to this note.
-* M-005 Theorems A, B use (S), (TV-BE), (TV-O) and (FUS). (FUS) is proved in M-005 and (S) in `BE-gauge.md` section 2; (TV-BE) would follow from Theorem B with `BE-gauge.md` sections 2 and 4, and (TV-O) from section 5a. The dependence for k >= 19 on the cited (BE-R) and the cited orthogonality relation (D-G (3.9c)) would then be replaced by a dependence on Sears' transformation alone, as cited input from the q-series literature; the notes' own arguments would carry the rest. M-005 is not edited, and no class change is made or requested before review.
+* M-005 Theorems A, B use (S), (TV-BE), (TV-O) and (FUS). (FUS) is proved in M-005 and (S) in `BE-gauge.md` section 2; (TV-BE) would follow from Theorem B with `BE-gauge.md` sections 2 and 4, and (TV-O) from section 5a. The dependence for k >= 18 on the cited (BE-R), and for k >= 19 also on the cited orthogonality relation (D-G (3.9c)), would then be replaced by a dependence on Sears' transformation alone, as cited input from the q-series literature; the notes' own arguments would carry the rest. M-005 is not edited, and no class change is made or requested before review.
 
 ## Changes after review r1 (2026-12-25)
 
@@ -286,4 +288,16 @@ The checks are finite and are not part of the proof.
 | N4 (PR #47) | References updated; `main` merged into the branch. |
 | N5 (k = 0) | Claim restricted to k >= 1, with the reason. |
 
-New mathematics, not requested by the review and not reviewed: section 5a (orthogonality).
+New mathematics, not requested by the review: section 5a (orthogonality), since reviewed in r2.
+
+## Changes after review r2 (2026-12-25)
+
+Verdict accept; optional points only.
+
+| finding | change |
+|---|---|
+| N1 (range in "Proposed consequences") | k >= 18 for (BE-R), k >= 19 also for orthogonality. |
+| N2 (Lemma T, b = 0) | Stated in 2.4. |
+| N3 ((TV-O) in one line) | Phase step written out in 5a. |
+| N4 (special value also gives (V) of M-008) | Recorded in 5a, with the relabelling {c b a; b c 0} (the review prints {cba; ba0}, a slip; checked numerically for k <= 7); no statement or class of M-008 changed. |
+| O1 (M-005 section 2) | Misprint corrected there: `i^{-2x} w_x^2 = d_x`. No conclusion of M-005 depends on it. |
