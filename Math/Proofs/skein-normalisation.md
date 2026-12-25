@@ -1,7 +1,8 @@
 # The Temperley-Lieb normalisation: Biedenharn-Elliott for all k, and point (C1), at once (issues #38 and #37)
 
-**Status: DRAFT. Reviewed in round 1** (`Math/reviews/SKEIN-r1.md`, PR #68: accept with minor fixes); **the fixes and the reading of
-Masbaum-Vogel added on 2026-12-25 have not been re-reviewed.** No evidence class, frozen statement, notation entry, manuscript sentence or
+**Status: DRAFT. Reviewed in rounds 1 and 2** (`Math/reviews/SKEIN-r1.md`, PR #68; `SKEIN-r2.md`, PR #72: accept with minor fixes, Sections
+2-7 found sound). **The fixes after round 2 have not been re-reviewed, and Section 8 (the torus count) is new mathematics, written on
+2026-12-25 and not reviewed at all.** No evidence class, frozen statement, notation entry, manuscript sentence or
 Lean file is changed. Nothing here is to be read as `proved`.
 
 ## 0. Result
@@ -19,8 +20,13 @@ Let k >= 1, q = exp(i pi/(k+2)), A a square root of q, and C = C_k the Temperley
 * **Theorem D ((C1) of `projector-identification.md`).** In C, in the sense of Balsam-Kirillov, one vector per oriented labelled triangle
   makes every tetrahedron, in either orientation, have amplitude G, and every face pairing equal 1. So their Def. 4.2 is DG (E1) for C.
 
+* **Theorem E (torus count; new, not reviewed; Section 8).** The (E1) matrix A of the cylinder over `T_min` satisfies A^2 = A and
+  rank A = trace A = (k+1)^2 for every k >= 1. Consequently the original Turaev-Viro space Q(T^2) has dimension (k+1)^2 (Section 8.6,
+  which cites Turaev-Viro). Neither (C1), nor Balsam-Kirillov, nor Mueger is used.
+
 Cited inputs: the Jones-Wenzl recursion, the closed formulae for the theta and tetrahedron networks over Q(A) (Masbaum-Vogel, Theorems 1
-and 2), and, for the application to TQFT, the theorems of Balsam-Kirillov and Mueger. **No 6j formula, gauge or pentagon identity is taken
+and 2), the Kauffman bracket braiding and Hopf link, for Section 8.6 the theorems of Turaev-Viro, and, for Theorem D's application, the
+definitions of Balsam-Kirillov. **No 6j formula, gauge or pentagon identity is taken
 from the literature**: the pentagon holds because C is a monoidal category.
 
 ## 1. Sources and how they were read
@@ -31,10 +37,11 @@ from the literature**: the pentagon holds because C is a monoidal category.
 | Cos | F. Costantino, *Integrality of Kauffman brackets of trivalent graphs*, arXiv:0908.0542v2 | PDF text: Section 2 (loop value -[2], Prop. 2.10), eq. (15) p. 12 (theta), the renormalisation at the start of Section 3 (p. 12), Examples 3.5-3.7 pp. 14 (renormalised unknot, theta, tetrahedron; he obtains them from the standard formulae, without re-proof) | secondary source for (F2), (F3) |
 | FNWW | M. Freedman, C. Nayak, K. Walker, Z. Wang, *On picture (2+1)-TQFTs*, arXiv:0806.1926 | PDF text: Theorem 2.15 p. 9 (Jones-Wenzl), Lemma 3.4, (3.5), Lemma 3.6, Lemma 3.7, Theorem 3.9 (pp. 19-24) | Jones-Wenzl; Hopf link; modularity |
 | Chen | J. Chen, *The Temperley-Lieb categories and skein modules* (thesis), arXiv:1502.06845 | PDF text: Lemma 5.2.2 p. 40 (negligible morphisms form a tensor ideal). Note that his loop value is +[2]; only the loop-value-independent lemma is used | the quotient |
-| BK10 | B. Balsam, A. Kirillov Jr., arXiv:1004.1533v3 | PDF text: Section 1 (pp. 2-5: sqrt(d_X), (1.2)-(1.7), Theorem 1.4), (4.1) p. 15, pp. 16-18 (definition of Z(F,l), Def. 4.2, Theorem 4.4); Theorem 2.1 p. 6, Theorem 7.3 p. 26, Theorem 8.5 p. 31, Example 8.6 pp. 33-34 | Sections 7, 8 |
+| TV92 | V. Turaev, O. Viro, *State sum invariants of 3-manifolds and quantum 6j-symbols*, Topology 31 (1992) 865-902 | **READ** 2026-12-25 as rendered pages (copy supplied by the author, not in the repository): journal pp. 867-872, 877-885, 888-889. Not read: the rest, including Section 6.4 and the appendices | Section 8.6 |
+| BK10 | B. Balsam, A. Kirillov Jr., arXiv:1004.1533v3 | PDF text: Section 1 (pp. 2-5: sqrt(d_X), (1.2)-(1.7), Theorem 1.4), (4.1) p. 15, pp. 16-18 (definition of Z(F,l), Def. 4.2, Theorem 4.4); Theorem 2.1 p. 6, Theorem 7.3 p. 26, Theorem 8.5 p. 31, Example 8.6 pp. 33-34 | Section 7 |
 | DG | B. Dittrich, M. Geiller, arXiv:1604.05195 | as recorded in `projector-identification.md` section 1; not re-read here | (E1), v_j, G |
 | TV10 | arXiv:1006.3501 | PDF text: Theorem 11.1 and Lemma 11.3 | cross-reference only (Section 8) |
-| Mue | arXiv:math/0111205v1 | PDF text: Theorem 7.10, Corollary 7.11 | Z(C) |
+| Mue | arXiv:math/0111205v1 | PDF text: Theorem 7.10, Corollary 7.11 | Z(C), for information only |
 | ILZ | K. Iohara, G. Lehrer, R. Zhang, arXiv:1707.01196 | PDF text: Section 8 opening, Prop. 8.1 | relation to U_q sl2 (not used in any proof) |
 
 Not accessed: Kauffman-Lins (book); Lickorish; BHMV; Turaev-Wenzl; Turaev's book.
@@ -240,10 +247,13 @@ d = v^2, boundary edges sqrt(d) = v, and D^{-2v(M)} is D^{-2} per interior and D
 
 So **(C1) is established (in draft) for C** (in BK10's formulation; `projector-identification.md` states (C1) for BK10/BW, and BK10 p. 16
 says its number for a tetrahedron is BW's; BW's text was not used here): all tetrahedra, all orientations, amplitude G, pairing 1, simultaneously. BK10 Thm 4.4 then
-applies to the matrices (4.1) of `projector-identification.md` in the basis (x) e_C. **(C2) (singular complexes) is untouched.** DG's own F is
+applies to the matrices (4.1) of `projector-identification.md` in the basis (x) e_C. **A caveat on that theorem** (review SKEIN-r2, G1): the
+printed proofs of its parts (2)-(4) go through BK10 Theorem 3.4, hence Lemmas 3.5 and 3.6, and are incomplete (Lemma 3.5 is one line citing
+relative Pachner moves for triangulations; Lemma 3.6 is proved in one case). I know no reason to think the lemmas false. Theorem D itself and
+Section 8 do not use them. **(C2) (singular complexes) is not treated in this note.** DG's own F is
 recovered by rescaling the trees: with R'_j = v_j R_j, L'_i = v_i L_i, Theorem B reads R'_j = sum_i (v_i v_j G) L'_i.
 
-## 8. Is this the project's SU(2)_k? The torus dimension
+## 8. The torus dimension, and whether this is the project's SU(2)_k
 
 * **Data.** C has labels 0..k, the repository's fusion rules, 6j symbols G = tau, loop values w_n^2 = (-1)^n d_n, dim C = sum d_n^2 = D^2: all the
   data of the repository's state sum and of DG, with DG's signed dimensions. In this sense C *is* "SU(2)_k with the spherical structure of DG".
@@ -254,26 +264,169 @@ recovered by rescaling the trees: with R'_j = v_j R_j, L'_i = v_i L_i, Theorem B
   2-dimensional module with a sign-twisted pivotal structure (compare Cos Prop. 2.10, which says that operators can be chosen so that closed
   diagrams evaluate to Kauffman brackets), and that the quotient at a root of unity is Andersen's fusion category of tilting modules (ILZ
   section 8). This is **cited only and used nowhere in Theorems A-D or the torus count below**, which concern C.
-* **Torus.** Give C the braiding c = A id + A^{-1} (cup cap). The Hopf link is S~_{mn} = (-1)^{m+n} [(m+1)(n+1)] (FNWW (3.5)). Since
-  sum_{l=0}^{k} sin((m+1)(l+1)pi/(k+2)) sin((l+1)(n+1)pi/(k+2)) = delta_{mn} (k+2)/2, S~^2 = D^2 I: S~ is invertible (FNWW Lemma 3.6(1),
-  Thm 3.9, for A a primitive 4r-th root, which is our case). So C is modular, for either A, **with its signed spherical structure**, and
-  Mueger Thm 7.10 gives Z(C) = C x C^rev, with (k+1)^2 simple objects.
-* **Torus dimension, inside BK10** (argument added 2026-12-25; not re-reviewed). BK10's extended theory gives the count for BK10's own state
-  space, from four of its statements: (1) Theorem 2.1 (from Mueger): Z(C) is modular, in particular semisimple with finitely many simples.
-  (2) Example 8.6: for the sphere with n embedded disks coloured Y_1, ..., Y_n in Z(C), the state space is Hom_{Z(C)}(1, Y_1 x ... x Y_n).
-  (3) Theorem 8.5: if N' is obtained from N by removing two disks D_a, D_b and joining the boundary circles by a cylinder, then
-  Z(N') = (+)_{Z in Irr Z(C)} Z(N, Z, Z*). (4) Theorem 4.4(4): the state space does not depend on the polytope decomposition.
-  Take N the sphere with two disks, so N' is the torus. For simple Z, Hom_{Z(C)}(1, Z x Z*) has dimension 1, so
-  **dim Z_TV(T^2) = card Irr Z(C) = (k+1)^2.** No statement from Turaev's book and no comparison of the TV10 and BK10 state spaces is used.
-  What is cited is BK10's Sections 6-9, which were not re-proved (their Theorem 8.4, on which the extended theory rests, leaves details to
-  the reader, and BK10 calls its own programme a partial proof of the TV = RT of Z(C) conjecture).
-* **The TV10 route, not needed.** TV10 Lemma 11.3 (spherical fusion, algebraically closed field, dim C = D^2 != 0: all hold) gives only
-  dim |T^2|_C = dim tau_{Z(C)}(T^2). The further step dim tau_{Z(C)}(T^2) = card Irr Z(C) is quoted by TV10, in the proof of Lemma 13.3,
-  from Turaev's book (**not read**; `M-004-sources.md` step 4). So **the M-004 count holds for exactly the category of Theorem D**, by the BK10
-  route above.
-* **Caveat on roots.** For k+2 = r odd and A a primitive 2r-th or r-th root (so A^2 a primitive r-th root), S~ is singular (FNWW Lemma
-  3.6(3)). That is excluded by A^2 = q = exp(i pi/r). "A^2 = q up to convention" must not be read as allowing A^4 = q or A^2 = -q without
-  re-checking.
+* **Modularity.** Give C the braiding c = A id + A^{-1} (cup cap); it is natural for morphisms of TL (Kauffman bracket, Reidemeister II and III),
+  hence on C. The Hopf link is S_{mn} = (-1)^{m+n} [(m+1)(n+1)] (FNWW (3.5); real, so the same for the mirror link), S_{0n} = Delta_n, and
+  since sum_{l=0}^{k} sin((m+1)(l+1)pi/(k+2)) sin((l+1)(n+1)pi/(k+2)) = delta_{mn} (k+2)/2, S^2 = D^2 I. So C is modular **with its signed
+  spherical structure**, for either A (and by Mueger Thm 7.10 Z(C) = C x C^rev; not used below).
+
+**Subsections 8.1-8.7 are new (2026-12-25) and not reviewed.**
+
+### 8.1 What is to be computed
+
+`T_min` is the torus with one vertex, three edges and two triangles, both with sides (e_1, e_2, e_3). A labelling is (y, a, p) admissible. Let A
+be the (E1) matrix (formula (4.1) of `projector-identification.md`) of the staircase `T_min` x I: six tetrahedra, two boundary vertices
+(weight D^-1 each), bottom edges labelled y a p, top edges y' a' p', one vertical edge x and three diagonals u, z, r. **Claim (Theorem E):
+A^2 = A and rank A = trace A = (k+1)^2.**
+
+### 8.2 The tube algebra
+
+For (x,a,u) and (a',x,u) admissible let E^{x,u}_{a'a} := v_{a'x}^u v_{xa}^{u*} : x X a -> u -> a' X x (here X is the tensor product and v, v* are
+the normalised vertices of Section 6). These form a basis of Hom(x X a, a' X x). Let T be the direct sum over a, a', x of Hom(x X a, a' X x),
+with the product, for t : x X a -> a' X x and t' : y X a' -> a'' X y,
+
+    M := (t' X 1_x)(1_y X t),      t' . t := sum_z Delta_z (1_{a''} X v_{yx}^{z*}) M (v_{yx}^z X 1_a),   the z-th term in Hom(z X a, a'' X z).
+
+**Lemma E1.** E^{y,w}_{a''a'} . E^{x,u}_{a'a} = sum_{z,r} Delta_z Delta_r G1 G2 G3 E^{z,r}_{a''a}, with
+
+    G1 = G{y x z; a r u},   G2 = G{y a' w; x r u},   G3 = G{a'' y w; x r z}.
+
+*Proof.* Three uses of Theorem B, in the form R_j = sum_i Delta_i G L_i or L_i = sum_j Delta_j G R_j (the two are inverse with the same G).
+First, (v_{yx}^z X 1_a) v_{za}^r = sum_j Delta_j G{y x z; a r j} (1_y X v_{xa}^j) v_{yj}^r; applying 1_y X v_{xa}^{u*} keeps j = u and leaves
+G1 v_{yu}^r. Second, (1_y X v_{a'x}^u) v_{yu}^r = sum_i Delta_i G{y a' i; x r u} (v_{ya'}^i X 1_x) v_{ix}^r; applying v_{ya'}^{w*} X 1_x keeps
+i = w and leaves G2 v_{wx}^r, then v_{a''y}^w X 1_x. Third, (v_{a''y}^w X 1_x) v_{wx}^r = sum_j Delta_j G{a'' y w; x r j} (1_{a''} X v_{yx}^j)
+v_{a''j}^r; applying 1 X v_{yx}^{z*} keeps j = z and leaves G3 v_{a''z}^r. So the z-th term of the product, before the factor Delta_z, sends
+v_{za}^r to G1 G2 G3 v_{a''z}^r; since v_{za}^{r*} v_{za}^r = id_r/Delta_r, its coefficient on E^{z,r} is Delta_r G1 G2 G3. ∎
+
+Put e_a = id_a in Hom(0 X a, a X 0). Since v_{0a}^a = v_{a0}^a = id/v_a, e_a = Delta_a E^{0,a}_{aa}, and e_{a'} . t = t = t . e_a.
+
+### 8.3 T is the sum of the matrix algebras End(V_ij)
+
+For i, j in 0..k let V_ij := sum over a of Hom(i X j, a), with basis xi_a = v_{ij}^{a*} ((i,j,a) admissible), and eta_a = v_{ij}^a, so
+tr(xi_a eta_a) = 1 and xi_a eta_a = id_a/Delta_a. Let beta_x := (1_i X c^{-1}_{j,x})(c_{x,i} X 1_j) : x X i X j -> i X j X x (x passes on one
+side of i and on the other side of j). It is natural in x and beta_{y X x} = (beta_y X 1_x)(1_y X beta_x). For t : x X a -> a' X x set
+rho_ij(t) xi_a := ptr_x [ t (1_x X xi_a) beta_x^{-1} ] in Hom(i X j, a') (partial trace over the x strand), and 0 on the other xi_b.
+
+**rho_ij is multiplicative.** By naturality of the partial trace and the hexagon, rho(t') rho(t) xi = ptr_{y X x}[ M (1_{yx} X xi) beta_{yx}^{-1} ].
+Insert id_{y X x} = sum_z Delta_z v_{yx}^z v_{yx}^{z*}, move v_{yx}^z round the partial trace, and use beta_{yx}^{-1}(1 X v) = (v X 1) beta_z^{-1}:
+the result is rho(t' . t) xi. ∎ Also rho(e_a) xi_a = xi_a.
+
+**Lemma E2.** Fix a, a' and let P(a,a') = {(i,j) : (i,j,a) and (i,j,a') admissible}. For (i,j), (k,l) in P(a,a') put
+
+    g^{kl}_x = (xi^{kl}_{a'} X 1_x) beta^{kl}_x (1_x X eta^{kl}_a) : x X a -> a' X x,
+    K^{ij}_x = (1_x X xi^{ij}_a) (beta^{ij}_x)^{-1} (eta^{ij}_{a'} X 1_x) : a' X x -> x X a.
+
+Then sum_x Delta_x tr(g^{kl}_x K^{ij}_x) = delta_{ik} delta_{jl} D^2 / (Delta_i Delta_j).
+
+*Proof.* By cyclicity the sum is tr(Omega(P) Q), where P = eta^{kl}_a xi^{ij}_a : i X j -> k X l, Q = eta^{ij}_{a'} xi^{kl}_{a'} : k X l -> i X j,
+and Omega(P) := sum_x Delta_x ptr_x [ beta^{kl}_x (1_x X P) (beta^{ij}_x)^{-1} ].
+Bending k and decomposing k X i into simples, P = sum_m (1_k X Y_m)(Z_m X 1_j) with Z_m : i -> k X m and Y_m : m X j -> l. Put this in, pull x
+through Z_m and Y_m by naturality of c (with c_{x, k X m} = (1_k X c_{x,m})(c_{x,k} X 1_m) and the same identity for m X j). What remains on the
+x strand is, between Y_m and Z_m, the monodromy M_{m,x} = c^{-1}_{m,x} c^{-1}_{x,m} of m and x, conjugated by the crossing c_{j,x}:
+
+    beta'_x (1_x X P) beta_x^{-1} = sum_m (1_k X Y_m X 1_x) (1_k X [ (1_m X c^{-1}_{j,x}) (M_{m,x} X 1_j) (1_m X c_{j,x}) ]) (Z_m X 1_j X 1_x).
+
+In the partial trace over x the loop slides off the j strand (it passes on one side of j both times), leaving ptr_x M_{m,x} = S_{mx}/Delta_m
+(Hopf link). And sum_x Delta_x S_{mx} / Delta_m = (S^2)_{0m}/Delta_m = D^2 delta_{m0}. So Omega(P) = D^2 (1_k X Y_0)(Z_0 X 1_j), which is zero
+unless k = i and l = j, and then a multiple of id_{i X j}. In that case tr Omega(P) = sum_x Delta_x tr(1_x X P) = D^2 tr P, so
+Omega(P) = D^2 tr(P) id_{i X j} / (Delta_i Delta_j). Finally tr P = tr(xi_a eta_a) = 1 and tr Q = 1. ∎
+
+**Proposition E3.** (rho_ij) : T -> (+)_{i,j} End(V_ij) is an isomorphism of algebras.
+
+*Proof.* The coefficient m of rho_ij(t) xi_a = m xi_{a'} is tr((rho_ij(t) xi_a) eta_{a'}) = tr(t K^{ij}_x). So by Lemma E2 the element
+t^{kl}_{a'a} := (Delta_x g^{kl}_x)_x has rho_ij(t^{kl}_{a'a}) xi_a = delta_{(ij),(kl)} D^2/(Delta_i Delta_j) xi_{a'}: the image contains every
+matrix unit of every block. And dim Hom(x X a, a' X x) counts the u with (x,a,u), (a',x,u) admissible, so the part of T from a to a' has
+dimension card P(a,a'). Hence dim T = sum_{a,a'} card P(a,a') = sum_{i,j} (dim V_ij)^2. A surjection between spaces of equal dimension is
+injective. ∎ (So T is associative and semisimple with exactly (k+1)^2 blocks; every V_ij is non-zero.)
+
+### 8.4 A symmetric trace form and its Casimir
+
+Let tau0(t) be the sum over a of tr of the x = 0 part of t in End(a). Then tau0(e_a) = Delta_a. (Written tau0 to keep tau for the symbol.)
+
+**Dual basis.** In Lemma E1 the z = 0 term needs y = x and r = a'' = a, and a G with a label 0 is 1/(v v) of its two other pairs of labels
+(Theorem A: the network is a theta network). Hence tau0(E^{x',w}_{aa'} . E^{x,u}_{a'a}) = delta_{xx'} G{x a' w; x a u}/Delta_x. The right
+side is unchanged under (a <-> a', u <-> w) (tetrahedral symmetry), so tau0 is symmetric. By orthogonality (Theorem B) the elements
+
+    Ě^{x,u}_{a'a} := Delta_x Delta_u sum_w Delta_w G{x a' w; x a u} E^{x,w}_{aa'}
+
+satisfy tau0(Ě^{x,u}_{a'a} . E^{x,u'}_{a'a}) = delta_{uu'}: they are the dual basis, and tau0 is non-degenerate.
+
+So tau0 = sum_{ij} lambda_ij Tr_{V_ij} with lambda_ij != 0, and the Casimir map Pi(f) := sum over the basis of E . f . Ě is, by the matrix-unit
+computation, Pi(f) = sum_{ij} lambda_ij^{-1} Tr_{V_ij}(f) 1_ij, with 1_ij the block identities. **lambda_ij = Delta_i Delta_j / D^2:** take
+t = t^{ij}_{aa}. Then tau0(t) = tr(xi_a eta_a) = 1 (its x = 0 part is id_a/Delta_a), while t is D^2/(Delta_i Delta_j) times a matrix unit in
+the block (i,j), so tau0(t) = lambda_ij D^2/(Delta_i Delta_j).
+
+### 8.5 A is the Casimir map; Theorem E
+
+Let H = (+)_a e_a . T . e_a, with basis E^{y,p}_{aa}, (y,a,p) admissible: the labellings of `T_min`. Pi maps H to H.
+
+**Matrix of Pi.** Expand Ě in Pi(E^{y,p}_{aa}) = sum_{x,u,a'} E^{x,u}_{a'a} . E^{y,p}_{aa} . Ě^{x,u}_{a'a} and use Lemma E1 twice. The
+coefficient on E^{y',p'}_{a'a'} is
+
+    Delta_{y'} Delta_{p'} sum_{x,u,w,z,r} Delta_x Delta_u Delta_w Delta_z Delta_r  G0 H1 H2 H3 K1 K2 K3,
+    G0 = G{x a' w; x a u},   H1 = G{y x z; a' r w},   H2 = G{y a p; x r w},   H3 = G{a y p; x r z},
+    K1 = G{x z y'; a' p' r},   K2 = G{x a u; z p' r},   K3 = G{a' x u; z p' y'}.
+
+The label w occurs in G0, H1, H2 only. These are three tetrahedra round an edge w, and (TV-BE) (Theorem C) sums them to two:
+
+    sum_w Delta_w G0 H1 H2 = M1 M2,   M1 with faces (uzp), (xau), (yxz), (yap);   M2 with faces (uzp), (a'xu), (za'r), (pxr).
+
+(In (TV-BE) call the points P, Q, R, S, T in place of a..e: the triangle PQR has PQ = u, QR = z, RP = p; SP, SQ, SR carry the labels a, x, y;
+TP, TQ, TR carry x, a', r; and ST = w.) So the coefficient is Delta_{y'} Delta_{p'} times
+sum_{x,u,z,r} Delta_x Delta_u Delta_z Delta_r M1 M2 H3 K1 K2 K3: six tetrahedra and four summed labels.
+
+**These are the six tetrahedra of the staircase.** Under the renaming of the repository's edge keys ('t',v0) -> x, ('x',e0), ('x',e1),
+('x',e2) -> a, p, y, the same for the top ('y',e) with a', p', y', and ('d',e0), ('d',e1), ('d',e2) -> u, r, z, the face triples of the six
+tetrahedra of `tv_state_sum.staircase_complex(minimal_torus())` are exactly those of M1, M2, H3, K1, K2, K3. This is an exact comparison of
+finite sets, done by `match_staircase` in `scripts/check_torus_rank.py` and printed in `results/torus_rank_check.json`. Hence, by (E1),
+where the interior weights are v^2 = Delta, the boundary edges carry v and D^-2 comes from the two boundary vertices,
+
+    A = D^-2 L Pi R,   L = diag( v_{y'} v_{a'} v_{p'} / (Delta_{y'} Delta_{p'}) ),   R = diag( v_y v_a v_p ).
+
+Since R L = diag(Delta_a), A is conjugate (by L) to M := D^-2 Pi W, where W f = Delta_a f on e_a . T . e_a.
+
+**Theorem E.** A^2 = A and rank A = trace A = (k+1)^2, for every k >= 1.
+
+*Proof.* The image of M lies in the span of the 1_ij, which lie in H (central idempotents) and are linearly independent. And
+Tr_{V_kl}(1_ij . e_a) = delta_{(ij),(kl)} N_ij^a, N_ij^a = dim e_a V_ij, so by 8.4
+M(1_ij) = D^-2 sum_a Delta_a N_ij^a (D^2/(Delta_i Delta_j)) 1_ij = 1_ij, because sum_a N_ij^a Delta_a = dim(i X j) = Delta_i Delta_j. So M is
+a projection onto a space of dimension (k+1)^2. ∎
+
+### 8.6 The original Turaev-Viro theory (cited: TV92)
+
+**The data agree.** TV92 Section 7.1 (p. 888), at q_0 = e^{i pi/r}, r = k+2, with spins i = n/2: their admissibility is level-admissibility;
+their symbol (15), (sqrt -1)^{-2(sum)} {..}^{RW}, has the same Delta factors and the same sum as Theorem A, so it is tau = G; w_i =
+(sqrt -1)^{2i} [2i+1]^{1/2} is v_n; w^2 = 2r/|q_0 - q_0^{-1}|^2 = D^2. Their state sums (3)-(5) (pp. 869-870) are (E1). (`w_i` is DG's branch
+`dg_v`; the repository's `edge_weight` is the principal root and differs by a sign for some n, which only w^2 sees on interior edges.
+Numerically: `scripts/check_tv92_data.py`, `results/tv92_data_check.json`.) TV92 Theorem 7.2 takes (*), (**) (pp. 867-868) from
+Kirillov-Reshetikhin; here they are Theorems B, C, and (***) is (FUS) of M-005.
+
+**The space.** For a triangulated closed surface F, TV92 (pp. 870-872) let Phi_{id_F} : C(F) -> C(F) be the state sum of F x [0,1] and define
+Q(F) = C(F)/Ker Phi_{id_F}. So on a triangulated torus K (e.g. the lattices with Lx, Ly >= 3, whose staircase is simplicial) **the
+repository's A_K = Z(K x I) in (E1) is literally Phi_{id_K}, and dim Q(K) = rank A_K.** No category, (C1) or Balsam-Kirillov enters. (C1)
+matters only for comparison with Balsam-Kirillov's formulation. By TV92 1.4.A and 2.2.A, Phi_{id_K} is well defined and idempotent, and
+(p. 872) Q(F) does not depend on the triangulation.
+
+**Corollary (dim Q(T^2) = (k+1)^2).** Phi_{id_K} is idempotent, so its rank is its trace, which by the gluing rule is the state sum of the
+closed complex W obtained from K x I by identifying its ends. W is a Delta-complex structure on T^3, not necessarily a triangulation. So is
+the complex W_min obtained in the same way from the staircase of `T_min`, whose state sum is trace A = (k+1)^2 (Theorem E). The union of the
+barycentric stars of the edges of either complex is a simple 2-polyhedron X, a simple 2-skeleton of T^3 in the sense of TV92 6.1 (p. 884);
+the local picture is that of a triangulation, and its strata are open cells, so TV92's formula (6) (p. 879) for |X| is the state sum of the
+complex term by term (the count of Lemma 5.1.A, p. 883). By TV92 4.4.A-C with 6.2.A (pp. 880-885), |X| is the same for all simple
+2-skeletons. Hence both state sums are |T^3|, and **dim Q(T^2) = |T^3| = (k+1)^2.** ∎
+
+So the count for triangulated tori uses TV92 and Theorem E; it does not use `singular-complexes.md`. The Matveev-Piergallini theorem (TV92
+6.2.B) is cited.
+
+### 8.7 The other singular tori, and what each statement rests on
+
+* **`T_min`:** A^2 = A and rank A = (k+1)^2 rest on: MV Theorems 1, 2 and Wenzl's recursion (through Theorems A-C), Reidemeister II, III
+  and the Hopf link, and Sections 8.2-8.5. No topological invariance theorem.
+* **Triangulated tori:** rank A_K = dim Q(T^2) = (k+1)^2 rests in addition on TV92 (1.4.A, 2.2.A, 4.4, 5.1.A, 6.2.A) and Matveev-Piergallini.
+* **Other Delta-complex tori N** (lattices with a side <= 2): the argument of 8.6 gives trace A_N = |T^3| = (k+1)^2 for any structure of N x I
+  with both ends N. rank = trace needs A_N idempotent, for which this note has no argument of its own: it is `singular-complexes.md` section
+  3.5 (draft on PR #66, reviewed in SINGULAR-r2: accept with fixes; it rests on the relative Alexander theorem, TV92 Theorem 3.2.A). TV92 Section 6.4 on collar spines may give it directly; not read, not claimed.
+* The repository's projector P_T is related to A by Theorem I of `projector-identification.md` (A = G P_T G, G diagonal +-1; a reviewed
+  draft), under that theorem's hypotheses.
 
 ## 9. Independent checks (numerical, not part of the proofs)
 
@@ -286,18 +439,31 @@ The result file covers k <= 5 (about 10 minutes on one core; k = 6
 exceeded the per-job budget and was not completed). The errors grow with k through floating-point cancellation, up to 8e-10 at k = 5
 against the tolerance 1e-9, so the script is not suitable for larger k in double precision.
 
+**Section 8** (all floating point except the first item). `scripts/check_torus_rank.py 5 3` (`results/torus_rank_check.json`,
+`tests/test_torus_rank.py`): the exact matching of the six tetrahedra with the staircase of `T_min`; for k <= 5, associativity of T (all
+triples for k <= 2, a seeded sample of 2000 above), the dual basis, Pi = the six-symbol sum, A = D^-2 L Pi R entry by entry on the
+repository's complex, A^2 = A, rank A = trace A = (k+1)^2, dim T = sum (dim V_ij)^2; for k <= 3, from Temperley-Lieb diagrams with
+crossings, Lemma E2 and the multiplicativity of rho_ij with the constants of Lemma E1. Negative controls: the plain 6j destroys the dual
+basis; Ě without its change of basis gives rank below (k+1)^2; the wrong crossing in g^{kl} destroys Lemma E2.
+
     export OMP_NUM_THREADS=1
+    PYTHONPATH=src python scripts/check_torus_rank.py 5 3 results/torus_rank_check.json
+    PYTHONPATH=src python scripts/check_tv92_data.py 5 results/tv92_data_check.json
+    PYTHONPATH=src python -m pytest -q tests/test_torus_rank.py
     PYTHONPATH=src python scripts/check_skein_tl.py 5 results/skein_tl_check.json
     PYTHONPATH=src python -m pytest -q tests/test_skein_tl.py
 
 ## 10. Open / not shown
 
-1. **Reviewed in round 1 only**; the changes of 2026-12-25 are not re-reviewed.
+1. **Sections 2-7 reviewed in rounds 1 and 2; the round-2 fixes are not re-reviewed, and Section 8.1-8.7 is not reviewed.**
 2. (F2), (F3) are cited from MV Theorems 1 and 2 (read; Section 2 records what was checked in their proofs and what was not: the diagram
    identities of section 3 were not re-derived). Kauffman-Lins, Lickorish, BHMV were not accessed.
-3. (C2), the application of BK10 to `T_min` and lattices with a side <= 2, is untouched.
-4. BK10 Theorems 1.4, 4.4, 7.3, 8.5 and Example 8.6, and Mueger 7.10, are cited. The repository's M-004 is phrased through TV10; identifying
-   TV10's state space with BK10's remains cited there, but the torus count of Section 8 does not use it.
+3. (C2), the application of **BK10** to `T_min` and lattices with a side <= 2, is untouched. The rank at `T_min` no longer needs it (Theorem
+   E). For the other non-simplicial lattices Section 8.7 uses `singular-complexes.md` (a draft on its own branch, PR #66).
+4. Cited inputs that remain: MV Theorems 1, 2 and the Wenzl recursion; invariance of the Kauffman bracket under Reidemeister II and III and
+   its Hopf link (FNWW (3.5)); for Section 8.6, TV92 1.4.A, 2.2.A, 4.4.A-C, 5.1.A, 6.2.A (the last resting on Matveev-Piergallini, TV92
+   6.2.B); for Theorem D's consequences in BK10's formulation, BK10 Theorem 1.4 and, for BK10 Theorem 4.4(2)-(4), Theorem 3.4 with Lemmas 3.5,
+   3.6 (incomplete as printed, Section 7). The torus count uses no statement of BK10, Mueger, TV10 or Turaev's book.
 5. No statement about the U_q sl2 associator is proved (Section 8).
 6. The D-003 cylinder to `Z_TV(T x I)` link (Theorem I of `projector-identification.md`) is not re-checked here.
 
@@ -305,7 +471,8 @@ against the tolerance 1e-9, so the script is not suitable for larger k in double
 
 * (BE)/(TV-BE), and orthogonality (TV-O), hold for all k by Theorems B, C: M-005's conditional step on the cited (BE-R) for k >= 18 and cited
   orthogonality for k >= 19 (`BE-gauge.md` section 7) could be replaced by a reference to this note **after review**. No class is changed here.
-* (C1) could be struck from the conditions on the rank claims **after review**; (C2) remains.
+* The rank claim dim = (k+1)^2 for `T_min` (Theorem E) and for triangulated tori (Section 8.6) could be rested on this note **after review**,
+  without (C1) or M-004's chain.
 * Edits that the notes merged from PR #46 and PR #47 would need (not made here):
   * `projector-identification.md`: status line and Section 0 ("(C1), (C2) are open"), item 4, the sentence in Section 1 on the missing
     categorical definition, Section 2 "Face and theta normalisation" (the statement that theta factors enter only through G should cite Theorem
@@ -313,7 +480,8 @@ against the tolerance 1e-9, so the script is not suitable for larger k in double
     add that C is modular with the signed structure.
   * `BE-gauge.md`: status line, scope, (B), sections 5.3 and 5.4 (the open points (a)-(d) are no longer needed for (TV-BE)), section 7.
   * `M-004-sources.md` gap 2 (identification of the repository's 6j gauge with the category): could cite Theorem A.
-  * `M-004-sources.md` step 4 (Turaev's book, unread): the BK10 route of Section 8 gives the torus count without it, for BK10's state space.
+  * `M-004-sources.md` step 4 (Turaev's book, unread): Section 8 gives the torus count without it, for TV92's state space.
+  * `projector-identification.md` could cite TV92 2.1, 2.3 for the identification of A on triangulated tori with the original theory.
 
 ## Changes after review r1 (2026-12-25)
 
@@ -327,3 +495,11 @@ against the tolerance 1e-9, so the script is not suitable for larger k in double
 | N2 | Section 8: Cos Prop. 2.10 parenthesis reworded |
 | N3 | Section 7: says that only BK10's formulation is treated |
 | N4 | (15) is on p. 12 |
+
+## Changes after review r2 (2026-12-25)
+
+| finding | change |
+|---|---|
+| G1 (torus count rested on BK10 Lemmas 3.5, 3.6 without saying so) | the BK10 argument is removed. New Section 8: a direct computation (the tube algebra of C), giving A^2 = A and rank A = (k+1)^2 at `T_min` from Theorems A-C and the braiding, then dim Q(T^2) through Turaev-Viro 1992. The reviewer's proposed route (trace = Z(T^3), evaluated through BK10 4.3 and 8.5) was not needed and is not written up. The dependence of BK10 4.4(2)-(4) on the two lemmas is now stated in Section 7 and Section 10 item 4. **New mathematics, not reviewed** |
+| N1 ("the M-004 count holds for exactly the category of Theorem D") | sentence removed; the count is now stated for TV92's space Q(T^2) and for the matrix A, which involve no category |
+| N2 (Theorem 2.1, Theorem 3.4 missing from the cited inputs) | Section 10 item 4 rewritten; Theorem 2.1 is no longer an input of anything here, Theorem 3.4 is listed |
