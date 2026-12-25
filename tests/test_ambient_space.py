@@ -11,13 +11,17 @@ check the two computable parts of it on the repo's own implementation:
     admissible_basis. Hence im P_T lies in the span of admissible labellings, so the restriction to H_T
     loses nothing.
 """
+import importlib.util
 import itertools
+from pathlib import Path
 
 import numpy as np
 import pytest
 
 from tvtorus.lattice import admissible_basis, count_formula, minimal_torus, torus_lattice
 from tvtorus.projectors import cylinder_projector
+
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def _adm(a, b, c, k):
@@ -60,3 +64,15 @@ def test_cylinder_amplitude_supported_on_admissible_labellings(k, Lx, Ly):
     # the full-space operator is itself idempotent, with image of the same rank as on H_T
     assert np.allclose(P_full @ P_full, P_full, atol=1e-10)
     assert np.linalg.matrix_rank(P_full, tol=1e-8) == np.linalg.matrix_rank(P_adm, tol=1e-8)
+
+
+@pytest.mark.parametrize("k", [1, 2])
+def test_cylinder_formula_is_not_a_projector_on_split_minimal_torus(k):
+    """Review AMBIENT-r2: on T_min with one triangle split 1->3 the D-003 formula is neither symmetric nor idempotent."""
+    spec = importlib.util.spec_from_file_location("check_general_T_projector", ROOT / "scripts" / "check_general_T_projector.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    r = mod.check(mod.split_minimal_torus(), k)
+    assert r["euler_characteristic"] == 0 and r["N"] == r["N_formula"] and r["degrees"] == [9, 3]
+    assert r["symmetry_error"] > 0.2 and r["idempotence_error"] > 0.2
+    assert abs(r["trace"] - (k + 1) ** 2) > 1

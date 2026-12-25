@@ -1,0 +1,80 @@
+{
+ "provenance": {
+  "git_commit": "ecc1fe7d57b3d885c8d907934fcb24b6f00f69a4",
+  "env_lock_sha256": "a3a7311c21ed81a50fdca5d8a77120eb9282eec85534cd26bf074f004e7f30a4",
+  "env_matches_lock": true,
+  "seeds": [],
+  "params": {
+   "task": "ambient_general_T",
+   "rank_threshold": 1e-08
+  },
+  "utc_timestamp": "2026-12-24T22:33:10Z",
+  "hardware": {
+   "machine": "x86_64",
+   "processor": "x86_64",
+   "cpu_count": 2,
+   "omp_num_threads": "1",
+   "openblas_num_threads": "1"
+  },
+  "tvtorus_version": "0.1.0",
+  "software": {
+   "python": "3.11.18",
+   "numpy": "2.4.4",
+   "scipy": "1.17.1",
+   "mpmath": "1.3.0",
+   "blas": "scipy-openblas"
+  }
+ },
+ "payload": {
+  "records": [
+   {
+    "triangulation": "T_min_split",
+    "k": 1,
+    "degrees": [
+     9,
+     3
+    ],
+    "euler_characteristic": 0,
+    "N": 8,
+    "N_formula": 8,
+    "symmetry_error": 0.4999999999999996,
+    "idempotence_error": 0.25,
+    "trace": 1.9999999999999987,
+    "rank": 4,
+    "torus_value_(k+1)^2": 4
+   },
+   {
+    "triangulation": "T_min_split",
+    "k": 2,
+    "degrees": [
+     9,
+     3
+    ],
+    "euler_characteristic": 0,
+    "N": 36,
+    "N_formula": 36,
+    "symmetry_error": 0.26516504294495485,
+    "idempotence_error": 0.24306795603287534,
+    "trace": 2.4999999999999942,
+    "rank": 16,
+    "torus_value_(k+1)^2": 9
+   },
+   {
+    "triangulation": "T_2x1",
+    "k": 1,
+    "degrees": [
+     6,
+     6
+    ],
+    "euler_characteristic": 0,
+    "N": 8,
+    "N_formula": 8,
+    "symmetry_error": 0.0,
+    "idempotence_error": 3.3306690738754696e-16,
+    "trace": 3.999999999999998,
+    "rank": 4,
+    "torus_value_(k+1)^2": 4
+   }
+  ]
+ }
+}
