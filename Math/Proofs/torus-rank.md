@@ -1,8 +1,9 @@
 # The rank (k+1)^2 on every triangulated torus, and for the operators of M-005 (issue #80)
 
-**Status: DRAFT, 2026-12-26. It has had no adversarial review, so nothing here is `proved`.** It assembles results from reviewed drafts and adds
-three short arguments that are new and unreviewed (Step 2, the "layers as a product region" paragraph of Step 3, and Step 6(a)). No evidence
-class, frozen statement, notation entry, manuscript sentence or Lean file is changed.
+**Status: DRAFT, 2026-12-26, for the author's decision. Reviewed in round 1** (`Math/reviews/TORUS-RANK-r1.md`, PR #84: accept with minor fixes;
+"yes" to rank (k+1)^2 for all Delta tori, for P_T on the project's lattices and for the tent product, for every k >= 1, under the inputs of
+Section 11). The fixes asked for are applied below and have not been re-reviewed. Nothing here is marked `proved`. It assembles results from reviewed
+drafts. No evidence class, frozen statement, notation entry, manuscript sentence or Lean file is changed.
 
 ## 0. Result
 
@@ -12,10 +13,11 @@ by 0..k that are admissible on every triangle; N_H = dim H(N).
 
 1. For **every** Delta torus N (`T_min`, every `torus_lattice(Lx, Ly)` with Lx, Ly >= 1, every triangulated torus) the (E1) operator A_N of the
    cylinder is a real symmetric idempotent with rank = trace = (k+1)^2.
-2. For a Delta torus T with ordered triangles satisfying (b) of Step 5, the D-003 operator P_T is a real symmetric idempotent of rank (k+1)^2,
-   and P_T = G A_T G with G diagonal, entries +-1. (b) holds for `T_min` and all lattices. It cannot simply be dropped.
+2. For a Delta torus T with ordered triangles, **glued order-preservingly** (the two triangles on an edge give it the same direction), and
+   satisfying (b) of Step 5, the D-003 operator P_T is a real symmetric idempotent of rank (k+1)^2,
+   and P_T = G A_T G with G diagonal, entries +-1. Both conditions hold for `T_min` and all lattices. Neither can simply be dropped.
 3. For a Delta torus T satisfying (H1) (each triangle has three distinct vertices), the tent product Pi = prod_v P_v (D-004) equals E A_T E, E
-   diagonal +-1; so it is a real symmetric idempotent of rank (k+1)^2. If T satisfies (H1) and (b), then Pi and P_T agree up to a diagonal +-1
+   diagonal +-1; so it is a real symmetric idempotent of rank (k+1)^2. If T satisfies (H1) and the conditions of item 2, then Pi and P_T agree up to a diagonal +-1
    gauge. This covers all lattices with Lx, Ly >= 2.
 4. For T satisfying (H1) and H_loc = sum_v (1 - P_v) with V = number of vertices: spec(H_loc) is contained in {0, ..., V}; 0 is an eigenvalue of
    multiplicity (k+1)^2; the lowest non-zero eigenvalue exists and is an integer in {1, ..., V}. **Its value is not obtained** (X-001).
@@ -107,7 +109,10 @@ rests on (TV-O), symmetry and the fusion identity (FUS); in the 2-2 case by (TV-
 outside the open triangle (quadrilateral) of the move and positive inside, and add the regions 1 <= t <= 1 + h(x) and -h(x) <= t <= 0. Each is a
 PL 3-ball whose boundary is cut like that of a tetrahedron (the old triangle(s) on one side, the new ones on the other). The union
 is {-h(x) <= t <= 1 + h(x)}, the region between two PL functions whose difference is at least 1. It is PL homeomorphic to |N| x I by a map that
-preserves x and takes the lower graph to level 0, the upper to level 1. Its two boundary graphs are copies of K, identified with |K| = |N| by the
+preserves x and takes the lower graph to level 0, the upper to level 1. (*Argument*, review r1, G1. Let f = -h, g = 1 + h. Triangulate |N| so that f and g are linear
+on every simplex, and order its vertices. Over a simplex with vertices u_0 < ... < u_m both the region between the graphs and simplex x I are
+prisms whose vertical edges have positive length. Give both the same staircase triangulation and map (u_i, f(u_i)) to (u_i, 0) and (u_i, g(u_i)) to
+(u_i, 1), simplicially. This preserves x, and agrees on common faces because the vertex order is global.) Its two boundary graphs are copies of K, identified with |K| = |N| by the
 same projection. So the enlarged complex is a Delta structure on |K| x I with identity ends, and by (S3) its Z is A_K. (Because the region has
 positive thickness, no collar absorption is needed here; (S3) itself uses it.) Therefore
 
@@ -140,7 +145,11 @@ with ordered triangles `(p,q,r)` and edges `e_pq, e_qr, e_pr` directed according
 triangles or of neither.** (a): every vertex has even degree.
 
 The staircase is a C for N = T, so A = A_T by Step 1. Hence P_T = G A_T G: **real, symmetric, idempotent, rank (k+1)^2** for every Delta torus T
-with ordered triangles satisfying (b). This includes `T_min` and every `torus_lattice(Lx, Ly)`, Lx, Ly >= 1.
+with ordered triangles, glued order-preservingly, satisfying (b). This includes `T_min` and every `torus_lattice(Lx, Ly)`, Lx, Ly >= 1.
+
+**The gluing condition is needed** (review r1, E1). Theorem I supposes it ("directed accordingly"). Without it the diagonals of neighbouring prisms do
+not match and the D-003 sum is not the state sum of a complex: exchanging corners 0 and 2 in one triangle of `torus_lattice(2,1)` keeps (b), but gives
+max |P^2 - P| = 0.250 at k = 1 and 2.
 
 **Outside (b)** nothing is claimed. `ambient-space-sources.md` Step 3: on `T_min` with one triangle split 1->3 (degrees include 3, so (a) and (b)
 fail) P_T is neither symmetric nor idempotent (max |P^2 - P| = 0.250 at k = 1), although A_T is a projector there by item 1. (b) is sufficient,
@@ -161,9 +170,9 @@ prod_{star tetrahedra [v,v',u1,u2]} tau (zero unless y = x off the edges at v), 
 
 **(a) The stack of tents is a Delta structure on T x I with identity ends.** (Proposition III asserts this; here is the argument.) Order the
 vertices v_1, ..., v_V, and let phi_i be the PL function on |T| that is 1 at v_i, 0 at the other vertices and linear on each triangle. It is well
-defined because v_i is at most one corner of each triangle. Put h_i = phi_1 + ... + phi_i, so h_0 = 0 and, **because the three corners of every
-triangle are distinct, h_V = 1**. Over a triangle of the star of v_i, the region h_{i-1} <= t <= h_i is the tetrahedron [v_i, v_i', u1, u2]; over
-the whole open star, which is an open disc embedded in |T|, these form the tent ball. So the V balls fill {0 <= t <= 1} = |T| x I, each ball
+defined because v_i is at most one corner of each triangle. Put h_i = phi_1 + ... + phi_i, so h_0 = 0 and h_V = 1. **Because the three corners of every
+triangle are distinct**, over a triangle of the star of v_i the region h_{i-1} <= t <= h_i is exactly one tetrahedron, [v_i, v_i', u1, u2]; over
+the whole open star, which is an open disc embedded in |T|, these form the tent ball (its closed star need not be embedded: link edges may be identified). So the V balls fill {0 <= t <= 1} = |T| x I, each ball
 attached along the graph of h_{i-1}, identifications of link edges and link vertices being those of T. Over one triangle with corners moved in
 the order u1, u2, u3 the three tetrahedra are the prism staircase [u1,u1',u2,u3], [u2,u2',u1',u3], [u3,u3',u1',u2']; the diagonal on each side
 face depends only on the two ends of that edge, so adjacent prisms match. The bottom is T and the top is T, both by projection. ∎
@@ -172,7 +181,7 @@ face depends only on the two ends of that edge, so adjacent prisms match. The bo
 top edges occur once; the edges v_i v_i' carry v^2 inside Z_{v_i}; each of the 2V boundary vertices carries D^-1. Hence
 Z(stack) = Z_{v_1} ... Z_{v_V}. By (a) and Step 1, Z(stack) = A_T.
 
-So **Pi = prod_v P_v = E A_T E** (any order, by (S8)), a real symmetric idempotent of rank (k+1)^2 by item 1. With (b) also,
+So **Pi = prod_v P_v = E A_T E** (any order, by (S8)), a real symmetric idempotent of rank (k+1)^2 by item 1. With the conditions of Step 5 also,
 P_T = G A_T G = (G E) Pi (E G). **This is item 3.** Without (H1) there are no tents (`T_min`, lattices with a side 1: `vertex_projectors` raises).
 
 ## 9. Step 7: consequence for H_loc through Lemma 2
@@ -204,7 +213,11 @@ N_H = sum_j S_{0j}^{-F} with F = 2V triangles; with s_j = S_{0j}^2, sum_j s_j = 
 | M-004: with the target class "cited (TV92/Rob95/BK10)" | **not as such** | this is an argument, not a locator for a published statement of the number |
 | M-004: identification of the (E1) sum with other constructions | partly | TV92: for triangulated K, Q(K) = C(K)/Ker Phi_{id_K} (section 2.3, p. 871), Phi_{id_K} = A_K for their Section 7.1 data (`skein-normalisation.md` 8.6, not re-checked here), so dim Q(T^2) = (k+1)^2. BK10: needs `skein-normalisation.md` Theorem D; BK10 Theorem 4.4(2)-(4) is not used |
 
+(`Math/STATEMENTS.md` records the dependency M-005 -> M-004. The argument here does not use M-004.)
+
 ## 11. Cited inputs, locators, reading status
+
+(S2) also inherits a finite computer comparison of two sets of face triples (`match_staircase`, `skein-normalisation.md` 8.5).
 
 "This note" = read while writing it; "repo" = recorded as read in the named note, not re-read.
 
@@ -251,3 +264,13 @@ repository's D-003/D-004 functions appear only as objects compared with. The tor
     export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
     PYTHONPATH=src python scripts/check_torus_rank_all.py results/torus_rank_all_check.json   # under a minute
     PYTHONPATH=src python -m pytest -q tests/test_torus_rank_all.py
+
+## Changes after review r1 (2026-12-26)
+
+| finding | change |
+|---|---|
+| E1 (gluings must preserve the corner order) | Items 2 and 3, Step 5, end of Step 6. The lattices and `T_min` are unaffected. `cylinder_projector` docstring: precondition added. |
+| G1 (product region) | Argument written into Step 3. |
+| N1 (what (H1) is used for) | Step 6(a). |
+| N2 (computer comparison in Theorem E) | Section 11. |
+| N3 (M-004 not used) | Section 10. |
