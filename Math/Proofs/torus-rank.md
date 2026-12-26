@@ -64,9 +64,11 @@ moves and simplicial isomorphisms are called bistellar equivalent." Theorem 5.9 
 linearly homeomorphic if and only if they are bistellar equivalent." **It is a statement about simplicial complexes**, not about Delta-complexes.
 For n = 2 the moves are 1-3 (A a triangle), 2-2 (A an edge) and 3-1 (A a vertex).
 
-**(S6)** Standard, cited without a source read: a triangulated closed surface is a combinatorial 2-manifold (vertex links are circles), and two
-triangulations of the torus are PL homeomorphic (uniqueness of PL structures on surfaces). For the lattices the homeomorphism is visible (affine
-maps of the flat torus), so this input matters only for a torus given abstractly.
+**(S6)** A triangulated closed surface X is a combinatorial 2-manifold: local homology at a point of an open edge gives two triangles on every edge,
+so every vertex link is a graph with all degrees 2, and `H_1(X, X - v) = H~_0(lk v) = 0` makes it connected, a circle. Two triangulations of the torus are PL homeomorphic
+**by the definition of a Delta torus in Section 0**, which asks for |N| PL homeomorphic to T^2; for the lattices the homeomorphism is an affine map of the
+flat torus. Uniqueness of PL structures on surfaces would be needed only to weaken "PL homeomorphic" to "homeomorphic" in that definition; Alexander,
+Ann. of Math. 31 (1930), p. 294, states it for dimension <= 2 without proof ("We know that"), and it is not used.
 
 ## 3. Step 1: A_N exists and does not depend on C
 
@@ -114,7 +116,7 @@ on every simplex, and order its vertices. Over a simplex with vertices u_0 < ...
 prisms whose vertical edges have positive length. Give both the same staircase triangulation and map (u_i, f(u_i)) to (u_i, 0) and (u_i, g(u_i)) to
 (u_i, 1), simplicially. This preserves x, and agrees on common faces because the vertex order is global.) Its two boundary graphs are copies of K, identified with |K| = |N| by the
 same projection. So the enlarged complex is a Delta structure on |K| x I with identity ends, and by (S3) its Z is A_K. (Because the region has
-positive thickness, no collar absorption is needed here; (S3) itself uses it.) Therefore
+positive thickness, no collar absorption is needed here; nor, since 2026-12-26, in (S3).) Therefore
 
     A_K = Phi A_N Phi^T,    and with Phi^T Phi = 1:    A_N = Phi^T A_K Phi.
 
@@ -217,7 +219,7 @@ N_H = sum_j S_{0j}^{-F} with F = 2V triangles; with s_j = S_{0j}^2, sum_j s_j = 
 
 ## 11. Cited inputs, locators, reading status
 
-(S2) also inherits a finite computer comparison of two sets of face triples (`match_staircase`, `skein-normalisation.md` 8.5).
+(S2) uses one finite comparison of six tetrahedra, now written out as a table in `skein-normalisation.md` 8.5 (formerly by `match_staircase`).
 
 "This note" = read while writing it; "repo" = recorded as read in the named note, not re-read.
 
@@ -225,9 +227,9 @@ N_H = sum_j S_{0j}^{-F} with F = 2V triangles; with s_j = S_{0j}^2, sum_j s_j = 
 |---|---|---|---|
 | Lickorish, arXiv:math/9911256 | Def. 2.3 p. 302; p. 303; Theorem 5.9 pp. 303, 315 | read, this note (PDF text); proof not checked | Step 4 |
 | Turaev-Viro 1992 | section 2.3 p. 871 (Q(F)); Theorem 3.2.A p. 873 | 2.3 read, this note (PDF text of the author's copy); 3.2.A repo (`singular-complexes.md` 3.1, with its proof) | S3, Section 10 |
-| Newman, Alexander (quoted in TV92 A.1.A, A.1.B) | | **not read** | under (RA) |
-| (SM); PL collar absorption | Rourke-Sanderson | book **not read**; argument for (SM) in `singular-complexes.md` 3.1 | inside (S3) |
-| uniqueness of PL structures on surfaces | | **not read**, standard | (S6) |
+| Newman, Alexander (quoted in TV92 A.1.A, A.1.B) | Alexander, Ann. of Math. 31 (1930): pp. 319-320 (for a simplex; outline), Theorem [13:2] p. 313 | read (repo, `singular-complexes.md` 3.1) | under (RA) |
+| (SM) | none needed | proved in `singular-complexes.md` 3.1; PL collar absorption no longer used (Lemma C there) | inside (S3) |
+| uniqueness of PL structures on surfaces | | **not used** (definition in Section 0) | (S6) |
 | Jones-Wenzl, Wenzl recursion | FNWW arXiv:0806.1926, Theorem 2.15 | repo (`skein-normalisation.md`); another agent is replacing this citation | S1, S2 |
 | negligible morphisms form an ideal | Chen arXiv:1502.06845, Lemma 5.2.2 | repo; the same | S1, S2 |
 | theta and tetrahedron networks | Masbaum-Vogel, Pacific J. Math. 164, Theorems 1, 2, p. 364 | repo | S1, S2 |
@@ -253,7 +255,7 @@ repository's D-003/D-004 functions appear only as objects compared with. The tor
 
 ## 13. Open
 
-* No adversarial review of this note. The assembled results are all drafts; (S3) rests on TV92 3.2.A, whose two ingredients are unread.
+* No adversarial review of this note. The assembled results are all drafts; (S3) rests on TV92 3.2.A.
 * (b) is not characterised as necessary and sufficient for P_T.
 * The value of the gap of H_loc (X-001).
 * **Proposed evidence-class change (for author decision): none is made here.** If a review accepts this note, the author could consider it as the
@@ -274,3 +276,7 @@ repository's D-003/D-004 functions appear only as objects compared with. The tor
 | N1 (what (H1) is used for) | Step 6(a). |
 | N2 (computer comparison in Theorem E) | Section 11. |
 | N3 (M-004 not used) | Section 10. |
+
+## Changes of 2026-12-26: PL inputs (reviewed in PL-INPUTS-r1: accept with wording fixes, applied; G3 = the argument in (S6))
+
+(S6), Section 11 and Step 3 follow the changes of the same date in `singular-complexes.md` (Lemma C, (SM), Alexander 1930).
