@@ -173,7 +173,7 @@ P = K F(-B2, -B3, -M, t1+2; A+1, m2+1, m3+1),   K = [sig]! / ([A]! [m2]! [m3]! [
 
 For x' one checks: t1' = t1 + N - x, t4' = t4 + N - x, so A' = A; B2' = B2, B3' = B3; m2' = m2 + N - x, m3' = m3 + N - x; sig' = (a+b-x)/2 =: u; M' = sig_Y := t4 - N.
 
-**Sears.** DLMF 17.9.14 (first equality), read at https://dlmf.nist.gov/17.9#iii (WebFetch extract of the TeX): for def = abc q^{1-n},
+**Sears.** DLMF 17.9.14 (first equality), read at https://dlmf.nist.gov/17.9#E14 (DLMF version 1.2.9 (release date 2026-12-15), page saved by the author on 2026-12-26; TeX and rendered text): for def = abc q^{1-n},
 4phi3(q^{-n},a,b,c; d,e,f; q,q) = (e/a, f/a; q)_n / (e,f; q)_n a^n 4phi3(q^{-n}, a, d/b, d/c; d, a q^{1-n}/e, a q^{1-n}/f; q,q).
 Second source, read as a rendered page: Koekoek and Swarttouw, arXiv:math/9602214, formula (0.6.29), printed page 18 (PDF page 20), with the same right-hand side; the condition def = abc q^{1-n} is printed after (0.6.30), which closes the same display (PDF sha256 `eb03e2b52815b63eb65d3de0865a898380f7e7ce393ac7371ba11a22f3c31a71`).
 With q = v^2 and integer parameters, (v^{2al}; v^2)_n = (v^{-1} - v)^n v^{n al + n(n-1)/2} (al)_n; all powers of v cancel by the balance condition, leaving, for integers N0 >= 0 and d+e+f = a+b+c-N0+1,
@@ -265,7 +265,7 @@ The checks are finite and are not part of the proof.
 ## Open / not shown
 
 * **Review.** Two rounds; r2 re-derived section 5a and accepted the note. Neither found an error or gap in the proofs.
-* Sears' transformation is cited, not reproved; only the first equality is used. DLMF was read through a WebFetch extract; Koekoek-Swarttouw (0.6.29) was read as a rendered page.
+* Sears' transformation is cited, not reproved; only the first equality is used. DLMF 17.9.14 was read in full (DLMF version 1.2.9 (release date 2026-12-15), page saved by the author on 2026-12-26); Koekoek-Swarttouw (0.6.29) was read as a rendered page.
 * The semisimplicity facts of section 1 are standard and argued briefly.
 * Theorem R and Theorem B are classical results (Kirillov-Reshetikhin, Turaev-Viro); no novelty is claimed. The point is a proof whose hypotheses and conventions can be read in one place.
 * `BE-gauge.md` section 7 and M-005 still take orthogonality as cited for k >= 19. Section 5a (reviewed in r2) would supply it; dated notes to that effect were added to those two files on 2026-12-26.
@@ -305,3 +305,9 @@ Verdict accept; optional points only.
 ## Changes of 2026-12-26 (not reviewed)
 
 One sentence under "Open / not shown": `BE-gauge.md` and M-005 now point to this note. The statement in the header that no evidence class is changed still holds.
+
+## Change of 2026-12-26: DLMF 17.9.14 read (not reviewed)
+
+The page, supplied by the author, gives the equation ("Sears' Balanced 4phi3 Transformations", section 17.9(iii)) with the condition def = abc q^{1-n}, n a
+nonnegative integer. The first equality is the one used in section 4, symbol for symbol. Both equalities also hold in exact rational arithmetic at 200
+random parameter sets, 0 <= n <= 6 (a check, not part of the proof; script not committed).
