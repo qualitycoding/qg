@@ -1,5 +1,7 @@
 # The Temperley-Lieb normalisation: Biedenharn-Elliott for all k, and point (C1), at once (issues #38 and #37)
 
+**Current status (2026-12-26): merged. The evidence classes that rest on this note were approved by the author (PRs #85, #88, #90) and are listed in `Math/EVIDENCE_LOG.md`. Remarks below such as "draft", "not reviewed" or "nothing is marked proved" are dated history; reviews are in `Math/reviews/`.**
+
 **Status: DRAFT for the author's decision. Reviewed in rounds 1-5** (`Math/reviews/SKEIN-r1.md` to `SKEIN-r5.md`).
 Round 3 reviewed Section 8 (the torus count) as a new proof: accept with minor fixes, no error found, idempotence proved without circularity. Round 4 reviewed 8.8 (passage from A
 to `P_{T_min}`) and the other edits made after round 3: accept with minor fixes, no error found. Round 5 (PR #83)

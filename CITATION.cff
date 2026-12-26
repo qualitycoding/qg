@@ -13,7 +13,8 @@ abstract: >-
   Verified Python implementation of Turaev-Viro projectors and Hamiltonian spectra on triangulated
   tori, produced to correct the withdrawn headline claim of Zenodo record
   10.5281/zenodo.20395773. The corrected minimal-torus Hamiltonian has spectrum exactly {0, 1}
-  (gap exactly 1) at each computed k = 2,...,12, with ground-space dimension (k+1)^2. Includes the
+  (gap exactly 1), with ground-space dimension (k+1)^2, for every k >= 2 (written proof, reviewed by AI tools
+  only; computations for k = 2,...,12 agree). Includes the
   frozen test suite, all production configurations and results with provenance, figure/value
   generation scripts, the written mathematical proofs, and the correction manuscript sources.
 preferred-citation:

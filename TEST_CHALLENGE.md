@@ -183,3 +183,13 @@ and in this case false, algorithmic claim).
 `pytest -q tests/test_projectors.py` now passes all T-030..T-038 cases, including
 `test_T036_tents_product_and_Hloc[1-2-2]`. `DEVIATIONS.md` S-008-D1 is updated with a resolution note;
 `math/EVIDENCE_LOG.md`'s M-005 entry no longer needs to carry this as an open caveat.
+
+
+# TEST_CHALLENGE: T-090, the ban on "for every k"
+
+**Status: RESOLVED (2026-12-26), under author authorisation** ("Yes draft the manuscript update as a pr" (2026-12-26), in reply to a question that named the change to D-023, D-026 and the frozen test T-090).
+
+- **Item:** `tests/test_manuscript.py::test_T090_no_withdrawn_claims_asserted`, first pattern.
+- **Why:** the test was written when the results were numerical for k = 2..12. M-010 and M-011 are now proved for every k ≥ 2 and k ≥ 1.
+- **Fix applied:** "for all/every/any/arbitrary k" is accepted only if followed at once by `\ge 1`, `\ge 2` (or `\geq`). The bare phrase, every phrase about Λ, "(k+1)-fold", "any finite" and the withdrawn v1 phrases are rejected as before.
+- **Manifest:** only the `tests/test_manuscript.py` line changed (`61a1418d…` → `9249f539…`).

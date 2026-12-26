@@ -10,8 +10,9 @@ The v1 headline claim — a spectral gap growing as a fractional power of the co
 (gap ∝ Λ^0.895) — is **withdrawn**. The v1 code does not build a projector: the operator it
 diagonalises has no zero modes and a negative eigenvalue at every computed `k = 3,…,12`. This
 repository instead builds the actual Turaev–Viro projector Hamiltonian on triangulated tori and
-shows numerically that its spectrum is exactly `{0, 1}` (gap exactly `1`, not merely close to it)
-at every computed `k`, with ground-space dimension `(k+1)²`. Full details, the root-cause erratum,
+gives a proof that on the minimal torus its spectrum is `{0, 1}` (gap exactly `1`) for every `k ≥ 2`, with
+ground-space dimension `(k+1)²`; computations for `k = 2,…,12` agree. The proofs have been reviewed by AI
+tools only. Full details, the root-cause erratum,
 and every caveat on scope are in the built PDF (`make all` produces `manuscript/build/main.pdf` from `manuscript/main.tex`). This is
 a correction to a physics claim, not a rebuttal of the legacy code as engineering: the erratum
 section explains precisely what the v1 operator actually computes.

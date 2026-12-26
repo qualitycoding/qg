@@ -14,19 +14,20 @@ spectra}
 \begin{abstract}
 We withdraw the headline claim of the record cited above (Zenodo \texttt{10.5281/zenodo.20395773}
 v1), which reported a spectral gap that grows in proportion to a fractional power of the
-cosmological constant. We show instead that the operator the v1 code actually computes is not a
-projector, has no zero modes, and has negative eigenvalues for each $k = 3,\dots,12$; and that a
-canonical, correctly normalised Turaev--Viro projector Hamiltonian $\Hmin = I - P_{T_{\min}}$ on the
-minimal one-vertex torus triangulation has kernel dimension ${(k+1)}^2$ (not v1's $k+1$), matching the
-Turaev--Viro state-space dimension of the torus, at each computed $k = 2,\dots,12$. Only this kernel
-is physical for a constraint operator; for the stated commuting-projector normalisation, $P_{T_{\min}}$
-is, to within numerical error, an exact idempotent, so $\Hmin$'s nonzero spectrum is exactly $\{1\}$
--- an integer, not the fractional power law claimed in v1, though this normalisation-dependent value
-is itself not an observable. We give proofs of the underlying linear-algebra and
-counting facts, a legacy-faithful reference implementation of the withdrawn calculation, and a
-verified implementation of the correct one, reproducing every numerical claim made here. This note
-does not claim novelty: the results are direct consequences of the Turaev--Viro/Levin--Wen
-commuting-projector construction.
+cosmological constant. The operator the v1 code actually computes is not a projector, has no zero
+modes, and has negative eigenvalues for each $k = 3,\dots,12$. The canonical, correctly normalised
+Turaev--Viro projector Hamiltonian $\Hmin = I - P_{T_{\min}}$ on the minimal one-vertex torus
+triangulation behaves differently: we prove that for every $k \ge 1$ the operator $P_{T_{\min}}$ is a
+symmetric idempotent of rank ${(k+1)}^2$. So $\dim\ker\Hmin = {(k+1)}^2$ (not v1's $k+1$), the
+Turaev--Viro state-space dimension of the torus, and for every $k \ge 2$ the only other eigenvalue is
+$1$: the gap is an integer, not a fractional power law. On the $L_x\times L_y$ lattice triangulations with
+$L_x,L_y\ge2$ the vertex projectors commute, the kernel again has dimension ${(k+1)}^2$, and the spectrum is integer. Only the kernel is
+physical for a constraint operator; the value of the gap depends on the normalisation and is not an
+observable. The proofs, whose longer parts are in the archive, cite published theorems and have been
+reviewed by AI tools only. Computations for $k = 2,\dots,12$ agree with them. We also give a
+legacy-faithful implementation of the withdrawn calculation and a tested implementation of the correct
+one. This note does not claim novelty: the results are consequences of the Turaev--Viro/Levin--Wen
+construction.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -48,19 +49,18 @@ space, of claimed dimension $(k+1)$-fold.
 \end{legacyquote}
 We show in \S\ref{sec:erratum} that this operator is not the Turaev--Viro cylinder projector, is not
 even a projector, and that none of the quoted claims survive: the canonical commuting-projector
-Hamiltonian instead has an exactly integer spectrum, with no continuously $k$-dependent gap, at every
-case we computed ($k=2,\dots,12$ for $\Hmin$; the six $(k,L_x,L_y)$ cases of Table~\ref{tab:explore}
-in \S 3 for $\Hloc$). This is a statement about the constraint operator's chosen normalisation, not a
+Hamiltonian instead has an exactly integer spectrum, with no continuously $k$-dependent gap
+(Theorems~\ref{thm:minimal} and~\ref{thm:tori}). This is a statement about the constraint operator's chosen normalisation, not a
 claim that ``the gap'' is itself a physical energy scale -- see the caveats of
 \S\ref{sec:setup-caveats}. We do not claim
 novelty for this correction; the underlying fact that commuting-projector Hamiltonians have integer
 spectra is a cited consequence of the literature (Lemma~\ref{lem:commuting},~\cite{LW05,KKR10}), and
-the observed ground-space dimension ${(k+1)}^2$ is consistent with the Turaev--Viro state-space
-dimension of the torus (see~\cite{TV92,Rob95,BK10}); a targeted search found no prior instance of the
+the ground-space dimension ${(k+1)}^2$ is the expected Turaev--Viro state-space dimension of the torus
+(see~\cite{TV92,Rob95,BK10}); a targeted search found no prior instance of the
 specific error corrected here (see Data availability). The Turaev--Viro/gravity correspondence itself
-is a semiclassical, large-$k$ statement; every computation reported here is at $k \le 12$ on
-triangulations with at most $9$ vertices, so these results bear only on the withdrawn v1 inference,
-not on the existence or absence of a gap in any semiclassical or gravitational regime.
+is a semiclassical, large-$k$ statement. Our theorems hold at each fixed $k$ and concern a
+normalisation-dependent operator, and the computations in the tables are at $k \le 12$ on triangulations
+with at most $9$ vertices, so these results bear only on the withdrawn v1 inference, not on the existence or absence of a gap in any semiclassical or gravitational regime.
 
 \section{Setup}
 
@@ -130,13 +130,13 @@ backtracking enumeration, for every case computed. Source: \texttt{results/count
 \paragraph{Projectors and Hamiltonians.} $P_T$ is computed as the Turaev--Viro amplitude of the
 staircase triangulation of $T \times [0,1]$ (three tetrahedra per triangular prism, interior-edge and
 -vertex weights, normalisation $D^{-2V}$), taken to realise the TV state space
-$\mathcal{H}_{\mathrm{TV}}(T^2)$ as $\operatorname{im} P_T \subset \mathcal{H}_T$~\cite[Thm.~1.3.A, \S 2.3]{TV92};
-this identification is supported by idempotence, the correct rank ${(k+1)}^2$, and the gauge check of
-\S\ref{sec:setup-caveats}(i), not derived from first principles here (see R1.1 of the referee
-simulation, \texttt{research/REFEREE-sim.md}, for what a fuller derivation would need). $P_v$ is the
+$\mathcal{H}_{\mathrm{TV}}(T^2)$ as $\operatorname{im} P_T \subset \mathcal{H}_T$~\cite[Thm.~1.4.A, \S 2.3]{TV92};
+for the lattices with $L_x,L_y\ge3$, which are simplicial, this is Turaev and Viro's definition up to the diagonal signs of
+Theorem~\ref{thm:tori}(ii); for $T_{\min}$ and the smaller lattices, which are not, the archive shows that $\operatorname{im}P_T$ has the
+dimension of the state space (\texttt{Math/Proofs/skein-normalisation.md}, with Theorems~\ref{thm:minimal} and~\ref{thm:tori}). $P_v$ is the
 local TV-normalised vertex (``tent'') projector at a lattice vertex $v$, built with edge weights
 $w_j^2 = {(-1)}^{2j}d_j$ (the sign is the Frobenius--Schur indicator of spin $j$) and the Turaev--Viro
-tetrahedron phase $i^{-2\sum_e j_e}$, which together make every matrix element real; a construction
+tetrahedron phase $i^{-2\sum_e j_e}$ (both are part of Turaev and Viro's own data~\cite[\S 7.1, p.~888]{TV92}), which together make every matrix element real; a construction
 with the same $6j$ data but positive weights and no TV phase is \emph{not} a projector (verified
 numerically, not used as $P_v$ here, though see \S\ref{sec:setup-caveats}(i) for where a
 positive-weight gauge is used and checked for $P_T$). We define
@@ -200,7 +200,7 @@ formalised in \texttt{Math/Proofs/Lemma2Commuting.lean} (Lean~4, against Mathlib
 write-up of the equivalent diagonalisation argument (which does use symmetry) is in the archive
 (\texttt{Math/Proofs/M-002.md}). Commutation is essential: two non-commuting projectors generically
 give a non-integer spectrum, so pairwise commutation of the $P_v$ is checked numerically before this
-lemma is invoked (Table~\ref{tab:lattice}).
+lemma is invoked (Table~\ref{tab:lattice}); for the lattices it is also proved (Theorem~\ref{thm:tori}).
 \end{proof}
 
 \begin{remark}\label{rem:commuting-symmetry}
@@ -211,9 +211,74 @@ is what the Turaev--Viro construction produces, and the archived proof (\texttt{
 gives the simultaneous-diagonalisation argument in that setting.
 \end{remark}
 
-\begin{observation}\label{obs:idempotent}
+\begin{theorem}[the minimal torus]\label{thm:minimal}
+For every $k \ge 1$, $P_{T_{\min}}$ is a real symmetric idempotent of rank ${(k+1)}^2$. Hence for every
+$k \ge 2$, $\operatorname{spec}(\Hmin) = \{0,1\}$ with multiplicities ${(k+1)}^2$ and
+$\binom{k+3}{3} - {(k+1)}^2$, and the gap of $\Hmin$ is exactly $1$.
+\end{theorem}
+\begin{proof}[Outline of proof]
+The full proof is in the archive (\texttt{Math/Proofs/skein-normalisation.md}).
+
+(a) The Kauffman-bracket
+evaluation of a tetrahedral network~\cite[Thms.~1, 2, p.~364]{MV94}, with vertices normalised by the
+theta networks, is the $6j$ symbol with the Turaev--Viro phase; this uses the Jones--Wenzl idempotents at
+a root of unity~\cite[pp.~338--339]{Lic93}. Recoupling then gives orthogonality and the
+Biedenharn--Elliott identity at every level.
+
+(b) With these identities the state sum of the staircase on
+$T_{\min}\times[0,1]$, six tetrahedra, is, up to conjugation by a diagonal matrix, $\Dtot^{-2}\,\Pi W$, where
+$\Pi$ is the Casimir map of the tube algebra of the category and $W$ multiplies by ${(-1)}^{2a}d_a$, $a$ the
+label of one fixed edge of $T_{\min}$.
+
+(c) By invertibility of the $S$-matrix, obtained from
+the half-twist and the fusion identity~\cite[Thm.~3, pp.~364--365, and p.~367]{MV94} and Reidemeister
+invariance~\cite[p.~338]{Lic91}, the tube algebra is a direct sum of ${(k+1)}^2$ full matrix algebras,
+one for each pair of labels, and $\Dtot^{-2}\,\Pi W$ fixes each block identity and maps into their span, so
+it is a projection onto the centre. So the state sum is an
+idempotent of rank ${(k+1)}^2$.
+
+(d) The positive-weight $P_{T_{\min}}$ is the same matrix up to a
+diagonal $\pm1$ change of basis, and an automorphism of the staircase that exchanges its two ends gives
+symmetry.
+
+The rest is Lemma~\ref{lem:idempotent-gap} with $N_{T_{\min}} = \binom{k+3}{3}$
+(Proposition~\ref{prop:counting}), which exceeds ${(k+1)}^2$ exactly when $k \ge 2$.
+\end{proof}
+
+\begin{theorem}[other triangulated tori]\label{thm:tori}
+Let $k \ge 1$.
+\begin{enumerate}
+\item[(i)] For every triangulation $N$ of the torus (a finite $\Delta$-complex, piecewise-linearly homeomorphic to
+$T^2$; loops and multiple edges are allowed), the Turaev--Viro state sum of $N\times[0,1]$, with both ends identified with $N$ by the
+identity, does not depend on the $\Delta$-complex structure chosen on $N\times[0,1]$ with these ends, and is a real symmetric idempotent
+of rank ${(k+1)}^2$.
+\item[(ii)] On $T_{L_x\times L_y}$, $L_x,L_y\ge1$, $P_T$ equals this operator up to a diagonal $\pm1$ change of
+basis. So it is a real symmetric idempotent of rank ${(k+1)}^2$.
+\item[(iii)] On $T_{L_x\times L_y}$, $L_x,L_y\ge2$, the $P_v$ are pairwise commuting real symmetric idempotents,
+and $\prod_v P_v$ equals $P_T$ up to a diagonal $\pm1$ change of basis. So $\dim\ker\Hloc = {(k+1)}^2$ and
+$\operatorname{spec}(\Hloc)\subset\{0,\dots,V\}$, $V = L_x L_y$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Outline of proof]
+The full proofs are in the archive, assembled in \texttt{Math/Proofs/torus-rank.md}, which names the
+other files it uses. The two identities of step (a) above, with tetrahedral symmetry, give
+invariance of the state sum under subdivisions that fix the boundary; with the relative Alexander
+theorem~\cite[Thm.~3.2.A, p.~873]{TV92} this gives independence of the interior. Stacking two cylinders
+gives idempotence, and reflection of the cylinder gives symmetry. The second barycentric subdivision, obtained from $N$ by 1--3 and 2--2 moves, turns $N$ and $T_{\min}$ into
+triangulations; any two triangulations of the torus are related by bistellar
+moves~\cite[Thm.~5.9, p.~315]{Lic99}. None of these moves changes the rank, so it is that of
+Theorem~\ref{thm:minimal}. For (iii), the same identities show that the terms of $P_v$ with a fixed
+interior label multiply by the fusion rules and commute with those at every other vertex. The product of
+all $P_v$ is the state sum of another $\Delta$-complex structure on the cylinder, up to signs. The last statement is
+Lemma~\ref{lem:commuting}.
+\end{proof}
+\noindent Part (i) is about the state sum with Turaev and Viro's weights. On a triangulation that is not one
+of the $T_{L_x\times L_y}$ or $T_{\min}$, the positive-weight $P_T$ need not be a projector. These two theorems are not formalised in Lean. Their proofs were written
+and reviewed with AI tools (see Use of AI Tools) and have not been refereed.
+
+\begin{observation}[numerical confirmation]\label{obs:idempotent}
 For $\Hmin$ at each computed $k = 2,\dots,12$, and for $\Hloc$ (or $I-P_T$) on every lattice we
-computed, the corresponding operator $P$ is a symmetric idempotent of rank ${(k+1)}^2$ to within
+computed, the floating-point matrix of the corresponding operator $P$ is a symmetric idempotent of rank ${(k+1)}^2$ to within
 $\max(\mathrm{idem\_err}, \mathrm{sym\_err}) \le \valMaxIdemErrAll$, well inside the tolerance
 $\valTolProj$ (Tables~\ref{tab:minimal},~\ref{tab:lattice}). On $T_{2\times2}$, $k=1$, the staircase
 projector and the product of TV-normalised tent projectors agree up to a diagonal $\pm1$ change of
@@ -228,21 +293,15 @@ each computed $k$. Source: \texttt{results/minimal\_k2\_12.json}.}
 \label{tab:minimal}
 \end{table}
 
-\paragraph{Main result.} For each computed $k = 2,\dots,12$, $\operatorname{spec}(\Hmin)$ lies within
-the measured deviation $\valMaxDevSpec$ of the set $\{0,1\}$, with multiplicities ${(k+1)}^2$ and
-$\binom{k+3}{3} - {(k+1)}^2$ respectively (Table~\ref{tab:minimal}, Figure~\ref{fig:F-001}a). $P_{T_{\min}}$
-is taken to be the Turaev--Viro cylinder amplitude, an idempotent by the TV gluing
-axioms~\cite[Thm.~1.3.A, \S 2.3]{TV92} (confirmed numerically to $\valMaxIdemErrAll$,
-Observation~\ref{obs:idempotent}, per the evidence and caveats of \S\ref{sec:setup-caveats}(i)); given
-that, Lemma~\ref{lem:idempotent-gap} makes the gap of this canonical normalisation exactly
-$1$ at each of these $k$, not merely close to $1$ -- a property of the chosen commuting-projector
-normalisation (\S\ref{sec:setup-caveats}(ii)), not an independent physical energy scale. ($k=1$ is
-excluded because there $N_{T_{\min}} = 4 = {(k+1)}^2$, so $P_{T_{\min}} = I$, $\Hmin \equiv 0$, and
-Lemma~\ref{lem:idempotent-gap}'s hypothesis $\operatorname{rank}P<N$ fails: there is no gap to
-report.) We emphasise the caveats of
+\paragraph{Main result.} By Theorem~\ref{thm:minimal} the gap of $\Hmin$ is exactly $1$ for every
+$k \ge 2$. This is a property of the chosen commuting-projector normalisation
+(\S\ref{sec:setup-caveats}(ii)), not an independent physical energy scale. The computed spectra agree:
+for each computed $k = 2,\dots,12$, $\operatorname{spec}(\Hmin)$ lies within the measured deviation
+$\valMaxDevSpec$ of $\{0,1\}$, with the stated multiplicities (Table~\ref{tab:minimal},
+Figure~\ref{fig:F-001}a). ($k=1$ is excluded because there $N_{T_{\min}} = 4 = {(k+1)}^2$, so
+$P_{T_{\min}} = I$, $\Hmin \equiv 0$, and there is no gap to report.) We emphasise the caveats of
 \S\ref{sec:setup-caveats}: this is a statement about the kernel-counting operator $\Hmin$, not about a
-physical energy scale, and it identifies $\operatorname{im}P_{T_{\min}}$ with the TV state space via
-the cited gluing axioms, without computing the mapping-class-group action.
+physical energy scale, and the mapping-class-group action on the kernel is not computed.
 
 \begin{figure}[h]
 \centering
@@ -254,9 +313,9 @@ circles, zero to machine precision). Source: \texttt{results/minimal\_k2\_12.jso
 \label{fig:F-001}
 \end{figure}
 
-\paragraph{Ground-space dimension.} $\dim\ker\Hmin = {(k+1)}^2$ at each computed $k$ is consistent with
-the Turaev--Viro state-space dimension of the torus expected from $\mathrm{TV} = |\mathrm{RT}|^2$ for
-the modular $\mathrm{SU}{(2)}_k$ category~\cite{TV92,Rob95,BK10,TV10} (Figure~\ref{fig:F-002}). The v1 value $k+1$
+\paragraph{Ground-space dimension.} $\dim\ker\Hmin = {(k+1)}^2$ (Theorem~\ref{thm:minimal}) is the
+dimension of the torus state space of Turaev and Viro's original construction~\cite[\S 2.3, \S 7.1]{TV92}, proved in the same archived note as that theorem, as expected from
+$\mathrm{TV} = |\mathrm{RT}|^2$~\cite{Rob95,BK10,TV10} (Figure~\ref{fig:F-002}). The v1 value $k+1$
 coincides instead with the Reshetikhin--Turaev (Chern--Simons) ground-state count for a single chiral
 half of the theory~\cite{Ver88}, not the doubled Turaev--Viro count; we do not claim this is why v1
 reported $k+1$, only that the two numbers agree.
@@ -272,33 +331,36 @@ v1 claim $k+1$ (dashed line), with computed $\Hmin$ and $\Hloc$ values. Source:
 \label{fig:F-002}
 \end{figure}
 
-\paragraph{Lattice cases.} On every lattice triangulation we computed, the tents rows of
-Table~\ref{tab:lattice} confirm pairwise commutation of the $P_v$ to the precision quoted there, so
-Lemma~\ref{lem:commuting} applies and $\Hloc$ has an integer spectrum. The observed gaps on the six
+\paragraph{Lattice cases.} By Theorem~\ref{thm:tori}(iii), $\Hloc$ has an integer spectrum on $T_{L_x\times L_y}$,
+$L_x,L_y\ge2$; the tents rows of Table~\ref{tab:lattice} confirm pairwise commutation of the $P_v$ to the
+precision quoted there. The theorem does not give the value of the gap. The observed gaps on the six
 cases surveyed for a possible $k$-dependent quantity (Table~\ref{tab:explore}) are $\valGapKone$ for
 $k=1$ and $\valGapKtwoThree$ for $k \in \{2,3\}$, on every case computed, with no contradicting case found:
 
-\begin{observation}[the six computed cases]\label{conj:x001}
-For $(k,L_x,L_y) \in \{(1,2,2),(1,3,2),(1,3,3)\}$, $\operatorname{gap}(\Hloc) = \valGapKone$; for
-$(k,L_x,L_y) \in \{(2,2,2),(3,2,2),(2,3,2)\}$, $\operatorname{gap}(\Hloc) = \valGapKtwoThree$ (the six
-cases of Table~\ref{tab:explore}; $(4,2,2)$ and $(3,3,2)$ were attempted and ran out of memory before
-completion; other $(k,L_x,L_y)$ on $T_{2\times2}$, $T_{3\times2}$, $T_{3\times3}$ were not attempted).
-\end{observation}
-\noindent This is reported only as a numerically-supported observation on the stated cases, never as
-a general theorem. A back-of-envelope anyon-counting argument (a single violated tent carries a pure
+\begin{conjecture}\label{conj:x001}
+On $T_{L_x\times L_y}$ with $L_x,L_y\ge2$, $\operatorname{gap}(\Hloc) = \valGapKone$ if $k=1$ and
+$\operatorname{gap}(\Hloc) = \valGapKtwoThree$ if $k\ge2$.
+\end{conjecture}
+\noindent This is a conjecture, not a theorem. The evidence is numerical: it holds in the six cases
+$(k,L_x,L_y) \in \{(1,2,2),(1,3,2),(1,3,3),(2,2,2),(3,2,2),(2,3,2)\}$ of Table~\ref{tab:explore}, and in
+the five larger cases $(4,2,2)$, $(2,4,2)$, $(3,3,2)$, $(2,3,3)$ and $(1,4,4)$, checked in floating point from traces of
+products of the $P_v$: all multiplicities in the first four, and those of $0$, $1$ and $2$ only in the last
+(\texttt{results/x001\_traces\_large.json}).
+A back-of-envelope anyon-counting argument (a single violated tent carries a pure
 flux $(a,a)$ in $Z(\mathrm{SU}{(2)}_k) \cong \mathrm{SU}{(2)}_k \boxtimes \overline{\mathrm{SU}{(2)}_k}$;
 this flux is admissible on the torus only if $\sum_b N_{ab}^b \ne 0$, which vanishes for every $a\ne0$
 at $k=1$ -- giving gap $2$ -- and holds for $a=1$ at $k\ge2$ -- giving gap $1$) plausibly extends
-beyond the six computed cases, and independently predicts the first-excited-level multiplicities;
+beyond the computed cases, and independently predicts the first-excited-level multiplicities;
 we checked these predictions against \texttt{results/explore\_x001.json} and \texttt{results/lattice\_tents.json}
 and all six match ($\valMultKtwoTtwotwo$, $\valMultKtwoTthreetwo$, $\valMultKthreeTtwotwo$ states at
 $k=2,2,3$ on $T_{2\times2},T_{3\times2},T_{2\times2}$, and $\valMultKoneTtwotwo,\valMultKoneTthreetwo,\valMultKoneTthreethree$
 at $k=1$ on $T_{2\times2},T_{3\times2},T_{3\times3}$; see also~\cite{Vid22}, which gives the
 general Levin--Wen spectrum with degeneracies on arbitrary surfaces). This is reported as a heuristic
-explanation, not a proof: we have not verified that a single tent violation in this specific
-construction carries a pure flux of type $(a,a)$, nor confirmed against the cited reference that the
-$\Hloc$ construction used here is the Levin--Wen plaquette Hamiltonian for which it applies. We are not
-aware of a prior published statement of the pattern itself for this specific construction.
+explanation, not a proof: we have not proved that a single tent violation in this specific
+construction carries a pure flux of type $(a,a)$, nor that the
+$\Hloc$ construction used here is the Levin--Wen plaquette Hamiltonian to which the cited reference applies. For the
+Levin--Wen Hamiltonian the pattern is already implied by the degeneracy formula of~\cite[Eq.~(10)]{Vid22}, a physics-level counting
+argument; we are not aware of a published statement or proof of it for $\Hloc$ as built here.
 
 \begin{table}[h]
 \centering
@@ -314,26 +376,20 @@ not directly comparable at the same $(k,L_x,L_y)$. Source: \texttt{results/latti
 \begin{table}[h]
 \centering
 \input{generated/table_explore}
-\caption{Observation~\ref{conj:x001}: the six cases surveyed. Source:
+\caption{Conjecture~\ref{conj:x001}: the six cases first surveyed. Source:
 \texttt{results/explore\_x001.json}.}
 \label{tab:explore}
 \end{table}
 
 \subsection{Scope and caveats}\label{sec:setup-caveats}
-(i) $P_T$ is computed in a positive-weight gauge, taken to be the Turaev--Viro cylinder amplitude; the
-only direct check that this positive-weight gauge agrees with the phase-including TV normalisation is
-that it matches the TV-normalised tents up to a spectrum-preserving diagonal $\pm1$ change of basis on
-the one case checked ($T_{2\times2}$, $k=1$, the least discriminating level since $\mathrm{SU}{(2)}_1$
-is abelian). Beyond this, its identification with the TV state space rests on idempotence and the
-correct rank ${(k+1)}^2$ (a weak fingerprint on its own) together with the cited TV gluing axioms, not
-on an independent check at $k \ge 2$; the mapping-class-group action on this state space is not
-computed here. Idempotence alone already forces $\operatorname{spec}(P_T) \subset \{0,1\}$
-(idempotent matrices are diagonalisable, Lemma~\ref{lem:idempotent-gap}'s proof), so the exactness of
-$\operatorname{spec}(\Hmin) \subset \{0,1\}$ does not depend on the numerically measured symmetry of
-$P_T$; symmetry (needed for $P_T = P_T^\top$, hence for $H_{\min} \succeq 0$ and orthogonal
-eigenspaces) is checked, not assumed, but for the staircase-lattice rows of Table~\ref{tab:lattice} it
-is enforced by only computing the upper triangle and mirroring it, so \texttt{sym\_err}$\,=0$ there is
-not an independent confirmation.
+(i) $P_T$ is computed in a positive-weight gauge. That it equals the phase-including Turaev--Viro
+cylinder operator up to a diagonal $\pm1$ change of basis, which preserves the spectrum, is part of the proof of
+Theorem~\ref{thm:minimal} and of Theorem~\ref{thm:tori}(ii) for $T_{\min}$ and $T_{L_x\times L_y}$, and is not claimed for
+other triangulations. It was also checked numerically against the tents on $T_{2\times2}$, $k=1$. The
+mapping-class-group action on the state space is not computed here. In the staircase-lattice rows of
+Table~\ref{tab:lattice}, symmetry is enforced by computing only the upper triangle and mirroring it, so
+\texttt{sym\_err}$\,=0$ there is not an independent confirmation of symmetry; the proof is that of
+Theorem~\ref{thm:tori}.
 (ii) Only the kernel of a constraint operator such as $\Hmin$ or $\Hloc$ is physical; their nonzero
 eigenvalues depend on the (arbitrary) normalisation chosen and are not energies -- ``the gap equals
 $1$'' below is a property of this normalisation, not an invariant of the physical constraint, and other
@@ -342,9 +398,9 @@ nonzero spectra.
 (iii) The label set
 $L_k$ used throughout includes half-integer spins ($\mathrm{SU}{(2)}_k$, not $\mathrm{SO}{(3)}_k$).
 (iv) $T_{2\times2}$ and $T_{3\times2}$ have multi-edges and are not simplicial triangulations of
-$T_{\min}$ related to it by Pachner moves; TV and Levin--Wen are well-defined on such
-pseudo-triangulations, and the code handles them, but we do not call them ``refined'' in the sense of a
-simplicial refinement. The largest lattice computed has $9$ vertices.
+$T_{\min}$ related to it by Pachner moves; Theorem~\ref{thm:tori} covers such
+$\Delta$-complexes, and the code handles them, but we do not call them ``refined'' in the sense of a
+simplicial refinement. The largest lattice in Tables~\ref{tab:lattice} and~\ref{tab:explore} has $9$ vertices.
 
 \section{Erratum}\label{sec:erratum}
 
@@ -365,7 +421,9 @@ from $\valLegacyIdemSymMin$ to $\valLegacyIdemSymMax$; the un-mirrored raw formu
 $\valLegacyIdemRawMin$ to $\valLegacyIdemRawMax$): $H_{\mathrm{leg}} = I - P_{\mathrm{leg}}$ has a negative eigenvalue for each
 $k=3,\dots,12$ and no eigenvalue in $[-\valTolNearZero,\valTolNearZero]$, so it has no zero modes at all
 (Table~\ref{tab:legacy}); this ``no zero modes'' finding is in fact robust to any near-zero threshold
-below about $\valLegacyMinAbsE$, not only to the $\valTolNearZero$ used here. Even the least negative minimum eigenvalue over these $k$ is
+below about $\valLegacyMinAbsE$, not only to the $\valTolNearZero$ used here. That the mirrored matrix is
+not idempotent, has a negative eigenvalue and has none within $10^{-8}$ of zero is certified for each of
+these $k$ in interval (ball) arithmetic (\texttt{Math/Proofs/M-006-certificate.md}). Even the least negative minimum eigenvalue over these $k$ is
 $\valLegacyMinEigMax$, and the smallest $|E|$ reached at any $k$ is $\valLegacyMinAbsE$: this
 operator does not have the properties Lemma~\ref{lem:idempotent-gap} would need. A plausible
 explanation: the normalisation used is $D^{-1}$ rather than a sum over an interior label with weight
@@ -461,19 +519,15 @@ eigenvalues where the script's own comment expects $17$ (details:
 
 \section{Conclusions}
 
-For each computed $k = 2,\dots,12$, the minimal-torus gap of the canonical commuting-projector
-normalisation equals $1$ (Lemma~\ref{lem:idempotent-gap}
-plus Observation~\ref{obs:idempotent}), the same integer value at every one of these $k$, with no
-continuously varying $k$-dependence. On the lattices we computed, with pairwise
-commutation of the $P_v$ verified numerically (Table~\ref{tab:lattice}), $\Hloc$'s spectrum is
-likewise exactly integer (Lemma~\ref{lem:commuting}), with observed gaps of, e.g., $\valGapKone$ at
-$k=1$ and $\valGapKtwoThree$ at $k=2,3$ on the lattices of Table~\ref{tab:explore}
-(Observation~\ref{conj:x001}
-restricts this pattern to the cases computed). For a Hamiltonian built as a sum of genuinely
+For every $k \ge 2$, the minimal-torus gap of the canonical commuting-projector normalisation equals $1$
+(Theorem~\ref{thm:minimal}), with no continuously varying $k$-dependence, and its kernel has dimension
+${(k+1)}^2$. On the lattices $T_{L_x\times L_y}$ with $L_x,L_y\ge2$ the $P_v$ commute, so the spectrum of
+$\Hloc$ is likewise exactly integer (Theorem~\ref{thm:tori}); the observed gaps are $\valGapKone$ at $k=1$
+and $\valGapKtwoThree$ at $k\ge2$, which we conjecture to hold in general (Conjecture~\ref{conj:x001}). For a Hamiltonian built as a sum of genuinely
 commuting projectors, no non-integer, continuously varying $k$-dependence of the gap can arise: this
 is a structural consequence of
-Lemma~\ref{lem:commuting}, and the commuting-projector property itself is the cited TV/Levin--Wen
-construction~\cite{LW05,KKR10}, checked numerically on every case reported here. This bears only on
+Lemma~\ref{lem:commuting}; the commuting-projector property is that of the TV/Levin--Wen
+construction~\cite{LW05,KKR10}. This bears only on
 the withdrawn v1 inference; without a specific $\Lambda(k)$ map (\S\ref{sec:intro}) it says nothing
 about the existence of a semiclassical $\Lambda$-scaling gap. As throughout, only
 the kernel of $\Hmin$ or $\Hloc$ is physical, and a nonzero eigenvalue is not an energy: the integer
@@ -494,21 +548,23 @@ note. The reproduction environment is \texttt{Python 3.11} with pinned dependenc
 in the archive's provenance metadata for every result file). All figures and tables in this document are generated programmatically from
 \texttt{results/*.json} by \texttt{scripts/make\_figures.py} and \texttt{scripts/make\_values.py}; no
 figure uses generative-AI imagery.
+\begin{sloppypar}
 The linear-algebra lemmas above are additionally formalised in Lean~4 (against
-Mathlib~\texttt{4.15.0}): \texttt{Math/Proofs/Lemma1IdempotentGap.lean}
-(Lemma~\ref{lem:idempotent-gap}), \texttt{Math/Proofs/Lemma2Commuting.lean}
+Mathlib~\texttt{4.15.0}): \texttt{Math/\allowbreak Proofs/\allowbreak Lemma1IdempotentGap.lean}
+(Lemma~\ref{lem:idempotent-gap}), \texttt{Math/\allowbreak Proofs/\allowbreak Lemma2Commuting.lean}
 (Lemma~\ref{lem:commuting}, in the stated generality of pairwise commuting
-idempotents), \texttt{Math/Proofs/Lemma3LegacyScalingIdentity.lean}
-(Lemma~\ref{lem:scaling}), \texttt{Math/Proofs/CountingMin.lean},
-\texttt{Math/Proofs/MinimalTorusCount.lean},
-\texttt{Math/Proofs/VerlindeCounting.lean} and
-\texttt{Math/Proofs/TorusTriangulation.lean} and
-\texttt{Math/Proofs/LatticeTriangulation.lean} (the counting core, the minimal-torus bijection and
+idempotents), \texttt{Math/\allowbreak Proofs/\allowbreak Lemma3LegacyScalingIdentity.lean}
+(Lemma~\ref{lem:scaling}), \texttt{Math/\allowbreak Proofs/\allowbreak CountingMin.lean},
+\texttt{Math/\allowbreak Proofs/\allowbreak MinimalTorusCount.lean},
+\texttt{Math/\allowbreak Proofs/\allowbreak VerlindeCounting.lean} and
+\texttt{Math/\allowbreak Proofs/\allowbreak TorusTriangulation.lean} and
+\texttt{Math/\allowbreak Proofs/\allowbreak LatticeTriangulation.lean} (the counting core, the minimal-torus bijection and
 $F=2$ evaluation, the collapse of the Verlinde-inserted sum, the passage from a triangulation
 to that sum, and the lattice cases $T_{2\times2}$, $T_{3\times2}$ in
 Proposition~\ref{prop:counting}), and
-\texttt{Math/Proofs/SU2k.lean} (the $\mathrm{SU}{(2)}_k$ modular-data hypotheses:
+\texttt{Math/\allowbreak Proofs/\allowbreak SU2k.lean} (the $\mathrm{SU}{(2)}_k$ modular-data hypotheses:
 $S$-matrix orthogonality and the Verlinde formula for the admissibility fusion multiplicities).
+\end{sloppypar}
 
 \section*{Use of AI Tools}
 An AI coding assistant was used throughout the preparation of this correction: to write and test the
@@ -516,12 +572,15 @@ reference implementation, to draft the mathematical proofs given above, each of 
 independently re-derived and checked (by the same class of AI coding assistant, in a fresh context,
 against the numerical results and against a from-scratch derivation; see the archived
 \texttt{Math/Proofs/*.md} and \texttt{research/REVIEW-wording.md}/\texttt{REFEREE-sim.md} for the
-review trail) rather than accepted from a single derivation, to run the numerical experiments cited,
+review trail) rather than accepted from a single derivation, to write and review the proofs of
+Theorems~\ref{thm:minimal} and~\ref{thm:tori} (reviews by fresh AI instances:
+\texttt{Math/reviews/}), to run the numerical experiments cited,
 and to
-draft this manuscript text. Referee-style reviews performed during development were AI-simulated and
+draft this manuscript text. All reviews performed during development were made by AI tools and
 do not constitute peer review. No AI tool is listed as an author; the named authors take full
-responsibility for the content of this note, and the results reported are fully reproducible from
-the released code and are the basis for every claim made.
+responsibility for the content of this note, and the computational results are reproducible from the released
+code; Theorems~\ref{thm:minimal} and~\ref{thm:tori} rest instead on the written proofs and the published theorems they cite, and some
+corrections made to those proofs after review have not been reviewed again.
 
 \section*{Competing Interests}
 None declared.

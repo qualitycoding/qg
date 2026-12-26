@@ -1,5 +1,7 @@
 # Identification of the repository's projectors with the Turaev-Viro cylinder operator (issue #37)
 
+**Current status (2026-12-26): merged. The evidence classes that rest on this note were approved by the author (PRs #85, #88, #90) and are listed in `Math/EVIDENCE_LOG.md`. Remarks below such as "draft", "not reviewed" or "nothing is marked proved" are dated history; reviews are in `Math/reviews/`.**
+
 **Status: DRAFT. Adversarial reviews `Math/reviews/PROJID-r1.md` (PR #51) and `PROJID-r2.md` (PR #57; accept with minor fixes: Theorem I needed connectedness and orientability) applied; reviewed in rounds 1-3 (accept or accept-with-fixes; round 3, `PROJID-r3.md`, PR #64: accept with wording fixes). The round-3 wording fixes themselves have not been re-reviewed, and nor have the edits of 2026-12-26. (C1) and (C2), open when those reviews were written, are now addressed in reviewed drafts (see the update below). This is not `proved`.** Theorem I is stated for closed, connected, orientable surfaces (narrowed from all closed surfaces), and the rank statement for the torus. No evidence class and no frozen statement is changed. The note
 derives, term by term, how the D-003 amplitude `P_T` and the D-004 amplitude `P_v` are the Turaev-Viro (TV) cylinder operator
 `Z(T x I)` and its tent factors in the normalisation of one cited construction, states every convention mapping and the origin of the

@@ -1,5 +1,7 @@
 # M-005: idempotence and commutation of the tent projectors on larger triangulations, and what is known of the rank (draft, issue #17)
 
+**Current status (2026-12-26): merged. The evidence classes that rest on this note were approved by the author (PRs #85, #88, #90) and are listed in `Math/EVIDENCE_LOG.md`. Remarks below such as "draft", "not reviewed" or "nothing is marked proved" are dated history; reviews are in `Math/reviews/`.**
+
 **Status: DRAFT, therefore not `proved`.** Three rounds of adversarial review (issue #39, `Math/reviews/M-005-r1.md`,
 `Math/reviews/M-005-r2.md`, `Math/reviews/M-005-r3.md`) returned accept-with-fixes (minor, or wording); all three sets of fixes
 are applied here (last three sections), and the round-3 fixes have not been re-reviewed. Nothing here changes the
