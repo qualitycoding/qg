@@ -134,7 +134,8 @@ def cylinder_projector(T, k: int, basis=None, max_dense_dim: int = 20000, assume
     every entry.
 
     Precondition (not checked): T is a closed, connected, orientable surface and each edge is the long edge
-    (slots 0-2) of both of its triangles or of neither (every vertex degree is then even).  T_min and
+    (slots 0-2) of both of its triangles or of neither (every vertex degree is then even), and both of its
+    triangles give it the same direction (gluings preserve the corner order).  T_min and
     torus_lattice satisfy it.  Otherwise the positive D-003 amplitude need not be the TV amplitude, nor a
     projector (Math/Proofs/projector-identification.md, section 4)."""
     if basis is None:
