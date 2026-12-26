@@ -1,0 +1,7 @@
+staircase: tets 6 bfaces 4
+ after sd layers: bfaces 24
+ after sd^2 layers: bfaces 144
+staircase random runs ok {13: 1434, 22: 1050}
+valid bounded starting complexes: 2726 with a boundary triangle having two sides on one edge: 583
+folded runs ok: 230 moves {13: 8332, 22: 5888}
+control: rejected non-manifold gluings 330 of 636
