@@ -177,5 +177,8 @@ Author's answer: yes, accept. The NIST Digital Library of Mathematical Functions
 ## D-030 Computer-assisted proofs of finite statements (author ruling, 2026-12-26)
 Author's answer: yes, checks in exact or interval arithmetic may be recorded as *proved (computer-assisted)*. This applies to a statement about finitely many cases, when a written reduction in `Math/Proofs/` shows that the computation decides the statement, the computation is exact or uses rigorous enclosures (no unverified floating point), code and results are committed with provenance, and the reduction has passed adversarial review (D-028). The label is written out in full wherever the class is given, and the software relied on is named.
 
+## D-031 Preliminary versions (author ruling, 2026-12-26)
+Author's answer: "Preliminary version is only ok if there is no final version". Where a final (published) version exists, a theorem is cited from it, after it has been read; a preliminary version may be recorded as a lead, not as the source. It was asked about Bakalov-Kirillov (preliminary version of May 2000; published AMS 2001), which is therefore not a source until the book is read. Reading taken here: the clause of D-010 on arXiv versions whose journal reference matches the published paper is unchanged.
+
 ## D-022 Default rule (unanticipated situations)
 Choose the most reversible option that does not expand scope, log it in `DEVIATIONS.md` with rationale, and continue — **unless** it touches frozen tests, security, data integrity, a public interface, research integrity, or (upward) a statement's evidence class, in which case halt and write `BLOCKED.md`.
