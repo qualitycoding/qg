@@ -1,0 +1,8 @@
+1<=Lx,Ly<=6: Python-table map == Lean latSigma map dart for dart; V,E,F,chi=(LxLy,3LxLy,2LxLy,0); connected, orientable
+T_min python vef (1, 3, 2, 0) Lean Tmin vef (1, 3, 2, 0)
+iso(py T_min, Lean Tmin) True | iso(Lean Tmin, latSigma 1 1) True
+control (reflected gluing) vef (3, 3, 2, 2) iso False
+DeltaCompatible accepts 5/5 wrong corner orders of triangle 0 on T_1x1
+DeltaCompatible accepts 0/5 wrong corner orders of triangle 0 on T_2x2
+DeltaCompatible accepts 0/5 wrong corner orders of triangle 0 on T_3x2
+T_1x1 table with triangle 0 = directed 3-cycle (not a Delta simplex) accepted: True
