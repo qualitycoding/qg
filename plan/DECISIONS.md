@@ -163,5 +163,13 @@ Any change under `src/` after S-009 (except `src/tvtorus/_commit.txt`, which is 
 ## D-026 Wording limits (R-013, R-018)
 Claims are restricted to computed cases: "for k = 2, …, 12" (never "for all k", "for every k", "any finite Λ" — enforced by T-090). The main result is stated as: spec(H_min) lies within the measured deviation \valMaxDevSpec of {0, 1} with multiplicities (k+1)² and C(k+3,3) − (k+1)², and, since P is (numerically) the TV cylinder projector, Lemma 1 makes the gap exactly 1 whenever P is an exact projector. The note says explicitly that (i) P_T is the TV cylinder amplitude by construction (D-003), in a positive-weight gauge that agrees with the TV-normalised tents up to a diagonal ±1 change of basis (spectrum-invariant; checked on T_{2×2}, k=1 by T-036), and its identification with the TV state space rests on the cited TV gluing axioms; the mapping-class-group action is not computed; (ii) only the kernel of a constraint operator is physical; its nonzero eigenvalues depend on normalisation (f(H) has the same kernel) and are not energies; (iii) the label set L_k includes half-integer spins (SU(2)_k, not SO(3)_k). Title: "Correction to '…': Turaev–Viro projector Hamiltonians on the torus have integer spectra".
 
+## D-027 Cited inputs in `proved` proofs (author ruling, 2026-12-26)
+Author's answer "Yes" to: "May *proved* results cite published theorems whose exact statement has been read and checked?" (`plan/DECISION-BRIEF-42.md`, Q13, option B.) A proof in `Math/Proofs/` may be `proved` under Rule 7 while citing a published theorem, provided the theorem is from a Tier 1 source (D-010), its exact statement was read at the recorded locator, its hypotheses are checked in the note, and it is named in the `Math/EVIDENCE_LOG.md` row. A theorem on which the cited source itself relies is covered by citing the source's own theorem. D-010 is unchanged.
+
+## D-028 Agent reviews count as adversarial proof review (author ruling, 2026-12-26)
+Author's answer "Yes" to: "Do the agent reviews count as 'adversarial proof review' under your Rule 7?" The reviews recorded in `Math/reviews/`, made by fresh agent instances that did not write the proof, meet the "adversarial proof review (2A.4)" of Rule 7. A verdict accept-with-fixes counts once the fixes are applied.
+
+Neither ruling changes an evidence class by itself: each change remains a separate decision of the author (#42).
+
 ## D-022 Default rule (unanticipated situations)
 Choose the most reversible option that does not expand scope, log it in `DEVIATIONS.md` with rationale, and continue — **unless** it touches frozen tests, security, data integrity, a public interface, research integrity, or (upward) a statement's evidence class, in which case halt and write `BLOCKED.md`.

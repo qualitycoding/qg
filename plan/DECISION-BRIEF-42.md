@@ -4,6 +4,8 @@ Refreshed 2026-12-26 against `main` at 83ee34e (everything up to PR #75 merged).
 
 **This file proposes; it decides and changes nothing.** No evidence class, `Math/STATEMENTS.md`, `Math/EVIDENCE_LOG.md`, `Math/NOTATION.md`, manuscript or Lean file is altered. Draft rows and draft text are quotations to paste (or to have an agent apply) after you decide. Every "recommend" is an agent's recommendation.
 
+**Decided 2026-12-26 (author):** Q13: yes, option B (D-027). Agent reviews meet Rule 7's adversarial review (D-028). Q14: yes, the rank argument is to be written out and reviewed. Q1 follow-up: yes, published sources are to be found for the FNWW and Chen citations. All other steps are still open.
+
 ## Summary: what to decide, in order
 
 The `Q` numbers are identifiers, not the order: Q1-Q12 are those of the earlier brief and of #42; Q13-Q17 are new.
