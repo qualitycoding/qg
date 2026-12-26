@@ -466,7 +466,7 @@ k = 1 and positive for k >= 2. So (k+1)^2 < N exactly when k >= 2.
 With M-001 (Lean), spec(1 - P_{T_min}) = {0, 1} for k >= 2, with multiplicities (k+1)^2 and C(k+1,3); for k = 1, N = 4 = (k+1)^2 and
 P is the identity. This is M-007 for every k >= 2, not only the certified range, **subject to the author's decision** on the cited inputs: Jones-Wenzl (FNWW Theorem 2.15), Chen Lemma 5.2.2, MV Theorems 1 and 2,
 Reidemeister II and III, and the Hopf link (FNWW (3.5)). The frozen
-statement of M-007 (k = 2..12) is not changed. Numerical checks of A = G P G, A = A^T, A^2 = A and the rank for k = 1..6, and an exact check of the
+statement of M-007 (k = 2..12) is not changed. Numerical checks of A = J P J, A = A^T, A^2 = A and the rank for k = 1..6, and an exact check of the
 automorphism, are in the review's `A_check.py` (PR #74, `review/checks/skein-r3/`).
 
 ## 9. Independent checks (numerical, not part of the proofs)
