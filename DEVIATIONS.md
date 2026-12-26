@@ -145,3 +145,8 @@ Original investigation record below is preserved unchanged.
 - **Authorisation:** explicit human instruction (2026-12-25, "update the notation.md file as well"), in reply to the report of this contradiction.
 - **Manifest:** only the `Math/NOTATION.md` line of `tests/FROZEN_MANIFEST.sha256` changed (`2b4bfe7c…` → `f8b74ddc…`); `tools/freeze.sh` was not run.
 - **No evidence class, frozen test or statement in `Math/STATEMENTS.md` changed.**
+
+## STATEMENTS-D1: `Math/STATEMENTS.md`: rows M-010 and M-011 added, and re-frozen [RESOLVED]
+- **What:** two rows added after M-009: M-010 (spectrum of I - P on T_min for every k >= 2) and M-011 (rank (k+1)² of the cylinder operator on every Δ-complex torus), with their lines in the dependency graph. No existing row was changed.
+- **Authorisation:** explicit human instruction (2026-12-26, "Yes, add the statements"), in reply to the question whether to add these two.
+- **Manifest:** only the `Math/STATEMENTS.md` line of `tests/FROZEN_MANIFEST.sha256` changed (`e6e1fb8d…` → `0e0df7e7…`); `tools/freeze.sh` was not run.

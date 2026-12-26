@@ -13,6 +13,8 @@ Notation: math/NOTATION.md. Evidence classes per Rule 7. "Current" = at plan fre
 | M-007 | For k = 2,…,12: spec(H_min) = {0 (mult (k+1)²), 1 (mult C(k+3,3) − (k+1)²)} within τ_num; hence, for each k = 2,…,12, the minimal-torus gap is exactly 1 (the same value for every computed k). | numerically-supported (k=2..12 via spike S-07 + M-001) | numerically-supported (k=2..12, production runs S-009), with M-001 giving exactness once P is a projector | M-001, M-003, M-005 | Main Result (numerical + Lemma 1) |
 | M-008 | The q-6j symbols defined in NOTATION satisfy: tetrahedral symmetry; orthogonality Σ_x d_x d_f {a b x; c d f}{a b x; c d g} = δ_fg for admissible data; {a b c; 0 c b} = (−1)^{a+b+c}/√(d_b d_c); D² = (k+2)/(2 sin²(π/(k+2))). | numerically-supported (C-004, C-022, C-023) | cited (KR89/CFS95 locators, S-002) + numerically-supported | C-004 | Cited facts (Methods) |
 | M-009 | (Legacy scaling identity.) If Δ_phys(k) := Δ_num(k)/k and Λ(k) := k⁻², then for positive data with k_i not all equal, both fits over the same points with the same weights (e.g. both unweighted), with intercept, one log base per fit, the least-squares slope γ of log Δ_phys vs log Λ equals (1 + β)/2, where −β is the least-squares slope of log Δ_num vs log k over the same points. Hence γ carries no information beyond β and the chosen definitions. | proved | proved | — | Erratum statement E3 |
+| M-010 | For every integer k ≥ 2: spec(I − P_{T_min}) = {0 (mult (k+1)²), 1 (mult C(k+3,3) − (k+1)²)}, P_{T_min} being the exact staircase operator of D-003 at level k; hence the minimal-torus gap is exactly 1. | — (added 2026-12-26, after the plan freeze) | proved | M-001, M-003 | none yet |
+| M-011 | Let k ≥ 1 and let N be a finite Δ-complex whose realisation \|N\| is PL homeomorphic to the torus T². Then the exact Turaev–Viro cylinder operator A_N = Z(C) of SU(2)_k, C any Δ-complex structure on N×[0,1] with both ends identified with N by the identity, and Z the state sum (E1) of `Math/Proofs/torus-rank.md` Section 1, does not depend on C and is a real symmetric idempotent of rank (k+1)². (A_N is not the D-003 formula P_T, which need not be a projector on a general N.) | — (added 2026-12-26, after the plan freeze) | proved | — | none yet |
 
 Conjectures (exploration, see math/EXPLORATION.md): X-001.
 
@@ -21,6 +23,7 @@ Conjectures (exploration, see math/EXPLORATION.md): X-001.
 M-002 → M-001
 M-005 → M-004
 M-007 → M-001, M-003, M-005
-M-003, M-004, M-006, M-008, M-009: no M-dependencies
+M-010 → M-001, M-003
+M-003, M-004, M-006, M-008, M-009, M-011: no M-dependencies
 ```
-Topological order: M-001, M-003, M-004, M-006, M-008, M-009, M-002, M-005, M-007. No cycles.
+Topological order: M-001, M-003, M-004, M-006, M-008, M-009, M-011, M-002, M-005, M-007, M-010. No cycles.
