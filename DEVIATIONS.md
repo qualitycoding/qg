@@ -150,3 +150,10 @@ Original investigation record below is preserved unchanged.
 - **What:** two rows added after M-009: M-010 (spectrum of I - P on T_min for every k >= 2) and M-011 (rank (k+1)² of the cylinder operator on every Δ-complex torus), with their lines in the dependency graph. No existing row was changed.
 - **Authorisation:** explicit human instruction (2026-12-26, "Yes, add the statements"), in reply to the question whether to add these two.
 - **Manifest:** only the `Math/STATEMENTS.md` line of `tests/FROZEN_MANIFEST.sha256` changed (`e6e1fb8d…` → `0ac6286e…`); `tools/freeze.sh` was not run.
+
+## S-013-D2: D-025 re-run after the 2026-12 changes under `src/` [RESOLVED, no numerical change]
+- **When:** 2026-12-26, at commit `3418de4` (main, after PRs #79 and #81 to #95).
+- **Why:** files under `src/tvtorus/` changed after the committed production run (`75eb151`). `git diff` shows new modules and, in the code used by that run, one docstring (`projectors.py`).
+- **Done:** `counts`, `legacy`, `lattice_staircase`, `minimal_k2_12`, `lattice_tents`, `explore_x001` recomputed from scratch into `/tmp/recompute/`, each through `tools/timed.py` (`logs/cpu_hours.tsv`, labels `recompute_*`). `python tools/compare_results.py results /tmp/recompute`: OK. The largest absolute difference in any numeric payload field is 0 in all six files. `scripts/make_values.py` leaves `manuscript/generated/` unchanged.
+- **Not re-run:** `lattice_tents_optional` (D-025 compares its flags only) and the result files made by the certificate and check scripts added with the proofs (`results/m005_*`, `x001_traces_*`, `*_check.json`, `*_certificate*.json`, `explore_x001_ext`, `_k4`, and similar).
+- **Choice:** `results/*.json` are not overwritten, as in S-013-D1. This is not the S-016 final verification, which needs a fresh clone at release.
