@@ -1,6 +1,6 @@
 # Decision brief for issue #42: evidence classes and wording (refreshed)
 
-Refreshed 2026-12-26 against `main` at 83ee34e (everything up to PR #75 merged). It replaces the version of 2026-12-19, written before the new proofs.
+Refreshed 2026-12-26 against `main` at 83ee34e (everything up to PR #75 merged). It replaces the version of 2026-12-19, written before the new proofs. It also uses review SKEIN-r4 of section 8.8 (`Math/reviews/SKEIN-r4.md`, PR #76, branch `review-39n4-skein`; **not yet merged**).
 
 **This file proposes; it decides and changes nothing.** No evidence class, `Math/STATEMENTS.md`, `Math/EVIDENCE_LOG.md`, `Math/NOTATION.md`, manuscript or Lean file is altered. Draft rows and draft text are quotations to paste (or to have an agent apply) after you decide. Every "recommend" is an agent's recommendation.
 
@@ -12,8 +12,8 @@ The `Q` numbers are identifiers, not the order: Q1-Q12 are those of the earlier 
 |---|---|---|---|---|
 | 1 | **Q13.** May a `proved` proof cite published theorems? | **Yes**, if Tier 1, located exactly, hypotheses checked. M-003 is already `proved` this way (Verlinde). | steps 4-7 | nothing |
 | 2 | **Q1.** Change D-010 (arXiv-only sources)? | **No change.** Ask for the two arXiv inputs of the torus count to be replaced. | a clean citation list | nothing |
-| 3 | **Q14.** Re-review what no reviewer has seen? | **Yes**: section 8.8 of `skein-normalisation.md` and the assembled M-005 argument. | steps 4, 6 | nothing |
-| 4 | **Q9.** M-007 (minimal-torus gap) | **`proved` as frozen (k = 2..12), and add a new row for every k >= 2.** The frozen target stays auditable. | main result as Proposition | Q13, Q14; Q1 follow-up |
+| 3 | **Q14.** Re-review what no reviewer has seen? | **Yes: write out and review the M-005 rank argument.** Section 8.8 is now reviewed (SKEIN-r4). | step 6 (rank) | nothing |
+| 4 | **Q9.** M-007 (minimal-torus gap) | **`proved` as frozen (k = 2..12), and add a new row for every k >= 2.** The frozen target stays auditable. | main result as Proposition | Q13; Q1 follow-up; gap G1 of SKEIN-r4 written in |
 | 5 | **Q3, Q4.** M-004 (rank (k+1)^2) and ambient space | **M-004 `proved` through Turaev-Viro 1992; ambient space `cited` from TV92.** No Turaev book, no arXiv chain. | rank wording | Q13; Q1 follow-up |
 | 6 | **Q10.** M-005 (lattices) | **Tent idempotence and commutation `proved` now; rank and gauge clauses after the Q14 review.** | Lemma 2 without "checked numerically" | Q13; Q9, Q3, Q14 for the rank |
 | 7 | **Q7.** M-008 (6j identities) | **`proved`, all four parts.** Only (O) cites a theorem (Sears, or Masbaum-Vogel). | Methods wording | Q13 |
@@ -24,7 +24,7 @@ The `Q` numbers are identifiers, not the order: Q1-Q12 are those of the earlier 
 | 12 | **Q12.** X-001 label | **Change `Observation` to `Conjecture`.** Your G-001 ruling says Conjecture. | manuscript matches the ruling | nothing |
 | 13 | **Q17, Q11.** Manuscript wording, Frobenius-Schur sentence | **Apply the drafts that match your classes; add the FS sentence citing TV92 p. 888.** | release bundle (G-002) | the steps above |
 
-**Two things to know before upgrading anything.** (1) The reviews in `Math/reviews/` were made by fresh Claude Sonnet instances; whether that meets "adversarial proof review (2A.4)" is your call. (2) Several post-review fixes have not been re-reviewed (Q14).
+**Two things to know before upgrading anything.** (1) The reviews in `Math/reviews/` were made by fresh Claude Sonnet instances; whether that meets "adversarial proof review (2A.4)" is your call. (2) Several post-review fixes have not been re-reviewed, and the M-005 rank argument has not been reviewed as a whole (Q14).
 
 ---
 
@@ -82,11 +82,11 @@ D-010: "The arXiv version of a peer-reviewed paper counts as the Tier-1 source i
 
 | Text | Status recorded in the file |
 |---|---|
-| `skein-normalisation.md` section 8.8 (Corollary E') and the other round-3 fixes | **not re-reviewed**; 8.8 carries M-007 for every k. The argument is the reviewer's own (SKEIN-r3 G1), with his numerical check for k = 1..6 |
+| `skein-normalisation.md` section 8.8 and the other round-3 fixes | **now reviewed** (SKEIN-r4, PR #76: accept-with-fixes, minor; no error). One step asserted and not proved (G1: (k+1)^2 < N for k >= 2; the review supplies N - (k+1)^2 = C(k+1,3)). It is to be written in on branch `sync-notes` (not there at 979a7cf); that text and the r4 nits are not re-reviewed |
 | `singular-complexes.md`, `projector-identification.md`, `BE-gauge.md`, `M-005-commuting-tents.md`, `M-006-certificate.md`, `ambient-space-sources.md`: round-3 fixes | recorded as not re-reviewed |
 | The M-005 rank and gauge argument assembled in Q10 below | **assembled in this brief from several notes; never written or reviewed as one argument** |
 
-**Options.** **A (recommended):** one review of section 8.8 and of an M-005 note that writes out the Q10 chain. B: accept 8.8 on the strength of the reviewer's authorship and checks.
+**Options.** **A (recommended):** write the Q10 chain into the M-005 note and have it reviewed. B: leave the rank and gauge clauses of M-005 at their present class.
 
 **Depends on:** nothing.
 
@@ -94,18 +94,21 @@ D-010: "The arXiv version of a peer-reviewed paper counts as the Tier-1 source i
 
 **Frozen statement.** For k = 2..12: spec(H_min) = {0 (mult (k+1)^2), 1 (mult C(k+3,3) - (k+1)^2)} within tau_num; hence the gap is exactly 1. **Current class:** `numerically-supported`.
 
-**What is new.** `skein-normalisation.md` 8.8 (Corollary E'): for every k >= 1, P_{T_min} is real symmetric idempotent of rank (k+1)^2. With M-001 (Lean) and M-003, spec(H_min) is exactly the frozen one for every k >= 2 (at k = 1, P is the identity). The note says this is "subject to the author's decision" on its cited inputs.
+**What is new.** `skein-normalisation.md` 8.8 (Corollary E'): for every k >= 1, P_{T_min} is real symmetric idempotent of rank (k+1)^2. With M-001 (Lean), spec(H_min) is exactly the frozen one for every k >= 2 (at k = 1, P is the identity). The note says this is "subject to the author's decision" on its cited inputs. SKEIN-r4 reviewed 8.8: accept-with-fixes (minor), and "Is issue #16 answered? Yes", as a written proof and not a Lean formalisation of the 6j machinery.
 
-**Exactly what it rests on.**
+**Exactly what it rests on (the list of SKEIN-r4).** Cited:
 
-1. Wenzl recursion (MV p. 362; FNWW Thm 2.15) and Masbaum-Vogel Theorems 1, 2 (p. 364).
-2. Chen Lemma 5.2.2 (p. 40).
-3. Reidemeister II/III invariance of the Kauffman bracket and the coloured Hopf link, FNWW (3.5).
-4. `skein-normalisation.md` sections 2-6 and 8.1-8.5 (reviewed, SKEIN-r1 to r3) and **8.8 (not re-reviewed)**.
-5. Theorem I of `projector-identification.md` section 4 (A = G P_T G; reviewed, PROJID-r1 to r3).
-6. M-001 (`Lemma1IdempotentGap.lean`); M-003 for C(k+3,3).
+1. Jones-Wenzl idempotents / Wenzl's recursion (FNWW Theorem 2.15);
+2. negligible morphisms form a tensor ideal (Chen, Lemma 5.2.2);
+3. Masbaum-Vogel Theorems 1 and 2 (theta and tetrahedron networks);
+4. invariance of the Kauffman bracket under Reidemeister II and III;
+5. the coloured Hopf link value (FNWW (3.5)).
 
-It uses no TV92 theorem, no Balsam-Kirillov, no (C1) and no singular-complex result. `STATEMENTS.md` lists M-005 as a dependency of M-007; this route does not use it (it proves the `T_min` rank itself), so say that in the row if M-007 moves before M-005 does.
+From the repository: Theorem I of `projector-identification.md` (A = G P_T G; reviewed draft) and, for the spectrum, Lean `lemma1_idempotent_gap` (M-001). For `T_min` the review gives a short direct computation that can replace Theorem I (gauge g(x) = (-1)^{floor(x_c/2)}); it is in the review, not in the note.
+
+No TV92, Balsam-Kirillov, Mueger, (C1), (C2), literature 6j formula beyond item 3, or literature pentagon identity is used. The reviewer did not re-read FNWW, Chen or MV in round 4 (inputs rest on rounds 1-3), and did not re-review sections 2-7 and 8.2-8.5.
+
+**The one gap (G1).** The multiplicity needs N = C(k+3,3) and (k+1)^2 < N for k >= 2: N - (k+1)^2 = C(k+1,3). The review proves it by an elementary change of variables (no Verlinde formula); M-003 (`proved`) also gives N. It is to be written in on branch `sync-notes`.
 
 **Independent second route for k = 2..12 only:** the exact certificate `results/pmin_exact_certificate.json` (k = 2..15; `M-007-exact-certificate.md`, reviewed r1-r3, r2 and r3 accept) with M-001. It needs Q2; its trusted base is python-flint and the transcription of D-003, and it cites the irreducibility of cyclotomic polynomials.
 
@@ -115,11 +118,11 @@ It uses no TV92 theorem, no Balsam-Kirillov, no (C1) and no singular-complex res
 
 **Draft rows.**
 
-> `| M-007 | proved (k = 2..12) | <date> (author decision) | Math/Proofs/skein-normalisation.md s8, Cor. E'; projector-identification.md Thm I; M-001, M-003. Cited: Masbaum-Vogel Thms 1, 2; Wenzl recursion; <the two inputs as settled in Q1>. Corroboration: results/pmin_exact_certificate.json (k = 2..15). |`
+> `| M-007 | proved (k = 2..12) | <date> (author decision) | Math/Proofs/skein-normalisation.md s8, Cor. E'; review Math/reviews/SKEIN-r4.md; projector-identification.md Thm I; M-001. Cited: FNWW Thm 2.15 and (3.5), Chen Lemma 5.2.2, Masbaum-Vogel Thms 1, 2, Reidemeister II/III invariance of the bracket (or their replacements under Q1). Corroboration: results/pmin_exact_certificate.json (k = 2..15). |`
 
 > New statement: `| M-010 | For every integer k >= 2: spec(I - P_{T_min}) = {0 (mult (k+1)^2), 1 (mult C(k+3,3) - (k+1)^2)}. | ... | proved | M-001, M-003 |`
 
-**Depends on:** Q13, Q14; the Q1 follow-up (or exception).
+**Depends on:** Q13; the Q1 follow-up (or exception); G1 written into the note; PR #76 merged, so that the review cited in the row is on `main`.
 
 ## Q3 (step 5). M-004: dim of the torus state space = (k+1)^2
 
@@ -167,7 +170,7 @@ TV92 itself, now read, defines C(F) as the module freely generated by the admiss
 | Clause | Route now available | Conditional on | Reviewed as a whole? |
 |---|---|---|---|
 | tents are symmetric idempotents and commute | `M-005-commuting-tents.md` Theorems A, B: every closed Delta surface with three distinct vertices per triangle, **every vertex degree** (the even-degree hypothesis is gone) | (FUS) proved; symmetry `BE-gauge.md` section 2; 2-3 identity and orthogonality **computer-assisted for k <= 17** (`BE-gauge.md` section 6 for the 2-3 identity, orthogonality to k = 18; the M-005 note's own check reached 12); all k via skein Theorems B, C (MV, Chen, Wenzl) or `BE-specialisation.md` (Sears) | yes (M-005-r3), apart from the all-k inputs, reviewed in their own notes |
-| P_T on `T_min` | Corollary E' | Q9 | 8.8 no |
+| P_T on `T_min` | Corollary E' | Q9 | yes (SKEIN-r4 for 8.8) |
 | P_T on T_{2x1}, T_{2x2} | `singular-complexes.md` 3.5.5 with E' | Q3(c) | no |
 | tent product: rank (k+1)^2 | `projector-identification.md` Prop. IV (product = E A(stack) E), then A(stack) = A(staircase) by Theorem B of `singular-complexes.md` (or TV92 1.4.A when both are triangulations), then the rank above | Q3(c), or Q3(b) | **no: assembled here** |
 | gauge agreement | Prop. IV with Theorem I | as the line above | **no** |
@@ -324,7 +327,7 @@ Q13 (cited inputs) --> Q9 (M-007) --> Q16 (all-k wording) --> W1 all-k
                    --> Q10 tents (all k)
                    --> Q7 (M-008)
 Q1 follow-up (replace FNWW, Chen) --> Q9, Q3, Q10 (MV route)
-Q14 (re-review) --> Q9, Q10 rank
+Q14 (re-review) --> Q10 rank
 Q2 --> Q8 (M-006); fallback for Q9 and Q10 if Q13 = C
 Q4, Q5, Q6, Q11, Q12, Q15: independent
 ```
