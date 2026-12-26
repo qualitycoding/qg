@@ -1,0 +1,22 @@
+T_min 1 (b) True asym 0.000 idem 0.000 tr 4.0000 want 4
+T_min 2 (b) True asym 0.000 idem 0.000 tr 9.0000 want 9
+T_min_rev0 1 (b) True asym 0.000 idem 0.000 tr 4.0000 want 4
+T_min_rev0 2 (b) True asym 0.000 idem 0.500 tr 9.0000 want 9
+T_min_rev1 1 (b) True asym 0.000 idem 0.000 tr 4.0000 want 4
+T_min_rev1 2 (b) True asym 0.000 idem 0.500 tr 9.0000 want 9
+T_2x1 1 (b) True asym 0.000 idem 0.000 tr 4.0000 want 4
+T_2x1 2 (b) True asym 0.000 idem 0.000 tr 9.0000 want 9
+T_2x1_rev0 1 (b) True asym 0.000 idem 0.250 tr 4.0000 want 4
+T_2x1_rev0 2 (b) True asym 0.000 idem 0.250 tr 9.0000 want 9
+T_2x1_rev1 1 (b) True asym 0.000 idem 0.250 tr 4.0000 want 4
+T_2x1_rev1 2 (b) True asym 0.000 idem 0.250 tr 9.0000 want 9
+T_2x1_rev2 1 (b) True asym 0.000 idem 0.250 tr 4.0000 want 4
+T_2x1_rev2 2 (b) True asym 0.000 idem 0.250 tr 9.0000 want 9
+T_2x1_rev3 1 (b) True asym 0.000 idem 0.250 tr 4.0000 want 4
+T_2x1_rev3 2 (b) True asym 0.000 idem 0.250 tr 9.0000 want 9
+flipped 2x2: V 4 degrees [5, 7, 5, 7]
+(b) holds: False
+1 N 32 order spread 6.9e-17 {'imag': 0.0, 'asym': 6.938893903907228e-17, 'idem': 5.134781488891349e-16, 'tr': 4.0, 'rank': 4} H spectrum [np.float64(0.0), np.float64(2.0), np.float64(4.0)] ker 4
+   D-003 formula: idem 0.156 asym 0.250 tr 2.000
+   Pi - E A E: 1.0e-15 ; A {'imag': 0.0, 'asym': 0.0, 'idem': 1.4432899320127035e-15, 'tr': 4.0, 'rank': 4}
+2 N 528 order spread 4.5e-17 {'imag': 0.0, 'asym': 4.5102810375396984e-17, 'idem': 2.498001805406602e-16, 'tr': 9.0, 'rank': 9} H spectrum [np.float64(0.0), np.float64(1.0), np.float64(2.0), np.float64(3.0), np.float64(4.0)] ker 9
