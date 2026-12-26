@@ -1,8 +1,9 @@
 # The Temperley-Lieb normalisation: Biedenharn-Elliott for all k, and point (C1), at once (issues #38 and #37)
 
-**Status: DRAFT for the author's decision. Reviewed in rounds 1, 2 and 3** (`Math/reviews/SKEIN-r1.md`, `SKEIN-r2.md`, `SKEIN-r3.md`, PR #74).
-Round 3 reviewed Section 8 (the torus count) as a new proof: accept with minor fixes, no error found, idempotence proved without circularity. **The
-round-3 fixes, in particular the short paragraph 8.8 (passage from A to `P_{T_min}`, taken from the review), have not been re-reviewed.** No
+**Status: DRAFT for the author's decision. Reviewed in rounds 1-4** (`Math/reviews/SKEIN-r1.md`, `SKEIN-r2.md`, `SKEIN-r3.md`, `SKEIN-r4.md`, the last on PR #76).
+Round 3 reviewed Section 8 (the torus count) as a new proof: accept with minor fixes, no error found, idempotence proved without circularity. Round 4 reviewed 8.8 (passage from A
+to `P_{T_min}`) and the other edits made after round 3: accept with minor fixes, no error found. **The round-4 fixes, applied on 2026-12-26, have not
+been re-reviewed.** No
 evidence class, frozen statement, notation entry, manuscript sentence or Lean file is changed. Nothing here is to be read as `proved`.
 
 ## 0. Result
@@ -23,9 +24,12 @@ Let k >= 1, q = exp(i pi/(k+2)), A a square root of q, and C = C_k the Temperley
 * **Theorem E (torus count; reviewed in round 3; Section 8).** The (E1) matrix A of the cylinder over `T_min` satisfies A^2 = A and
   rank A = trace A = (k+1)^2 for every k >= 1. Consequently the original Turaev-Viro space Q(T^2) has dimension (k+1)^2 (Section 8.6,
   which cites Turaev-Viro). Neither (C1), nor Balsam-Kirillov, nor Mueger is used.
+* **Corollary E' (Section 8.8; reviewed in round 4).** The repository's `P_{T_min}` is a real symmetric idempotent of rank (k+1)^2 for every
+  k >= 1.
 
-Cited inputs: the Jones-Wenzl recursion, the closed formulae for the theta and tetrahedron networks over Q(A) (Masbaum-Vogel, Theorems 1
-and 2), the Kauffman bracket braiding and Hopf link, for Section 8.6 the theorems of Turaev-Viro, and, for Theorem D's application, the
+Cited inputs: the Jones-Wenzl idempotents and Wenzl's recursion (FNWW Theorem 2.15), the tensor-ideal property of negligible morphisms (Chen,
+Lemma 5.2.2), the closed formulae for the theta and tetrahedron networks over Q(A) (Masbaum-Vogel, Theorems 1 and 2), invariance of the
+Kauffman bracket under Reidemeister II and III, the coloured Hopf link (FNWW (3.5)), for Section 8.6 the theorems of Turaev-Viro, and, for Theorem D's application, the
 definitions of Balsam-Kirillov. **No 6j formula, gauge or pentagon identity is taken
 from the literature**: the pentagon holds because C is a monoidal category.
 
@@ -422,9 +426,9 @@ So the count for triangulated tori uses TV92 and Theorem E; it does not use `sin
 
 ### 8.7 The other singular tori, and what each statement rests on
 
-* **`T_min`:** A^2 = A and rank A = (k+1)^2 rest on: MV Theorems 1, 2 and Wenzl's recursion (through Theorems A-C), Reidemeister II, III
-  and the Hopf link, and Sections 8.2-8.5. No topological invariance theorem.
-* **Triangulated tori:** rank A_K = dim Q(T^2) = (k+1)^2 rests in addition on TV92 (1.4.A, 2.2.A, 4.4, 5.1.A, 6.2.A) and Matveev-Piergallini.
+* **`T_min`:** A^2 = A and rank A = (k+1)^2 rest on: Jones-Wenzl / Wenzl's recursion (FNWW Theorem 2.15), Chen Lemma 5.2.2, MV Theorems 1, 2
+  (through Theorems A-C), Reidemeister II, III and the Hopf link (FNWW (3.5)), and Sections 8.2-8.5. No topological invariance theorem.
+* **Triangulated tori:** rank A_K = dim Q(T^2) = (k+1)^2 rests in addition on TV92 (1.4.A, 2.1.A, 2.2.A, 4.2, 4.4.A-C, 5.1.A, 6.2.A, 7.2) and Matveev-Piergallini.
 * **Other Delta-complex tori N** (lattices with a side <= 2): the argument of 8.6 gives trace A_N = |T^3| = (k+1)^2 for any structure of N x I
   with both ends N. rank = trace needs A_N idempotent, for which this note has no argument of its own: it is `singular-complexes.md` section
   3.5 (reviewed draft, merged from PR #66; SINGULAR-r3: accept with fixes; it rests on the relative Alexander theorem, TV92 Theorem 3.2.A). TV92 Section 6.4 on collar spines may give it directly; not read, not claimed.
@@ -433,22 +437,35 @@ So the count for triangulated tori uses TV92 and Theorem E; it does not use `sin
 
 ### 8.8 The repository's projector at `T_min`, for every k
 
-(Added after review r3, G1; the argument is the reviewer's.) Theorem E is about the (E1) matrix A. The operator of D-003, `P = P_{T_min}`, has
+(Added after review r3, G1; the argument is that reviewer's. Reviewed in round 4.) Theorem E is about the (E1) matrix A. The operator of D-003, `P = P_{T_min}`, has
 positive dimensions and plain 6j symbols.
 
 **Corollary E'.** For every k >= 1, `P_{T_min}` is a real symmetric idempotent of rank (k+1)^2.
 
 *Proof.* `T_min` is closed, connected and orientable, and satisfies (b) of `projector-identification.md`: the edge c = e_3 is the long edge of both
-triangles, a = e_1 and b = e_2 of neither. So Theorem I of that note gives A = G P G with G diagonal, entries +-1. Hence P^2 = P and rank P =
+triangles, a = e_1 and b = e_2 of neither. So Theorem I of that note gives A = J P J with J diagonal, entries +-1. Since A^2 = A (Theorem E), P^2 = P, and rank P =
 rank A = (k+1)^2 by Theorem E. P is real, as its entries are sums of products of real numbers. *Symmetry.* Take the triangles as U = (a,b,c) and L = (b,a,c)
 in the order (e_{01}, e_{12}, e_{02}). The map (vertex i, level l) -> (2-i, 1-l), exchanging U and L, sends the edge ij of U to the edge
 (2-j)(2-i) of L, which has the same name (a = U_{01} -> L_{12} = a, b = U_{12} -> L_{01} = b, c -> c). So it exchanges the bottom and the top copy of each edge.
 A diagonal runs from level 0 at i to level 1 at j with i < j, and is sent to the diagonal from 2-j to 2-i, of the same name; the vertical
-edge goes to itself. It is therefore an automorphism of the staircase, permuting its six tetrahedra. G is invariant under all 24 symmetries of the
-tetrahedron and the interior labels keep their weights, so A(x,y) = A(y,x), and P = G A G is symmetric. ∎
+edge goes to itself. It is therefore an automorphism of the staircase, permuting its six tetrahedra. The symbol tau = G of Theorem A is invariant under all 24 symmetries of the
+tetrahedron and the interior labels keep their weights, so A(x,y) = A(y,x), and P = J A J is symmetric. ∎
 
-With M-001 (Lean), spec(1 - P_{T_min}) = {0, 1} whenever (k+1)^2 is less than the number of admissible labellings, i.e. for k >= 2; for k = 1 both equal 4 and
-P is the identity. This is M-007 for every k >= 2, not only the certified range, **subject to the author's decision** on the cited inputs of 8.7. The frozen
+**The gauge at `T_min`, explicitly** (review r4; it makes the use of Theorem I unnecessary here). Write x_e, y_e for the bottom and top labels,
+t for the vertical and delta_e for the diagonal ones, with e in {a, b, c}. The ratio of a term of A in (4.1) to the corresponding term of P is
+S = i^{sum x + sum y} (-1)^{t + sum delta} i^{-(sum of the 36 tetrahedron labels)}. Over the six tetrahedra the label multiplicities are: t 6;
+delta_a, delta_b 4; delta_c 6; x_a, x_b, y_a, y_b 3; x_c, y_c 2. So S = (-1)^{delta_a + delta_b + x_a + x_b + y_a + y_b} i^{-x_c - y_c}. The faces
+(x_a, delta_c, delta_b) and (x_b, delta_c, delta_a) give delta_a + delta_b = x_a + x_b mod 2, and the top face gives y_a + y_b = y_c mod 2, hence
+S = i^{y_c - x_c}. The faces (delta_a, delta_c, y_b) and (delta_b, delta_c, y_a), with the former pair, give x_a = y_a and x_b = y_b mod 2, hence
+x_c = y_c mod 2. Therefore S = g(x) g(y), term by term, with **g(x) = (-1)^{floor(x_c/2)}**: that is, J = diag(g).
+
+**The number of labellings.** Both triangles of `T_min` impose the same condition, so N = C(k+3,3) (M-003: a = y+z, b = x+z, c = x+y with integers
+x, y, z >= 0 and x+y+z <= k, uniquely). And C(k+3,3) - (k+1)^2 = (k+1)[(k+3)(k+2) - 6(k+1)]/6 = (k+1)k(k-1)/6 = C(k+1,3), which is zero for
+k = 1 and positive for k >= 2. So (k+1)^2 < N exactly when k >= 2.
+
+With M-001 (Lean), spec(1 - P_{T_min}) = {0, 1} for k >= 2, with multiplicities (k+1)^2 and C(k+1,3); for k = 1, N = 4 = (k+1)^2 and
+P is the identity. This is M-007 for every k >= 2, not only the certified range, **subject to the author's decision** on the cited inputs: Jones-Wenzl (FNWW Theorem 2.15), Chen Lemma 5.2.2, MV Theorems 1 and 2,
+Reidemeister II and III, and the Hopf link (FNWW (3.5)). The frozen
 statement of M-007 (k = 2..12) is not changed. Numerical checks of A = G P G, A = A^T, A^2 = A and the rank for k = 1..6, and an exact check of the
 automorphism, are in the review's `A_check.py` (PR #74, `review/checks/skein-r3/`).
 
@@ -479,12 +496,13 @@ basis; Ě without its change of basis gives rank below (k+1)^2; the wrong crossi
 
 ## 10. Open / not shown
 
-1. **Sections 2-7 reviewed in rounds 1 and 2, Section 8.1-8.7 in round 3; the round-3 fixes, with 8.8, are not re-reviewed.**
+1. **Sections 2-7 reviewed in rounds 1 and 2, Section 8.1-8.7 in round 3, 8.8 and the round-3 fixes in round 4; the round-4 fixes are not
+   re-reviewed.**
 2. (F2), (F3) are cited from MV Theorems 1 and 2 (read; Section 2 records what was checked in their proofs and what was not: the diagram
    identities of section 3 were not re-derived). Kauffman-Lins, Lickorish, BHMV were not accessed.
 3. (C2), the application of **BK10** to `T_min` and lattices with a side <= 2, is untouched. The rank at `T_min` no longer needs it (Theorem
    E). For the other non-simplicial lattices Section 8.7 uses `singular-complexes.md` (a reviewed draft, merged from PR #66).
-4. Cited inputs that remain: MV Theorems 1, 2 and the Wenzl recursion; invariance of the Kauffman bracket under Reidemeister II and III and
+4. Cited inputs that remain: Jones-Wenzl / Wenzl's recursion (FNWW Theorem 2.15); Chen Lemma 5.2.2; MV Theorems 1, 2; invariance of the Kauffman bracket under Reidemeister II and III and
    its Hopf link (FNWW (3.5)); for Section 8.6, TV92 1.4.A, 2.1.A, 2.2.A, 4.2, 4.4.A-C, 5.1.A, 6.2.A, 7.2 (6.2.A resting on Matveev-Piergallini, TV92
    6.2.B); for Theorem D's consequences in BK10's formulation, BK10 Theorem 1.4 and, for BK10 Theorem 4.4(2)-(4), Theorem 3.4 with Lemmas 3.5,
    3.6 (incomplete as printed, Section 7). The torus count uses no statement of BK10, Mueger, TV10 or Turaev's book.
@@ -544,4 +562,17 @@ Verdict accept with minor fixes; no error found.
 
 ## Changes of 2026-12-26 (not reviewed)
 
-Stale references only: Section 0 said Theorem E was not reviewed (it was, in round 3; 8.8 has not been); 8.7 and Section 10 item 3 described `singular-complexes.md` as an unmerged draft. The edits under "Proposed consequences" have been applied to the other notes. No argument is changed.
+Stale references only: Section 0 said Theorem E was not reviewed (it was, in round 3); 8.7 and Section 10 item 3 described `singular-complexes.md` as an unmerged draft. The edits under "Proposed consequences" have been applied to the other notes. No argument is changed.
+
+## Changes after review r4 (2026-12-26)
+
+`Math/reviews/SKEIN-r4.md` (PR #76): accept with minor fixes, no error. These fixes are not re-reviewed; no evidence class is changed.
+
+| finding | change |
+|---|---|
+| G1 ((k+1)^2 < N asserted, N not given) | 8.8: N = C(k+3,3) and N - (k+1)^2 = C(k+1,3), with proof. |
+| N1 (Section 0: Theorem E status; E' missing) | Section 0. |
+| N2 (G used for two things; P^2 = P) | 8.8: the diagonal gauge is now J; A^2 = A cited. |
+| N3 (TV92 lists differ) | 8.7 now agrees with Section 10 item 4. |
+| N4 (Chen Lemma 5.2.2 omitted) | Sections 0, 8.7, 8.8, 10. |
+| Re-derivation of the sign at `T_min` | 8.8: explicit gauge g(x) = (-1)^{floor(x_c/2)}. |
