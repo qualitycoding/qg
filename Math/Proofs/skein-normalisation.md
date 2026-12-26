@@ -1,10 +1,10 @@
 # The Temperley-Lieb normalisation: Biedenharn-Elliott for all k, and point (C1), at once (issues #38 and #37)
 
-**Status: DRAFT for the author's decision. Reviewed in rounds 1-4** (`Math/reviews/SKEIN-r1.md`, `SKEIN-r2.md`, `SKEIN-r3.md`, `SKEIN-r4.md`, the last on PR #76).
+**Status: DRAFT for the author's decision. Reviewed in rounds 1-5** (`Math/reviews/SKEIN-r1.md` to `SKEIN-r5.md`).
 Round 3 reviewed Section 8 (the torus count) as a new proof: accept with minor fixes, no error found, idempotence proved without circularity. Round 4 reviewed 8.8 (passage from A
-to `P_{T_min}`) and the other edits made after round 3: accept with minor fixes, no error found. **The round-4 fixes, applied on 2026-12-26, have not
-been re-reviewed.** The source
-replacements and the three short proofs of Lemmas N, R and H, added later on 2026-12-26 (see the last change log), are **new and not reviewed**. No
+to `P_{T_min}`) and the other edits made after round 3: accept with minor fixes, no error found. Round 5 (PR #83)
+reviewed the source replacements and the short proofs of Lemmas N, R and H: accept with wording fixes, no error; Corollary E' rests only on
+published sources that were read and on proofs in this repository. **The wording fixes of rounds 4 and 5 have not been re-reviewed.** No
 evidence class, frozen statement, notation entry, manuscript sentence or Lean file is changed. Nothing here is to be read as `proved`.
 
 ## 0. Result
@@ -63,7 +63,7 @@ composition stacks, tensor juxtaposes. `tr` closes an endomorphism up. Cups and 
 pivotal with every object its own dual, and left trace = right trace because closed diagrams are isotopic on the sphere. A morphism
 f: m -> n is *negligible* if tr(gf) = 0 for all g: n -> m.
 
-**Lemma N** (new write-up, not reviewed; the statement and argument are those of BW99 Theorem 2.9, whose standing hypothesis, "each Hom set is
+**Lemma N** (new write-up, reviewed in round 5; the statement and argument are those of BW99 Theorem 2.9, whose standing hypothesis, "each Hom set is
 a finitely generated abelian group", does not literally cover complex coefficients, so it is proved here; also Chen Lemma 5.2.2). The negligible
 morphisms N are closed under linear combinations, under composition with any morphism on either side, and under tensor product with any
 morphism on either side.
@@ -299,7 +299,7 @@ recovered by rescaling the trees: with R'_j = v_j R_j, L'_i = v_i L_i, Theorem B
   since sum_{l=0}^{k} sin((m+1)(l+1)pi/(k+2)) sin((l+1)(n+1)pi/(k+2)) = delta_{mn} (k+2)/2, S^2 = D^2 I. So C is modular **with its signed
   spherical structure**, for either A (and by Mueger Thm 7.10 Z(C) = C x C^rev; not used below).
 
-**Lemma R** (Reidemeister II, III; Li91 p. 338, which refers to Kauffman; proof written out here, not reviewed). With a crossing read as
+**Lemma R** (Reidemeister II, III; Li91 p. 338, which refers to Kauffman; proof written out here, reviewed in round 5). With a crossing read as
 A (one smoothing) + A^{-1} (the other) and a loop as delta = -A^2 - A^{-2}, the value of a diagram is unchanged by Reidemeister II and III.
 
 *Proof.* II: smooth both crossings. One of the four terms is the two original strands without crossings, with coefficient A A^{-1} = 1. The other
@@ -308,10 +308,12 @@ the move, the crossing of the two strands other than the one being moved. For on
 isotopy; for the other they are related by two Reidemeister II moves. ∎ (Sliding a strand past a cup, cap or crossing is a planar isotopy or one of
 these moves, which gives naturality of c.)
 
-**Lemma H** (coloured Hopf link; derived from MV, not reviewed). Over Q(A), hence at our A for m, n <= k, the zero-framed Hopf link with f_m
+**Lemma H** (coloured Hopf link; derived from MV, reviewed in round 5). Over Q(A), hence at our A for m, n <= k, the zero-framed Hopf link with f_m
 and f_n inserted has value (-1)^{m+n} [(m+1)(n+1)].
 
-*Proof.* Over Q(A), f_m x f_n = sum_c (Delta_c/theta(mnc)) Y Y*, over the admissible c (MV p. 367). The link is the trace of the double braiding of
+*Proof.* Over Q(A), f_m x f_n = sum_c (Delta_c/theta(mnc)) Y Y*, over the admissible c (stated at MV p. 367, "it follows easily"; argument, review r5: the
+algebra on m+n points is semisimple over Q(A) (MV p. 361) and Hom(f_c, f_m x f_n) is spanned by Y for admissible c, as in Proposition 2(c), so
+f_m x f_n = sum_c l_c Y_c Y_c*; composing with Y_c* and Y_c, and using Y_c* Y_c = (theta/Delta_c) f_c, gives l_c = Delta_c/theta). The link is the trace of the double braiding of
 f_m and f_n, and by MV Theorem 3 (pp. 364-365) the half-twist multiplies the vertex by delta(c;m,n) = (-1)^{k'} A^{ij - k'(i+j+k'+2)}, with
 i = (n+c-m)/2, j = (m+c-n)/2, k' = (m+n-c)/2. This is symmetric in m, n, and delta(c;m,n)^2 = A^{c(c+2) - m(m+2) - n(n+2)}. Hence, as
 tr(Y Y*) = theta(mnc), the value is sum_c delta(c;m,n)^2 Delta_c. Put M = m+1, N = n+1, x = c+1; x runs from |M-N|+1 to M+N-1 in steps of 2,
@@ -514,7 +516,7 @@ k = 1 and positive for k >= 2. So (k+1)^2 < N exactly when k >= 2.
 
 With M-001 (Lean), spec(1 - P_{T_min}) = {0, 1} for k >= 2, with multiplicities (k+1)^2 and C(k+1,3); for k = 1, N = 4 = (k+1)^2 and
 P is the identity. This is M-007 for every k >= 2, not only the certified range, **subject to the author's decision** on the cited inputs: Jones-Wenzl (MV p. 362; Li93 pp. 338-339), MV Theorems 1, 2, 3 and
-p. 367, and Reidemeister II and III (Li91 p. 338); and on review of Lemmas N, R and H. The frozen
+p. 367, and Reidemeister II and III (Li91 p. 338); (Lemmas N, R and H were reviewed in round 5). The frozen
 statement of M-007 (k = 2..12) is not changed. Numerical checks of A = J P J, A = A^T, A^2 = A and the rank for k = 1..6, and an exact check of the
 automorphism, are in the review's `A_check.py` (PR #74, `review/checks/skein-r3/`).
 
@@ -545,8 +547,8 @@ basis; Ě without its change of basis gives rank below (k+1)^2; the wrong crossi
 
 ## 10. Open / not shown
 
-1. **Sections 2-7 reviewed in rounds 1 and 2, Section 8.1-8.7 in round 3, 8.8 and the round-3 fixes in round 4; the round-4 fixes are not
-   re-reviewed.**
+1. **Sections 2-7 reviewed in rounds 1 and 2, Section 8.1-8.7 in round 3, 8.8 and the round-3 fixes in round 4, Lemmas N, R, H and the
+   new sources in round 5; the wording fixes of rounds 4 and 5 are not re-reviewed.**
 2. (F2), (F3) are cited from MV Theorems 1 and 2 (read; Section 2 records what was checked in their proofs and what was not: the diagram
    identities of section 3 were not re-derived). Kauffman-Lins and BHMV were not accessed; of Lickorish only Li91, Li93 (Section 1).
 3. (C2), the application of **BK10** to `T_min` and lattices with a side <= 2, is untouched. The rank at `T_min` no longer needs it (Theorem
@@ -625,7 +627,7 @@ Stale references only: Section 0 said Theorem E was not reviewed (it was, in rou
 | N4 (Chen Lemma 5.2.2 omitted) | Sections 0, 8.7, 8.8, 10. |
 | Re-derivation of the sign at `T_min` | 8.8: explicit gauge g(x) = (-1)^{floor(x_c/2)}. |
 
-## Changes of 2026-12-26: published sources (D-010). Not reviewed
+## Changes of 2026-12-26: published sources (D-010). Reviewed in round 5
 
 No claim or evidence class is changed. FNWW and Chen are kept as secondary references only.
 
@@ -635,3 +637,10 @@ No claim or evidence class is changed. FNWW and Chen are kept as secondary refer
 | negligible morphisms form a tensor ideal | Chen Lemma 5.2.2 | Lemma N, proved here (cf. BW99 Theorem 2.9) |
 | Reidemeister II, III | stated without source | Li91 p. 338; Lemma R |
 | coloured Hopf link | FNWW (3.5) | Lemma H, from MV Theorem 3 and p. 367 (both **new** cited inputs) and a telescoping sum |
+
+## Changes after review r5 (2026-12-26)
+
+Verdict accept with wording fixes; no error. (1) the fusion identity of MV p. 367 is argued in Lemma H; (2) the uniqueness in (F1) uses that every
+non-identity diagram lies in the ideal generated by the U_i (Li93 p. 338); (3) Li91 refers for the bracket to its [2] (Kauffman) or [7] (Lickorish), and gives
+Kauffman's pages as 395-407 where MV gives 395-401; (4) status lines; (5) `projector-identification.md` and the decision brief no longer list FNWW and
+Chen as inputs; (6) what Corollary E' rests on includes the finite exact comparison `match_staircase` (8.5).
