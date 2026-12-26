@@ -87,3 +87,6 @@ computed floating-point matrices, stay numerically-supported. The rank on every 
 
 2026-12-26 (issues #42, #80; new statements, authorised by the author on 2026-12-26: "Yes, add the statements"). M-010 and M-011 added to `STATEMENTS.md` (DEVIATIONS STATEMENTS-D1), with class proved, for
 approval by merging the pull request that carries this entry. This supersedes "none is added" in the previous entry. Wording reviewed (STATEMENTS-M010-M011-r1: M-010 accept; M-011 accept with minor fixes, applied). Evidence: skein-normalisation.md 8.8 (M-010); torus-rank.md (M-011). The manuscript is not changed: D-023 and D-026 still limit its wording to the computed k.
+
+2026-12-26 (issue #42, no class change): `SU2kFusionRules.lean` and `TorusMap.lean` reviewed (LEAN-FUSION-r1, LEAN-TORUSMAP-r1): theorems accepted. Neither is recorded as formally-checked: Rule 7 asks for a
+reviewed written proof first; drafts in `Math/Proofs/fusion-rule-and-torus-maps.md`, since reviewed (WRITTEN-PROOFS-r1: Propositions 1-4 correct). `Math/AxiomCheck.lean` makes the Lean build fail on any axiom beyond `propext`, `Classical.choice`, `Quot.sound`.

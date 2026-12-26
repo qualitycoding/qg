@@ -18,7 +18,7 @@ That this combinatorial model is the geometric triangulation of the topological 
 geometric realisation of a map as a topological space is formalised (it is far beyond Mathlib
 v4.15.0).
 
-## What is formalised (`Math/Proofs/TorusMap.lean`) [formally-checked once CI is green]
+## What is formalised (`Math/Proofs/TorusMap.lean`) [compiled in CI; class unchanged]
 
 For every `ClosedTriangulation T`:
 
@@ -39,7 +39,7 @@ Instances proved: `Tmin_isTorusMap`, `T11_isTorusMap`, `T22_isTorusMap`, `T32_is
 `V, E, F` = (1, 3, 2), (1, 3, 2), (4, 12, 8), (6, 18, 12) from the existing theorems
 `Tmin_numVertices`, `Tmin_numEdges`, `T11_main`, `T22_main`, `T32_main`. The lattice cases
 available in the repository are exactly `T_{1x1}`, `T_{2x2}`, `T_{3x2}` (and `T_min`); `T_{2x1}`
-and `T_{3x3}` appear in the Python code only and have no Lean map.
+and `T_{3x3}` have Lean tables (`LatticeGeneralChecks.lean`) but no Lean map.
 
 **Orientation.** A map given by permutations of a dart set is an oriented surface by
 construction: `rho` is the orientation of each face and `sigma` glues sides with reversal. This is
@@ -50,14 +50,14 @@ so each triangle is positively oriented in the plane) and `LatticeOriented` for 
 `*_geometric` theorems). The plane orientation therefore descends to the quotient by the
 translation group.
 
-## Simplicial status (check of the actual tables) [formally-checked once CI is green]
+## Simplicial status (check of the actual tables) [compiled in CI; class unchanged]
 
-None of the four maps is a simplicial complex in the strict sense (no loops, no multiple edges,
-faces determined by their vertex sets):
+None of the three lattice maps is a simplicial complex in the strict sense (no loops, no multiple edges,
+faces determined by their vertex sets); Lean has no such statement for `Tmin`, where it follows by hand from V = 1:
 
 | map | V, E, F | status in Lean |
 |---|---|---|
-| `T_min` / `T_{1x1}` | 1, 3, 2 | every edge is a loop (`T11_hasLoop`; `T_min` has one vertex) |
+| `T_min` / `T_{1x1}` | 1, 3, 2 | some edge is a loop (`T11_hasLoop`, for `T11`); by hand, every edge is one, as V = 1 |
 | `T_{2x2}` | 4, 12, 8 | multiple edges (`T22_hasMultiEdge`); `12 > C(4,2) = 6`; repeated vertex sets (`T22_hasRepeatedFace`); no loops (`T22_noLoop`) |
 | `T_{3x2}` | 6, 18, 12 | multiple edges (`T32_hasMultiEdge`); `18 > C(6,2) = 15`; no loops, no repeated vertex sets (`T32_noLoop`, `T32_noRepeatedFace`) |
 
@@ -66,7 +66,8 @@ The correct notion is therefore a semi-simplicial (Delta-complex, in the sense o
 (proved for `T11`, `T22`, `T32` by `decide` on the tables) says that each triangle
 `(p, q, r, e_pq, e_qr, e_pr)` has `e_pq : p -> q`, `e_qr : q -> r`, `e_pr : p -> r` as the
 single direction of those edges, so ordering the corners `p < q < r` is consistent across
-triangles, as a Delta-complex structure requires. That a Delta-complex built this way has a
+triangles, as a Delta-complex structure requires. For `T11` the Lean statement is empty as to direction, because all
+end points are the vertex 0; there the claim holds by hand (the sides pq, qr, pr have steps (1,0), (0,1), (1,1), or (0,1), (1,0), (1,1)). That a Delta-complex built this way has a
 geometric realisation homeomorphic to the quotient torus is not formalised.
 
 ## What is a cited input (not formalised) [cited; locators checked 2026-12-19, see "Locators verified" below]
@@ -135,3 +136,8 @@ reports them; re-check against the PDF before quoting in a manuscript) or UNOBTA
    Singular Homology", subsection "Delta-Complexes", printed pp. 102-103; definition on p. 103 ("A Delta-complex
    structure on a space X is a collection of maps sigma_alpha : Delta^n -> X"), from
    <https://pi.math.cornell.edu/~hatcher/AT/ATch2.pdf>. This replaces "section number from memory".
+
+## Changes after review LEAN-TORUSMAP-r1 (2026-12-26)
+
+Lean theorems accepted; the wording above is corrected (E1-E3, nit 1). The docstrings in `TorusMap.lean` still say "none of the four" and give `DeltaCompatible` for `T11` as a statement about
+directions; the Lean file is not edited, and this note is the correct account. Written proofs, for all lattice sizes: `fusion-rule-and-torus-maps.md` Part 2. Axioms: `Math/AxiomCheck.lean`.
