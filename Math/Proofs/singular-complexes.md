@@ -9,9 +9,9 @@ here is `proved`: that is the author's decision. No evidence class, frozen state
 **Conditions of the closure of (C2).**
 
 1. **The relative Alexander theorem** (Turaev-Viro 1992, Theorem 3.2.A), used as a citation: statement (p. 873) and proof (Appendix 1,
-   pp. 896-897) read. The proof rests on two theorems it quotes and that have not been read: Newman's (A.1.A) and Alexander's (A.1.B).
-2. **Standard PL facts:** a PL homeomorphism is simplicial for suitable subdivisions (argument given in 3.1), PL collar absorption (3.3), and two
-   triangulations of the torus are PL homeomorphic (3.5.4).
+   pp. 896-897) read. The two theorems it quotes are now read in J. W. Alexander, Ann. of Math. 31 (1930) 292-320, in the cases used (3.1).
+2. **PL facts, proved here since 2026-12-26 (not yet reviewed):** a PL homeomorphism is simplicial for suitable subdivisions (3.1); PL collar
+   absorption is no longer used (Lemma C, 3.3). "Torus" in 3.5.4 means PL homeomorphic to T^2, so uniqueness of PL structures is not used.
 3. **The identities at the level k** (orthogonality, tetrahedral symmetry, 2-3 identity). Symmetry holds for every k (`BE-gauge.md`
    section 2). The closure is computer-assisted for 1 <= k <= 17; `BE-specialisation.md` (merged from PR #65) removes this limit, **subject to
    the author's decision** (3.1, "The level").
@@ -175,7 +175,10 @@ cone over its boundary by *internal* such operations). (i) One may assume that o
 the cells not in Q of the cell complex of intersections of simplices. (ii) Induction on dim P. On each n-simplex A of X, A.1.A and A.1.B take
 Y|A to the cone over its boundary, without touching the boundary of A; the result is Z. (iii) By induction the triangulation which Z induces on
 the (n-1)-skeleton of X is taken to X's, identically on Q, and because Z is a cone on every A these moves extend to P. I found no gap that
-matters; three steps are left implicit: in (ii), n-simplices A lying in Q must be skipped (Y = X there already), and after (iii) each remaining A
+matters. *The quoted theorems.* In (ii) they are applied to a triangulation Y|A of a simplex A. For this case both are in J. W. Alexander,
+*The combinatorial theory of complexes*, Ann. of Math. (2) 31 (1930) 292-320 (read; supplied by the author, not committed): "every partition J of
+an n-simplex A is formally an n-element" (p. 319, attributed to Newman; proof given in outline, pp. 319-320), and Theorem [13:2], p. 313, "Every
+n-element E may be starred", where starring is by simple transformations leaving the boundary invariant (pp. 300, 311). Three steps are left implicit: in (ii), n-simplices A lying in Q must be skipped (Y = X there already), and after (iii) each remaining A
 is still a cone, removed by one inverse star move along A; neither occurs or is a difficulty for Q the boundary of a 3-manifold. Third (review r3,
 W1), the induction in (iii) must keep every simplex of X a subcomplex, that is, every intermediate triangulation must refine X, so that the cone
 over the boundary of A stays defined; the moves constructed in the proof have this property.
@@ -190,10 +193,13 @@ a simplex E lying in Q of positive dimension puts a new vertex in Q, so the move
 nothing).
 
 **(SM), standard PL topology.** For a PL homeomorphism `f: |X_1| -> |X_2|` there are subdivisions `J_i` of `X_i` such that `f: J_1 -> J_2` is
-simplicial. *Argument* (from review r2): f is linear on the simplices of some subdivision K' of `X_1`, which may be taken so fine that f maps each
-of them into a simplex of `X_2`; f being a homeomorphism, f(K') is a triangulation of `|X_2|`; take a common subdivision `J_2` of f(K') and `X_2`,
-and put `J_1 = f^{-1}(J_2)`. (The general statement for PL maps is Rourke-Sanderson, Theorem 2.14, as cited by Banagl-Friedman in the proof of
-their Theorem 2.12; the book was not read.)
+simplicial. *Proof* (rewritten 2026-12-26; not reviewed). By definition f is linear on the simplices of some subdivision K' of `X_1`. The sets
+`sigma ∩ f^{-1}(tau)`, sigma in K', tau in `X_2`, are convex polytopes, f being linear on sigma; their faces are of the same form and two of them
+meet in a common face, so they form a cell complex Z subdividing K'. Subdivide Z to a simplicial complex `J_1` without new vertices on the
+0-skeleton by coning, up the skeleta, each cell of dimension >= 2 that is not a simplex from an interior point over its subdivided boundary. f is
+linear and injective on each simplex of `J_1`, and maps it into a simplex of `X_2`; since f is a homeomorphism, `J_2 = f(J_1)` is a
+triangulation subdividing `X_2`. ∎ No source is needed. (Alexander 1930, p. 294, states the corresponding equivalence as easy. For general PL maps:
+Rourke-Sanderson, Theorem 2.14, as cited by Banagl-Friedman; only the front matter of the book was available.)
 
 Casali, Geom. Dedicata 56 (1995) 257-262 (abstract and a partial extract only), the source of BK10 Lemma 3.5 and of the first draft of this note,
 is background and is no longer used.
@@ -219,11 +225,12 @@ link of E, may well lie in K; only E itself may not. Since E is not in K, its op
 * E a vertex: `sigma_E T` is T with the vertex renamed.
 * E a tetrahedron: `sigma_E T` is obtained by one 1-4 move.
 * E a triangle abc, in the two tetrahedra abcN, abcS (N != S): a 1-4 move on abcN with new vertex O, then a 2-3 move across abc, between Oabc and
-  abcS (Barrett-Westbury, hep-th/9311155, Lemma 4.8, p. 18; stated there for closed manifolds, the move is local).
+  abcS (Barrett-Westbury, Trans. Amer. Math. Soc. 348 (1996), proof of Theorem 4.6, p. 4013; Lemma 4.8 in arXiv:hep-th/9311155; stated there for closed
+  manifolds, the move is local).
 * E an edge uw, in the tetrahedra `uw p_i p_{i+1}` (i mod n, n >= 3; for n = 2, which occurs only in Delta-complexes, see below): a 1-4 move on `uw p_0 p_1` with new vertex m; then for j = 1, ..., n-2 a 2-3
   move across `uw p_j`, between `uw m p_j` and `uw p_j p_{j+1}`; then a 3-2 move removing uw from `uw m p_{n-1}`, `uw p_{n-1} p_0`, `uw p_0 m`.
-  The result is the 2n tetrahedra `m u p_i p_{i+1}`, `m w p_i p_{i+1}` (Barrett-Westbury Lemma 4.9, p. 18; the range "j = 2, ..., n" printed
-  there should end at n-1, as their own count of 2p+1 tetrahedra shows).
+  The result is the 2n tetrahedra `m u p_i p_{i+1}`, `m w p_i p_{i+1}` (Barrett-Westbury, pp. 4013-4014, Lemma 4.9 in the arXiv text; with p tetrahedra, p = our n, the range "j = 2, ..., n" printed
+  there should end at p-1, as their own count of 2p+1 tetrahedra shows).
 
 **The edge move with n = 2** (needed in step 2 of 3.4; review r2, G1). In a Delta-complex an interior edge uw may lie in exactly two
 tetrahedra, `T = uw p_0 p_1` and `T' = uw p_1 p_0` (abstract vertex names; `p_0`, `p_1` may be the same vertex of the complex). The sequence
@@ -250,11 +257,25 @@ Attach a tetrahedron t to D along one boundary triangle (a 1-3 move on the surfa
 (The old edge e acquires its second factor v_e and is summed; in the 1-3 case the triangle becomes interior and carries no weight.) Both are
 real, and `Phi^T Phi = 1` on H(N): by (I), resp. by (O). Phi depends only on the surface move, not on D.
 
-Geometrically each attachment is a pinched collar: the tetrahedron is the region between the graphs of two functions `h <= h'` on |N|, equal
-outside the open triangle (resp. quadrilateral) concerned. Hence after any sequence W of such moves, `M ∪ W = M ∪ {0 <= t <= h(x)}` is PL
-homeomorphic to M (PL collar absorption: the interval `-1 <= t <= h(x)` of a collar of `dM` is carried onto `-1 <= t <= 0` piecewise linearly on
-a fine enough subdivision; the fibrewise rescaling itself is not PL), the new boundary (the graph of h) being identified with N by projection.
-This holds although h vanishes at some points (the vertices of N are never lifted).
+**Lemma C** (new, 2026-12-26; replaces PL collar absorption; not reviewed). Let D be a Delta-complex structure on a compact PL 3-manifold M, and
+D^ the result of attaching finitely many tetrahedra one after another, each along one boundary triangle or along the two distinct boundary
+triangles at a boundary edge. Then |D^| is a dimensionally homogeneous polyhedron, and every point off its boundary surface K has a neighbourhood PL
+homeomorphic to a 3-ball in which it is interior.
+
+*Proof.* At every stage keep the invariant: (i) the points off the boundary have ball neighbourhoods; (ii) for every boundary edge, the tetrahedron
+corners around it form a chain (an arc) from one boundary triangle to another (counted as sides of triangles). Both hold for D. Attach t. It meets
+the old complex only in its boundary, so old points off the boundary keep their neighbourhoods, and points inside t are clear. No vertex leaves the
+boundary, because 1-3 and 2-2 moves remove none. The points that do leave the boundary are therefore: points of an open triangle now covered, which
+have a half-ball on each side; and, in the 2-2 case, points of the open edge e. The chain at e runs between the two triangles covered, and t adds
+one corner joining its ends, so the link of e is a circle and its points have ball neighbourhoods. This is (i). For (ii): a new edge lies on t
+alone, between two new boundary triangles, so its chain has length one; an old boundary edge that stays on the boundary has its chain
+lengthened at the end or ends where t was attached. ∎
+
+**Corollary.** Let T be *any* triangulation of |D^| in which K is a subcomplex, and E a simplex of T not in K. Then E lies in exactly two tetrahedra
+if it is a triangle, and has a circle as link if it is an edge. *Proof.* The open simplex E misses |K|, as K is a subcomplex, so its points have
+local homology that of R^3. For a triangle this gives two tetrahedra. For an edge, the link is a graph all of whose vertices have degree 2 (by the case
+of triangles), and it is connected, by the local homology in degree 2. ∎ These are the only properties of the ambient space used by "Star moves on interior
+simplices" (3.2). So Theorem B needs no homeomorphism between |D^| and M.
 
 ### 3.4 The theorem
 
@@ -277,7 +298,7 @@ is attached depend only on N. The boundary of `D^_i` is `K`, a copy of `sd^2 N` 
 covered by a 1-3 attachment and every edge of N removed by a 2-2 attachment.
 
 **Step 2: subdivision.** Let `E_i` be obtained from `D^_i` by the barycentric subdivision of the cells not in K, done twice. By Lemma 0 it is
-a triangulation with boundary K, of `M ∪ W`, which is M (3.3). It is reached by star moves on interior cells in decreasing dimension (all
+a triangulation of `|D^_i| = M ∪ W` with boundary K (that this is again M is not needed: Lemma C). It is reached by star moves on interior cells in decreasing dimension (all
 tetrahedra, then triangles, then edges), which are the sequences of 3.2; for these cells of a Delta-complex the tetrahedra involved are distinct
 at the stage where they are used. An interior edge of degree d in `D^_i` has degree 2d once all tetrahedra and triangles have been starred, so
 an edge of degree 1 (folded tetrahedra have them) gives n = 2, and n = 1 never occurs at an edge move; the edge sequence of 3.2 then has no 2-3 move and is valid as it stands. So
@@ -294,7 +315,8 @@ its already subdivided boundary. Call the result C'. Then `L_i = J_i ∪_{S'} C'
 simplicial isomorphism `L_1 -> L_2` which is the identity on K. Hence `Z(L_1) = Z(L_2)`.
 
 Finally `E_i` and `L_i` are two triangulations of the one set `|E_i|` which coincide on `Q = |K| = d|E_i|`. By (RA) they are related by star
-subdivisions on simplices not in K, and their inverses, so `Z(E_i) = Z(L_i)` by 3.2 ("star moves"; an inverse move needs nothing more, the
+subdivisions on simplices not in K, and their inverses, so `Z(E_i) = Z(L_i)` by 3.2 ("star moves"; its hypotheses on links hold in every
+triangulation of `|E_i|` by the Corollary in 3.3; an inverse move needs nothing more, the
 statement being an equality).
 
 Altogether `Phi Z(D1) = Z(E_1) = Z(L_1) = Z(L_2) = Z(E_2) = Phi Z(D2)`, and `Phi^T Phi = 1` gives `Z(D1) = Z(D2)`. ∎
@@ -314,9 +336,10 @@ the boundary.)
    face from its centre, then cone the boundary of the prism from its centre (the subdivision of a square does not depend on the direction of its
    edge). By Theorem B it does not depend on C, and by gluing and Theorem B `A_N^2 = A_N` (`C ∪_N C` is another such C).
 3. **Reduction to a triangulation.** For K obtained from N by 1-3 and 2-2 moves, `A_K = Phi A_N Phi^T` (glue the layers to both ends and apply
-   Theorem B). Hence `A_N = Phi^T A_K Phi`, `rank A_N = rank A_K`, `trace A_N = trace A_K`. With K = `sd^2 N` simplicial (3.4): **the rank of
+   Theorem B; that the result is a structure on `K x I` with identity ends is shown in `torus-rank.md` Step 3). Hence `A_N = Phi^T A_K Phi`, `rank A_N = rank A_K`, `trace A_N = trace A_K`. With K = `sd^2 N` simplicial (3.4): **the rank of
    the projector of a singular surface equals that of a triangulation of it**.
-4. **Independence of the surface.** Any two triangulations of the torus are PL homeomorphic, hence related by the two-dimensional Pachner moves
+4. **Independence of the surface.** A triangulation of the torus here means one of a polyhedron PL homeomorphic to T^2 (as in `torus-rank.md` Section 0);
+   any two are then PL homeomorphic, hence related by the two-dimensional Pachner moves
    1-3, 2-2, 3-1 and simplicial isomorphisms (Lickorish, arXiv:math/9911256, Theorem 5.9 and the moves shown after Definition 2.3, read). 1-3 and
    2-2 preserve `rank A` by 3, 3-1 is the inverse of 1-3, and an isomorphism only relabels. With 3, `rank A_N` is the same for every Delta
    structure N on the torus.
@@ -401,7 +424,7 @@ such data: `w_n = v_n`, `w = D`, and (***) is (FUS), since the parities give `w_
 ## 6. Open / not shown
 
 * The wording fixes after round 3 are not re-reviewed.
-* (RA) is cited; its statement and proof were read, the theorems of Newman and Alexander it rests on were not. Review r3 sketches a replacement
+* (RA) is cited; its statement and proof were read, and the theorems it rests on, for simplices, in Alexander 1930 (3.1). Review r3 sketches a replacement
   resting on Lickorish, arXiv:math/9911256, Theorems 3.6 and 4.5, instead; it is not independently reviewed and not used here.
 * The collar-skeleton route of Section 4 is a sketch.
 * The identities at level k: computer-assisted for k <= 17; for all k through `BE-specialisation.md` (a reviewed draft resting on Sears' theorem), if the
@@ -482,3 +505,13 @@ Verdict accept-with-fixes (wording); no broken step.
 ## Changes of 2026-12-26 (not reviewed)
 
 The edits proposed in section 7 have been applied to `projector-identification.md`. Condition 3 at the head is also met by `skein-normalisation.md` Theorems B, C (reviewed draft; Masbaum-Vogel and Wenzl) for every k. In 3.5, the closing remark that `(k+1)^2` still rests on (C1) records the position before `skein-normalisation.md` Section 8, which gives the count without (C1) (reviewed draft). No argument of this note is changed.
+
+## Changes of 2026-12-26 (issue #80): PL inputs. Not reviewed
+
+Sources supplied by the author: Alexander 1930; Barrett-Westbury 1996 (published); Rado 1925; front matter of Rourke-Sanderson.
+
+* PL collar absorption removed: Lemma C and its Corollary (3.3), used in steps 2 and 3 of 3.4.
+* (SM): complete proof in 3.1.
+* The two theorems under (RA): located in Alexander 1930 for the case used, triangulations of a simplex.
+* Barrett-Westbury: the published text has no Lemmas 4.8, 4.9; the moves are in the proof of Theorem 4.6, pp. 4013-4014.
+* Rado 1925, Hilfssatz 2 (p. 111) is existence of triangulations, not uniqueness; not used. Uniqueness is not needed, by the definition of a torus.
