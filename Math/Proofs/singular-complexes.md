@@ -4,7 +4,7 @@
 accepts Theorem B, including the edge move with n = 2, and answers "Yes" to whether (C2) is closed for the uses in
 `projector-identification.md`, subject to the conditions listed below; it asked for wording fixes only, applied here and not re-reviewed. Nothing
 here is `proved`: that is the author's decision. No evidence class, frozen statement, notation, manuscript or Lean file is changed, and
-`projector-identification.md` is not edited.**
+`projector-identification.md` was not edited by the work reviewed (its pointers to this note were added on 2026-12-26).**
 
 **Conditions of the closure of (C2).**
 
@@ -478,3 +478,7 @@ Verdict accept-with-fixes (wording); no broken step.
 | W2 (which head of PR #65 was accepted) | 3.1 "The level"; PR #65 is now merged. |
 | n = 1 | 3.4 step 2: never occurs at an edge move. |
 | Replacement for Newman and Alexander | Recorded in Section 6 as an unreviewed option. |
+
+## Changes of 2026-12-26 (not reviewed)
+
+The edits proposed in section 7 have been applied to `projector-identification.md`. Condition 3 at the head is also met by `skein-normalisation.md` Theorems B, C (reviewed draft; Masbaum-Vogel and Wenzl) for every k. In 3.5, the closing remark that `(k+1)^2` still rests on (C1) records the position before `skein-normalisation.md` Section 8, which gives the count without (C1) (reviewed draft). No argument of this note is changed.
