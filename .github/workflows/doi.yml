@@ -1,0 +1,58 @@
+name: DOI Check
+
+# Runs the frozen test T-083: every DOI in manuscript/refs.bib is registered (Crossref, or DataCite
+# for Zenodo and arXiv DOIs) and its registered title matches the title in the bibliography.
+# Kept apart from "Python Tests" because it needs the internet: an outage at Crossref or DataCite
+# must not fail the ordinary tests. Run it by hand (workflow_dispatch) before a release.
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - manuscript/refs.bib
+      - tests/test_manuscript.py
+      - .github/workflows/doi.yml
+  pull_request:
+    branches: [ main ]
+    paths:
+      - manuscript/refs.bib
+      - tests/test_manuscript.py
+      - .github/workflows/doi.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  doi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python 3.11
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+        cache: pip
+        cache-dependency-path: requirements.lock
+
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        python -m pip install -r requirements.lock
+        python -m pip install -e .
+
+    - name: Verify the frozen test manifest
+      run: sha256sum -c tests/FROZEN_MANIFEST.sha256
+
+    - name: Check the DOIs (T-083), up to three attempts in case a registry is briefly unavailable
+      run: |
+        for attempt in 1 2 3; do
+          if python -m pytest -q "tests/test_manuscript.py::test_T083_dois_resolve"; then exit 0; fi
+          echo "attempt $attempt failed"
+          if [ "$attempt" -lt 3 ]; then sleep 30; fi
+        done
+        exit 1
