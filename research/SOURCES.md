@@ -52,6 +52,7 @@ Only the pages listed were read for these entries; other notes record other page
 READ = the listed part was read; EXTRACT = only a model-mediated or bibliographic extract; NOT READ.
 | Key | Reference | DOI / URL | Status | What is there / D-010 |
 |---|---|---|---|---|
+| DLMF | NIST Digital Library of Mathematical Functions, 17.9.14 (Sears) | https://dlmf.nist.gov/17.9.E14 | READ: DLMF version 1.2.9 (2026-12-15), page saved by the author on 2026-12-26 | Tier 1 (D-029). First equality used in `BE-specialisation.md` section 4. |
 | Li91 | W. B. R. Lickorish, Pacific J. Math. 149 (1991) 337-347 | https://msp.org/pjm/1991/149-2/pjm-v149-n2-p08-p.pdf | READ pp. 337-339 (rendered) | Kauffman bracket relations; invariance under Reidemeister II, III (p. 338). |
 | Li93 | W. B. R. Lickorish, *Skeins and handlebodies*, Pacific J. Math. 159 (1993) 337-349 | https://msp.org/pjm/1993/159-2/pjm-v159-n2-p06-p.pdf | READ pp. 338, 339, 346 (rendered) | Jones-Wenzl recursion; existence of f_n at a primitive 4r-th root of unity (p. 339). |
 | MV94 | (table above) | msp.org | READ pp. 361-367 (rendered); pp. 379-380 (PDF text) | In addition: Theorem 3 (half-twist), pp. 364-365; fusion identity p. 367. No Hopf link value is stated there. |
