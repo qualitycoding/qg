@@ -43,7 +43,7 @@ The rule does not say whether a "complete written proof" may use a cited theorem
 
 | Cited theorem | Where used | Carries | How it was read |
 |---|---|---|---|
-| Sears' 4phi3 transformation: DLMF 17.9.14 (first equality); Koekoek-Swarttouw arXiv:math/9602214 (0.6.29) | `BE-specialisation.md` section 4 | (BE-R) and orthogonality for every k | DLMF through a WebFetch extract (author side only); Koekoek-Swarttouw as a rendered page (author and reviewer) |
+| Sears' 4phi3 transformation: DLMF 17.9.14 (first equality); Koekoek-Swarttouw arXiv:math/9602214 (0.6.29) | `BE-specialisation.md` section 4 | (BE-R) and orthogonality for every k | read: DLMF version 1.2.9 (2026-12-15), page saved by the author on 2026-12-26; Koekoek-Swarttouw: rendered page |
 | Masbaum-Vogel, Pacific J. Math. 164 (1994), Theorems 1 and 2 (p. 364); Wenzl recursion (MV p. 362; FNWW Thm 2.15) | `skein-normalisation.md` sections 3-8 | Theorem E and Corollary E' (M-007, M-004); a second route to (BE) and orthogonality | rendered pages of the publisher's PDF; reviewer read pp. 363-364 in round 3 |
 | Turaev-Viro 1992 (TV92) 1.4.A (p. 870), 2.2.A (p. 871), 4.4, 5.1.A, 6.2.A (p. 885) | `skein-normalisation.md` section 8.6 | torus count on triangulated tori | rendered pages |
 | TV92 3.2.A (relative Alexander theorem, p. 873; proof pp. 896-897) | `singular-complexes.md` section 3 | small lattices (side <= 2) | statement and proof read; the two theorems it quotes (Newman A.1.A, Alexander A.1.B) not read |
