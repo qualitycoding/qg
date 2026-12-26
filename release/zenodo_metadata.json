@@ -9,16 +9,26 @@
     "upload_type": "publication",
     "publication_type": "article",
     "creators": [
-      {"name": "G. H. S. C. Research"}
+      {
+        "name": "G. H. S. C. Research"
+      }
     ],
     "version": "v2",
     "language": "eng",
     "license": "cc-by-4.0",
     "related_identifiers": [
-      {"relation": "isNewVersionOf", "identifier": "10.5281/zenodo.20395773", "scheme": "doi"},
-      {"relation": "isSupplementedBy", "identifier": "https://github.com/qualitycoding/qg", "scheme": "url"}
+      {
+        "relation": "isNewVersionOf",
+        "identifier": "10.5281/zenodo.20395773",
+        "scheme": "doi"
+      },
+      {
+        "relation": "isSupplementedBy",
+        "identifier": "https://github.com/qualitycoding/qg",
+        "scheme": "url"
+      }
     ],
-    "description": "<p>We withdraw the headline claim of the record cited above (Zenodo 10.5281/zenodo.20395773 v1), which reported a spectral gap that grows in proportion to a fractional power of the cosmological constant. We show instead that the operator the v1 code actually computes is not a projector, has no zero modes, and has negative eigenvalues for each k = 3,...,12; and that a canonical, correctly normalised Turaev–Viro projector Hamiltonian H_min = I - P_{T_min} on the minimal one-vertex torus triangulation has kernel dimension (k+1)^2 (not v1's k+1), matching the Turaev–Viro state-space dimension of the torus, at each computed k = 2,...,12. Only this kernel is physical for a constraint operator; for the stated commuting-projector normalisation, P_{T_min} is, to within numerical error, an exact idempotent, so H_min's nonzero spectrum is exactly {1} -- an integer, not the fractional power law claimed in v1, though this normalisation-dependent value is itself not an observable. We give proofs of the underlying linear-algebra and counting facts, a legacy-faithful reference implementation of the withdrawn calculation, and a verified implementation of the correct one, reproducing every numerical claim made here. This note does not claim novelty: the results are direct consequences of the Turaev–Viro/Levin–Wen commuting-projector construction.</p><p><strong>Use of AI Tools:</strong> An AI coding assistant was used throughout the preparation of this correction: to write and test the reference implementation, to draft the mathematical proofs, each of which was then independently re-derived and checked (by the same class of AI coding assistant, in a fresh context, against the numerical results and against a from-scratch derivation) rather than accepted from a single derivation, to run the numerical experiments cited, and to draft this manuscript text. Referee-style reviews performed during development were AI-simulated and do not constitute peer review. No AI tool is listed as an author; the named authors take full responsibility for the content of this note, and the results reported are fully reproducible from the released code and are the basis for every claim made.</p>",
+    "description": "<p>We withdraw the headline claim of the record cited above (Zenodo 10.5281/zenodo.20395773 v1), which reported a spectral gap that grows in proportion to a fractional power of the cosmological constant. The operator the v1 code actually computes is not a projector, has no zero modes, and has negative eigenvalues for each k = 3,...,12. The canonical, correctly normalised Turaev–Viro projector Hamiltonian H_min = I - P_{T_min} on the minimal one-vertex torus triangulation behaves differently: we prove that for every k ≥ 1 the operator P_{T_min} is a symmetric idempotent of rank (k+1)^2. So dim ker H_min = (k+1)^2 (not v1's k+1), the Turaev–Viro state-space dimension of the torus, and for every k ≥ 2 the only other eigenvalue is 1: the gap is an integer, not a fractional power law. On the L_x × L_y lattice triangulations with L_x, L_y ≥ 2 the vertex projectors commute, the kernel again has dimension (k+1)^2, and the spectrum is integer. Only the kernel is physical for a constraint operator; the value of the gap depends on the normalisation and is not an observable. The proofs, whose longer parts are in the archive, cite published theorems and have been reviewed by AI tools only. Computations for k = 2,...,12 agree with them. We also give a legacy-faithful implementation of the withdrawn calculation and a tested implementation of the correct one. This note does not claim novelty: the results are consequences of the Turaev–Viro/Levin–Wen construction.</p><p><strong>Use of AI Tools:</strong> An AI coding assistant was used throughout the preparation of this correction: to write and test the reference implementation; to draft the mathematical proofs, each of which was then independently re-derived and checked (by the same class of AI coding assistant, in a fresh context, against the numerical results and against a from-scratch derivation) rather than accepted from a single derivation; to write and review the proofs of Theorems 1 and 2 (reviews by fresh AI instances); to run the numerical experiments cited; and to draft the manuscript text. All reviews performed during development were made by AI tools and do not constitute peer review. No AI tool is listed as an author; the named authors take full responsibility for the content of this note. The computational results are reproducible from the released code; Theorems 1 and 2 rest instead on the written proofs and the published theorems they cite, and some corrections made to those proofs after review have not been reviewed again.</p>",
     "notes": "Text and figures of this record are CC BY 4.0. Companion software and full reproduction package (MIT licence): https://github.com/qualitycoding/qg (release v0.1.0). Frozen test suite, all production configurations and results with provenance, figure/value generation scripts, written mathematical proofs, and manuscript sources are included there."
   }
 }
