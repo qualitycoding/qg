@@ -18,8 +18,8 @@ import Math.Proofs.X001FluxCount
 /- Axiom check. Collects the axioms on which the declarations of all `Math.Proofs` modules depend
 and makes the build fail if there is any beyond the three standard ones: `propext`,
 `Classical.choice`, `Quot.sound`. An unfinished proof or `native_decide` adds a further axiom, so
-either is caught. The roots are all theorems (private ones included) and all other declarations with
-a non-internal name; left out are only the code generator's auxiliary constants (`_spec_1`,
+either is caught. The roots are all theorems (private ones included) and all other declarations,
+private ones included, whose user-written name is not internal; left out are only the code generator's auxiliary constants (`_spec_1`,
 `_elambda_1`, `_cstage1`, ...), which are not used in proofs. It proves nothing itself. A module not imported above is reported as an error by
 `tests/test_axiom_check_imports.py`. -/
 
@@ -35,7 +35,9 @@ elab "#check_project_axioms" : command => do
       mods := mods + 1
       for c in d.constNames, i in d.constants do
         let isThm := match i with | .thmInfo _ => true | _ => false
-        if isThm || !c.isInternal then
+        -- a private name is internal; judge it by the name the user wrote
+        let userName := (privateToUserName? c).getD c
+        if isThm || !userName.isInternal then
           decls := decls + 1
           st := (((CollectAxioms.collect c).run env).run st).2
   let allowed : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]

@@ -1,6 +1,6 @@
 # Written proofs: the truncated fusion rule, and the torus maps (issue #42)
 
-**Status: DRAFT, 2026-12-26, not reviewed.** Written because Rule 7 asks for a reviewed written proof before `formally-checked` (reviews LEAN-FUSION-r1,
+**Status: DRAFT, 2026-12-26. Reviewed in WRITTEN-PROOFS-r1: Propositions 1-4 correct and matching Lean; accept with wording fixes to other files, applied.** Written because Rule 7 asks for a reviewed written proof before `formally-checked` (reviews LEAN-FUSION-r1,
 LEAN-TORUSMAP-r1). No evidence class is changed.
 
 ## Part 1. The truncated rule
@@ -57,5 +57,5 @@ L(v-(0,1)) share (v,(1,0)), whose reverse (v+(1,0),(-1,0)) is a side of L(v-(0,1
 **In Lean** (`TorusTriangulation.lean`, `LatticeTriangulation.lean`, `TorusMap.lean`): Proposition 2 (`allFacesTriangles`, `monodromy_transitive`); Proposition 3 (`Tmin`,
 `Tmin_numVertices`, `Tmin_numEdges`); Proposition 4 **only for 1x1, 2x2 and 3x2** (`T11`, `T22`, `T32`), by evaluation of tables. The other sizes rest on the proof above.
 
-**Not claimed:** that a connected oriented map with V - E + F = 0 is a triangulation of the topological torus (classification of surfaces, cited in `torus-model.md`). For the
-lattice maps this is not needed to know the surface: they are by construction the quotient of the triangulated plane by Lx Z x Ly Z.
+**Not claimed:** that a connected oriented map with V - E + F = 0 is a triangulation of the topological torus (classification of surfaces, cited in `torus-model.md`). (Remark, not part of the propositions: the
+lattice maps are built as the quotient of the triangulated plane by Lx Z x Ly Z.)
