@@ -64,7 +64,8 @@ moves and simplicial isomorphisms are called bistellar equivalent." Theorem 5.9 
 linearly homeomorphic if and only if they are bistellar equivalent." **It is a statement about simplicial complexes**, not about Delta-complexes.
 For n = 2 the moves are 1-3 (A a triangle), 2-2 (A an edge) and 3-1 (A a vertex).
 
-**(S6)** A triangulated closed surface is a combinatorial 2-manifold (vertex links are circles). Two triangulations of the torus are PL homeomorphic
+**(S6)** A triangulated closed surface X is a combinatorial 2-manifold: local homology at a point of an open edge gives two triangles on every edge,
+so every vertex link is a graph with all degrees 2, and `H_1(X, X - v) = H~_0(lk v) = 0` makes it connected, a circle. Two triangulations of the torus are PL homeomorphic
 **by the definition of a Delta torus in Section 0**, which asks for |N| PL homeomorphic to T^2; for the lattices the homeomorphism is an affine map of the
 flat torus. Uniqueness of PL structures on surfaces would be needed only to weaken "PL homeomorphic" to "homeomorphic" in that definition; Alexander,
 Ann. of Math. 31 (1930), p. 294, states it for dimension <= 2 without proof ("We know that"), and it is not used.
@@ -218,7 +219,7 @@ N_H = sum_j S_{0j}^{-F} with F = 2V triangles; with s_j = S_{0j}^2, sum_j s_j = 
 
 ## 11. Cited inputs, locators, reading status
 
-(S2) also inherits a finite computer comparison of two sets of face triples (`match_staircase`, `skein-normalisation.md` 8.5).
+(S2) uses one finite comparison of six tetrahedra, now written out as a table in `skein-normalisation.md` 8.5 (formerly by `match_staircase`).
 
 "This note" = read while writing it; "repo" = recorded as read in the named note, not re-read.
 
@@ -276,6 +277,6 @@ repository's D-003/D-004 functions appear only as objects compared with. The tor
 | N2 (computer comparison in Theorem E) | Section 11. |
 | N3 (M-004 not used) | Section 10. |
 
-## Changes of 2026-12-26: PL inputs (not reviewed)
+## Changes of 2026-12-26: PL inputs (reviewed in PL-INPUTS-r1: accept with wording fixes, applied; G3 = the argument in (S6))
 
 (S6), Section 11 and Step 3 follow the changes of the same date in `singular-complexes.md` (Lemma C, (SM), Alexander 1930).

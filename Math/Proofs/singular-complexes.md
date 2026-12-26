@@ -10,7 +10,7 @@ here is `proved`: that is the author's decision. No evidence class, frozen state
 
 1. **The relative Alexander theorem** (Turaev-Viro 1992, Theorem 3.2.A), used as a citation: statement (p. 873) and proof (Appendix 1,
    pp. 896-897) read. The two theorems it quotes are now read in J. W. Alexander, Ann. of Math. 31 (1930) 292-320, in the cases used (3.1).
-2. **PL facts, proved here since 2026-12-26 (not yet reviewed):** a PL homeomorphism is simplicial for suitable subdivisions (3.1); PL collar
+2. **PL facts, proved here since 2026-12-26 (review PL-INPUTS-r1: accept with wording fixes, applied):** a PL homeomorphism is simplicial for suitable subdivisions (3.1); PL collar
    absorption is no longer used (Lemma C, 3.3). "Torus" in 3.5.4 means PL homeomorphic to T^2, so uniqueness of PL structures is not used.
 3. **The identities at the level k** (orthogonality, tetrahedral symmetry, 2-3 identity). Symmetry holds for every k (`BE-gauge.md`
    section 2). The closure is computer-assisted for 1 <= k <= 17; `BE-specialisation.md` (merged from PR #65) removes this limit, **subject to
@@ -193,10 +193,9 @@ a simplex E lying in Q of positive dimension puts a new vertex in Q, so the move
 nothing).
 
 **(SM), standard PL topology.** For a PL homeomorphism `f: |X_1| -> |X_2|` there are subdivisions `J_i` of `X_i` such that `f: J_1 -> J_2` is
-simplicial. *Proof* (rewritten 2026-12-26; not reviewed). By definition f is linear on the simplices of some subdivision K' of `X_1`. The sets
+simplicial. *Proof* (rewritten 2026-12-26; reviewed, PL-INPUTS-r1). By definition f is linear on the simplices of some subdivision K' of `X_1`. The sets
 `sigma ∩ f^{-1}(tau)`, sigma in K', tau in `X_2`, are convex polytopes, f being linear on sigma; their faces are of the same form and two of them
-meet in a common face, so they form a cell complex Z subdividing K'. Subdivide Z to a simplicial complex `J_1` without new vertices on the
-0-skeleton by coning, up the skeleta, each cell of dimension >= 2 that is not a simplex from an interior point over its subdivided boundary. f is
+meet in a common face, so they form a cell complex Z subdividing K'. Subdivide Z to a simplicial complex `J_1` by coning, up the skeleta, each cell of dimension >= 2 that is not a simplex from an interior point over its subdivided boundary. f is
 linear and injective on each simplex of `J_1`, and maps it into a simplex of `X_2`; since f is a homeomorphism, `J_2 = f(J_1)` is a
 triangulation subdividing `X_2`. ∎ No source is needed. (Alexander 1930, p. 294, states the corresponding equivalence as easy. For general PL maps:
 Rourke-Sanderson, Theorem 2.14, as cited by Banagl-Friedman; only the front matter of the book was available.)
@@ -218,9 +217,11 @@ ma, mb, mc, md): (TV-BE) with apexes d, m over abc sums out delta to `tau[abcd] 
 `tau[abcd] D^-2 sum w_alpha^2 w_beta^2 w_gamma^2 tau[abcm]^2`, and `w^2 w^2 w^2 tau[abcm]^2 = d_alpha d_beta d_gamma {..}^2` (the face sum
 ab+ac+bc is even), so the factor is 1 by (I); if `abc` is inadmissible both sides are 0. ∎
 
-**Star moves on interior simplices.** Let T be a triangulation of a compact PL 3-manifold with boundary subcomplex K, E a simplex of T **not in
-K**, and `sigma_E T` the star subdivision. Then `Z(T) = Z(sigma_E T)`, with the same boundary labels. The vertices of E, and simplices of the
-link of E, may well lie in K; only E itself may not. Since E is not in K, its open interior lies in the interior of M, so its link is a sphere.
+**Star moves on interior simplices.** Let T be a dimensionally homogeneous 3-dimensional simplicial complex with a subcomplex K such that
+every triangle not in K lies in exactly two tetrahedra and every edge not in K has a circle as link (for example a triangulated compact PL
+3-manifold with boundary K, or any triangulation of `|D^|` as in the Corollary of 3.3). In `Z(T)` the cells of K count as boundary (weights `D^-1`, `v`),
+all others as interior (`D^-2`, `v^2`). Let E be a simplex of T **not in K**, and `sigma_E T` the star subdivision. Then `Z(T) = Z(sigma_E T)`, with the same boundary labels. The vertices of E, and simplices of the
+link of E, may well lie in K; only E itself may not.
 
 * E a vertex: `sigma_E T` is T with the vertex renamed.
 * E a tetrahedron: `sigma_E T` is obtained by one 1-4 move.
@@ -257,7 +258,7 @@ Attach a tetrahedron t to D along one boundary triangle (a 1-3 move on the surfa
 (The old edge e acquires its second factor v_e and is summed; in the 1-3 case the triangle becomes interior and carries no weight.) Both are
 real, and `Phi^T Phi = 1` on H(N): by (I), resp. by (O). Phi depends only on the surface move, not on D.
 
-**Lemma C** (new, 2026-12-26; replaces PL collar absorption; not reviewed). Let D be a Delta-complex structure on a compact PL 3-manifold M, and
+**Lemma C** (2026-12-26; replaces PL collar absorption; reviewed, PL-INPUTS-r1). Let D be a Delta-complex structure on a compact PL 3-manifold M, and
 D^ the result of attaching finitely many tetrahedra one after another, each along one boundary triangle or along the two distinct boundary
 triangles at a boundary edge. Then |D^| is a dimensionally homogeneous polyhedron, and every point off its boundary surface K has a neighbourhood PL
 homeomorphic to a 3-ball in which it is interior.
@@ -361,9 +362,8 @@ such data: `w_n = v_n`, `w = D`, and (***) is (FUS), since the parities give `w_
 * **Theorem 1.4.A** (p. 870; proof in 5.2, p. 883): all extensions to M of a triangulation of `dM` give the same state sum, for every admissible
   colouring of `dM`. This is Theorem B for D1, D2 triangulations. Their proof reduces by the relative Alexander theorem (cited there as "3.2.B",
   evidently 3.2.A) to star moves, and handles these on the dual 2-polyhedra (3.4, 4.4), partly by figures; 3.2 above does it by face moves.
-* **What Theorem B adds:** D1 and D2 may be singular, *boundary included*. Steps 1 and 2 of 3.4 are what achieve this; after them `E_1`, `E_2`
-  are two triangulations of M extending the triangulation K of `dM`, so one may also conclude `Z(E_1) = Z(E_2)` by citing 1.4.A in place of
-  Step 3. Step 3 is kept: it makes explicit the passage from two abstract triangulations to two triangulations of one set.
+* **What Theorem B adds:** D1 and D2 may be singular, *boundary included*. Steps 1 and 2 of 3.4 are what achieve this; Step 3 is
+  used rather than 1.4.A, because 1.4.A speaks of triangulations of M, and that `|E_i|` is again M (collar absorption) is not proved here.
 * **Gluing and idempotence.** `Phi_{W2 o W1} = Phi_{W2} o Phi_{W1}` is their Theorem 2.2.A (p. 871), and section 2.3 (same page) uses it with
   invariance for the unit cobordism `F x [0,1]`, ends `x -> (x,0)`, `(x,1)`, to get an idempotent `Phi_{id_F}` and the module `Q(F)` for a
   triangulated closed surface F. So `A_N = Phi_{id_N}` and `A_N^2 = A_N` are theirs when N is a triangulation; 3.5 extends them to singular N.
@@ -506,7 +506,7 @@ Verdict accept-with-fixes (wording); no broken step.
 
 The edits proposed in section 7 have been applied to `projector-identification.md`. Condition 3 at the head is also met by `skein-normalisation.md` Theorems B, C (reviewed draft; Masbaum-Vogel and Wenzl) for every k. In 3.5, the closing remark that `(k+1)^2` still rests on (C1) records the position before `skein-normalisation.md` Section 8, which gives the count without (C1) (reviewed draft). No argument of this note is changed.
 
-## Changes of 2026-12-26 (issue #80): PL inputs. Not reviewed
+## Changes of 2026-12-26 (issue #80): PL inputs. Reviewed in PL-INPUTS-r1
 
 Sources supplied by the author: Alexander 1930; Barrett-Westbury 1996 (published); Rado 1925; front matter of Rourke-Sanderson.
 
@@ -515,3 +515,8 @@ Sources supplied by the author: Alexander 1930; Barrett-Westbury 1996 (published
 * The two theorems under (RA): located in Alexander 1930 for the case used, triangulations of a simplex.
 * Barrett-Westbury: the published text has no Lemmas 4.8, 4.9; the moves are in the proof of Theorem 4.6, pp. 4013-4014.
 * Rado 1925, Hilfssatz 2 (p. 111) is existence of triangulations, not uniqueness; not used. Uniqueness is not needed, by the definition of a torus.
+
+## Changes after review PL-INPUTS-r1 (2026-12-26)
+
+Verdict accept with wording fixes; applied, not re-reviewed. G1: 3.6 no longer uses that `|E_i|` is M. G2: "Star moves" (3.2) stated for complexes with the link conditions it uses.
+W1: sentence in (SM). (G3 is in `torus-rank.md`, W2 in `projector-identification.md`.)
