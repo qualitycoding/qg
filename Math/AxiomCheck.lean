@@ -14,6 +14,7 @@ import Math.Proofs.TorusMap
 import Math.Proofs.TorusTriangulation
 import Math.Proofs.VerlindeCounting
 import Math.Proofs.X001FluxCount
+import Math.Proofs.ZzNeg
 
 /- Axiom check. Collects the axioms on which the declarations of all `Math.Proofs` modules depend
 and makes the build fail if there is any beyond the three standard ones: `propext`,
