@@ -20,8 +20,8 @@ Turaev--Viro projector Hamiltonian $\Hmin = I - P_{T_{\min}}$ on the minimal one
 triangulation behaves differently: we prove that for every $k \ge 1$ the operator $P_{T_{\min}}$ is a
 symmetric idempotent of rank ${(k+1)}^2$. So $\dim\ker\Hmin = {(k+1)}^2$ (not v1's $k+1$), the
 Turaev--Viro state-space dimension of the torus, and for every $k \ge 2$ the only other eigenvalue is
-$1$: the gap is an integer, not a fractional power law. On lattice triangulations the vertex projectors
-commute, the kernel again has dimension ${(k+1)}^2$, and the spectrum is integer. Only the kernel is
+$1$: the gap is an integer, not a fractional power law. On the $L_x\times L_y$ lattice triangulations with
+$L_x,L_y\ge2$ the vertex projectors commute, the kernel again has dimension ${(k+1)}^2$, and the spectrum is integer. Only the kernel is
 physical for a constraint operator; the value of the gap depends on the normalisation and is not an
 observable. The proofs, whose longer parts are in the archive, cite published theorems and have been
 reviewed by AI tools only. Computations for $k = 2,\dots,12$ agree with them. We also give a
@@ -131,8 +131,9 @@ backtracking enumeration, for every case computed. Source: \texttt{results/count
 staircase triangulation of $T \times [0,1]$ (three tetrahedra per triangular prism, interior-edge and
 -vertex weights, normalisation $D^{-2V}$), taken to realise the TV state space
 $\mathcal{H}_{\mathrm{TV}}(T^2)$ as $\operatorname{im} P_T \subset \mathcal{H}_T$~\cite[Thm.~1.4.A, \S 2.3]{TV92};
-for $T_{\min}$ and the lattices $T_{L_x\times L_y}$ this is justified by Theorems~\ref{thm:minimal}
-and~\ref{thm:tori}. $P_v$ is the
+for the lattices with $L_x,L_y\ge3$, which are simplicial, this is Turaev and Viro's definition up to the diagonal signs of
+Theorem~\ref{thm:tori}(ii); for $T_{\min}$ and the smaller lattices, which are not, the archive shows that $\operatorname{im}P_T$ has the
+dimension of the state space (\texttt{Math/Proofs/skein-normalisation.md}, with Theorems~\ref{thm:minimal} and~\ref{thm:tori}). $P_v$ is the
 local TV-normalised vertex (``tent'') projector at a lattice vertex $v$, built with edge weights
 $w_j^2 = {(-1)}^{2j}d_j$ (the sign is the Frobenius--Schur indicator of spin $j$) and the Turaev--Viro
 tetrahedron phase $i^{-2\sum_e j_e}$ (both are part of Turaev and Viro's own data~\cite[\S 7.1, p.~888]{TV92}), which together make every matrix element real; a construction
@@ -225,13 +226,15 @@ a root of unity~\cite[pp.~338--339]{Lic93}. Recoupling then gives orthogonality 
 Biedenharn--Elliott identity at every level.
 
 (b) With these identities the state sum of the staircase on
-$T_{\min}\times[0,1]$, six tetrahedra, is $\Dtot^{-2}$ times the Casimir map of the tube algebra of the
-category, up to conjugation by a diagonal matrix.
+$T_{\min}\times[0,1]$, six tetrahedra, is, up to conjugation by a diagonal matrix, $\Dtot^{-2}\,\Pi W$, where
+$\Pi$ is the Casimir map of the tube algebra of the category and $W$ multiplies by ${(-1)}^{2a}d_a$, $a$ the
+label of one fixed edge of $T_{\min}$.
 
 (c) By invertibility of the $S$-matrix, obtained from
-the half-twist and the fusion identity~\cite[Thm.~3, p.~364, and p.~367]{MV94} and Reidemeister
+the half-twist and the fusion identity~\cite[Thm.~3, pp.~364--365, and p.~367]{MV94} and Reidemeister
 invariance~\cite[p.~338]{Lic91}, the tube algebra is a direct sum of ${(k+1)}^2$ full matrix algebras,
-one for each pair of labels, and the map is the projection onto its centre. So the state sum is an
+one for each pair of labels, and $\Dtot^{-2}\,\Pi W$ fixes each block identity and maps into their span, so
+it is a projection onto the centre. So the state sum is an
 idempotent of rank ${(k+1)}^2$.
 
 (d) The positive-weight $P_{T_{\min}}$ is the same matrix up to a
@@ -246,8 +249,9 @@ The rest is Lemma~\ref{lem:idempotent-gap} with $N_{T_{\min}} = \binom{k+3}{3}$
 Let $k \ge 1$.
 \begin{enumerate}
 \item[(i)] For every triangulation $N$ of the torus (a finite $\Delta$-complex, piecewise-linearly homeomorphic to
-$T^2$; loops and multiple edges are allowed), the Turaev--Viro state sum of $N\times[0,1]$ does not depend on the triangulation of the
-interior, and is a real symmetric idempotent of rank ${(k+1)}^2$.
+$T^2$; loops and multiple edges are allowed), the Turaev--Viro state sum of $N\times[0,1]$, with both ends identified with $N$ by the
+identity, does not depend on the $\Delta$-complex structure chosen on $N\times[0,1]$ with these ends, and is a real symmetric idempotent
+of rank ${(k+1)}^2$.
 \item[(ii)] On $T_{L_x\times L_y}$, $L_x,L_y\ge1$, $P_T$ equals this operator up to a diagonal $\pm1$ change of
 basis. So it is a real symmetric idempotent of rank ${(k+1)}^2$.
 \item[(iii)] On $T_{L_x\times L_y}$, $L_x,L_y\ge2$, the $P_v$ are pairwise commuting real symmetric idempotents,
@@ -260,11 +264,12 @@ The full proofs are in the archive, assembled in \texttt{Math/Proofs/torus-rank.
 other files it uses. The two identities of step (a) above, with tetrahedral symmetry, give
 invariance of the state sum under subdivisions that fix the boundary; with the relative Alexander
 theorem~\cite[Thm.~3.2.A, p.~873]{TV92} this gives independence of the interior. Stacking two cylinders
-gives idempotence, and reflection of the cylinder gives symmetry. Any two triangulations of the torus are
-related by bistellar moves~\cite[Thm.~5.9, p.~315]{Lic99}, which do not change the rank, so it is that of
+gives idempotence, and reflection of the cylinder gives symmetry. The second barycentric subdivision, obtained from $N$ by 1--3 and 2--2 moves, turns $N$ and $T_{\min}$ into
+triangulations; any two triangulations of the torus are related by bistellar
+moves~\cite[Thm.~5.9, p.~315]{Lic99}. None of these moves changes the rank, so it is that of
 Theorem~\ref{thm:minimal}. For (iii), the same identities show that the terms of $P_v$ with a fixed
 interior label multiply by the fusion rules and commute with those at every other vertex. The product of
-all $P_v$ is the state sum of another triangulation of the cylinder, up to signs. The last statement is
+all $P_v$ is the state sum of another $\Delta$-complex structure on the cylinder, up to signs. The last statement is
 Lemma~\ref{lem:commuting}.
 \end{proof}
 \noindent Part (i) is about the state sum with Turaev and Viro's weights. On a triangulation that is not one
@@ -338,8 +343,9 @@ $\operatorname{gap}(\Hloc) = \valGapKtwoThree$ if $k\ge2$.
 \end{conjecture}
 \noindent This is a conjecture, not a theorem. The evidence is numerical: it holds in the six cases
 $(k,L_x,L_y) \in \{(1,2,2),(1,3,2),(1,3,3),(2,2,2),(3,2,2),(2,3,2)\}$ of Table~\ref{tab:explore}, and in
-the five larger cases $(4,2,2)$, $(2,4,2)$, $(3,3,2)$, $(2,3,3)$ and $(1,4,4)$, where the multiplicities of
-the lowest levels were obtained from traces of products of the $P_v$ (\texttt{results/x001\_traces\_large.json}).
+the five larger cases $(4,2,2)$, $(2,4,2)$, $(3,3,2)$, $(2,3,3)$ and $(1,4,4)$, checked in floating point from traces of
+products of the $P_v$: all multiplicities in the first four, and those of $0$, $1$ and $2$ only in the last
+(\texttt{results/x001\_traces\_large.json}).
 A back-of-envelope anyon-counting argument (a single violated tent carries a pure
 flux $(a,a)$ in $Z(\mathrm{SU}{(2)}_k) \cong \mathrm{SU}{(2)}_k \boxtimes \overline{\mathrm{SU}{(2)}_k}$;
 this flux is admissible on the torus only if $\sum_b N_{ab}^b \ne 0$, which vanishes for every $a\ne0$
@@ -352,8 +358,9 @@ at $k=1$ on $T_{2\times2},T_{3\times2},T_{3\times3}$; see also~\cite{Vid22}, whi
 general Levin--Wen spectrum with degeneracies on arbitrary surfaces). This is reported as a heuristic
 explanation, not a proof: we have not proved that a single tent violation in this specific
 construction carries a pure flux of type $(a,a)$, nor that the
-$\Hloc$ construction used here is the Levin--Wen plaquette Hamiltonian to which the cited reference applies. We are not
-aware of a prior published statement of the pattern itself for this specific construction.
+$\Hloc$ construction used here is the Levin--Wen plaquette Hamiltonian to which the cited reference applies. For the
+Levin--Wen Hamiltonian the pattern is already implied by the degeneracy formula of~\cite[Eq.~(10)]{Vid22}, a physics-level counting
+argument; we are not aware of a published statement or proof of it for $\Hloc$ as built here.
 
 \begin{table}[h]
 \centering
@@ -376,8 +383,8 @@ not directly comparable at the same $(k,L_x,L_y)$. Source: \texttt{results/latti
 
 \subsection{Scope and caveats}\label{sec:setup-caveats}
 (i) $P_T$ is computed in a positive-weight gauge. That it equals the phase-including Turaev--Viro
-cylinder operator up to a diagonal $\pm1$ change of basis, which preserves the spectrum, is part of
-Theorems~\ref{thm:minimal} and~\ref{thm:tori} for $T_{\min}$ and $T_{L_x\times L_y}$, and is not claimed for
+cylinder operator up to a diagonal $\pm1$ change of basis, which preserves the spectrum, is part of the proof of
+Theorem~\ref{thm:minimal} and of Theorem~\ref{thm:tori}(ii) for $T_{\min}$ and $T_{L_x\times L_y}$, and is not claimed for
 other triangulations. It was also checked numerically against the tents on $T_{2\times2}$, $k=1$. The
 mapping-class-group action on the state space is not computed here. In the staircase-lattice rows of
 Table~\ref{tab:lattice}, symmetry is enforced by computing only the upper triangle and mirroring it, so
@@ -391,8 +398,8 @@ nonzero spectra.
 (iii) The label set
 $L_k$ used throughout includes half-integer spins ($\mathrm{SU}{(2)}_k$, not $\mathrm{SO}{(3)}_k$).
 (iv) $T_{2\times2}$ and $T_{3\times2}$ have multi-edges and are not simplicial triangulations of
-$T_{\min}$ related to it by Pachner moves; TV and Levin--Wen are well-defined on such
-pseudo-triangulations, and the code handles them, but we do not call them ``refined'' in the sense of a
+$T_{\min}$ related to it by Pachner moves; Theorem~\ref{thm:tori} covers such
+$\Delta$-complexes, and the code handles them, but we do not call them ``refined'' in the sense of a
 simplicial refinement. The largest lattice in Tables~\ref{tab:lattice} and~\ref{tab:explore} has $9$ vertices.
 
 \section{Erratum}\label{sec:erratum}
@@ -416,7 +423,7 @@ $k=3,\dots,12$ and no eigenvalue in $[-\valTolNearZero,\valTolNearZero]$, so it 
 (Table~\ref{tab:legacy}); this ``no zero modes'' finding is in fact robust to any near-zero threshold
 below about $\valLegacyMinAbsE$, not only to the $\valTolNearZero$ used here. That the mirrored matrix is
 not idempotent, has a negative eigenvalue and has none within $10^{-8}$ of zero is certified for each of
-these $k$ in exact and interval arithmetic (\texttt{Math/Proofs/M-006-certificate.md}). Even the least negative minimum eigenvalue over these $k$ is
+these $k$ in interval (ball) arithmetic (\texttt{Math/Proofs/M-006-certificate.md}). Even the least negative minimum eigenvalue over these $k$ is
 $\valLegacyMinEigMax$, and the smallest $|E|$ reached at any $k$ is $\valLegacyMinAbsE$: this
 operator does not have the properties Lemma~\ref{lem:idempotent-gap} would need. A plausible
 explanation: the normalisation used is $D^{-1}$ rather than a sum over an interior label with weight
@@ -571,8 +578,9 @@ Theorems~\ref{thm:minimal} and~\ref{thm:tori} (reviews by fresh AI instances:
 and to
 draft this manuscript text. All reviews performed during development were made by AI tools and
 do not constitute peer review. No AI tool is listed as an author; the named authors take full
-responsibility for the content of this note, and the results reported are fully reproducible from
-the released code and are the basis for every claim made.
+responsibility for the content of this note, and the computational results are reproducible from the released
+code; Theorems~\ref{thm:minimal} and~\ref{thm:tori} rest instead on the written proofs and the published theorems they cite, and some
+corrections made to those proofs after review have not been reviewed again.
 
 \section*{Competing Interests}
 None declared.

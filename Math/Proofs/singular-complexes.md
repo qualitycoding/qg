@@ -1,5 +1,7 @@
 # Singular staircase and tent-stack complexes: open point (C2) of the projector identification (issue #37)
 
+**Current status (2026-12-26): merged. The evidence classes that rest on this note were approved by the author (PRs #85, #88, #90) and are listed in `Math/EVIDENCE_LOG.md`. Remarks below such as "draft", "not reviewed" or "nothing is marked proved" are dated history; reviews are in `Math/reviews/`.**
+
 **Status: DRAFT, 2026-12-25. Reviewed in rounds 1, 2 and 3 (`Math/reviews/SINGULAR-r1.md`, `SINGULAR-r2.md`, `SINGULAR-r3.md`, PR #75). Round 3
 accepts Theorem B, including the edge move with n = 2, and answers "Yes" to whether (C2) is closed for the uses in
 `projector-identification.md`, subject to the conditions listed below; it asked for wording fixes only, applied here and not re-reviewed. Nothing

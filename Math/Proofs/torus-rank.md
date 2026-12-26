@@ -1,5 +1,7 @@
 # The rank (k+1)^2 on every triangulated torus, and for the operators of M-005 (issue #80)
 
+**Current status (2026-12-26): merged. The evidence classes that rest on this note were approved by the author (PRs #85, #88, #90) and are listed in `Math/EVIDENCE_LOG.md`. Remarks below such as "draft", "not reviewed" or "nothing is marked proved" are dated history; reviews are in `Math/reviews/`.**
+
 **Status: DRAFT, 2026-12-26, for the author's decision. Reviewed in round 1** (`Math/reviews/TORUS-RANK-r1.md`, PR #84: accept with minor fixes;
 "yes" to rank (k+1)^2 for all Delta tori, for P_T on the project's lattices and for the tent product, for every k >= 1, under the inputs of
 Section 11). The fixes asked for are applied below and have not been re-reviewed. Nothing here is marked `proved`. It assembles results from reviewed
