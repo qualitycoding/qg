@@ -1,0 +1,115 @@
+# Review SKEIN, round 5 — fresh Sonnet reviewer (issue #39)
+
+Reviewer model: Claude Sonnet 5.6, 2026-12-26. Item: the changes on branch `published-sources` (PR #82), commit
+`3a626ce84d63bc1a9611eeedd10da4382890ef07`, relative to `origin/main` `17c07b3c61530b586d8db9216391147a6e38ccd2`:
+`Math/Proofs/skein-normalisation.md`, `plan/DECISION-BRIEF-42.md`, `research/SOURCES.md`. Refs #39 #40.
+
+## Verdict
+
+**accept-with-fixes (wording).** Lemmas N, R and H are correct, the new published citations say what is used, and Corollary E' needs no
+arXiv-only input. No error and no substantive gap was found.
+
+## The six questions
+
+1. **Lemma N: correct.** Composition on either side is cyclicity of tr. For f x h the identity G(f x h) = G(1_n x h)(f x 1_p) and closing the
+   last p strands gives tr(g' f) with g' : n -> m. For h x f the left partial trace is used; closing to the left and closing to the right are
+   isotopic on the sphere. Linearity is clear, so N is a two-sided tensor ideal. Proposition 2 then needs only: f_{k+1} negligible,
+   tr f_n != 0 for n <= k, Hom(f_m, f_n) = 0 for m != n, and the decomposition of f_n x f_1; all hold, so the simples are f_0..f_k.
+   BW99 Theorem 2.9 and the hypothesis "each Hom set is a finitely generated abelian group" are as the note says (arXiv v2, Section 2).
+2. **Lemma H: correct.** Theorem 3 (pp. 364-365) has i, j, k as the note assigns them, delta(c;m,n) is symmetric in m, n, and
+   delta^2 = A^{c(c+2)-m(m+2)-n(n+2)} (also MV's Remark, p. 380). Both crossings of the Hopf link have the same sign, so the link is the trace
+   of Y delta(c;m,n) delta(c;n,m) Y*. The cabled components have no self-crossing (zero framing). The exponent becomes x^2-M^2-N^2+1, the sum
+   telescopes to A^{2MN}-A^{-2MN}, and the sign is (-1)^{m+n}. The mirror image gives the same value. Both sides are regular at A for
+   m, n <= k (indeed <= k+1), so the passage from Q(A) is valid although c exceeds k. Only MV is used: no modularity, no Theorem E.
+3. **Lemma R: correct.** RII: coefficient 1 on the parallel strands and A^2 + A^{-2} + delta = 0 on the cup-cap. RIII: the usual reduction to
+   isotopy and two RII moves. Naturality: every TL morphism is a linear combination of composites of cups, caps and identities; passing a cup or
+   cap is RII, passing a crossing is RIII, and c^{-1} is RII. No RI is needed in 8.3 (all closures are blackboard-framed Hopf links).
+4. **Citations: confirmed.**
+   * MV p. 362: Wenzl's recursion, over Q(A), proof referred to Wenzl and Lickorish. With Delta_{n-1}/Delta_n = -[n]/[n+1] it is the note's.
+     [n] = (A^{2n}-A^{-2n})/(A^2-A^{-2}), loop -(A^2+A^{-2}), crossing = A(..) + A^{-1}(..) (p. 361).
+   * Li93 p. 339: the same recursion and Delta_n; for A a primitive 4r-th root of unity Delta_n != 0 (n <= r-2), Delta_{r-1} = 0, f^(n) not
+     defined for n >= r. With r = k+2 the needed f_n, n <= k+1, exist. Li93 asserts this; the note's own argument (the recursion divides only
+     by [1], ..., [k+1]) proves it.
+   * Li91 pp. 337-338: the three bracket rules with the same A and delta, and invariance under Reidemeister II and III (stated, not proved).
+   * MV p. 367: f_i x f_j = sum_k (<k>/<i,j,k>) (vertex)(vertex), as used.
+   * A primitive 4(k+2)-th root of unity: the note's "Which A" is right.
+5. **Cited-input lists.** Sections 0, 1, 8.7, 8.8 and 10 item 4 agree with what the arguments of E' and Theorem E use. No arXiv-only input is
+   still needed for them. Balsam-Kirillov (arXiv only) remains an input of Theorem D, i.e. (C1) in their formulation, which E' does not use.
+   Cos, FNWW and Chen are secondary; DG supplies names ((E1) is TV92 (3)-(5) with (15), and A is defined by formula (4.1)).
+6. **Publication facts: consistent with what I could see.** FNWW in Nankai Tracts 12 (2008), pp. 19-106 (celebratio.org, EXTRACT); arXiv
+   abstract pages of 0806.1926 and 1502.06845 show no journal reference or DOI (EXTRACT; the second is an honours thesis). Geom. Topol. Monogr.
+   2 (1999) 299-320, DOI 10.2140/gtm.1999.2.299 (publisher page, EXTRACT; publisher PDF READ: Theorem 5.9 has that number). BW99's arXiv page
+   records DOI 10.1006/aima.1998.1800; its reference list gives Trans. AMS (1996) 3997-4022 for BW96, as recorded. The volume and year
+   "143 (1999)" of BW99 I did not confirm (api.crossref.org was refused by the proxy, 403: NOT READ).
+
+## Errors
+
+None.
+
+## Gaps
+
+None that affects a statement.
+
+## Citations and wording (nits, each with a fix)
+
+1. **MV p. 367 is asserted there, not proved** ("It follows easily" from a product formula quoted from BHMV1, unread). Fix: say so, or add:
+   over Q(A), T_{m+n} is semisimple (MV p. 361) and Hom(f_c, f_m x f_n) is spanned by Y for admissible c (the diagram count of
+   Proposition 2(c)), so f_m x f_n = sum_c l_c Y_c Y_c*; composing with Y_c* and Y_c and using Y_c* Y_c = (theta/Delta_c) f_c (MV (*),
+   p. 367) gives l_c = Delta_c/theta.
+2. **Uniqueness in (F1)** uses that every non-identity diagram lies in the ideal generated by the U_i. Cite Li93 p. 338 (which recalls it).
+3. **Lemma R header:** Li91 refers to its [2] (Kauffman) *or* [7] (Lickorish, Bull. LMS 20). Li91 gives Kauffman's pages as 395-407, MV as
+   395-401.
+4. **Section 10 item 1** does not say that Lemmas N, R, H were unreviewed. Update it, and the "not reviewed" headers, to cite this round.
+5. **Stale lists outside the changed text:** `projector-identification.md` (update block, "Rank (k+1)^2 on the torus") and
+   `plan/DECISION-BRIEF-42.md` (Q1 table rows for FNWW and Chen, and the list of five inputs under the round-4 verdict on #16) still name FNWW
+   and Chen. Update them when this branch is accepted.
+6. **8.5 includes a finite computer step** (`match_staircase`, exact comparison of two sets). It is a proof step, not evidence; worth naming
+   wherever "what E' rests on" is listed.
+
+## Does Corollary E' rest only on published, read sources plus proofs in the repository?
+
+**Yes.**
+
+Published sources:
+* Masbaum-Vogel, Pacific J. Math. 164 (1994): p. 361 (Kauffman relations; semisimplicity of T_n over Q(A)), p. 362 (Wenzl recursion, vertex),
+  Theorems 1 and 2 (p. 364), Theorem 3 (pp. 364-365), fusion identity (p. 367).
+* Lickorish, Pacific J. Math. 159 (1993), pp. 338-339 (Jones-Wenzl at these roots of unity; also derived in the note from MV p. 362).
+* Lickorish, Pacific J. Math. 149 (1991), p. 338 (Reidemeister II, III; also proved as Lemma R).
+
+Proofs in the repository (`skein-normalisation.md` unless said):
+* Section 2: Lemma N, specialisation and uniqueness of f_n. Section 3: Lemma 1. Section 4: Proposition 2. Section 5: Theorem A.
+  Section 6: Theorems B, C.
+* Section 8: Lemmas R, H, E1, E2, Proposition E3, 8.4, 8.5 (with `match_staircase` in `scripts/check_torus_rank.py`), Theorem E.
+* 8.8: Corollary E', using either the explicit gauge g(x) = (-1)^{floor(x_c/2)} there or Theorem I of `projector-identification.md`.
+* Definitions: D-003, formula (4.1), the repository's staircase complex and q-Racah symbol.
+* Only for the added spectrum statement, not for E': Lean `lemma1_idempotent_gap` and the count of M-003 (given in 8.8).
+
+Not needed: TV92, Balsam-Kirillov, Mueger, FNWW, Chen, Cos, any arXiv-only source. MV's theorems remain *cited*; the limits of the check of
+their proofs recorded in Section 2 stand. Whether cited inputs allow `proved` is the author's decision.
+
+## What was read in this round
+
+| source | mark |
+|---|---|
+| MV | **READ**, rendered journal pp. 361, 362, 364-367, 379-380 (pp. 363, 368-378 not re-read) |
+| Li91 | **READ**, rendered pp. 337-339 (msp.org) |
+| Li93 | **READ**, rendered pp. 337-339 (msp.org) |
+| BW99, arXiv v2 | **READ**, PDF text: Definitions 2.4-2.5, Theorem 2.9, references; published text NOT READ |
+| Li99, publisher PDF | **READ**, PDF text: title page, Theorem 5.9 |
+| FNWW, Chen (abstract pages), celebratio.org, msp.org article page | EXTRACT |
+| TV92, BK10, BW96, Kauffman 1987 | NOT READ in this round |
+
+## Independent checks
+
+My own Temperley-Lieb code (no repository imports), `review/checks/skein-r5/`.
+* `check.py` (`check.json`), exact arithmetic in Q(zeta_{4(k+2)}): the Hopf link with f_m, f_n equals (-1)^{m+n}[(m+1)(n+1)] for all m, n <= k,
+  k = 1..4, both square roots of q (108/108); also labels up to k+1 (m+n <= 8) at other primitive A, k = 2, 3 (82/82). Where the value is
+  non-zero and m+n is odd, the unsigned formula fails. The half-twist c Y = delta(c;a,b) Y holds with MV's exponent for all level-admissible
+  triples, k = 2, 3, 4 (65/65); the conjugate exponent matches only 27.
+* `lemN.py` (`lemN.json`), floating point, k = 1, 2, 3, m+n <= 10: N as the radical of the trace pairing is closed under x 1 on both sides
+  (92/92) and under composition with diagrams (7605/7605); dim TL/N equals the level-k fusion count (96/96). Control: at a generic loop value
+  the k = 2 counts fail.
+
+## What would still be needed before the author could consider `proved`
+
+The author's decisions that cited inputs are admissible and on the evidence class; the wording fixes above (none changes the argument).
