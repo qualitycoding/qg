@@ -171,5 +171,11 @@ Author's answer "Yes" to: "Do the agent reviews count as 'adversarial proof revi
 
 Neither ruling changes an evidence class by itself: each change remains a separate decision of the author (#42).
 
+## D-029 DLMF is a Tier 1 source (author ruling, 2026-12-26)
+Author's answer: yes, accept. The NIST Digital Library of Mathematical Functions counts as Tier 1 under D-010, cited by equation number and release or access date. It is used for Sears' transformation, DLMF 17.9.14 (`Math/Proofs/BE-specialisation.md`).
+
+## D-030 Computer-assisted proofs of finite statements (author ruling, 2026-12-26)
+Author's answer: yes, checks in exact or interval arithmetic may be recorded as *proved (computer-assisted)*. This applies to a statement about finitely many cases, when a written reduction in `Math/Proofs/` shows that the computation decides the statement, the computation is exact or uses rigorous enclosures (no unverified floating point), code and results are committed with provenance, and the reduction has passed adversarial review (D-028). The label is written out in full wherever the class is given, and the software relied on is named.
+
 ## D-022 Default rule (unanticipated situations)
 Choose the most reversible option that does not expand scope, log it in `DEVIATIONS.md` with rationale, and continue — **unless** it touches frozen tests, security, data integrity, a public interface, research integrity, or (upward) a statement's evidence class, in which case halt and write `BLOCKED.md`.
