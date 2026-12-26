@@ -132,7 +132,7 @@ The three cases need separate conditions.
 
 | Case | Claim | Conditional on |
 |---|---|---|
-| (a) `T_min` | rank im P_{T_min} = (k+1)^2 | Q9 items 1-5. No topological theorem. |
+| (a) `T_min` | rank im P_{T_min} = (k+1)^2 | the Q9 list (cited inputs 1-5 and Theorem I). No topological theorem. |
 | (b) triangulated tori (the lattices with Lx, Ly >= 3) | dim Q(T^2) = (k+1)^2 for TV92's own theory, and rank P_T likewise | (a)'s Theorem E and Theorem I; TV92 1.4.A, 2.1.A, 2.2.A, 4.2, 4.4.A-C, 5.1.A, 6.2.A, 7.2 (skein 8.6, section 10 item 4); Matveev-Piergallini. TV92's initial data of section 7 (pp. 888-889) are the project's |
 | (c) lattices with a side <= 2 (Delta-complexes) | rank P_T = (k+1)^2 | (a); `singular-complexes.md` 3.5 (Theorem B): TV92 3.2.A, standard PL facts (subdividing a PL map, collar absorption, Lickorish Thm 5.9), and symmetry, orthogonality, 2-3 identity at level k (all k via `BE-specialisation.md`, Sears, or via skein Theorems B, C, MV) |
 
