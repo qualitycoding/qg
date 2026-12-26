@@ -65,8 +65,8 @@ D-010: "The arXiv version of a peer-reviewed paper counts as the Tier-1 source i
 |---|---|---|
 | FNWW arXiv:0806.1926, (3.5) Hopf link (and Thm 2.15, also in MV p. 362); no journal reference recorded in the repository | braiding step of Theorem E | **yes**, until replaced |
 | J. Chen arXiv:1502.06845 (thesis), Lemma 5.2.2 (negligible morphisms form a tensor ideal) | the category in Theorems A-E | **yes**, until replaced |
-| Lickorish arXiv:math/9911256, Thm 5.9 (publication venue not recorded) | `singular-complexes.md` 3.5.4: rank independent of the torus triangulation | only for small lattices |
-| Barrett-Westbury hep-th/9311155, Lemmas 4.8, 4.9 | move decomposition in `singular-complexes.md` 3.2 (the move sequences are written out there) | only for small lattices |
+| Lickorish arXiv:math/9911256, Thm 5.9. **Published:** Geom. Topol. Monogr. 2 (1999) 299-320, DOI 10.2140/gtm.1999.2.299 (msp.org, open access; publisher PDF text read 2026-12-26, Theorem 5.9 has that number there) | `singular-complexes.md` 3.5.4: rank independent of the torus triangulation | only for small lattices |
+| Barrett-Westbury hep-th/9311155, Lemmas 4.8, 4.9. **Published:** Trans. Amer. Math. Soc. (1996) 3997-4022, as listed in the authors' hep-th/9310164v2 (volume 348 recalled, not checked). The arXiv page shows no journal reference or DOI; published text not read | move decomposition in `singular-complexes.md` 3.2 (the move sequences are written out there) | only for small lattices |
 | Koekoek-Swarttouw arXiv:math/9602214 | second source for Sears | no (DLMF is primary) |
 | TV10 arXiv:1006.3501 | the alternative `cited` chain for M-004 | no |
 | Dittrich-Geiller arXiv:1604.05195 (DOI on the arXiv page; published text not compared) | name of the state sum (E1), which is TV92 (3)-(5) with (15); old `cited` routes for M-008 and (BE) | no |
@@ -75,6 +75,8 @@ D-010: "The arXiv version of a peer-reviewed paper counts as the Tier-1 source i
 | Vidal arXiv:2108.13425 (published PRB text unobtained) | heuristic for X-001 | no |
 
 **Options.** **A/B (recommended): keep D-010 as written**, and have an agent replace FNWW (3.5) and Chen 5.2.2 by a published source or a short proof in the note (not done; then re-reviewed). C: a named exception for FNWW and Chen, which is quicker: *"D-010 exception (author decision, <date>): FNWW arXiv:0806.1926 (3.5) and Chen arXiv:1502.06845 Lemma 5.2.2 are accepted as cited inputs."*
+
+*Note, 2026-12-26:* replacements for the FNWW and Chen inputs (published sources and short proofs) are now drafted in `skein-normalisation.md`; not reviewed. FNWW is published (Nankai Tracts in Math. 12, 2008, pp. 19-106), but its arXiv page shows no journal reference or DOI; no published version of the Chen thesis was found.
 
 **Depends on:** nothing. **Affects:** Q9, Q3 and the Masbaum-Vogel route of Q10 (under Q13 = B).
 

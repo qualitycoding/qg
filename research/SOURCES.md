@@ -48,6 +48,20 @@ Only the pages listed were read for these entries; other notes record other page
 | MV94 | G. Masbaum, P. Vogel, *3-valent graphs and the Kauffman bracket*, Pacific J. Math. 164 (1994) 361-381 | publisher's PDF (msp.org); rendered pages | journal pp. 361-364 | Kauffman relations, p. 361; Wenzl recursion and vertex, p. 362; networks, p. 363; Theorems 1 and 2, p. 364. Proofs not read for this entry. |
 | Mü2 | (Müger, table above) | arXiv:math/0111205v1; PDF text | arXiv pp. 2, 48-49 | Theorem 1.2, p. 2; Theorem 7.10, p. 48; Corollary 7.11, p. 49. Published version not re-read. |
 
+## Published sources for the skein inputs, 2026-12-26 (no evidence class changed)
+READ = the listed part was read; EXTRACT = only a model-mediated or bibliographic extract; NOT READ.
+| Key | Reference | DOI / URL | Status | What is there / D-010 |
+|---|---|---|---|---|
+| Li91 | W. B. R. Lickorish, Pacific J. Math. 149 (1991) 337-347 | https://msp.org/pjm/1991/149-2/pjm-v149-n2-p08-p.pdf | READ pp. 337-339 (rendered) | Kauffman bracket relations; invariance under Reidemeister II, III (p. 338). |
+| Li93 | W. B. R. Lickorish, *Skeins and handlebodies*, Pacific J. Math. 159 (1993) 337-349 | https://msp.org/pjm/1993/159-2/pjm-v159-n2-p06-p.pdf | READ pp. 338, 339, 346 (rendered) | Jones-Wenzl recursion; existence of f_n at a primitive 4r-th root of unity (p. 339). |
+| MV94 | (table above) | msp.org | READ pp. 361-367 (rendered); pp. 379-380 (PDF text) | In addition: Theorem 3 (half-twist), pp. 364-365; fusion identity p. 367. No Hopf link value is stated there. |
+| BW99 | J. Barrett, B. Westbury, *Spherical categories*, Adv. Math. 143 (1999) | 10.1006/aima.1998.1800; arXiv:hep-th/9310164v2 | READ arXiv v2 (PDF text), section 2; published text not compared | Theorem 2.9: quotient by negligible morphisms. D-010: the arXiv page records the DOI. |
+| FNWW | Freedman, Nayak, Walker, Wang, in *Topology and Physics*, Nankai Tracts in Math. 12, World Scientific 2008, pp. 19-106 | arXiv:0806.1926; https://celebratio.org/Freedman_MH/bibf/72/88/68 | arXiv READ (parts, PDF text); publication data EXTRACT; published chapter NOT READ | D-010 not met: the arXiv page shows no journal reference or DOI, so a match cannot be shown. Secondary only. |
+| Chen | J. Chen, thesis | arXiv:1502.06845 | arXiv READ (Lemma 5.2.2) | No published version found; D-010 not met. Secondary only. |
+| Li99 | W. B. R. Lickorish, *Simplicial moves on complexes and manifolds*, Geom. Topol. Monogr. 2 (1999) 299-320 | 10.2140/gtm.1999.2.299; https://msp.org/gtm/1999/02/gtm-1999-02-016p.pdf | READ publisher PDF text: title page, statement of Theorem 5.9 | Published form of arXiv:math/9911256. |
+| BW96 | J. Barrett, B. Westbury, *Invariants of piecewise-linear 3-manifolds*, Trans. AMS (1996) 3997-4022 | arXiv:hep-th/9311155 | publication data from the reference list of BW99 (arXiv v2); published text NOT READ | arXiv page shows no journal reference or DOI. |
+| Kau87 | L. H. Kauffman, Topology 26 (1987) (pages 395-401 as listed by MV) | — | NOT READ | Cited through Li91 and MV94. |
+
 ## Tier 1 — policies
 | Key | Source | Opened |
 |---|---|---|

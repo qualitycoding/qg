@@ -3,7 +3,8 @@
 **Status: DRAFT for the author's decision. Reviewed in rounds 1-4** (`Math/reviews/SKEIN-r1.md`, `SKEIN-r2.md`, `SKEIN-r3.md`, `SKEIN-r4.md`, the last on PR #76).
 Round 3 reviewed Section 8 (the torus count) as a new proof: accept with minor fixes, no error found, idempotence proved without circularity. Round 4 reviewed 8.8 (passage from A
 to `P_{T_min}`) and the other edits made after round 3: accept with minor fixes, no error found. **The round-4 fixes, applied on 2026-12-26, have not
-been re-reviewed.** No
+been re-reviewed.** The source
+replacements and the three short proofs of Lemmas N, R and H, added later on 2026-12-26 (see the last change log), are **new and not reviewed**. No
 evidence class, frozen statement, notation entry, manuscript sentence or Lean file is changed. Nothing here is to be read as `proved`.
 
 ## 0. Result
@@ -27,20 +28,25 @@ Let k >= 1, q = exp(i pi/(k+2)), A a square root of q, and C = C_k the Temperley
 * **Corollary E' (Section 8.8; reviewed in round 4).** The repository's `P_{T_min}` is a real symmetric idempotent of rank (k+1)^2 for every
   k >= 1.
 
-Cited inputs: the Jones-Wenzl idempotents and Wenzl's recursion (FNWW Theorem 2.15), the tensor-ideal property of negligible morphisms (Chen,
-Lemma 5.2.2), the closed formulae for the theta and tetrahedron networks over Q(A) (Masbaum-Vogel, Theorems 1 and 2), invariance of the
-Kauffman bracket under Reidemeister II and III, the coloured Hopf link (FNWW (3.5)), for Section 8.6 the theorems of Turaev-Viro, and, for Theorem D's application, the
-definitions of Balsam-Kirillov. **No 6j formula, gauge or pentagon identity is taken
-from the literature**: the pentagon holds because C is a monoidal category.
+Cited inputs (published sources; locators in Section 1): the Jones-Wenzl idempotents and Wenzl's recursion (MV p. 362; Li93 pp. 338-339, which
+treats our roots of unity), the closed formulae for the theta and tetrahedron networks over Q(A) (MV Theorems 1 and 2), for Section 8 the
+half-twist coefficient (MV Theorem 3) and the fusion identity (MV p. 367), invariance of the Kauffman bracket under Reidemeister II and III
+(Li91 p. 338), for Section 8.6 the theorems of Turaev-Viro, and, for Theorem D's application, the definitions of Balsam-Kirillov. The
+tensor-ideal property of negligible morphisms is **proved here** (Lemma N, Section 2; cf. BW99 Theorem 2.9), and the coloured Hopf link is
+**derived here** from MV (Lemma H, Section 8). **No 6j formula, gauge or pentagon identity is taken from the literature**: the pentagon holds
+because C is a monoidal category.
 
 ## 1. Sources and how they were read
 
 | key | source | how read | used for |
 |---|---|---|---|
-| MV | G. Masbaum, P. Vogel, *3-valent graphs and the Kauffman bracket*, Pacific J. Math. 164 (1994) 361-381, https://msp.org/pjm/1994/164-2/pjm-v164-n2-p07-p.pdf | **READ** 2026-12-25: rendered pages 361-379 of the publisher's PDF, as images. Loop value p. 361; Wenzl recursion, [n], vertex, admissibility p. 362; theta and tetrahedron networks p. 363; **Theorem 1 and Theorem 2, p. 364**; evaluation of graphs and recoupling formula pp. 366-368; proofs pp. 370-379 | **primary source of (F2), (F3)** |
+| MV | G. Masbaum, P. Vogel, *3-valent graphs and the Kauffman bracket*, Pacific J. Math. 164 (1994) 361-381, https://msp.org/pjm/1994/164-2/pjm-v164-n2-p07-p.pdf | **READ** 2026-12-25: rendered pages 361-379 of the publisher's PDF, as images. Loop value p. 361; Wenzl recursion, [n], vertex, admissibility p. 362; theta and tetrahedron networks p. 363; **Theorem 1 and Theorem 2, p. 364**; Theorem 3 (half-twist), pp. 364-365; evaluation of graphs, fusion identity p. 367 and recoupling formula pp. 366-368; proofs pp. 370-379; proof of Theorem 3, pp. 379-380 (PDF text) | **primary source of (F2), (F3)**; (F1); Lemma H |
+| Li91 | W. B. R. Lickorish, *Invariants for 3-manifolds from the combinatorics of the Jones polynomial*, Pacific J. Math. 149 (1991) 337-347, https://msp.org/pjm/1991/149-2/pjm-v149-n2-p08-p.pdf | **READ** 2026-12-26: rendered pages 337-339 of the publisher's PDF | Reidemeister II, III (p. 338) |
+| Li93 | W. B. R. Lickorish, *Skeins and handlebodies*, Pacific J. Math. 159 (1993) 337-349, https://msp.org/pjm/1993/159-2/pjm-v159-n2-p06-p.pdf | **READ** 2026-12-26: rendered pages 338, 339, 346 of the publisher's PDF; rest only skimmed as PDF text | (F1) at a primitive 4r-th root of unity |
+| BW99 | J. Barrett, B. Westbury, *Spherical categories*, Adv. Math. 143 (1999) (DOI 10.1006/aima.1998.1800), arXiv:hep-th/9310164v2 | **READ** (arXiv v2, PDF text: Definitions 2.4-2.8, Theorem 2.9 and proof; the arXiv page records the DOI). Published text not compared | corroborates Lemma N |
 | Cos | F. Costantino, *Integrality of Kauffman brackets of trivalent graphs*, arXiv:0908.0542v2 | PDF text: Section 2 (loop value -[2], Prop. 2.10), eq. (15) p. 12 (theta), the renormalisation at the start of Section 3 (p. 12), Examples 3.5-3.7 pp. 14 (renormalised unknot, theta, tetrahedron; he obtains them from the standard formulae, without re-proof) | secondary source for (F2), (F3) |
-| FNWW | M. Freedman, C. Nayak, K. Walker, Z. Wang, *On picture (2+1)-TQFTs*, arXiv:0806.1926 | PDF text: Theorem 2.15 p. 9 (Jones-Wenzl), Lemma 3.4, (3.5), Lemma 3.6, Lemma 3.7, Theorem 3.9 (pp. 19-24) | Jones-Wenzl; Hopf link; modularity |
-| Chen | J. Chen, *The Temperley-Lieb categories and skein modules* (thesis), arXiv:1502.06845 | PDF text: Lemma 5.2.2 p. 40 (negligible morphisms form a tensor ideal). Note that his loop value is +[2]; only the loop-value-independent lemma is used | the quotient |
+| FNWW | M. Freedman, C. Nayak, K. Walker, Z. Wang, *On picture (2+1)-TQFTs*, arXiv:0806.1926; published in *Topology and Physics*, Nankai Tracts in Math. 12, World Scientific 2008, pp. 19-106 (bibliography entry at celebratio.org; published text not accessed; the arXiv page shows no journal reference or DOI) | PDF text: Theorem 2.15 p. 9 (Jones-Wenzl), Lemma 3.4, (3.5), Lemma 3.6, Lemma 3.7, Theorem 3.9 (pp. 19-24) | **secondary only**: Jones-Wenzl; Hopf link; modularity |
+| Chen | J. Chen, *The Temperley-Lieb categories and skein modules* (thesis), arXiv:1502.06845 | PDF text: Lemma 5.2.2 p. 40 (negligible morphisms form a tensor ideal). Note that his loop value is +[2]. A thesis; no published version found, and the arXiv page shows no journal reference or DOI | **secondary only**: the quotient (now Lemma N) |
 | TV92 | V. Turaev, O. Viro, *State sum invariants of 3-manifolds and quantum 6j-symbols*, Topology 31 (1992) 865-902 | **READ** 2026-12-25 as rendered pages (copy supplied by the author, not in the repository): journal pp. 867-872, 877-885, 888-889. Not read: the rest, including Section 6.4 and the appendices | Section 8.6 |
 | BK10 | B. Balsam, A. Kirillov Jr., arXiv:1004.1533v3 | PDF text: Section 1 (pp. 2-5: sqrt(d_X), (1.2)-(1.7), Theorem 1.4), (4.1) p. 15, pp. 16-18 (definition of Z(F,l), Def. 4.2, Theorem 4.4); Theorem 2.1 p. 6, Theorem 7.3 p. 26, Theorem 8.5 p. 31, Example 8.6 pp. 33-34 | Section 7 |
 | DG | B. Dittrich, M. Geiller, arXiv:1604.05195 | as recorded in `projector-identification.md` section 1; not re-read here | (E1), v_j, G |
@@ -48,24 +54,44 @@ from the literature**: the pentagon holds because C is a monoidal category.
 | Mue | arXiv:math/0111205v1 | PDF text: Theorem 7.10, Corollary 7.11 | Z(C), for information only |
 | ILZ | K. Iohara, G. Lehrer, R. Zhang, arXiv:1707.01196 | PDF text: Section 8 opening, Prop. 8.1 | relation to U_q sl2 (not used in any proof) |
 
-Not accessed: Kauffman-Lins (book); Lickorish; BHMV; Turaev-Wenzl; Turaev's book.
+Not accessed: Kauffman-Lins (book); L. Kauffman, *State models and the Jones polynomial*, Topology 26 (1987) (pages 395-401 as listed by MV) (NOT READ; cited by Li91 and MV for the bracket); Lickorish's other papers; BHMV; Turaev-Wenzl; Turaev's book; Goodman-Wenzl.
 
 ## 2. The category
 
 TL(A) has objects n = 0, 1, 2, ...; Hom(m,n) is spanned by crossingless matchings of m bottom and n top points; a closed loop is delta;
 composition stacks, tensor juxtaposes. `tr` closes an endomorphism up. Cups and caps are isotopy invariant with **no signs**, so TL is strict
 pivotal with every object its own dual, and left trace = right trace because closed diagrams are isotopic on the sphere. A morphism
-f: m -> n is *negligible* if tr(gf) = 0 for all g: n -> m; these form a tensor ideal N (Chen, Lemma 5.2.2). Let
+f: m -> n is *negligible* if tr(gf) = 0 for all g: n -> m.
+
+**Lemma N** (new write-up, not reviewed; the statement and argument are those of BW99 Theorem 2.9, whose standing hypothesis, "each Hom set is
+a finitely generated abelian group", does not literally cover complex coefficients, so it is proved here; also Chen Lemma 5.2.2). The negligible
+morphisms N are closed under linear combinations, under composition with any morphism on either side, and under tensor product with any
+morphism on either side.
+
+*Proof.* Linearity is that of tr. Let f: m -> n be negligible. For a: n -> n' and g: n' -> m, tr(g(af)) = tr((ga)f) = 0. For b: m' -> m and
+g: n -> m', tr(g(fb)) = tr((bg)f) = 0 by cyclicity of tr. Let h: p -> r and G: n x r -> m x p. Then tr(G(f x h)) = tr(g' f), where
+g' := ptr_R[G(1_n x h)] : n -> m closes up the last p strands (inside the closed diagram this is only a regrouping of the picture), so it is 0.
+For h x f do the same with the left partial trace; the closure of a left partial trace is the left trace, which equals the right trace
+(sphericity). ∎
+
+Let
 **C := (TL(A)/N), completed by idempotents and direct sums**, over the complex numbers.
 
 **Which A.** q = A^2 is a primitive 2(k+2)-th root of unity, so A is a primitive 4(k+2)-th root of unity, for either choice of square
 root (an element of odd order cannot have a square of even order, and an even order is twice the order of the square). `[n] = sin(n pi/(k+2))/sin(pi/(k+2)) > 0` for 1 <= n <= k+1 and [k+2] = 0. Everything in Sections 3-7
 involves only planar diagrams, hence only delta, hence only q + 1/q; the choice of A matters only for the braiding (Section 8).
 
-**(F1) Jones-Wenzl** (FNWW Thm 2.15; MV section 1). Set Delta_n = (-1)^n [n+1]. Over Q(A), and at our A for n <= k+1, the recursion
+**(F1) Jones-Wenzl** (MV p. 362; Li93 pp. 338-339; secondary FNWW Thm 2.15). Set Delta_n = (-1)^n [n+1]. Over Q(A), and at our A for n <= k+1, the recursion
 `f_{n+1} = f_n x 1 - (Delta_{n-1}/Delta_n) (f_n x 1) U_n (f_n x 1)` (x = tensor, U_n = cup-cap on the last two strands) gives idempotents
 with f_n = id + (other diagrams), f_n U_i = U_i f_n = 0, tr f_n = Delta_n, f_n unique with these properties. Its denominators are
 [1], ..., [n] up to sign. Uniqueness implies that f_n is invariant under reflection in a horizontal or vertical line and under rotation by pi.
+
+*Sources and specialisation.* MV state the recursion over Q(A) and refer to Wenzl and Lickorish for its proof. Li93 p. 339 gives the same recursion
+(Figure 1), the trace and partial trace (Figure 2, "immediately deducible"), and states that for A a primitive 4r-th root of unity Delta_n != 0 for
+n <= r-2, Delta_{r-1} = 0 and f_n is not defined for n >= r; with r = k+2 this is our A and f_n exists for n <= k+1. The same follows from the
+identities over Q(A): up to n = k+1 the recursion only divides by [1], ..., [k+1], which are non-zero at A, so the coefficients of f_n are
+regular there and the polynomial identities f_n f_n = f_n, f_n U_i = 0 = U_i f_n and tr f_n = Delta_n pass to the value. Uniqueness, at any A: if
+f and f' are both of the form id + (other diagrams) and are killed by every U_i on both sides, then f' = f f' = f.
 
 **(F2), (F3)** (MV Theorems 1 and 2, p. 364.) For admissible (a,b,c) (triangle inequality and a+b+c even) let Y_{abc} be the vertex: the disc with three clusters of a, b, c
 points on its boundary, f_a, f_b, f_c inserted, joined by the only crossingless matching with no arc from a cluster to itself. It may be read
@@ -268,10 +294,33 @@ recovered by rescaling the trees: with R'_j = v_j R_j, L'_i = v_i L_i, Theorem B
   2-dimensional module with a sign-twisted pivotal structure (compare Cos Prop. 2.10, which says that operators can be chosen so that closed
   diagrams evaluate to Kauffman brackets), and that the quotient at a root of unity is Andersen's fusion category of tilting modules (ILZ
   section 8). This is **cited only and used nowhere in Theorems A-D or the torus count below**, which concern C.
-* **Modularity.** Give C the braiding c = A id + A^{-1} (cup cap); it is natural for morphisms of TL (Kauffman bracket, Reidemeister II and III),
-  hence on C. The Hopf link is S_{mn} = (-1)^{m+n} [(m+1)(n+1)] (FNWW (3.5); real, so the same for the mirror link), S_{0n} = Delta_n, and
+* **Modularity.** Give C the braiding c = A id + A^{-1} (cup cap) (on two strands; cabled for more); it is natural for morphisms of TL (Lemma R),
+  hence on C. The Hopf link is S_{mn} = (-1)^{m+n} [(m+1)(n+1)] (Lemma H; also FNWW (3.5); real, so the same for the mirror link), S_{0n} = Delta_n, and
   since sum_{l=0}^{k} sin((m+1)(l+1)pi/(k+2)) sin((l+1)(n+1)pi/(k+2)) = delta_{mn} (k+2)/2, S^2 = D^2 I. So C is modular **with its signed
   spherical structure**, for either A (and by Mueger Thm 7.10 Z(C) = C x C^rev; not used below).
+
+**Lemma R** (Reidemeister II, III; Li91 p. 338, which refers to Kauffman; proof written out here, not reviewed). With a crossing read as
+A (one smoothing) + A^{-1} (the other) and a loop as delta = -A^2 - A^{-2}, the value of a diagram is unchanged by Reidemeister II and III.
+
+*Proof.* II: smooth both crossings. One of the four terms is the two original strands without crossings, with coefficient A A^{-1} = 1. The other
+three are all the same cup-cap picture, with coefficients A^2, A^{-2} and (one extra loop) delta; their sum vanishes. III: smooth, on both sides of
+the move, the crossing of the two strands other than the one being moved. For one smoothing the two sides are the same diagram up to planar
+isotopy; for the other they are related by two Reidemeister II moves. ∎ (Sliding a strand past a cup, cap or crossing is a planar isotopy or one of
+these moves, which gives naturality of c.)
+
+**Lemma H** (coloured Hopf link; derived from MV, not reviewed). Over Q(A), hence at our A for m, n <= k, the zero-framed Hopf link with f_m
+and f_n inserted has value (-1)^{m+n} [(m+1)(n+1)].
+
+*Proof.* Over Q(A), f_m x f_n = sum_c (Delta_c/theta(mnc)) Y Y*, over the admissible c (MV p. 367). The link is the trace of the double braiding of
+f_m and f_n, and by MV Theorem 3 (pp. 364-365) the half-twist multiplies the vertex by delta(c;m,n) = (-1)^{k'} A^{ij - k'(i+j+k'+2)}, with
+i = (n+c-m)/2, j = (m+c-n)/2, k' = (m+n-c)/2. This is symmetric in m, n, and delta(c;m,n)^2 = A^{c(c+2) - m(m+2) - n(n+2)}. Hence, as
+tr(Y Y*) = theta(mnc), the value is sum_c delta(c;m,n)^2 Delta_c. Put M = m+1, N = n+1, x = c+1; x runs from |M-N|+1 to M+N-1 in steps of 2,
+(-1)^c = (-1)^{m+n}, and A^{c(c+2) - m(m+2) - n(n+2)} = A^{x^2 - M^2 - N^2 + 1}. Therefore
+
+    (A^2 - A^{-2}) (-1)^{m+n} value = sum_x ( A^{(x+1)^2 - M^2 - N^2} - A^{(x-1)^2 - M^2 - N^2} ) = A^{2MN} - A^{-2MN}
+
+(the sum telescopes). Reversing all crossings replaces A by A^{-1} and leaves the result unchanged. Both sides are regular at our A when
+m, n <= k (f_m, f_n are; (F1)), so the identity holds there, although the sum over c passes through labels above k over Q(A). ∎
 
 **Subsections 8.1-8.7 were written on 2026-12-25 and reviewed in round 3; 8.8 was added after that review.**
 
@@ -426,8 +475,8 @@ So the count for triangulated tori uses TV92 and Theorem E; it does not use `sin
 
 ### 8.7 The other singular tori, and what each statement rests on
 
-* **`T_min`:** A^2 = A and rank A = (k+1)^2 rest on: Jones-Wenzl / Wenzl's recursion (FNWW Theorem 2.15), Chen Lemma 5.2.2, MV Theorems 1, 2
-  (through Theorems A-C), Reidemeister II, III and the Hopf link (FNWW (3.5)), and Sections 8.2-8.5. No topological invariance theorem.
+* **`T_min`:** A^2 = A and rank A = (k+1)^2 rest on: Jones-Wenzl / Wenzl's recursion (MV p. 362; Li93 pp. 338-339), MV Theorems 1, 2
+  (through Theorems A-C), Reidemeister II, III (Li91 p. 338; Lemma R), MV Theorem 3 and p. 367 (through Lemma H), Lemma N, and Sections 8.2-8.5. No topological invariance theorem.
 * **Triangulated tori:** rank A_K = dim Q(T^2) = (k+1)^2 rests in addition on TV92 (1.4.A, 2.1.A, 2.2.A, 4.2, 4.4.A-C, 5.1.A, 6.2.A, 7.2) and Matveev-Piergallini.
 * **Other Delta-complex tori N** (lattices with a side <= 2): the argument of 8.6 gives trace A_N = |T^3| = (k+1)^2 for any structure of N x I
   with both ends N. rank = trace needs A_N idempotent, for which this note has no argument of its own: it is `singular-complexes.md` section
@@ -464,8 +513,8 @@ x, y, z >= 0 and x+y+z <= k, uniquely). And C(k+3,3) - (k+1)^2 = (k+1)[(k+3)(k+2
 k = 1 and positive for k >= 2. So (k+1)^2 < N exactly when k >= 2.
 
 With M-001 (Lean), spec(1 - P_{T_min}) = {0, 1} for k >= 2, with multiplicities (k+1)^2 and C(k+1,3); for k = 1, N = 4 = (k+1)^2 and
-P is the identity. This is M-007 for every k >= 2, not only the certified range, **subject to the author's decision** on the cited inputs: Jones-Wenzl (FNWW Theorem 2.15), Chen Lemma 5.2.2, MV Theorems 1 and 2,
-Reidemeister II and III, and the Hopf link (FNWW (3.5)). The frozen
+P is the identity. This is M-007 for every k >= 2, not only the certified range, **subject to the author's decision** on the cited inputs: Jones-Wenzl (MV p. 362; Li93 pp. 338-339), MV Theorems 1, 2, 3 and
+p. 367, and Reidemeister II and III (Li91 p. 338); and on review of Lemmas N, R and H. The frozen
 statement of M-007 (k = 2..12) is not changed. Numerical checks of A = J P J, A = A^T, A^2 = A and the rank for k = 1..6, and an exact check of the
 automorphism, are in the review's `A_check.py` (PR #74, `review/checks/skein-r3/`).
 
@@ -499,11 +548,10 @@ basis; Ě without its change of basis gives rank below (k+1)^2; the wrong crossi
 1. **Sections 2-7 reviewed in rounds 1 and 2, Section 8.1-8.7 in round 3, 8.8 and the round-3 fixes in round 4; the round-4 fixes are not
    re-reviewed.**
 2. (F2), (F3) are cited from MV Theorems 1 and 2 (read; Section 2 records what was checked in their proofs and what was not: the diagram
-   identities of section 3 were not re-derived). Kauffman-Lins, Lickorish, BHMV were not accessed.
+   identities of section 3 were not re-derived). Kauffman-Lins and BHMV were not accessed; of Lickorish only Li91, Li93 (Section 1).
 3. (C2), the application of **BK10** to `T_min` and lattices with a side <= 2, is untouched. The rank at `T_min` no longer needs it (Theorem
    E). For the other non-simplicial lattices Section 8.7 uses `singular-complexes.md` (a reviewed draft, merged from PR #66).
-4. Cited inputs that remain: Jones-Wenzl / Wenzl's recursion (FNWW Theorem 2.15); Chen Lemma 5.2.2; MV Theorems 1, 2; invariance of the Kauffman bracket under Reidemeister II and III and
-   its Hopf link (FNWW (3.5)); for Section 8.6, TV92 1.4.A, 2.1.A, 2.2.A, 4.2, 4.4.A-C, 5.1.A, 6.2.A, 7.2 (6.2.A resting on Matveev-Piergallini, TV92
+4. Cited inputs that remain: Jones-Wenzl / Wenzl's recursion (MV p. 362; Li93 pp. 338-339); MV Theorems 1, 2, 3 and the fusion identity of p. 367; invariance of the Kauffman bracket under Reidemeister II and III (Li91 p. 338); for Section 8.6, TV92 1.4.A, 2.1.A, 2.2.A, 4.2, 4.4.A-C, 5.1.A, 6.2.A, 7.2 (6.2.A resting on Matveev-Piergallini, TV92
    6.2.B); for Theorem D's consequences in BK10's formulation, BK10 Theorem 1.4 and, for BK10 Theorem 4.4(2)-(4), Theorem 3.4 with Lemmas 3.5,
    3.6 (incomplete as printed, Section 7). The torus count uses no statement of BK10, Mueger, TV10 or Turaev's book.
 5. No statement about the U_q sl2 associator is proved (Section 8).
@@ -576,3 +624,14 @@ Stale references only: Section 0 said Theorem E was not reviewed (it was, in rou
 | N3 (TV92 lists differ) | 8.7 now agrees with Section 10 item 4. |
 | N4 (Chen Lemma 5.2.2 omitted) | Sections 0, 8.7, 8.8, 10. |
 | Re-derivation of the sign at `T_min` | 8.8: explicit gauge g(x) = (-1)^{floor(x_c/2)}. |
+
+## Changes of 2026-12-26: published sources (D-010). Not reviewed
+
+No claim or evidence class is changed. FNWW and Chen are kept as secondary references only.
+
+| input | before | now |
+|---|---|---|
+| Jones-Wenzl idempotents, recursion | FNWW Thm 2.15 | MV p. 362; Li93 pp. 338-339; short specialisation and uniqueness argument (Section 2) |
+| negligible morphisms form a tensor ideal | Chen Lemma 5.2.2 | Lemma N, proved here (cf. BW99 Theorem 2.9) |
+| Reidemeister II, III | stated without source | Li91 p. 338; Lemma R |
+| coloured Hopf link | FNWW (3.5) | Lemma H, from MV Theorem 3 and p. 367 (both **new** cited inputs) and a telescoping sum |
