@@ -1,0 +1,23 @@
+S1 [3, 9]
+S2 [10, 2]
+S3 via 4 [11, 1]
+1 T_min 1 [6] N 4 {'imag': 0.0, 'asym': 0.0, 'idem': 3.1086244689504383e-15, 'tr': 4.0, 'rank': 4} want 4 0.0
+1 split 2 [3, 9] N 8 {'imag': 0.0, 'asym': 0.0, 'idem': 2.9976021664879227e-15, 'tr': 4.0, 'rank': 4} want 4 0.0
+    Phi imag 0.0e+00 isom 4.4e-16  A_K-Phi A Phi^T 1.6e-15  A_N-Phi^T A_K Phi 3.4e-15
+1 flip1 2 [10, 2] N 8 {'imag': 0.0, 'asym': 0.0, 'idem': 3.1086244689504383e-15, 'tr': 4.0, 'rank': 4} want 4 0.0
+    Phi imag 0.0e+00 isom 4.4e-16  A_K-Phi A Phi^T 3.3e-16  A_N-Phi^T A_K Phi 3.3e-16
+1 folded 2 [11, 1] N 8 {'imag': 0.0, 'asym': 0.0, 'idem': 2.9976021664879227e-15, 'tr': 4.0, 'rank': 4} want 4 0.0
+    Phi imag 0.0e+00 isom 4.4e-16  A_K-Phi A Phi^T 3.3e-16  A_N-Phi^T A_K Phi 2.2e-16
+1 Tmin_flip_a 1 [6] N 4 {'imag': 0.0, 'asym': 0.0, 'idem': 3.1086244689504383e-15, 'tr': 4.0, 'rank': 4} want 4 0.0
+    Phi imag 0.0e+00 isom 4.4e-16  A_K-Phi A Phi^T 4.4e-16  A_N-Phi^T A_K Phi 4.4e-16
+1 control plain 6j T_min {'imag': 0.0, 'asym': 0.0, 'idem': 3.1086244689504383e-15, 'tr': 4.0, 'rank': 4}
+2 T_min 1 [6] N 10 {'imag': 0.0, 'asym': 3.925231146709434e-17, 'idem': 6.439293542825908e-15, 'tr': 9.0, 'rank': 9} want 9 0.3
+2 split 2 [3, 9] N 36 {'imag': 0.0, 'asym': 2.220446049250313e-16, 'idem': 4.163336342344337e-15, 'tr': 9.0, 'rank': 9} want 9 10.1
+    Phi imag 0.0e+00 isom 7.8e-16  A_K-Phi A Phi^T 1.9e-15  A_N-Phi^T A_K Phi 6.4e-15
+2 flip1 2 [10, 2] N 36 {'imag': 0.0, 'asym': 8.326672684688674e-17, 'idem': 6.106226635438361e-15, 'tr': 9.0, 'rank': 9} want 9 0.7
+    Phi imag 0.0e+00 isom 1.3e-15  A_K-Phi A Phi^T 4.4e-16  A_N-Phi^T A_K Phi 3.9e-16
+2 folded 2 [11, 1] N 36 {'imag': 0.0, 'asym': 1.1102230246251565e-16, 'idem': 5.828670879282072e-15, 'tr': 9.0, 'rank': 9} want 9 0.5
+    Phi imag 0.0e+00 isom 7.8e-16  A_K-Phi A Phi^T 8.3e-16  A_N-Phi^T A_K Phi 2.2e-16
+2 Tmin_flip_a 1 [6] N 10 {'imag': 0.0, 'asym': 5.551115123125783e-17, 'idem': 6.661338147750939e-15, 'tr': 9.0, 'rank': 9} want 9 0.3
+    Phi imag 0.0e+00 isom 1.3e-15  A_K-Phi A Phi^T 1.7e-15  A_N-Phi^T A_K Phi 1.0e-15
+2 control plain 6j T_min {'imag': 0.0, 'asym': 5.777789833161702e-33, 'idem': 0.18750000000000233, 'tr': 8.0, 'rank': 10}
