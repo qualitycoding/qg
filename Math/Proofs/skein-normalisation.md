@@ -20,7 +20,7 @@ Let k >= 1, q = exp(i pi/(k+2)), A a square root of q, and C = C_k the Temperley
 * **Theorem D ((C1) of `projector-identification.md`).** In C, in the sense of Balsam-Kirillov, one vector per oriented labelled triangle
   makes every tetrahedron, in either orientation, have amplitude G, and every face pairing equal 1. So their Def. 4.2 is DG (E1) for C.
 
-* **Theorem E (torus count; new, not reviewed; Section 8).** The (E1) matrix A of the cylinder over `T_min` satisfies A^2 = A and
+* **Theorem E (torus count; reviewed in round 3; Section 8).** The (E1) matrix A of the cylinder over `T_min` satisfies A^2 = A and
   rank A = trace A = (k+1)^2 for every k >= 1. Consequently the original Turaev-Viro space Q(T^2) has dimension (k+1)^2 (Section 8.6,
   which cites Turaev-Viro). Neither (C1), nor Balsam-Kirillov, nor Mueger is used.
 
@@ -427,7 +427,7 @@ So the count for triangulated tori uses TV92 and Theorem E; it does not use `sin
 * **Triangulated tori:** rank A_K = dim Q(T^2) = (k+1)^2 rests in addition on TV92 (1.4.A, 2.2.A, 4.4, 5.1.A, 6.2.A) and Matveev-Piergallini.
 * **Other Delta-complex tori N** (lattices with a side <= 2): the argument of 8.6 gives trace A_N = |T^3| = (k+1)^2 for any structure of N x I
   with both ends N. rank = trace needs A_N idempotent, for which this note has no argument of its own: it is `singular-complexes.md` section
-  3.5 (draft on PR #66, reviewed in SINGULAR-r2: accept with fixes; it rests on the relative Alexander theorem, TV92 Theorem 3.2.A). TV92 Section 6.4 on collar spines may give it directly; not read, not claimed.
+  3.5 (reviewed draft, merged from PR #66; SINGULAR-r3: accept with fixes; it rests on the relative Alexander theorem, TV92 Theorem 3.2.A). TV92 Section 6.4 on collar spines may give it directly; not read, not claimed.
 * The repository's projector P_T is related to A by Theorem I of `projector-identification.md` (A = G P_T G, G diagonal +-1; a reviewed
   draft). `T_min` and the lattices satisfy its hypotheses (closed, connected, orientable, (b)); for `T_min` see 8.8.
 
@@ -483,7 +483,7 @@ basis; Ě without its change of basis gives rank below (k+1)^2; the wrong crossi
 2. (F2), (F3) are cited from MV Theorems 1 and 2 (read; Section 2 records what was checked in their proofs and what was not: the diagram
    identities of section 3 were not re-derived). Kauffman-Lins, Lickorish, BHMV were not accessed.
 3. (C2), the application of **BK10** to `T_min` and lattices with a side <= 2, is untouched. The rank at `T_min` no longer needs it (Theorem
-   E). For the other non-simplicial lattices Section 8.7 uses `singular-complexes.md` (a draft on its own branch, PR #66).
+   E). For the other non-simplicial lattices Section 8.7 uses `singular-complexes.md` (a reviewed draft, merged from PR #66).
 4. Cited inputs that remain: MV Theorems 1, 2 and the Wenzl recursion; invariance of the Kauffman bracket under Reidemeister II and III and
    its Hopf link (FNWW (3.5)); for Section 8.6, TV92 1.4.A, 2.1.A, 2.2.A, 4.2, 4.4.A-C, 5.1.A, 6.2.A, 7.2 (6.2.A resting on Matveev-Piergallini, TV92
    6.2.B); for Theorem D's consequences in BK10's formulation, BK10 Theorem 1.4 and, for BK10 Theorem 4.4(2)-(4), Theorem 3.4 with Lemmas 3.5,
@@ -541,3 +541,7 @@ Verdict accept with minor fixes; no error found.
 | N3 | Section 10 item 4. |
 | N4 | 8.7, last bullet. |
 | N5 | Status line, Section 8 header, Section 10 item 1. |
+
+## Changes of 2026-12-26 (not reviewed)
+
+Stale references only: Section 0 said Theorem E was not reviewed (it was, in round 3; 8.8 has not been); 8.7 and Section 10 item 3 described `singular-complexes.md` as an unmerged draft. The edits under "Proposed consequences" have been applied to the other notes. No argument is changed.

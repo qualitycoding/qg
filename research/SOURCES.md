@@ -40,6 +40,14 @@ Status words: READ (text seen; arXiv via `pdftotext`, other hosts via WebFetch, 
 | Rob95, KR89, CFS95 | see Tier 1 table above | — | — | UNOBTAINABLE, re-searched 2026-12-19; only catalogue pages. |
 | TV92 | see Tier 1 table above | author page | yes (WebFetch) | Re-fetched 2026-12-19: equations still garbled; structural locators only (M-008-sources-and-exact-check.md). |
 
+## Read from the PDFs on 2026-12-26 (supersedes the locator status of TV92 above and adds Masbaum-Vogel; no evidence class changed)
+Only the pages listed were read for these entries; other notes record other pages read by their authors.
+| Key | Reference | Source read | Pages read | What is there |
+|---|---|---|---|---|
+| TV92 | Turaev-Viro, Topology 31 (1992) 865-902 | copy supplied by the author, not in the repository; rendered pages | journal pp. 869-872, 888-889 | (3)-(4) and Theorem 1.3.A (stated on p. 870, not p. 869 as in the table above); (5) and Theorem 1.4.A, p. 870; Phi_W, C(F), p. 870; 2.1.A, 2.2.A, Q(F) = Coim(Phi_id), p. 871; independence of the triangulation and 2.4, p. 872; Section 7.1 data, (15), w_i, w, p. 888; Theorem 7.2 and (19), p. 889. Proofs in Section 5 not read. |
+| MV94 | G. Masbaum, P. Vogel, *3-valent graphs and the Kauffman bracket*, Pacific J. Math. 164 (1994) 361-381 | publisher's PDF (msp.org); rendered pages | journal pp. 361-364 | Kauffman relations, p. 361; Wenzl recursion and vertex, p. 362; networks, p. 363; Theorems 1 and 2, p. 364. Proofs not read for this entry. |
+| Mü2 | (Müger, table above) | arXiv:math/0111205v1; PDF text | arXiv pp. 2, 48-49 | Theorem 1.2, p. 2; Theorem 7.10, p. 48; Corollary 7.11, p. 49. Published version not re-read. |
+
 ## Tier 1 — policies
 | Key | Source | Opened |
 |---|---|---|

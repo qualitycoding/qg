@@ -268,7 +268,7 @@ The checks are finite and are not part of the proof.
 * Sears' transformation is cited, not reproved; only the first equality is used. DLMF was read through a WebFetch extract; Koekoek-Swarttouw (0.6.29) was read as a rendered page.
 * The semisimplicity facts of section 1 are standard and argued briefly.
 * Theorem R and Theorem B are classical results (Kirillov-Reshetikhin, Turaev-Viro); no novelty is claimed. The point is a proof whose hypotheses and conventions can be read in one place.
-* `BE-gauge.md` section 7 and M-005 still take orthogonality as cited for k >= 19. Section 5a (reviewed in r2) would supply it; those statements are not edited here.
+* `BE-gauge.md` section 7 and M-005 still take orthogonality as cited for k >= 19. Section 5a (reviewed in r2) would supply it; dated notes to that effect were added to those two files on 2026-12-26.
 
 ## Proposed consequences (author to decide)
 
@@ -301,3 +301,7 @@ Verdict accept; optional points only.
 | N3 ((TV-O) in one line) | Phase step written out in 5a. |
 | N4 (special value also gives (V) of M-008) | Recorded in 5a, with the relabelling {c b a; b c 0} (the review prints {cba; ba0}, a slip; checked numerically for k <= 7); no statement or class of M-008 changed. |
 | O1 (M-005 section 2) | Misprint corrected there: `i^{-2x} w_x^2 = d_x`. No conclusion of M-005 depends on it. |
+
+## Changes of 2026-12-26 (not reviewed)
+
+One sentence under "Open / not shown": `BE-gauge.md` and M-005 now point to this note. The statement in the header that no evidence class is changed still holds.

@@ -50,6 +50,8 @@ Controls: (a) negative control — perturbing one entry of R by 1 makes the exac
 
 Does: for each certified k (2..15), P_{T_min} (the exact re-implementation of the D-003 formula, cross-checked against the repository's float code for k = 2..8) is a symmetric idempotent of rank exactly (k+1)². With M-001 this gives spec(H_min) = {0 (mult (k+1)²), 1 (mult C(k+3,3) − (k+1)²)} and gap exactly 1 for that k, with no floating-point tolerance in the premise (C(k+3,3) > (k+1)² for k ≥ 2, so both eigenvalues occur; at k = 1, which is not among the certified k, the two numbers are both 4).
 
+*(2026-12-26.)* For every k >= 1, `skein-normalisation.md` Corollary E' (section 8.8) states that `P_{T_min}` is a real symmetric idempotent of rank (k+1)^2. It is a reviewed draft, not `proved`; 8.8 itself was added after review SKEIN-r3, from the reviewer's argument, and has not been re-reviewed. It rests on Wenzl's recursion, Masbaum-Vogel Theorems 1 and 2, the Kauffman bracket braiding and Hopf link, and Theorem I of `projector-identification.md` (a reviewed draft). This note's certificates and M-007's frozen range are unaffected. The items below describe what **this certificate** does not establish.
+
 Does not: (i) prove it for all k (that needs the quantum-group 6j machinery in general — orthogonality/Biedenharn–Elliott-type identities for q-6j symbols, formalised or cited); (ii) show the D-003 formula is the Turaev–Viro amplitude of the staircase cylinder (M-004/M-005 content); (iii) by itself change the class (reviews r1 and r2 of this note exist; whether they meet the "adversarial proof review" requirement of the `proved` class is the author's decision); (iv) formalise anything in Lean.
 
 ## 6. Reproduction
@@ -88,3 +90,7 @@ Review: `Math/reviews/M-007-r2.md` (accept). No evidence class is changed.
 ## Changes after review r3 (2026-12-25)
 
 Review: `Math/reviews/M-007-r3.md` (PR #61): accept, no errors, gaps or nits. Only the status line was updated.
+
+## Changes of 2026-12-26 (not reviewed)
+
+Section 5: pointer to Corollary E' of `skein-normalisation.md`. No certificate and no evidence class is changed.
