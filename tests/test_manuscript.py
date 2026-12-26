@@ -128,5 +128,6 @@ def test_T090_no_withdrawn_claims_asserted():
     flat = re.sub(r"\s+", " ", flat)
     for phrase in ["0.895", "IR-regulated", "curvature-induced gap", "breathing mode", "breathing-mode", "topological condensate", "no k-dependent"]:
         assert phrase.lower() not in flat.lower(), phrase
-    for pat in [r"for (all|every|any|arbitrary) (levels? |values of )?(finite )?(k|\\Lambda|Λ)\b", r"\(k ?\+ ?1\) ?-fold", r"any finite"]:
+    # D-032: "for every k \ge 1" / "\ge 2" (an explicit lower bound, as in M-010, M-011) is allowed; a bare "for every k" is not
+    for pat in [r"for (all|every|any|arbitrary) (levels? |values of )?(finite )?(k\b(?!\s*\\geq?\s*[12]\b)|(\\Lambda|Λ)\b)", r"\(k ?\+ ?1\) ?-fold", r"any finite"]:
         assert not re.search(pat, flat, flags=re.I), pat

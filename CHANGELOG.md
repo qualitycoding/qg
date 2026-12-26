@@ -17,6 +17,7 @@ to v0.1.0.
   space (Erratum E2).
 
 ### Added
+- Manuscript: Theorem 1 (minimal torus, every k ≥ 1 and gap 1 for every k ≥ 2) and Theorem 2 (other torus triangulations); X-001 restated as a conjecture; wording rules amended (D-032).
 - python-flint 0.9.0 pinned in the lock files for the exact-arithmetic certificates (PIN-FLINT-D1).
 
 - `tvtorus`: a verified Python package computing quantum-group `SU(2)_k` data, torus/lattice
