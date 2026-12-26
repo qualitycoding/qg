@@ -1,0 +1,13 @@
+0 {'tcg': True, 'verlinde': True, 'affine_weyl': True, 'recursion': True, 'assoc': True, 'unit': True, 's3': True, 'control_untruncated_fails': None}
+1 {'tcg': True, 'verlinde': True, 'affine_weyl': True, 'recursion': True, 'assoc': True, 'unit': True, 's3': True, 'control_untruncated_fails': None}
+2 {'tcg': True, 'verlinde': True, 'affine_weyl': True, 'recursion': True, 'assoc': True, 'unit': True, 's3': True, 'control_untruncated_fails': True}
+3 {'tcg': True, 'verlinde': True, 'affine_weyl': True, 'recursion': True, 'assoc': True, 'unit': True, 's3': True, 'control_untruncated_fails': True}
+4 {'tcg': True, 'verlinde': True, 'affine_weyl': True, 'recursion': True, 'assoc': True, 'unit': True, 's3': True, 'control_untruncated_fails': True}
+5 {'tcg': True, 'verlinde': True, 'affine_weyl': True, 'recursion': True, 'assoc': True, 'unit': True, 's3': True, 'control_untruncated_fails': True}
+6 {'tcg': True, 'verlinde': True, 'affine_weyl': True, 'recursion': True, 'assoc': True, 'unit': True, 's3': True, 'control_untruncated_fails': True}
+7 {'tcg': True, 'verlinde': True, 'affine_weyl': True, 'recursion': True, 'assoc': True, 'unit': True, 's3': True, 'control_untruncated_fails': True}
+8 {'tcg': True, 'verlinde': True, 'affine_weyl': True, 'recursion': True, 'assoc': True, 'unit': True, 's3': True, 'control_untruncated_fails': True}
+admissible == tcg for k <= 60
+control Z/n 1 unit True assoc True equals N True
+control Z/n 2 unit True assoc True equals N False
+control Z/n 5 unit True assoc True equals N False
