@@ -64,7 +64,7 @@ pivotal with every object its own dual, and left trace = right trace because clo
 f: m -> n is *negligible* if tr(gf) = 0 for all g: n -> m.
 
 **Lemma N** (new write-up, reviewed in round 5; the statement and argument are those of BW99 Theorem 2.9, whose standing hypothesis, "each Hom set is
-a finitely generated abelian group", does not literally cover complex coefficients, so it is proved here; also Chen Lemma 5.2.2). The negligible
+a finitely generated abelian group", does not literally cover complex coefficients, so it is proved here; the published text of BW99 was read on 2026-12-26 and has the same theorem number; its argument for the tensor product, corrected there from BW96, is the one below; also Chen Lemma 5.2.2). The negligible
 morphisms N are closed under linear combinations, under composition with any morphism on either side, and under tensor product with any
 morphism on either side.
 
