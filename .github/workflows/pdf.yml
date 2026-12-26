@@ -1,0 +1,54 @@
+name: Manuscript PDF
+
+# Builds manuscript/main.tex and offers the PDF as a download ("manuscript-pdf") on the page of the
+# run. The PDF is not committed: manuscript/build/ is ignored by git. Nothing is published.
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - manuscript/**
+      - figures/**
+      - .github/workflows/pdf.yml
+  pull_request:
+    branches: [ main ]
+    paths:
+      - manuscript/**
+      - figures/**
+      - .github/workflows/pdf.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Install TeX Live
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends \
+          latexmk texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended \
+          texlive-science poppler-utils
+
+    - name: Build the PDF, dated by the commit
+      run: SOURCE_DATE_EPOCH=$(git log -1 --format=%ct) make pdf
+
+    - name: Check for undefined references and citations
+      run: |
+        pdfinfo manuscript/build/main.pdf
+        if grep -aE "undefined references|(Citation|Reference) .* undefined|multiply defined" manuscript/build/main.log; then exit 1; fi
+
+    - name: Upload the PDF
+      uses: actions/upload-artifact@v4
+      with:
+        name: manuscript-pdf
+        path: manuscript/build/main.pdf
+        if-no-files-found: error
+        retention-days: 90
